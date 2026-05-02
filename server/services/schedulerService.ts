@@ -358,16 +358,15 @@ export function startScheduler(): void {
     }
   }));
 
-  // Blog translation backfill: every 20 min, processes up to 3 posts that
-  // have missing en/fr/de/nl translations. Idempotent — once all posts are
-  // fully translated this becomes a no-op. Cost: ~$0.03-0.05 per post per
-  // missing lang. Estimated total to backfill ~45 existing posts: ~$2-3
-  // (eventually completes in ~5 hours of cycles).
+  // Blog translation backfill: every 6h, processes up to 3 posts that have missing en/fr/de/nl
+  // translations. Idempotent: once all posts are translated it is a no-op.
+  // 2026-05: lowered from every 20 min to every 6h because a silent bug made the cron burn ~$30/day
+  // without persisting anything.
   // Gate por entorno (apagado por defecto): escribe *_by_lang en posts publicados y gasta
   // tokens. Activar con BLOG_TRANSLATION_BACKFILL=1.
   const blogBackfillOn = process.env.BLOG_TRANSLATION_BACKFILL === "1";
   if (!blogBackfillOn) logger.info("Blog translation backfill is OFF (set BLOG_TRANSLATION_BACKFILL=1 to enable)");
-  if (blogBackfillOn) scheduledTasks.push(cron.schedule("*/20 * * * *", async () => {
+  if (blogBackfillOn) scheduledTasks.push(cron.schedule("0 */6 * * *", async () => {
     try {
       const summary = await runBlogTranslationBackfill({ limit: 3 });
       if (summary.processed > 0 || summary.failed > 0) {

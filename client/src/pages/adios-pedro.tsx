@@ -53,8 +53,8 @@ function HowItWorks({ title, steps, follow }: { title: string; steps: { t: strin
   const { scrollYProgress } = useScroll({ target: listRef, offset: ["start 75%", "end 55%"] });
   const [lead, ...rest] = title.split(/,\s*/);
   return (
-    <div className="grid gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
-      <h2 className="font-heading text-[clamp(1.9rem,7vw,3rem)] font-semibold leading-[1.05] tracking-[-0.02em] text-cta dark:text-foreground lg:text-[clamp(2rem,3.6vw,3rem)] lg:sticky lg:top-28 lg:self-start">
+    <div className="grid gap-12 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-16">
+      <h2 className="font-heading text-[clamp(1.9rem,7vw,3rem)] font-semibold leading-[1.05] tracking-[-0.02em] text-cta dark:text-foreground lg:text-[clamp(2.75rem,4.4vw,4rem)] lg:sticky lg:top-28 lg:self-start">
         {rest.length ? (
           <>
             <span className="block whitespace-nowrap">{lead},</span>
@@ -280,7 +280,7 @@ export default function AdiosPedroPage() {
         </section>
       </div>
 
-      <Sheet tone="page" next="navy" containerClassName="max-w-5xl">
+      <Sheet tone="page" next="navy" containerClassName="max-w-6xl">
         <HowItWorks title={s.stepsTitle} steps={s.steps} follow={s.follow} />
       </Sheet>
 

@@ -36,7 +36,9 @@ type Status = "idle" | "submitting" | "success" | "error";
  * sitemaps. Every load is counted (anonymous) and every registration stored, so the CRM monitor
  * can show the visits -> registrations -> requests funnel.
  */
-const AMBER = "hsl(38 95% 62%)";
+const AMBER = "hsl(38 95% 62%)"; // amber on navy (hero, number nodes)
+const ACCENT = "hsl(38 92% 36%)"; // amber text on the light page, AA contrast
+const RAIL = "hsl(38 95% 50%)";
 const EASE_OUT = [0.22, 1, 0.36, 1] as const;
 
 /**
@@ -51,11 +53,11 @@ function HowItWorks({ title, steps, follow }: { title: string; steps: { t: strin
   const [lead, ...rest] = title.split(/,\s*/);
   return (
     <div className="grid gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
-      <h2 className="font-heading text-[clamp(1.9rem,7vw,3rem)] font-semibold leading-[1.05] tracking-[-0.02em] text-white lg:text-[clamp(2rem,3.6vw,3rem)] lg:sticky lg:top-28 lg:self-start">
+      <h2 className="font-heading text-[clamp(1.9rem,7vw,3rem)] font-semibold leading-[1.05] tracking-[-0.02em] text-cta dark:text-foreground lg:text-[clamp(2rem,3.6vw,3rem)] lg:sticky lg:top-28 lg:self-start">
         {rest.length ? (
           <>
             <span className="block whitespace-nowrap">{lead},</span>
-            <span className="block whitespace-nowrap" style={{ color: AMBER }}>
+            <span className="block whitespace-nowrap" style={{ color: ACCENT }}>
               {rest.join(", ")}
             </span>
           </>
@@ -64,18 +66,18 @@ function HowItWorks({ title, steps, follow }: { title: string; steps: { t: strin
         )}
       </h2>
       <ol ref={listRef} className="relative">
-        <span aria-hidden="true" className="absolute bottom-6 left-6 top-6 w-0.5 -translate-x-1/2 rounded-full bg-white/15" />
+        <span aria-hidden="true" className="absolute bottom-6 left-6 top-6 w-0.5 -translate-x-1/2 rounded-full bg-border" />
         <motion.span
           aria-hidden="true"
           className="absolute bottom-6 left-6 top-6 w-0.5 -translate-x-1/2 origin-top rounded-full"
-          style={{ background: AMBER, scaleY: reduce ? 1 : scrollYProgress }}
+          style={{ background: RAIL, scaleY: reduce ? 1 : scrollYProgress }}
         />
         {steps.map((step, i) => (
           <li key={step.t} className="relative grid grid-cols-[3rem_1fr] gap-x-5 pb-12 last:pb-0 sm:gap-x-8">
             <motion.span
               aria-hidden="true"
-              className="relative z-10 flex h-12 w-12 items-center justify-center rounded-full border-2 bg-primary font-heading text-xl font-semibold tabular-nums dark:bg-[hsl(215_45%_16%)]"
-              style={{ borderColor: AMBER, color: AMBER }}
+              className="relative z-10 flex h-12 w-12 items-center justify-center rounded-full border-2 border-cta bg-cta font-heading text-xl font-semibold tabular-nums"
+              style={{ color: AMBER }}
               initial={reduce ? false : { scale: 0.6 }}
               whileInView={{ scale: 1 }}
               viewport={{ once: true, margin: "0px 0px -20% 0px" }}
@@ -90,14 +92,14 @@ function HowItWorks({ title, steps, follow }: { title: string; steps: { t: strin
               viewport={{ once: true, margin: "0px 0px -15% 0px" }}
               transition={{ duration: 0.7, delay: 0.08, ease: EASE_OUT }}
             >
-              <h3 className="font-heading text-2xl font-semibold leading-snug text-balance text-white sm:text-3xl">{step.t}</h3>
-              <p className="mt-3 max-w-md text-base text-white/80 text-pretty sm:text-lg">{step.d}</p>
+              <h3 className="font-heading text-2xl font-semibold leading-snug text-balance text-foreground sm:text-3xl">{step.t}</h3>
+              <p className="mt-3 max-w-md text-base text-muted-foreground text-pretty sm:text-lg">{step.d}</p>
               {i === 1 && (
                 <a
                   href={INSTAGRAM_URL}
                   target="_blank"
                   rel="noopener"
-                  className="group mt-6 inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-white/30 px-6 text-base font-medium text-white transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-primary motion-reduce:transition-none"
+                  className="group mt-6 inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-border px-6 text-base font-medium text-foreground transition-colors hover:border-foreground/40 hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cta focus-visible:ring-offset-2 motion-reduce:transition-none"
                 >
                   <SiInstagram className="h-4 w-4 transition-transform duration-300 group-hover:scale-110 motion-reduce:transition-none" aria-hidden="true" />
                   {follow}
@@ -106,9 +108,9 @@ function HowItWorks({ title, steps, follow }: { title: string; steps: { t: strin
               {i === 2 && (
                 <p
                   aria-hidden="true"
-                  className="mt-6 inline-block max-w-full whitespace-nowrap rounded-xl border border-white/20 bg-white/5 px-3 py-3 font-heading text-[clamp(0.9rem,4.3vw,1.25rem)] font-bold tracking-[0.03em] text-white sm:px-4"
+                  className="mt-6 inline-block max-w-full whitespace-nowrap rounded-xl border border-border bg-muted px-3 py-3 font-heading text-[clamp(0.9rem,4.3vw,1.25rem)] font-bold tracking-[0.03em] text-foreground sm:px-4"
                 >
-                  ADIOSPEDRO-<span style={{ color: AMBER }}>611500372</span>
+                  ADIOSPEDRO-<span style={{ color: ACCENT }}>611500372</span>
                 </p>
               )}
             </motion.div>
@@ -225,7 +227,7 @@ export default function AdiosPedroPage() {
       />
       <Navigation />
 
-      <div className="bg-primary dark:bg-[hsl(215_45%_16%)]">
+      <div className="bg-background">
         <section className="relative isolate flex min-h-[100svh] flex-col overflow-hidden rounded-b-2xl squircle-b bg-cta text-white">
           {/* The sharp photo lives in its own frame so no text ever sits on the faces; a blurred copy
               of it gives the navy background its warmth. */}
@@ -293,7 +295,7 @@ export default function AdiosPedroPage() {
         </section>
       </div>
 
-      <Sheet tone="navy" next="muted" containerClassName="max-w-5xl">
+      <Sheet tone="page" next="muted" containerClassName="max-w-5xl">
         <HowItWorks title={s.stepsTitle} steps={s.steps} follow={s.follow} />
       </Sheet>
 

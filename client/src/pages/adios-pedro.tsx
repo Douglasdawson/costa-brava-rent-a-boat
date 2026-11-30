@@ -98,7 +98,7 @@ function HowItWorks({ title, steps, follow }: { title: string; steps: { t: strin
                   href={INSTAGRAM_URL}
                   target="_blank"
                   rel="noopener"
-                  className="group mt-6 inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-border px-6 text-base font-medium text-foreground transition-colors hover:border-foreground/40 hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cta focus-visible:ring-offset-2 motion-reduce:transition-none"
+                  className="group mt-6 inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-cta px-6 text-base font-semibold text-cta-foreground transition-colors hover:bg-cta/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cta focus-visible:ring-offset-2 motion-reduce:transition-none"
                 >
                   <SiInstagram className="h-4 w-4 transition-transform duration-300 group-hover:scale-110 motion-reduce:transition-none" aria-hidden="true" />
                   {follow}

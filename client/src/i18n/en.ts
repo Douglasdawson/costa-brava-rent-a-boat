@@ -4801,7 +4801,7 @@ export const en: Translations = {
     facts: ["10% off the boat rental", "For rentals in 2027", "Requests until 31 March"],
     form: {
       title: "Want your code?",
-      subtitle: "Fill in your details and we generate your personal code. It is saved in this browser.",
+      subtitle: "Fill in your details and we generate your personal code.",
       name: "Your name",
       email: "Your email",
       phone: "Mobile (WhatsApp)",

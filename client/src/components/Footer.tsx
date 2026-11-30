@@ -235,7 +235,7 @@ export default function Footer() {
 
           {/* Newsletter */}
           <div className="w-full rounded-2xl border border-white/10 bg-white/[0.04] p-6 sm:p-7 lg:max-w-md lg:justify-self-end">
-            <h3 className="font-heading text-xl font-semibold text-primary-foreground mb-2 text-balance">
+            <h3 className="font-heading text-xl font-semibold text-primary-foreground mb-2 text-balance max-sm:whitespace-nowrap max-sm:text-[clamp(0.85rem,4.2vw,1.25rem)]">
               {t.locationPages.newsletter.title}
             </h3>
             <p className="text-sm text-primary-foreground/70 mb-4">

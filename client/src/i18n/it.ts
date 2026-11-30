@@ -4762,7 +4762,7 @@ export const it: Translations = {
     facts: ["10 % sul noleggio della barca", "Per noleggi nel 2027", "Richieste fino al 31 marzo"],
     form: {
       title: "Vuoi il tuo codice?",
-      subtitle: "Compila i tuoi dati e generiamo il tuo codice personale. Resta salvato in questo browser.",
+      subtitle: "Compila i tuoi dati e generiamo il tuo codice personale.",
       name: "Il tuo nome",
       email: "La tua email",
       phone: "Cellulare (WhatsApp)",

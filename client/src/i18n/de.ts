@@ -4774,7 +4774,7 @@ export const de: Translations = {
     facts: ["10 % auf die Bootsmiete", "Für Mieten im Jahr 2027", "Anfragen bis 31. März"],
     form: {
       title: "Willst du deinen Code?",
-      subtitle: "Gib deine Daten ein und wir erstellen deinen persönlichen Code. Er wird in diesem Browser gespeichert.",
+      subtitle: "Gib deine Daten ein und wir erstellen deinen persönlichen Code.",
       name: "Dein Name",
       email: "Deine E-Mail",
       phone: "Handy (WhatsApp)",

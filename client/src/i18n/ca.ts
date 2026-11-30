@@ -4753,7 +4753,7 @@ export const ca: Translations = {
     facts: ["10 % sobre el lloguer del vaixell", "Per a lloguers el 2027", "Peticions fins al 31 de març"],
     form: {
       title: "Vols el teu codi?",
-      subtitle: "Omple les teves dades i generem el teu codi personal. Es guarda en aquest navegador.",
+      subtitle: "Omple les teves dades i generem el teu codi personal.",
       name: "El teu nom",
       email: "El teu correu",
       phone: "Mòbil (WhatsApp)",

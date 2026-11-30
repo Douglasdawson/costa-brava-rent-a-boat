@@ -4767,7 +4767,7 @@ export const nl: Translations = {
     facts: ["10% op de bootverhuur", "Voor verhuur in 2027", "Aanvragen tot 31 maart"],
     form: {
       title: "Wil je je code?",
-      subtitle: "Vul je gegevens in en we maken je persoonlijke code aan. Hij wordt in deze browser bewaard.",
+      subtitle: "Vul je gegevens in en we maken je persoonlijke code aan.",
       name: "Je naam",
       email: "Je e-mail",
       phone: "Mobiel (WhatsApp)",

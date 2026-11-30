@@ -6098,7 +6098,7 @@ export const es: Translations = {
     facts: ["10 % sobre el alquiler del barco", "Para alquileres en 2027", "Peticiones hasta el 31 de marzo"],
     form: {
       title: "¿Quieres tu código?",
-      subtitle: "Rellena tus datos y generamos tu código personal. Se guarda en este navegador.",
+      subtitle: "Rellena tus datos y generamos tu código personal.",
       name: "Tu nombre",
       email: "Tu email",
       phone: "Móvil (WhatsApp)",

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion, useScroll } from "motion/react";
-import { CalendarCheck, Check, Clock, Copy, Percent } from "lucide-react";
+import { Check, Copy } from "lucide-react";
 import { InteractiveHoverButton } from "@/components/ui/interactive-hover-button";
 import { H2, Sheet, Rise, FoldedFaq, PILL_SECONDARY } from "@/components/activity-kit";
 import { SiInstagram, SiWhatsapp } from "@/components/icons/BrandIcons";
@@ -22,7 +22,6 @@ const HERO_IMAGE = "/images/adios-pedro-hero.webp";
 // Link previews keep a plain boat photo: the parody picture stays on the page, not in shares.
 const OG_IMAGE = "/images/mejores-calas-costa-brava-mingolla-brava-rent-a-boat.webp";
 
-const FACT_ICONS = [Percent, CalendarCheck, Clock];
 
 const CTA_CLASS =
   "inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-cta px-8 text-base font-semibold text-cta-foreground btn-elevated transition-colors hover:bg-cta/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cta focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-60";
@@ -243,7 +242,7 @@ export default function AdiosPedroPage() {
           <div className="absolute inset-0 -z-10 bg-cta/75" />
 
           <div className="mx-auto grid w-full max-w-6xl flex-1 content-center gap-x-16 gap-y-8 px-4 pb-10 pt-28 sm:px-6 lg:grid-cols-[1.1fr_0.9fr] lg:pb-12 lg:pt-32">
-            <div className="lg:col-start-1 lg:row-start-1 lg:self-end">
+            <div className="lg:col-start-1 lg:row-start-1 lg:self-center">
               <h1 className="font-heading text-[clamp(2.5rem,5vw,4.5rem)] font-semibold leading-[0.98] tracking-[-0.025em] text-balance">
                 {s.hero.title.split(/(\d+\s?%)/).map((part, i) =>
                   i % 2 === 1 ? (
@@ -276,21 +275,6 @@ export default function AdiosPedroPage() {
                 </InteractiveHoverButton>
               </div>
             </div>
-
-            <ul className="grid border-t border-white/20 sm:grid-cols-3 lg:col-start-1 lg:row-start-2 lg:self-start">
-              {s.facts.map((f, i) => {
-                const Icon = FACT_ICONS[i] ?? Percent;
-                return (
-                  <li
-                    key={f}
-                    className="flex items-center gap-4 border-b border-white/15 py-4 sm:flex-col sm:items-start sm:gap-3 sm:border-b-0 sm:border-l sm:px-5 sm:py-5 sm:first:border-l-0 sm:first:pl-0 sm:last:pr-0"
-                  >
-                    <Icon className="h-6 w-6 shrink-0 text-[hsl(38_95%_62%)]" strokeWidth={1.6} aria-hidden="true" />
-                    <span className="text-[0.95rem] font-medium leading-snug text-white text-balance">{f}</span>
-                  </li>
-                );
-              })}
-            </ul>
           </div>
         </section>
       </div>
@@ -299,7 +283,7 @@ export default function AdiosPedroPage() {
         <HowItWorks title={s.stepsTitle} steps={s.steps} follow={s.follow} />
       </Sheet>
 
-      <Sheet id="codigo" tone="muted" next="page" className="scroll-mt-20" containerClassName="max-w-xl">
+      <Sheet id="codigo" tone="navy" next="page" className="scroll-mt-20" containerClassName="max-w-xl">
         <Rise>
           {status === "success" ? (
             <div role="status" className="rounded-2xl border border-border bg-card p-6 text-center sm:p-8">
@@ -339,8 +323,8 @@ export default function AdiosPedroPage() {
           ) : (
             <>
               <div className="mb-7 text-center">
-                <h2 className={H2}>{s.form.title}</h2>
-                <p className="mt-2 text-muted-foreground text-pretty">{s.form.subtitle}</p>
+                <h2 className={`${H2} text-white`}>{s.form.title}</h2>
+                <p className="mt-2 text-white/80 text-pretty">{s.form.subtitle}</p>
               </div>
 
               <form onSubmit={handleSubmit} noValidate className="space-y-4 rounded-2xl border border-border bg-card p-6 sm:p-8">

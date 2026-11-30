@@ -4769,7 +4769,7 @@ export const fr: Translations = {
     facts: ["10 % sur la location du bateau", "Pour les locations en 2027", "Demandes jusqu'au 31 mars"],
     form: {
       title: "Vous voulez votre code ?",
-      subtitle: "Renseignez vos informations et nous générons votre code personnel. Il est gardé dans ce navigateur.",
+      subtitle: "Renseignez vos informations et nous générons votre code personnel.",
       name: "Votre prénom",
       email: "Votre e-mail",
       phone: "Mobile (WhatsApp)",

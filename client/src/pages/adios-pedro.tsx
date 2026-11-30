@@ -225,7 +225,7 @@ export default function AdiosPedroPage() {
       />
       <Navigation />
 
-      <div className="bg-background">
+      <div className="bg-primary dark:bg-[hsl(215_45%_16%)]">
         <section className="relative isolate flex min-h-[100svh] flex-col overflow-hidden rounded-b-2xl squircle-b bg-cta text-white">
           {/* The sharp photo lives in its own frame so no text ever sits on the faces; a blurred copy
               of it gives the navy background its warmth. */}
@@ -292,6 +292,10 @@ export default function AdiosPedroPage() {
           </div>
         </section>
       </div>
+
+      <Sheet tone="navy" next="muted" containerClassName="max-w-5xl">
+        <HowItWorks title={s.stepsTitle} steps={s.steps} follow={s.follow} />
+      </Sheet>
 
       <Sheet id="codigo" tone="muted" next="page" className="scroll-mt-20" containerClassName="max-w-xl">
         <Rise>
@@ -457,11 +461,7 @@ export default function AdiosPedroPage() {
         </Rise>
       </Sheet>
 
-      <Sheet tone="navy" next="muted" containerClassName="max-w-5xl">
-        <HowItWorks title={s.stepsTitle} steps={s.steps} follow={s.follow} />
-      </Sheet>
-
-      <Sheet tone="muted" next="footer" containerClassName="max-w-3xl" aria-labelledby="ap-terms-title">
+      <Sheet tone="page" next="footer" containerClassName="max-w-3xl" aria-labelledby="ap-terms-title">
         <Rise>
           <h2 id="ap-terms-title" className={`${H2} mb-8 text-center`}>{s.termsTitle}</h2>
           <FoldedFaq idPrefix="ap-terms" items={s.terms} />

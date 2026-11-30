@@ -1,11 +1,28 @@
+import { readFileSync } from "node:fs";
+import { parseEnv } from "node:util";
 import {
   expect,
   type APIRequestContext,
   type Playwright,
 } from "@playwright/test";
 
-export const BASE_URL = "http://localhost:4000";
-export const ADMIN_PIN = process.env.ADMIN_PIN || "160594";
+// Dedicated port: :4000 is routinely taken by other local projects, and the config's
+// `reuseExistingServer` would silently point the whole suite at a foreign app.
+export const E2E_PORT = Number(process.env.E2E_PORT || 5190);
+export const BASE_URL = `http://localhost:${E2E_PORT}`;
+
+// This repo is PUBLIC: the PIN never lives in code. Environment first, then the gitignored
+// .env (the Playwright runner does not load it by itself). global.setup.ts fails if it is empty.
+function loadAdminPin(): string {
+  if (process.env.ADMIN_PIN) return process.env.ADMIN_PIN;
+  try {
+    const env = parseEnv(readFileSync(".env", "utf8")) as Record<string, string | undefined>;
+    return env.ADMIN_PIN ?? "";
+  } catch {
+    return "";
+  }
+}
+export const ADMIN_PIN = loadAdminPin();
 export const AUTH_FILE = "e2e/.auth/admin.json";
 
 // CSRF: POST endpoints require an Origin matching the host (see server middleware).
@@ -22,9 +39,15 @@ export function mark(label: string) {
   };
 }
 
-/** Public API context (no auth) with the Origin header for CSRF. */
-export async function publicApi(pw: Playwright): Promise<APIRequestContext> {
-  return pw.request.newContext({ baseURL: BASE_URL, extraHTTPHeaders: ORIGIN });
+/** Public API context (no auth) with the Origin header for CSRF. `headers` adds extras (e.g. X-Forwarded-For). */
+export async function publicApi(
+  pw: Playwright,
+  headers: Record<string, string> = {},
+): Promise<APIRequestContext> {
+  return pw.request.newContext({
+    baseURL: BASE_URL,
+    extraHTTPHeaders: { ...ORIGIN, ...headers },
+  });
 }
 
 /** Admin API context reusing the cookie saved by global.setup.ts. */

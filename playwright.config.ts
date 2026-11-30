@@ -1,9 +1,31 @@
 import { defineConfig, devices } from "@playwright/test";
+import { BASE_URL, E2E_PORT } from "./e2e/helpers";
 
-// Local e2e suite. Targets the dev server on :4000 backed by the local Postgres
-// (costabrava_dev) via USE_LOCAL_PG. Reuses an already-running server if present.
-const PORT = Number(process.env.E2E_PORT || 4000);
-const BASE_URL = `http://localhost:${PORT}`;
+// Local e2e suite. Starts (or reuses) the dev server on E2E_PORT, backed by the local Postgres
+// (costabrava_dev). Boot migrations create any missing table, so a fresh database works.
+//
+// The .env behind this server holds REAL third-party credentials, so everything that talks to the
+// outside world (WhatsApp/Telegram/Meta/GA4/email, and the production CRM database) is blanked in
+// the server's environment. A test run must never message anyone or touch production.
+const OUTBOUND_BLANKED = [
+  "TWILIO_ACCOUNT_SID",
+  "TWILIO_AUTH_TOKEN",
+  "TWILIO_WHATSAPP_FROM",
+  "TELEGRAM_BOT_TOKEN",
+  "TELEGRAM_CHAT_ID",
+  "META_WHATSAPP_TOKEN",
+  "META_WHATSAPP_PHONE_ID",
+  "META_PIXEL_ID",
+  "META_CAPI_ACCESS_TOKEN",
+  "META_ADS_ACCESS_TOKEN",
+  "GA4_MEASUREMENT_ID",
+  "GA4_API_SECRET",
+  "RESEND_API_KEY",
+  "SENDGRID_API_KEY",
+  "CRMDAMAR_DATABASE_URL",
+]
+  .map(name => `${name}=`)
+  .join(" ");
 
 export default defineConfig({
   testDir: "./e2e",
@@ -31,9 +53,9 @@ export default defineConfig({
     },
   ],
   webServer: {
-    command:
-      "USE_LOCAL_PG=1 DATABASE_URL=postgresql://macbookpro@localhost:5432/costabrava_dev PORT=4000 NODE_ENV=development npx tsx server/index.ts",
-    url: BASE_URL,
+    command: `USE_LOCAL_PG=1 DATABASE_URL=postgresql://macbookpro@localhost:5432/costabrava_dev PORT=${E2E_PORT} NODE_ENV=development ${OUTBOUND_BLANKED} npx tsx server/index.ts`,
+    // An endpoint only THIS app serves, so a foreign server on the port is never "reused".
+    url: `${BASE_URL}/api/boats`,
     reuseExistingServer: true,
     timeout: 120_000,
   },

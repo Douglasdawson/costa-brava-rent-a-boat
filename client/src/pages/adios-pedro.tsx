@@ -242,9 +242,9 @@ export default function AdiosPedroPage() {
           />
           <div className="absolute inset-0 -z-10 bg-cta/75" />
 
-          <div className="mx-auto grid w-full max-w-6xl flex-1 content-between gap-x-16 gap-y-8 px-4 pb-4 pt-28 sm:px-6 sm:pb-6 lg:grid-cols-[1.1fr_0.9fr] lg:content-center lg:pb-12 lg:pt-32">
+          <div className="mx-auto grid w-full max-w-6xl flex-1 content-between gap-x-12 gap-y-8 px-4 pb-4 pt-28 sm:px-6 sm:pb-6 lg:grid-cols-[minmax(0,1fr)_24rem] lg:content-center lg:pb-12 lg:pt-32">
             <div className="lg:col-start-1 lg:row-start-1 lg:self-center">
-              <h1 className="font-heading text-[clamp(2.5rem,5vw,4.5rem)] font-semibold leading-[0.98] tracking-[-0.025em] text-balance">
+              <h1 className="font-heading text-[clamp(2.5rem,5vw,4.5rem)] lg:text-[clamp(3.5rem,5.8vw,5.25rem)] font-semibold leading-[0.98] tracking-[-0.025em] text-balance">
                 {s.hero.title.split(/(\d+\s?%)/).map((part, i) =>
                   i % 2 === 1 ? (
                     <span key={i} className="inline-block whitespace-nowrap text-[hsl(38_95%_62%)]">{part}</span>

@@ -153,7 +153,6 @@ export default function AdiosPedroPage() {
   const whatsappHref = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
     s.success.waMessage.replace("{name}", firstName.trim()).replace("{code}", code),
   )}`;
-  const bookingHref = `${localizedPath("booking")}?code=${code}`;
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -289,7 +288,7 @@ export default function AdiosPedroPage() {
         <Rise>
           {status === "success" ? (
             <div role="status" className="rounded-2xl border border-border bg-card p-6 text-center sm:p-8">
-              <h2 className={`${H2} mb-2`}>{s.success.title}</h2>
+              <h2 className={`${H2} mb-2 text-cta`}>{s.success.title}</h2>
               <p className="text-muted-foreground text-pretty">{s.success.text}</p>
               <p className="mt-6 text-sm text-muted-foreground">{s.success.codeLabel}</p>
               <div className="mt-2 flex items-center justify-center gap-2">
@@ -300,10 +299,9 @@ export default function AdiosPedroPage() {
                   type="button"
                   onClick={copyCode}
                   aria-label={copied ? s.success.copied : s.success.copy}
-                  className="inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center gap-2 rounded-full border border-border text-sm font-medium transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cta sm:px-4"
+                  className="inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-full text-cta transition-opacity hover:opacity-70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cta"
                 >
-                  {copied ? <Check className="h-4 w-4" aria-hidden="true" /> : <Copy className="h-4 w-4" aria-hidden="true" />}
-                  <span className="hidden sm:inline">{copied ? s.success.copied : s.success.copy}</span>
+                  {copied ? <Check className="h-5 w-5" aria-hidden="true" /> : <Copy className="h-5 w-5" aria-hidden="true" />}
                 </button>
               </div>
               <div className="mt-8 flex flex-col items-center gap-3">
@@ -312,9 +310,6 @@ export default function AdiosPedroPage() {
                   {s.success.whatsapp}
                 </a>
                 <div className="flex w-full flex-col gap-3 sm:flex-row sm:flex-wrap sm:justify-center">
-                  <a href={bookingHref} className={`${PILL_SECONDARY} w-full whitespace-nowrap sm:w-auto`}>
-                    {s.success.book}
-                  </a>
                   <a href={INSTAGRAM_URL} target="_blank" rel="noopener" className={`${PILL_SECONDARY} w-full whitespace-nowrap sm:w-auto`}>
                     <SiInstagram className="h-4 w-4" aria-hidden="true" />
                     {s.follow}

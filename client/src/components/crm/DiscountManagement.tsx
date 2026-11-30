@@ -30,6 +30,7 @@ import { useToast } from "@/hooks/use-toast";
 import { queryClient } from "@/lib/queryClient";
 import { format } from "date-fns";
 import { PaginationControls } from "./shared/PaginationControls";
+import { CampaignMonitor } from "./CampaignMonitor";
 
 interface DiscountCode {
   id: string;
@@ -239,6 +240,8 @@ export function DiscountManagement({ adminToken }: DiscountManagementProps) {
 
   return (
     <div className="space-y-6">
+      <CampaignMonitor slug="adiospedro" title="ADIOSPEDRO" />
+
       {/* Header */}
       <div className="flex items-center justify-between flex-wrap gap-3">
         <h2 className="text-xl font-bold font-heading flex items-center gap-2">

@@ -701,8 +701,9 @@ export const nl: Translations = {
   },
   codeValidation: {
     haveCode: "Heb je een cadeaukaart, kortingscode, vriendencode of leerlingcode?",
-    phoneMismatch: "Deze code hoort bij een ander telefoonnummer: gebruik het nummer waarmee je je bij de school hebt ingeschreven",
+    phoneMismatch: "Deze code hoort bij een ander telefoonnummer: gebruik het nummer waarmee je je hebt ingeschreven",
     notApplicable: "Deze code geldt alleen voor de boten met vaarbewijs",
+    dateNotApplicable: "Deze code is niet geldig voor de gekozen datum: hij geldt voor verhuur in 2027",
     enterCode: "Voer je code in",
     validate: "Valideren",
     validGiftCard: "Geldige cadeaukaart",
@@ -3065,7 +3066,7 @@ export const nl: Translations = {
         },
         {
           title: "3. Doel van de verwerking en rechtsgrondslag",
-          body: "We verwerken uw gegevens voor de volgende doeleinden en rechtsgronden (AVG):\n\n- Beheer en bevestiging van bootverhuurreserveringen: Art. 6.1.b, uitvoering van een overeenkomst of precontractuele maatregelen op uw verzoek\n- Verzenden van herinneringen en communicatie met betrekking tot de reservering: Art. 6.1.b, uitvoering van een overeenkomst\n- Verkoop en levering van producten uit de webshop en van cadeaubonnen: Art. 6.1.b, uitvoering van een overeenkomst\n- Klantenservice en afhandeling van incidenten: Art. 6.1.b en 6.1.f, uitvoering van overeenkomst / gerechtvaardigd belang\n- Verzenden van de gratis gids en af en toe e-mails met nieuws en aanbiedingen: Art. 6.1.a, toestemming bij uw inschrijving (u kunt zich via elke e-mail afmelden)\n- Statistische analyse van webverkeer (Google Analytics): Art. 6.1.a, toestemming (cookiebanner)\n- Meten van de effectiviteit van onze advertenties (Google Ads en Meta): Art. 6.1.a, toestemming (cookiebanner). Alleen als u die heeft gegeven, delen we bij het versturen van een boekingsaanvraag uw met hash versleutelde (SHA-256) e-mailadres en telefoonnummer, uw IP-adres en uw browser met Meta, om te weten welke advertentie de aanvraag heeft opgeleverd\n- Naleving van wettelijke en fiscale verplichtingen: Art. 6.1.c, wettelijke verplichting\n\nWe nemen geen geautomatiseerde beslissingen met rechtsgevolgen voor u en stellen geen profielen op aan de hand van uw reserveringsgegevens.",
+          body: "We verwerken uw gegevens voor de volgende doeleinden en rechtsgronden (AVG):\n\n- Beheer en bevestiging van bootverhuurreserveringen: Art. 6.1.b, uitvoering van een overeenkomst of precontractuele maatregelen op uw verzoek\n- Verzenden van herinneringen en communicatie met betrekking tot de reservering: Art. 6.1.b, uitvoering van een overeenkomst\n- Verkoop en levering van producten uit de webshop en van cadeaubonnen: Art. 6.1.b, uitvoering van een overeenkomst\n- Klantenservice en afhandeling van incidenten: Art. 6.1.b en 6.1.f, uitvoering van overeenkomst / gerechtvaardigd belang\n- Verzenden van de gratis gids en af en toe e-mails met nieuws en aanbiedingen: Art. 6.1.a, toestemming bij uw inschrijving (u kunt zich via elke e-mail afmelden)\n- Statistische analyse van webverkeer (Google Analytics): Art. 6.1.a, toestemming (cookiebanner)\n- Meten van de effectiviteit van onze advertenties (Google Ads en Meta): Art. 6.1.a, toestemming (cookiebanner). Alleen als u die heeft gegeven, delen we bij het versturen van een boekingsaanvraag uw met hash versleutelde (SHA-256) e-mailadres en telefoonnummer, uw IP-adres en uw browser met Meta, om te weten welke advertentie de aanvraag heeft opgeleverd\n- Naleving van wettelijke en fiscale verplichtingen: Art. 6.1.c, wettelijke verplichting\n\nWe nemen geen geautomatiseerde beslissingen met rechtsgevolgen voor u en stellen geen profielen op aan de hand van uw reserveringsgegevens.\n\nActie ADIOSPEDRO: als je je registreert op de actiepagina verwerken we je naam, e-mail, mobiele nummer en Instagram-naam om je code aan te maken, de actie uit te voeren en te controleren of de gegevens echt zijn wanneer je de korting inwisselt (art. 6.1.b). Als je het bijbehorende vakje aanvinkt, ook om je nieuws en aanbiedingen te sturen (art. 6.1.a). Als je nieuws accepteert, worden de e-mails verzonden via Resend (VS), een verwerker. Bewaartermijn: tot 12 maanden nadat de actie eindigt; nieuws tot je je afmeldt.",
         },
         {
           title: "4. Bewaartermijnen",
@@ -4758,6 +4759,56 @@ export const nl: Translations = {
         "Veiligheidsbriefing"
       ]
     }
+  },
+  adiosPedroPage: {
+    seoTitle: "ADIOSPEDRO: 10% korting op je bootverhuur in Blanes in 2027",
+    seoDescription: "Haal je persoonlijke ADIOSPEDRO-code op: 10% korting op de huurprijs van je boot in Blanes voor 2027.",
+    hero: { title: "Doei, Pedro. 10% korting op je boot in 2027.", subtitle: "Haal je persoonlijke ADIOSPEDRO-code op en vraag je boot in Blanes aan met 10% korting op de huur.", cta: "Ik wil mijn code" },
+    facts: ["10% op de bootverhuur", "Voor verhuur in 2027", "Aanvragen tot 31 maart"],
+    form: {
+      title: "Wil je je code?",
+      subtitle: "Vul je gegevens in en we maken je persoonlijke code aan. Hij wordt in deze browser bewaard.",
+      name: "Je naam",
+      email: "Je e-mail",
+      phone: "Mobiel (WhatsApp)",
+      instagram: "Je Instagram-naam (@naam)",
+      marketing: "Ik wil nieuws en aanbiedingen van Costa Brava Rent a Boat per e-mail ontvangen. Optioneel: de code is hoe dan ook van jou.",
+      privacy: "De gegevens moeten echt zijn: we controleren ze wanneer je de korting inwisselt. We gebruiken je gegevens om de code aan te maken en deze actie af te handelen. Verantwoordelijke: DAMAR COSTA BRAVA S.L. Meer informatie in het",
+      privacyLink: "privacybeleid",
+      submit: "Mijn code ophalen",
+      submitting: "Aanmaken...",
+      errName: "Vul je naam in",
+      errEmail: "Controleer je e-mail",
+      errPhone: "Vul een geldig Spaans mobiel nummer in: 9 cijfers, beginnend met 6 of 7.",
+      errInstagram: "Vul je Instagram-naam in (letters, cijfers, punten en underscores).",
+      errGeneric: "We konden je code niet aanmaken. Probeer het zo meteen opnieuw.",
+    },
+    success: {
+      title: "Je code staat klaar",
+      text: "Kopieer hem en stuur ons een WhatsApp-bericht zodat hij geregistreerd is. Hij wordt automatisch toegepast als je een datum in 2027 kiest.",
+      whatsapp: "Costa Brava verwittigen",
+      waMessage: "Hoi, ik ben {name}. Ik heb net mijn code {code} (10% voor 2027) gekregen en wil hem laten registreren. Als ik wil komen, schrijf ik jullie hier.",
+      codeLabel: "Jouw code",
+      copy: "Kopiëren",
+      copied: "Gekopieerd",
+      book: "Mijn boot aanvragen met de code",
+    },
+    stepsTitle: "Bedankt Pedro, ik wil mijn code",
+    steps: [
+      { t: "Meld je aan", d: "Laat je naam, e-mail, mobiele nummer en Instagram achter en we maken je persoonlijke code aan. We bewaren hem in deze browser." },
+      { t: "Deel en volg ons", d: "Deel de post in je Instagram-story en volg @costabravarentaboat." },
+      { t: "Vraag je boot aan", d: "Gebruik je code met hetzelfde mobiele nummer: hij trekt 10% af van de huurprijs. Kies een datum in 2027." },
+    ],
+    follow: "Volgen op Instagram",
+    termsTitle: "Voorwaarden van de actie",
+    terms: [
+      { q: "Welke korting zit erin?", a: "10% op de huurprijs van de boot. Niet geldig voor extra's, dekkingen, borg, shop en jetski." },
+      { q: "Voor welke data geldt hij?", a: "Voor verhuur met datum in 2027, aangevraagd tot 31 maart 2027. Elke code is eenmalig te gebruiken." },
+      { q: "Waarom moet ik me aanmelden?", a: "De code is persoonlijk: hij bevat je mobiele nummer (bijvoorbeeld ADIOSPEDRO-611500372) en werkt alleen met dat nummer. Daarom moeten de gegevens echt zijn: we controleren ze bij het inwisselen." },
+      { q: "Kan ik hem combineren met andere aanbiedingen?", a: "Eén code per verhuur. Niet te combineren met cadeaubonnen of andere aanbiedingen. Afhankelijk van beschikbaarheid." },
+      { q: "Is het een bevestigde boeking?", a: "Nee, het is een aanvraag. We bevestigen beschikbaarheid en eindprijs via WhatsApp of e-mail." },
+      { q: "Wie verwerkt mijn gegevens?", a: "DAMAR COSTA BRAVA S.L. We gebruiken je naam, e-mail, mobiele nummer en Instagram-naam om de code aan te maken, de actie uit te voeren en je gegevens bij het inwisselen te controleren. We sturen alleen nieuws als je het vakje aanvinkt, en je kunt je altijd afmelden. Voor inzage of verwijdering van je gegevens schrijf je naar info@costabravarentaboat.com." },
+    ],
   },
   fuegosBlanesPage: {
     seoTitle: "Vuurwerk van Blanes vanaf de boot · 25 en 26 juli | Costa Brava Rent a Boat",

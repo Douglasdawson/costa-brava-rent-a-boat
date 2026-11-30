@@ -86,6 +86,7 @@ export function registerInquiryRoutes(app: Express) {
         void validatePromoCode(couponCode, {
           phone: `${parsed.data.phonePrefix} ${parsed.data.phoneNumber}`,
           boatId: parsed.data.boatId,
+          bookingDate: parsed.data.bookingDate,
         })
           .then(promo => (promo.valid && promo.type === "discount" ? storage.useDiscountCode(couponCode, inquiry.id) : undefined))
           .catch(err => logger.warn("[Inquiries] discount use count failed", { error: err instanceof Error ? err.message : String(err) }));

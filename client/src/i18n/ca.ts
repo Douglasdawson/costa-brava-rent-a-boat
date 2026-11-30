@@ -702,8 +702,9 @@ export const ca: Translations = {
   },
   codeValidation: {
     haveCode: "Tens un codi de regal, descompte, d'amic o d'alumne?",
-    phoneMismatch: "Aquest codi va lligat a un altre telèfon: fes servir el mateix amb què et vas registrar a l'escola",
+    phoneMismatch: "Aquest codi va lligat a un altre telèfon: fes servir el mateix amb què et vas registrar",
     notApplicable: "Aquest codi només val per a les barques amb llicència",
+    dateNotApplicable: "Aquest codi no és vàlid per a la data triada: val per a lloguers el 2027",
     enterCode: "Introdueix el teu codi",
     validate: "Validar",
     validGiftCard: "Targeta regal vàlida",
@@ -3054,7 +3055,7 @@ export const ca: Translations = {
         },
         {
           title: "3. Finalitat del tractament i base jurídica",
-          body: "Gestionem les teves dades amb les finalitats i bases jurídiques següents (RGPD):\n\n- Gestió i confirmació de reserves d'embarcacions, Art. 6.1.b, execució d'un contracte o mesures precontractuals a petició teva\n- Enviament de recordatoris i comunicacions relatives a la reserva, Art. 6.1.b, execució d'un contracte\n- Venda i lliurament de productes de la botiga i de targetes regal, Art. 6.1.b, execució d'un contracte\n- Atenció al client i resolució d'incidències, Art. 6.1.b i 6.1.f, execució de contracte / interès legítim\n- Enviament de la guia gratuïta i de correus ocasionals amb novetats i ofertes, Art. 6.1.a, consentiment en subscriure't (et pots donar de baixa des de qualsevol correu)\n- Anàlisi estadística del trànsit web (Google Analytics), Art. 6.1.a, consentiment (bàner de galetes)\n- Mesura de l'eficàcia dels nostres anuncis (Google Ads i Meta), Art. 6.1.a, consentiment (bàner de galetes). Només si l'has donat, en enviar una sol·licitud de reserva comuniquem a Meta el teu correu i telèfon xifrats amb hash (SHA-256), la teva IP i el teu navegador per saber quin anunci la va generar\n- Compliment d'obligacions legals i fiscals, Art. 6.1.c, obligació legal\n\nNo prenem decisions automatitzades amb efectes jurídics sobre tu ni elaborem perfils a partir de les teves dades de reserva.",
+          body: "Gestionem les teves dades amb les finalitats i bases jurídiques següents (RGPD):\n\n- Gestió i confirmació de reserves d'embarcacions, Art. 6.1.b, execució d'un contracte o mesures precontractuals a petició teva\n- Enviament de recordatoris i comunicacions relatives a la reserva, Art. 6.1.b, execució d'un contracte\n- Venda i lliurament de productes de la botiga i de targetes regal, Art. 6.1.b, execució d'un contracte\n- Atenció al client i resolució d'incidències, Art. 6.1.b i 6.1.f, execució de contracte / interès legítim\n- Enviament de la guia gratuïta i de correus ocasionals amb novetats i ofertes, Art. 6.1.a, consentiment en subscriure't (et pots donar de baixa des de qualsevol correu)\n- Anàlisi estadística del trànsit web (Google Analytics), Art. 6.1.a, consentiment (bàner de galetes)\n- Mesura de l'eficàcia dels nostres anuncis (Google Ads i Meta), Art. 6.1.a, consentiment (bàner de galetes). Només si l'has donat, en enviar una sol·licitud de reserva comuniquem a Meta el teu correu i telèfon xifrats amb hash (SHA-256), la teva IP i el teu navegador per saber quin anunci la va generar\n- Compliment d'obligacions legals i fiscals, Art. 6.1.c, obligació legal\n\nNo prenem decisions automatitzades amb efectes jurídics sobre tu ni elaborem perfils a partir de les teves dades de reserva.\n\nPromoció ADIOSPEDRO: si et registres a la pàgina de la promoció tractem el teu nom, correu, mòbil i usuari d'Instagram per generar el teu codi, gestionar la promoció i comprovar que les dades són reals quan bescanviïs el descompte (Art. 6.1.b). Si marques la casella corresponent, també per enviar-te novetats i ofertes (Art. 6.1.a). Si acceptes novetats, els correus s'envien mitjançant Resend (EUA), encarregat del tractament. Conservació: fins a 12 mesos després que acabi la promoció; les novetats, fins que et donis de baixa.",
         },
         {
           title: "4. Terminis de conservació",
@@ -4744,6 +4745,56 @@ export const ca: Translations = {
         "Briefing de seguretat"
       ]
     }
+  },
+  adiosPedroPage: {
+    seoTitle: "ADIOSPEDRO: 10 % al teu lloguer de vaixell a Blanes el 2027",
+    seoDescription: "Aconsegueix el teu codi personal ADIOSPEDRO: 10 % sobre el preu del lloguer del teu vaixell a Blanes per al 2027.",
+    hero: { title: "Adéu, Pedro. 10 % al teu vaixell del 2027.", subtitle: "Aconsegueix el teu codi personal ADIOSPEDRO i demana el teu vaixell a Blanes amb un 10 % menys al lloguer.", cta: "Vull el meu codi" },
+    facts: ["10 % sobre el lloguer del vaixell", "Per a lloguers el 2027", "Peticions fins al 31 de març"],
+    form: {
+      title: "Vols el teu codi?",
+      subtitle: "Omple les teves dades i generem el teu codi personal. Es guarda en aquest navegador.",
+      name: "El teu nom",
+      email: "El teu correu",
+      phone: "Mòbil (WhatsApp)",
+      instagram: "El teu usuari d'Instagram (@usuari)",
+      marketing: "Vull rebre novetats i ofertes de Costa Brava Rent a Boat per correu. És opcional: el codi és teu igualment.",
+      privacy: "Les dades han de ser reals: les comprovarem en bescanviar el descompte. Fem servir les teves dades per generar el codi i gestionar aquesta promoció. Responsable: DAMAR COSTA BRAVA S.L. Més informació a la",
+      privacyLink: "política de privacitat",
+      submit: "Aconseguir el meu codi",
+      submitting: "Generant...",
+      errName: "Escriu el teu nom",
+      errEmail: "Revisa el correu",
+      errPhone: "Introdueix un mòbil espanyol vàlid, de 9 xifres (comença per 6 o 7).",
+      errInstagram: "Introdueix el teu usuari d'Instagram (lletres, números, punts i guions baixos).",
+      errGeneric: "No hem pogut generar el teu codi. Torna-ho a provar d'aquí a un moment.",
+    },
+    success: {
+      title: "El teu codi està a punt",
+      text: "Copia'l i envia'ns un missatge per WhatsApp perquè quedi registrat. S'aplicarà sol en triar una data del 2027.",
+      whatsapp: "Avisar Costa Brava",
+      waMessage: "Hola, sóc {name}. Acabo d'aconseguir el meu codi {code} (10 % per al 2027) i vull deixar-lo registrat. Quan vulgui venir, us escric per aquí.",
+      codeLabel: "El teu codi",
+      copy: "Copiar",
+      copied: "Copiat",
+      book: "Demanar el meu vaixell amb el codi",
+    },
+    stepsTitle: "Gràcies Pedro, vull el meu codi",
+    steps: [
+      { t: "Registra't", d: "Deixa'ns el teu nom, correu, mòbil i Instagram i generem el teu codi personal. El guardem en aquest navegador." },
+      { t: "Comparteix i segueix-nos", d: "Comparteix la publicació a la teva història d'Instagram i segueix @costabravarentaboat." },
+      { t: "Demana el teu vaixell", d: "Fes servir el codi amb el mateix mòbil: resta el 10 % al preu del lloguer. Tria una data del 2027." },
+    ],
+    follow: "Seguir a Instagram",
+    termsTitle: "Condicions de la promoció",
+    terms: [
+      { q: "Quin descompte inclou?", a: "10 % sobre el preu del lloguer del vaixell. No s'aplica a extres, cobertures, fiança, botiga ni moto d'aigua." },
+      { q: "Per a quines dates val?", a: "Per a lloguers amb data el 2027, demanats fins al 31 de març de 2027. Cada codi s'usa una sola vegada." },
+      { q: "Per què he de registrar-me?", a: "El codi és personal: porta el teu mòbil (per exemple, ADIOSPEDRO-611500372) i només funciona amb aquest número. Per això les dades han de ser reals: les comprovarem en bescanviar-lo." },
+      { q: "Es pot combinar amb altres ofertes?", a: "Un codi per lloguer. No s'acumula amb targetes regal ni amb altres ofertes. Subjecte a disponibilitat." },
+      { q: "És una reserva confirmada?", a: "No, és una petició. Et confirmem disponibilitat i preu final per WhatsApp o per correu." },
+      { q: "Qui tracta les meves dades?", a: "DAMAR COSTA BRAVA S.L. Fem servir el teu nom, correu, mòbil i usuari d'Instagram per generar el codi, gestionar la promoció i comprovar les dades en bescanviar-lo. Només t'escrivim amb novetats si marques la casella, i et pots donar de baixa quan vulguis. Per accedir a les teves dades o esborrar-les, escriu-nos a info@costabravarentaboat.com." },
+    ],
   },
   fuegosBlanesPage: {
     seoTitle: "Focs de Blanes des del vaixell · 25 i 26 de juliol | Costa Brava Rent a Boat",

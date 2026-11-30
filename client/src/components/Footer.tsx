@@ -420,20 +420,24 @@ export default function Footer() {
         {/* Brand row: copyright + socials */}
         <motion.div
           variants={rise}
-          className="mt-14 flex flex-col gap-6 border-t border-white/10 pt-8 sm:flex-row sm:items-center sm:justify-between"
+          className="mt-14 flex flex-col items-center gap-6 border-t border-white/10 pt-8 text-center sm:flex-row sm:justify-between sm:text-left"
         >
-          <div className="text-primary-foreground/60 text-xs flex flex-wrap items-center gap-x-3 gap-y-1">
+          <div className="text-primary-foreground/60 text-xs flex flex-col items-center gap-y-1 sm:flex-row sm:flex-wrap sm:justify-start sm:gap-x-3">
             <span>
-              &copy; {currentYear} Costa Brava Rent a Boat Blanes. {t.footer.rights}
+              &copy; {currentYear} Costa Brava Rent a Boat Blanes.
+              <br />
+              {t.footer.rights}
             </span>
-            <span>NIF: B22566327</span>
-            <a
-              href={localizedPath("login")}
-              className="inline-flex items-center justify-center min-h-11 min-w-11 -m-2 hover:text-primary-foreground/60 transition-colors"
-              aria-label={t.a11y.adminAccess ?? "Acceso administración"}
-            >
-              <Lock className="w-3 h-3" aria-hidden="true" />
-            </a>
+            <span className="flex items-center gap-x-3">
+              <span>NIF: B22566327</span>
+              <a
+                href={localizedPath("login")}
+                className="inline-flex items-center justify-center min-h-11 min-w-11 -m-2 hover:text-primary-foreground/60 transition-colors"
+                aria-label={t.a11y.adminAccess ?? "Acceso administración"}
+              >
+                <Lock className="w-3 h-3" aria-hidden="true" />
+              </a>
+            </span>
           </div>
           <div className="flex items-center gap-1">
             {socials.map(({ href, label, testId, Icon }) => (

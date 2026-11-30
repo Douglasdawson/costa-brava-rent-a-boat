@@ -22,6 +22,8 @@ const validateCodeSchema = z.object({
   // licensedOnly codes need the boat to say whether they apply.
   phone: z.string().max(40).optional(),
   boatId: z.string().max(64).optional(),
+  // Rental day (YYYY-MM-DD): codes with a service window (ADIOSPEDRO = 2027) check it.
+  bookingDate: z.string().max(10).optional(),
 });
 
 // Escola Nàutica Blanes pushes each student's personal code with its current percentage
@@ -105,7 +107,7 @@ export function registerDiscountRoutes(app: Express) {
         });
       }
 
-      const result = await validatePromoCode(parsed.data.code, { phone: parsed.data.phone, boatId: parsed.data.boatId });
+      const result = await validatePromoCode(parsed.data.code, { phone: parsed.data.phone, boatId: parsed.data.boatId, bookingDate: parsed.data.bookingDate });
 
       // Only return discount and friend-code results here (not gift cards, which
       // have their own endpoint). A friend code carries no discountPercent.

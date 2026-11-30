@@ -577,6 +577,21 @@ app.use((req: Request, res: Response, next: NextFunction) => {
     log(`[migrations] applyDiscountCodesAlumniEnsure loader threw: ${err instanceof Error ? err.message : String(err)}`);
   }
 
+  // ── STEP 2.8c: ADIOSPEDRO promo campaign (service-date window, campaign_leads, code seed) ──
+  try {
+    const { applyCampaignAdiosPedroEnsure } = await import("./migrations/applyCampaignAdiosPedroEnsure");
+    const result = await applyCampaignAdiosPedroEnsure(pool);
+    if (result.applied) {
+      log(`[migrations] ADIOSPEDRO campaign schema+seed OK in ${result.durationMs}ms`);
+    } else if (result.error === "lock-held-by-other-instance") {
+      log(`[migrations] ADIOSPEDRO campaign schema+seed skipped (another instance holds lock)`);
+    } else {
+      log(`[migrations] ADIOSPEDRO campaign schema+seed FAILED: ${result.error}`);
+    }
+  } catch (err) {
+    log(`[migrations] applyCampaignAdiosPedroEnsure loader threw: ${err instanceof Error ? err.message : String(err)}`);
+  }
+
   // ── STEP 2.9: Idempotent boats canonical row seed ───────────────────────────────
   // Re-seeds any missing boat row from shared/boatData.ts on every boot.
   // Same Replit Republish pattern as 2.6/2.7/2.8, but for DML rather than DDL:

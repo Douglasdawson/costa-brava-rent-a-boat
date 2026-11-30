@@ -706,8 +706,9 @@ export const fr: Translations = {
   },
   codeValidation: {
     haveCode: "Vous avez un code cadeau, de réduction, ami ou élève ?",
-    phoneMismatch: "Ce code est lié à un autre téléphone : utilisez celui de votre inscription à l'école",
+    phoneMismatch: "Ce code est lié à un autre téléphone : utilisez celui de votre inscription",
     notApplicable: "Ce code n'est valable que sur les bateaux avec permis",
+    dateNotApplicable: "Ce code n'est pas valable pour la date choisie : il s'applique aux locations en 2027",
     enterCode: "Entrez votre code",
     validate: "Valider",
     validGiftCard: "Carte cadeau valide",
@@ -3070,7 +3071,7 @@ export const fr: Translations = {
         },
         {
           title: "3. Finalité du traitement et base juridique",
-          body: "Nous traitons vos données pour les finalités et bases juridiques suivantes (RGPD) :\n\n- Gestion et confirmation des réservations d'embarcations, Art. 6.1.b, exécution d'un contrat ou mesures précontractuelles prises à votre demande\n- Envoi de rappels et communications relatives à la réservation, Art. 6.1.b, exécution d'un contrat\n- Vente et livraison des produits de la boutique et des cartes cadeaux, Art. 6.1.b, exécution d'un contrat\n- Service client et résolution d'incidents, Art. 6.1.b et 6.1.f, exécution de contrat / intérêt légitime\n- Envoi du guide gratuit et d'e-mails occasionnels avec nouveautés et offres, Art. 6.1.a, consentement lors de votre inscription (vous pouvez vous désinscrire depuis n'importe quel e-mail)\n- Analyse statistique du trafic web (Google Analytics), Art. 6.1.a, consentement (bannière de cookies)\n- Mesure de l'efficacité de nos annonces (Google Ads et Meta), Art. 6.1.a, consentement (bannière de cookies). Uniquement si vous l'avez donné, lorsque vous envoyez une demande de réservation, nous communiquons à Meta votre e-mail et votre téléphone chiffrés par hachage (SHA-256), votre adresse IP et votre navigateur afin de savoir quelle annonce l'a générée\n- Respect des obligations légales et fiscales, Art. 6.1.c, obligation légale\n\nNous ne prenons pas de décisions automatisées produisant des effets juridiques à votre égard et n'établissons pas de profils à partir de vos données de réservation.",
+          body: "Nous traitons vos données pour les finalités et bases juridiques suivantes (RGPD) :\n\n- Gestion et confirmation des réservations d'embarcations, Art. 6.1.b, exécution d'un contrat ou mesures précontractuelles prises à votre demande\n- Envoi de rappels et communications relatives à la réservation, Art. 6.1.b, exécution d'un contrat\n- Vente et livraison des produits de la boutique et des cartes cadeaux, Art. 6.1.b, exécution d'un contrat\n- Service client et résolution d'incidents, Art. 6.1.b et 6.1.f, exécution de contrat / intérêt légitime\n- Envoi du guide gratuit et d'e-mails occasionnels avec nouveautés et offres, Art. 6.1.a, consentement lors de votre inscription (vous pouvez vous désinscrire depuis n'importe quel e-mail)\n- Analyse statistique du trafic web (Google Analytics), Art. 6.1.a, consentement (bannière de cookies)\n- Mesure de l'efficacité de nos annonces (Google Ads et Meta), Art. 6.1.a, consentement (bannière de cookies). Uniquement si vous l'avez donné, lorsque vous envoyez une demande de réservation, nous communiquons à Meta votre e-mail et votre téléphone chiffrés par hachage (SHA-256), votre adresse IP et votre navigateur afin de savoir quelle annonce l'a générée\n- Respect des obligations légales et fiscales, Art. 6.1.c, obligation légale\n\nNous ne prenons pas de décisions automatisées produisant des effets juridiques à votre égard et n'établissons pas de profils à partir de vos données de réservation.\n\nPromotion ADIOSPEDRO : si vous vous inscrivez sur la page de la promotion, nous traitons votre nom, e-mail, mobile et pseudo Instagram pour générer votre code, gérer la promotion et vérifier que les informations sont réelles lorsque vous utiliserez la remise (art. 6.1.b). Si vous cochez la case correspondante, également pour vous envoyer nos nouveautés et offres (art. 6.1.a). Si vous acceptez les nouveautés, les e-mails sont envoyés via Resend (États-Unis), sous-traitant. Conservation : jusqu'à 12 mois après la fin de la promotion ; les nouveautés, jusqu'à votre désinscription.",
         },
         {
           title: "4. Durées de conservation",
@@ -4760,6 +4761,56 @@ export const fr: Translations = {
         "Briefing de sécurité"
       ]
     }
+  },
+  adiosPedroPage: {
+    seoTitle: "ADIOSPEDRO : 10 % sur votre location de bateau à Blanes en 2027",
+    seoDescription: "Obtenez votre code personnel ADIOSPEDRO : 10 % sur le prix de location de votre bateau à Blanes pour 2027.",
+    hero: { title: "Adieu, Pedro. 10 % sur votre bateau 2027.", subtitle: "Obtenez votre code personnel ADIOSPEDRO et demandez votre bateau à Blanes avec 10 % de réduction sur la location.", cta: "Je veux mon code" },
+    facts: ["10 % sur la location du bateau", "Pour les locations en 2027", "Demandes jusqu'au 31 mars"],
+    form: {
+      title: "Vous voulez votre code ?",
+      subtitle: "Renseignez vos informations et nous générons votre code personnel. Il est gardé dans ce navigateur.",
+      name: "Votre prénom",
+      email: "Votre e-mail",
+      phone: "Mobile (WhatsApp)",
+      instagram: "Votre pseudo Instagram (@pseudo)",
+      marketing: "Je souhaite recevoir les nouveautés et offres de Costa Brava Rent a Boat par e-mail. C'est facultatif : le code est à vous quoi qu'il arrive.",
+      privacy: "Les informations doivent être réelles : nous les vérifierons lors de l'utilisation de la remise. Nous utilisons vos données pour générer le code et gérer cette promotion. Responsable : DAMAR COSTA BRAVA S.L. Plus d'informations dans la",
+      privacyLink: "politique de confidentialité",
+      submit: "Obtenir mon code",
+      submitting: "Génération...",
+      errName: "Indiquez votre prénom",
+      errEmail: "Vérifiez l'e-mail",
+      errPhone: "Saisissez un mobile espagnol valide : 9 chiffres commençant par 6 ou 7.",
+      errInstagram: "Saisissez votre pseudo Instagram (lettres, chiffres, points et tirets bas).",
+      errGeneric: "Nous n'avons pas pu générer votre code. Réessayez dans un instant.",
+    },
+    success: {
+      title: "Votre code est prêt",
+      text: "Copiez-le et envoyez-nous un message WhatsApp pour qu'il soit enregistré. Il s'appliquera tout seul en choisissant une date de 2027.",
+      whatsapp: "Prévenir Costa Brava",
+      waMessage: "Bonjour, je suis {name}. Je viens d'obtenir mon code {code} (10 % pour 2027) et je veux le faire enregistrer. Quand je voudrai venir, je vous écrirai ici.",
+      codeLabel: "Votre code",
+      copy: "Copier",
+      copied: "Copié",
+      book: "Demander mon bateau avec le code",
+    },
+    stepsTitle: "Merci Pedro, je veux mon code",
+    steps: [
+      { t: "Inscrivez-vous", d: "Laissez-nous votre prénom, e-mail, mobile et Instagram et nous générons votre code personnel. Nous le gardons dans ce navigateur." },
+      { t: "Partagez et suivez-nous", d: "Partagez la publication dans votre story Instagram et suivez @costabravarentaboat." },
+      { t: "Demandez votre bateau", d: "Utilisez votre code avec le même mobile : il retire 10 % du prix de la location. Choisissez une date de 2027." },
+    ],
+    follow: "Suivre sur Instagram",
+    termsTitle: "Conditions de la promotion",
+    terms: [
+      { q: "Quelle réduction est incluse ?", a: "10 % sur le prix de location du bateau. Elle ne s'applique pas aux extras, couvertures, caution, boutique ni jet ski." },
+      { q: "Pour quelles dates ?", a: "Pour les locations datées de 2027, demandées avant le 31 mars 2027. Chaque code s'utilise une seule fois." },
+      { q: "Pourquoi dois-je m'inscrire ?", a: "Le code est personnel : il contient votre mobile (par exemple, ADIOSPEDRO-611500372) et ne fonctionne qu'avec ce numéro. C'est pourquoi les informations doivent être réelles : nous les vérifierons à l'utilisation." },
+      { q: "Peut-on le cumuler avec d'autres offres ?", a: "Un code par location. Non cumulable avec les cartes cadeaux ni d'autres offres. Sous réserve de disponibilité." },
+      { q: "Est-ce une réservation confirmée ?", a: "Non, c'est une demande. Nous confirmons la disponibilité et le prix final par WhatsApp ou par e-mail." },
+      { q: "Qui traite mes données ?", a: "DAMAR COSTA BRAVA S.L. Nous utilisons votre prénom, e-mail, mobile et pseudo Instagram pour générer le code, gérer la promotion et vérifier vos informations à l'utilisation. Nous ne vous écrivons avec des nouveautés que si vous cochez la case, et vous pouvez vous désinscrire à tout moment. Pour accéder à vos données ou les supprimer, écrivez à info@costabravarentaboat.com." },
+    ],
   },
   fuegosBlanesPage: {
     seoTitle: "Feux d'artifice de Blanes en bateau · 25 et 26 juillet | Costa Brava Rent a Boat",

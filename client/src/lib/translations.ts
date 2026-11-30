@@ -899,6 +899,8 @@ export interface Translations {
     notFound?: string;
     phoneMismatch?: string;
     notApplicable?: string;
+    /** Code with a service window (ADIOSPEDRO = rentals in 2027) used with a date outside it. */
+    dateNotApplicable?: string;
     expired?: string;
     consumed?: string;
     cancelled?: string;
@@ -3140,6 +3142,23 @@ export interface Translations {
     guide?: { title: string; text: string }[];
     faqTitle: string;
     faq: { q: string; a: string }[];
+  };
+  adiosPedroPage: {
+    seoTitle: string;
+    seoDescription: string;
+    hero: { title: string; subtitle: string; cta: string };
+    facts: string[];
+    form: {
+      title: string; subtitle: string; name: string; email: string; phone: string; instagram: string;
+      marketing: string; privacy: string; privacyLink: string; submit: string; submitting: string;
+      errName: string; errEmail: string; errPhone: string; errInstagram: string; errGeneric: string;
+    };
+    success: { title: string; text: string; whatsapp: string; waMessage: string; codeLabel: string; copy: string; copied: string; book: string };
+    stepsTitle: string;
+    steps: { t: string; d: string }[];
+    follow: string;
+    termsTitle: string;
+    terms: { q: string; a: string }[];
   };
   fuegosBlanesPage: {
     seoTitle: string;

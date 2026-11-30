@@ -84,6 +84,7 @@ const NavigationLicensePage = lazy(() => import("@/pages/licencia-navegacion"));
 const GarantiasPage = lazy(() => import("@/pages/garantias"));
 const TiendaPage = lazy(() => import("@/pages/tienda"));
 const FuegosBlanesPage = lazy(() => import("@/pages/fuegos-blanes"));
+const AdiosPedroPage = lazy(() => import("@/pages/adios-pedro"));
 const OccasionMatrixPage = lazy(() => import("@/pages/OccasionMatrixPage"));
 
 const NotFound = lazy(() => import("@/pages/not-found"));
@@ -347,6 +348,7 @@ const PAGE_COMPONENTS: Record<string, React.LazyExoticComponent<any> | React.Com
   navigationLicense: NavigationLicensePage,
   tienda: TiendaPage,
   fuegosBlanes: FuegosBlanesPage,
+  adiosPedro: AdiosPedroPage,
   activitySnorkel: ActivitySnorkelPage,
   activityFamilies: ActivityFamiliesPage,
   activitySunset: ActivitySunsetPage,

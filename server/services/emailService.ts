@@ -2421,3 +2421,4 @@ export async function sendCrmSenalClientConfirmation(
     return { success: false, error: message };
   }
 }
+

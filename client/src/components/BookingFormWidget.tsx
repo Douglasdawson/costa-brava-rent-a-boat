@@ -188,6 +188,8 @@ export default function BookingFormWidget({
   const [phonePrefix, setPhonePrefix] = useState<string>(() => {
     if (typeof window === "undefined") return "+34";
     try {
+      // Registered on a campaign landing with a Spanish mobile: the personal code is bound to it.
+      if (window.localStorage.getItem("cb_promo_phone")) return "+34";
       const raw = window.sessionStorage.getItem("bookingFormState");
       if (raw) {
         const saved = JSON.parse(raw) as { phonePrefix?: string };
@@ -200,7 +202,16 @@ export default function BookingFormWidget({
     const lang = pathLang || (typeof navigator !== "undefined" ? navigator.language : "") || "es";
     return getDefaultPhonePrefixForLanguage(lang);
   });
-  const [phoneNumber, setPhoneNumber] = useState("");
+  // Prefilled with the mobile used on a campaign landing: its personal code (ADIOSPEDRO-611500372)
+  // only applies to that number.
+  const [phoneNumber, setPhoneNumber] = useState(() => {
+    if (typeof window === "undefined") return "";
+    try {
+      return window.localStorage.getItem("cb_promo_phone") ?? "";
+    } catch {
+      return "";
+    }
+  });
   const [email, setEmail] = useState("");
   const [numberOfPeople, setNumberOfPeople] = useState("2");
   const [preferredTime, setPreferredTime] = useState(prefillTime || "10:00");
@@ -1716,8 +1727,10 @@ Looking forward to confirmation. Thanks!`;
     }
   };
 
-  const handleValidateCode = async () => {
-    const code = codeInput.trim().toUpperCase();
+  // `arg` is a string only for the automatic re-check; as an onClick it arrives as the event.
+  const handleValidateCode = async (arg?: unknown) => {
+    const override = typeof arg === "string" ? arg : undefined;
+    const code = (override ?? codeInput).trim().toUpperCase();
     if (!code) return;
 
     setIsValidatingCode(true);
@@ -1746,6 +1759,8 @@ Looking forward to confirmation. Thanks!`;
           return cv.phoneMismatch ?? cv.invalidCode;
         case "not_applicable":
           return cv.notApplicable ?? cv.invalidCode;
+        case "date_not_applicable":
+          return cv.dateNotApplicable ?? cv.invalidCode;
         case "server_error":
           // The code may be perfectly valid: saying "invalid" here would be a lie.
           return cv.serverError ?? cv.invalidCode;
@@ -1801,6 +1816,8 @@ Looking forward to confirmation. Thanks!`;
           code,
           phone: phoneNumber.trim() ? `${phonePrefix} ${phoneNumber.trim()}` : undefined,
           boatId: selectedBoat || undefined,
+          // Codes with a service window (ADIOSPEDRO = rentals in 2027) check the rental day.
+          bookingDate: selectedDate || undefined,
         }),
       });
 
@@ -1818,16 +1835,47 @@ Looking forward to confirmation. Thanks!`;
         noteError(data?.errorCode);
       }
 
+      // A code that stops being valid for a new date must stop discounting; a typo in a
+      // manual attempt keeps whatever was already applied.
+      if (override) setValidatedCode(null);
       setCodeError(codeToMessage(mostSpecificError));
     } catch {
       setCodeError(cv.invalidCode);
     } finally {
       setIsValidatingCode(false);
-      trackCouponApplied(code, success);
+      if (!override) trackCouponApplied(code, success);
     }
   };
 
+  // Campaign code (ADIOSPEDRO): arrives via ?code= (landing CTA, email) or is remembered in
+  // localStorage after registering on the landing. It is validated against the chosen rental
+  // day, so it is re-checked whenever the date changes (and a 2026 default date just shows the
+  // "valid for 2027" hint until the customer picks a 2027 day).
+  const campaignCodeRef = useRef<string>("");
+  if (!campaignCodeRef.current && typeof window !== "undefined") {
+    try {
+      const fromUrl = new URLSearchParams(window.location.search).get("code")?.trim().toUpperCase().slice(0, 30);
+      if (fromUrl && /^[A-Z0-9-]+$/.test(fromUrl)) window.localStorage.setItem("cb_promo", fromUrl);
+      campaignCodeRef.current = fromUrl || window.localStorage.getItem("cb_promo") || "";
+    } catch {
+      /* storage blocked: no remembered code */
+    }
+  }
+  useEffect(() => {
+    const code = validatedCode?.type === "discount" ? validatedCode.code : campaignCodeRef.current;
+    if (!code || !selectedDate) return;
+    setCodeInput(code);
+    void handleValidateCode(code);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [selectedDate]);
+
   const handleRemoveCode = () => {
+    campaignCodeRef.current = "";
+    try {
+      window.localStorage.removeItem("cb_promo");
+    } catch {
+      /* ignore */
+    }
     setValidatedCode(null);
     setCodeInput("");
     setCodeError("");

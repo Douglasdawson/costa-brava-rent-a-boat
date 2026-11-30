@@ -65,6 +65,9 @@ export const ROUTE_SLUGS = {
   // Temporary landing: Blanes fireworks boat trip (July 25-26)
   fuegosBlanes: { es: "fuegos-blanes", en: "blanes-fireworks-boat", fr: "feux-artifice-blanes-bateau", de: "feuerwerk-blanes-boot", nl: "vuurwerk-blanes-boot", it: "fuochi-artificio-blanes-barca", ca: "focs-blanes", ru: "feyerverk-blanes" },
 
+  // Promo campaign landing (ADIOSPEDRO). noindex, not in the sitemaps.
+  adiosPedro: { es: "adios-pedro", en: "goodbye-pedro", fr: "adieu-pedro", de: "tschuess-pedro", nl: "doei-pedro", it: "ciao-pedro", ca: "adeu-pedro", ru: "proshchay-pedro" },
+
   // Dynamic route prefixes
   boatDetail: { es: "barco", en: "boat", fr: "bateau", de: "boot", nl: "boot", it: "barca", ca: "vaixell", ru: "lodka" },
   blogDetail: { es: "blog", en: "blog", fr: "blog", de: "blog", nl: "blog", it: "blog", ca: "blog", ru: "blog" },

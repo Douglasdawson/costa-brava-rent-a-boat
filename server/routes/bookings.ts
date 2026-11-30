@@ -609,7 +609,7 @@ export function registerBookingRoutes(app: Express) {
       } | null = null;
 
       if (discountCode) {
-        const promo = await validatePromoCode(discountCode, { phone: customerPhone, boatId });
+        const promo = await validatePromoCode(discountCode, { phone: customerPhone, boatId, bookingDate: start });
         if (!promo.valid) {
           // A DB failure during validation must not masquerade as "invalid code":
           // return a retryable 503 so a valid code isn't rejected during a cold start.

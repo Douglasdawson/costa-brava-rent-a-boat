@@ -385,6 +385,20 @@ function buildFuegosBlanesStaticMeta(): Partial<Record<LangCode, SEOMeta>> {
   return out;
 }
 
+// Promo campaign landing (ADIOSPEDRO). Copy lives in i18n adiosPedroPage; the page is
+// noindex (NOINDEX_STATIC_PATHS) and out of the sitemaps: it is reached from Instagram, not search.
+function buildAdiosPedroStaticMeta(): Partial<Record<LangCode, SEOMeta>> {
+  const out: Partial<Record<LangCode, SEOMeta>> = {};
+  for (const lang of Object.keys(I18N_BY_LANG) as LangCode[]) {
+    const ap = (I18N_BY_LANG[lang] ?? i18nEs).adiosPedroPage;
+    out[lang] = { title: ap.seoTitle, description: ap.seoDescription };
+  }
+  return out;
+}
+
+/** Static pages that are never indexable in any language (campaign landings). Keyed by STATIC_META key. */
+const NOINDEX_STATIC_PATHS = new Set<string>(["/adios-pedro"]);
+
 // Optional coverages page (weather guarantee + reduced deposit). Its titles
 // already live in SEO_CONFIGS for the client <SEO>, so read them instead of
 // writing them twice: without an entry here the bot-facing injector fell back
@@ -484,6 +498,7 @@ const STATIC_META: Record<string, Partial<Record<LangCode, SEOMeta>>> = {
   "/licencia-navegacion-titulin": buildNavigationLicenseStaticMeta(),
   "/tienda": buildTiendaStaticMeta(),
   "/fuegos-blanes": buildFuegosBlanesStaticMeta(),
+  "/adios-pedro": buildAdiosPedroStaticMeta(),
   "/garantias": buildGarantiasStaticMeta(),
   // Social Boat (salidas compartidas) — ES-only launch (translatedStaticPaths
   // gates indexability); was served as raw index.html with no SSR meta at all.
@@ -5533,6 +5548,7 @@ export async function serveWithSEO(
     const canonicalUrl = canonicalPath;
 
     const resolved = await resolveMeta(canonicalPath, lang);
+    if (resolved && NOINDEX_STATIC_PATHS.has(pathToStaticMetaKey(canonicalPath).metaKey)) resolved.noindex = true;
     if (resolved) {
       // Decide indexability and canonical target up front so both the cache hit
       // and miss paths emit a consistent Link header + X-Robots-Tag.

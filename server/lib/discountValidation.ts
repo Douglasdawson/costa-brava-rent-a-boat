@@ -19,6 +19,24 @@ export interface PromoValidationContext {
   phone?: string | null;
   /** Boat being quoted; licensedOnly codes only apply to boats that require a licence. */
   boatId?: string | null;
+  /**
+   * Day of the rental (YYYY-MM-DD or a Date). Codes with a service window (serviceFrom /
+   * serviceUntil, e.g. ADIOSPEDRO = rentals in 2027) are checked against it. When the caller
+   * does not know the date the window is NOT enforced here: the quote and the inquiry do know it.
+   */
+  bookingDate?: string | Date | null;
+}
+
+/** Local calendar day as YYYY-MM-DD; "" when the input is empty or not a date. */
+export function toServiceDay(value: string | Date | null | undefined): string {
+  if (!value) return "";
+  if (typeof value === "string") {
+    const m = /^(\d{4}-\d{2}-\d{2})/.exec(value.trim());
+    return m ? m[1] : "";
+  }
+  if (Number.isNaN(value.getTime())) return "";
+  const pad = (n: number) => String(n).padStart(2, "0");
+  return `${value.getFullYear()}-${pad(value.getMonth() + 1)}-${pad(value.getDate())}`;
 }
 
 /**
@@ -35,6 +53,7 @@ export type PromoValidationErrorCode =
   | "inactive"          // discount inactive / gift card payment not completed
   | "phone_mismatch"    // code bound to another customer's phone (alumni codes)
   | "not_applicable"    // code valid but not for this boat (licensedOnly on a small boat)
+  | "date_not_applicable" // code valid but not for the rental date (outside its service window)
   | "server_error";     // DB/infra error — the code may well be valid; retry
 
 /**
@@ -178,6 +197,13 @@ export async function validatePromoCode(code: string, ctx: PromoValidationContex
     const boatMeta = ctx.boatId ? BOAT_DATA[ctx.boatId] : undefined;
     if (discountCode.licensedOnly && boatMeta && !boatDataRequiresLicense(boatMeta)) {
       return { valid: false, errorCode: "not_applicable", error: "Este codigo solo vale para los barcos con licencia" };
+    }
+
+    if (discountCode.serviceFrom || discountCode.serviceUntil) {
+      const day = toServiceDay(ctx.bookingDate);
+      if (day && ((discountCode.serviceFrom && day < discountCode.serviceFrom) || (discountCode.serviceUntil && day > discountCode.serviceUntil))) {
+        return { valid: false, errorCode: "date_not_applicable", error: "Este codigo no es valido para la fecha elegida" };
+      }
     }
 
     return {

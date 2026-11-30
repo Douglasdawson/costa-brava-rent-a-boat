@@ -1006,6 +1006,11 @@ export const discountCodes = pgTable(
     // re-added on boot by server/migrations/applyDiscountCodesAlumniEnsure.ts.
     customerPhone: text("customer_phone"),
     licensedOnly: boolean("licensed_only").notNull().default(false),
+    // Window on the SERVICE date (the day of the rental, not when the code is redeemed):
+    // "valid for rentals in 2027". Both nullable = no window. Added by
+    // server/migrations/applyCampaignAdiosPedroEnsure.ts.
+    serviceFrom: date("service_from"),
+    serviceUntil: date("service_until"),
     isActive: boolean("is_active").notNull().default(true),
     expiresAt: timestamp("expires_at", { withTimezone: true }),
     createdAt: timestamp("created_at", { withTimezone: true })
@@ -1014,6 +1019,58 @@ export const discountCodes = pgTable(
   },
   table => ({
     tenantIdx: index("discount_codes_tenant_id_idx").on(table.tenantId),
+  })
+);
+
+// ===== CAMPAIGN LEADS (promo landing registrations, e.g. ADIOSPEDRO) =====
+// One row per (campaign, email). Marketing consent is recorded separately because the promo
+// code itself is universal: registering saves the code and emails it, it is not a condition.
+export const campaignLeads = pgTable(
+  "campaign_leads",
+  {
+    id: varchar("id")
+      .primaryKey()
+      .default(sql`gen_random_uuid()`),
+    campaign: text("campaign").notNull(),
+    firstName: text("first_name").notNull(),
+    email: text("email").notNull(),
+    phone: text("phone"),
+    instagramHandle: text("instagram_handle"),
+    language: text("language").notNull().default("es"),
+    marketingConsent: boolean("marketing_consent").notNull().default(false),
+    consentAt: timestamp("consent_at", { withTimezone: true }),
+    consentTextVersion: text("consent_text_version"),
+    utmSource: text("utm_source"),
+    utmMedium: text("utm_medium"),
+    utmCampaign: text("utm_campaign"),
+    createdAt: timestamp("created_at", { withTimezone: true })
+      .notNull()
+      .default(sql`now()`),
+  },
+  table => ({
+    campaignEmailUnique: uniqueIndex("campaign_leads_campaign_email_uq").on(table.campaign, table.email),
+  })
+);
+
+export type CampaignLead = typeof campaignLeads.$inferSelect;
+
+// Raw landing page loads for the campaign monitor (no personal data stored).
+export const campaignVisits = pgTable(
+  "campaign_visits",
+  {
+    id: varchar("id")
+      .primaryKey()
+      .default(sql`gen_random_uuid()`),
+    campaign: text("campaign").notNull(),
+    utmSource: text("utm_source"),
+    utmMedium: text("utm_medium"),
+    utmCampaign: text("utm_campaign"),
+    createdAt: timestamp("created_at", { withTimezone: true })
+      .notNull()
+      .default(sql`now()`),
+  },
+  table => ({
+    campaignCreatedIdx: index("campaign_visits_campaign_created_idx").on(table.campaign, table.createdAt),
   })
 );
 

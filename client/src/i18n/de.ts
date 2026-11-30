@@ -704,8 +704,9 @@ export const de: Translations = {
   },
   codeValidation: {
     haveCode: "Haben Sie einen Geschenk-, Rabatt-, Freundes- oder Schülercode?",
-    phoneMismatch: "Dieser Code ist an eine andere Telefonnummer gebunden: verwenden Sie die Nummer Ihrer Anmeldung bei der Schule",
+    phoneMismatch: "Dieser Code ist an eine andere Telefonnummer gebunden: verwenden Sie die Nummer Ihrer Anmeldung",
     notApplicable: "Dieser Code gilt nur für die Boote mit Führerschein",
+    dateNotApplicable: "Dieser Code gilt nicht für das gewählte Datum: er gilt für Mieten im Jahr 2027",
     enterCode: "Code eingeben",
     validate: "Prüfen",
     validGiftCard: "Gültige Geschenkkarte",
@@ -3072,7 +3073,7 @@ export const de: Translations = {
         },
         {
           title: "3. Zweck der Verarbeitung und Rechtsgrundlage",
-          body: "Wir verarbeiten Ihre Daten zu folgenden Zwecken und auf folgender Rechtsgrundlage (DSGVO):\n\n- Verwaltung und Bestätigung von Bootsbuchungen: Art. 6 Abs. 1 lit. b, Vertragserfüllung oder vorvertragliche Maßnahmen auf Ihre Anfrage\n- Versand von Erinnerungen und Mitteilungen zur Buchung: Art. 6 Abs. 1 lit. b, Vertragserfüllung\n- Verkauf und Lieferung von Shop-Produkten und Geschenkgutscheinen: Art. 6 Abs. 1 lit. b, Vertragserfüllung\n- Kundenbetreuung und Bearbeitung von Vorfällen: Art. 6 Abs. 1 lit. b und lit. f, Vertragserfüllung / berechtigtes Interesse\n- Versand des kostenlosen Guides und gelegentlicher E-Mails mit Neuigkeiten und Angeboten: Art. 6 Abs. 1 lit. a, Einwilligung bei der Anmeldung (Abmeldung über jede E-Mail möglich)\n- Statistische Analyse des Web-Traffics (Google Analytics): Art. 6 Abs. 1 lit. a, Einwilligung (Cookie-Banner)\n- Messung der Wirksamkeit unserer Anzeigen (Google Ads und Meta): Art. 6 Abs. 1 lit. a, Einwilligung (Cookie-Banner). Nur wenn Sie eingewilligt haben, übermitteln wir beim Absenden einer Buchungsanfrage Ihre gehashte (SHA-256) E-Mail-Adresse und Telefonnummer, Ihre IP-Adresse und Ihren Browser an Meta, um zu erfahren, welche Anzeige sie ausgelöst hat\n- Erfüllung gesetzlicher und steuerlicher Pflichten: Art. 6 Abs. 1 lit. c, rechtliche Verpflichtung\n\nWir treffen keine automatisierten Entscheidungen mit rechtlicher Wirkung Ihnen gegenüber und erstellen keine Profile auf Grundlage Ihrer Buchungsdaten.",
+          body: "Wir verarbeiten Ihre Daten zu folgenden Zwecken und auf folgender Rechtsgrundlage (DSGVO):\n\n- Verwaltung und Bestätigung von Bootsbuchungen: Art. 6 Abs. 1 lit. b, Vertragserfüllung oder vorvertragliche Maßnahmen auf Ihre Anfrage\n- Versand von Erinnerungen und Mitteilungen zur Buchung: Art. 6 Abs. 1 lit. b, Vertragserfüllung\n- Verkauf und Lieferung von Shop-Produkten und Geschenkgutscheinen: Art. 6 Abs. 1 lit. b, Vertragserfüllung\n- Kundenbetreuung und Bearbeitung von Vorfällen: Art. 6 Abs. 1 lit. b und lit. f, Vertragserfüllung / berechtigtes Interesse\n- Versand des kostenlosen Guides und gelegentlicher E-Mails mit Neuigkeiten und Angeboten: Art. 6 Abs. 1 lit. a, Einwilligung bei der Anmeldung (Abmeldung über jede E-Mail möglich)\n- Statistische Analyse des Web-Traffics (Google Analytics): Art. 6 Abs. 1 lit. a, Einwilligung (Cookie-Banner)\n- Messung der Wirksamkeit unserer Anzeigen (Google Ads und Meta): Art. 6 Abs. 1 lit. a, Einwilligung (Cookie-Banner). Nur wenn Sie eingewilligt haben, übermitteln wir beim Absenden einer Buchungsanfrage Ihre gehashte (SHA-256) E-Mail-Adresse und Telefonnummer, Ihre IP-Adresse und Ihren Browser an Meta, um zu erfahren, welche Anzeige sie ausgelöst hat\n- Erfüllung gesetzlicher und steuerlicher Pflichten: Art. 6 Abs. 1 lit. c, rechtliche Verpflichtung\n\nWir treffen keine automatisierten Entscheidungen mit rechtlicher Wirkung Ihnen gegenüber und erstellen keine Profile auf Grundlage Ihrer Buchungsdaten.\n\nAktion ADIOSPEDRO: Wenn du dich auf der Aktionsseite registrierst, verarbeiten wir deinen Namen, deine E-Mail, Handynummer und deinen Instagram-Namen, um deinen Code zu erstellen, die Aktion abzuwickeln und zu prüfen, ob die Angaben echt sind, wenn du den Rabatt einlöst (Art. 6 Abs. 1 lit. b). Wenn du das entsprechende Kästchen anklickst, auch um dir Neuigkeiten und Angebote zu senden (Art. 6 Abs. 1 lit. a). Wenn du Neuigkeiten akzeptierst, werden die E-Mails über Resend (USA), einen Auftragsverarbeiter, versendet. Speicherdauer: bis 12 Monate nach Ende der Aktion; Neuigkeiten bis zur Abmeldung.",
         },
         {
           title: "4. Speicherfristen",
@@ -4765,6 +4766,56 @@ export const de: Translations = {
         "Sicherheitseinweisung"
       ]
     }
+  },
+  adiosPedroPage: {
+    seoTitle: "ADIOSPEDRO: 10 % auf deine Bootsmiete in Blanes 2027",
+    seoDescription: "Hol dir deinen persönlichen ADIOSPEDRO-Code: 10 % auf den Mietpreis deines Boots in Blanes für 2027.",
+    hero: { title: "Tschüss, Pedro. 10 % auf dein Boot 2027.", subtitle: "Hol dir deinen persönlichen ADIOSPEDRO-Code und frage dein Boot in Blanes mit 10 % Rabatt auf die Miete an.", cta: "Ich will meinen Code" },
+    facts: ["10 % auf die Bootsmiete", "Für Mieten im Jahr 2027", "Anfragen bis 31. März"],
+    form: {
+      title: "Willst du deinen Code?",
+      subtitle: "Gib deine Daten ein und wir erstellen deinen persönlichen Code. Er wird in diesem Browser gespeichert.",
+      name: "Dein Name",
+      email: "Deine E-Mail",
+      phone: "Handy (WhatsApp)",
+      instagram: "Dein Instagram-Name (@name)",
+      marketing: "Ich möchte Neuigkeiten und Angebote von Costa Brava Rent a Boat per E-Mail erhalten. Optional: Der Code gehört dir trotzdem.",
+      privacy: "Die Angaben müssen echt sein: Wir prüfen sie, wenn du den Rabatt einlöst. Wir verwenden deine Daten, um den Code zu erstellen und diese Aktion abzuwickeln. Verantwortlicher: DAMAR COSTA BRAVA S.L. Mehr Informationen in der",
+      privacyLink: "Datenschutzerklärung",
+      submit: "Meinen Code holen",
+      submitting: "Wird erstellt...",
+      errName: "Gib deinen Namen ein",
+      errEmail: "Prüfe die E-Mail",
+      errPhone: "Gib eine gültige spanische Handynummer ein: 9 Ziffern, beginnend mit 6 oder 7.",
+      errInstagram: "Gib deinen Instagram-Namen ein (Buchstaben, Ziffern, Punkte und Unterstriche).",
+      errGeneric: "Wir konnten deinen Code nicht erstellen. Versuche es gleich noch einmal.",
+    },
+    success: {
+      title: "Dein Code ist bereit",
+      text: "Kopiere ihn und schick uns eine WhatsApp-Nachricht, damit er registriert ist. Er wird automatisch angewendet, wenn du ein Datum in 2027 wählst.",
+      whatsapp: "Costa Brava benachrichtigen",
+      waMessage: "Hallo, ich bin {name}. Ich habe gerade meinen Code {code} (10 % für 2027) bekommen und möchte ihn registrieren lassen. Wenn ich kommen möchte, schreibe ich euch hier.",
+      codeLabel: "Dein Code",
+      copy: "Kopieren",
+      copied: "Kopiert",
+      book: "Mein Boot mit dem Code anfragen",
+    },
+    stepsTitle: "Danke Pedro, ich will meinen Code",
+    steps: [
+      { t: "Anmelden", d: "Gib uns deinen Namen, deine E-Mail, Handynummer und deinen Instagram-Namen, und wir erstellen deinen persönlichen Code. Wir speichern ihn in diesem Browser." },
+      { t: "Teilen und folgen", d: "Teile den Beitrag in deiner Instagram-Story und folge @costabravarentaboat." },
+      { t: "Boot anfragen", d: "Nutze deinen Code mit derselben Handynummer: Er zieht 10 % vom Mietpreis ab. Wähle ein Datum in 2027." },
+    ],
+    follow: "Auf Instagram folgen",
+    termsTitle: "Bedingungen der Aktion",
+    terms: [
+      { q: "Welchen Rabatt gibt es?", a: "10 % auf den Bootsmietpreis. Nicht gültig für Extras, Zusatzleistungen, Kaution, Shop und Jetski." },
+      { q: "Für welche Daten gilt er?", a: "Für Mieten mit Datum im Jahr 2027, angefragt bis zum 31. März 2027. Jeder Code ist nur einmal nutzbar." },
+      { q: "Wozu muss ich mich anmelden?", a: "Der Code ist persönlich: Er enthält deine Handynummer (zum Beispiel ADIOSPEDRO-611500372) und funktioniert nur mit dieser Nummer. Deshalb müssen die Angaben echt sein: Wir prüfen sie beim Einlösen." },
+      { q: "Lässt er sich mit anderen Angeboten kombinieren?", a: "Ein Code pro Miete. Nicht kombinierbar mit Geschenkkarten oder anderen Angeboten. Je nach Verfügbarkeit." },
+      { q: "Ist das eine bestätigte Buchung?", a: "Nein, es ist eine Anfrage. Wir bestätigen Verfügbarkeit und Endpreis per WhatsApp oder E-Mail." },
+      { q: "Wer verarbeitet meine Daten?", a: "DAMAR COSTA BRAVA S.L. Wir verwenden deinen Namen, deine E-Mail, Handynummer und deinen Instagram-Namen, um den Code zu erstellen, die Aktion abzuwickeln und deine Angaben beim Einlösen zu prüfen. Neuigkeiten senden wir nur, wenn du das Kästchen anklickst, und du kannst dich jederzeit abmelden. Um Zugriff auf deine Daten zu erhalten oder sie löschen zu lassen, schreib an info@costabravarentaboat.com." },
+    ],
   },
   fuegosBlanesPage: {
     seoTitle: "Feuerwerk von Blanes vom Boot aus · 25. und 26. Juli | Costa Brava Rent a Boat",

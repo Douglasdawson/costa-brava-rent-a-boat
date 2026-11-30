@@ -4,7 +4,7 @@ import {
   customers, customerUsers, bookings, crmCustomers,
   whatsappInquiries, giftCards,
   memberships, newsletterSubscribers, checkins,
-  discountCodes, testimonials, clientPhotos,
+  discountCodes, campaignLeads, testimonials, clientPhotos,
 } from "@shared/schema";
 import { eq, or, sql } from "drizzle-orm";
 import { requireBusinessAdmin } from "./auth";
@@ -99,6 +99,11 @@ export function registerGdprRoutes(app: Express): void {
         .select().from(discountCodes)
         .where(eq(discountCodes.customerEmail, email));
 
+      // --- campaign_leads (promo landing registrations) ---
+      const campaignLeadRows = await db
+        .select().from(campaignLeads)
+        .where(eq(campaignLeads.email, email));
+
       const payload = {
         exportDate: new Date().toISOString(),
         email,
@@ -112,6 +117,7 @@ export function registerGdprRoutes(app: Express): void {
         memberships: membershipRows.map(r => stripInternal(r)),
         newsletter_subscribers: newsletterRows.map(r => stripInternal(r)),
         discount_codes: discountRows.map(r => stripInternal(r)),
+        campaign_leads: campaignLeadRows.map(r => stripInternal(r)),
       };
 
       const date = new Date().toISOString().slice(0, 10);
@@ -215,6 +221,12 @@ export function registerGdprRoutes(app: Express): void {
           .delete(discountCodes)
           .where(eq(discountCodes.customerEmail, email));
         summary.discount_codes = discountResult.rowCount ?? 0;
+
+        // 11b. campaign_leads (promo landing registrations)
+        const campaignResult = await tx
+          .delete(campaignLeads)
+          .where(eq(campaignLeads.email, email));
+        summary.campaign_leads = campaignResult.rowCount ?? 0;
 
         // 12. Anonymize PII-minor tables: testimonials, client_photos
         //     Match by customerName from the customers/crm record (best effort)

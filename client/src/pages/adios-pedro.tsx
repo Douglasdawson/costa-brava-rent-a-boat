@@ -25,6 +25,8 @@ const OG_IMAGE = "/images/mejores-calas-costa-brava-mingolla-brava-rent-a-boat.w
 
 const CTA_CLASS =
   "inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-cta px-8 text-base font-semibold text-cta-foreground btn-elevated transition-colors hover:bg-cta/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cta focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-60";
+// Same pill as CTA_CLASS, inverted for the navy form section (bg-cta would vanish into it).
+const FORM_CTA_CLASS = CTA_CLASS.replace("bg-cta","bg-[hsl(38_95%_62%)]").replace("text-cta-foreground","text-cta").replace("hover:bg-cta/90","hover:bg-[hsl(38_95%_56%)]").replace("focus-visible:ring-cta","focus-visible:ring-white");
 const INPUT_CLASS =
   "w-full rounded-lg border border-border bg-background px-3 py-3 text-foreground placeholder:text-muted-foreground focus:border-ring focus:outline-none focus:ring-2 focus:ring-ring";
 
@@ -327,7 +329,7 @@ export default function AdiosPedroPage() {
                 <p className="mt-2 text-white/80 text-pretty">{s.form.subtitle}</p>
               </div>
 
-              <form onSubmit={handleSubmit} noValidate className="space-y-4 rounded-2xl border border-border bg-card p-6 sm:p-8">
+              <form onSubmit={handleSubmit} noValidate className="space-y-4">
                 {/* Honeypot: hidden from people, bots fill it */}
                 <div className="hidden" aria-hidden="true">
                   <label htmlFor="ap-website">Website</label>
@@ -349,7 +351,7 @@ export default function AdiosPedroPage() {
                     aria-invalid={!!fieldErrors.name}
                     aria-describedby={fieldErrors.name ? "ap-name-error" : undefined}
                   />
-                  {fieldErrors.name && <p id="ap-name-error" className="mt-1 text-sm text-destructive">{s.form.errName}</p>}
+                  {fieldErrors.name && <p id="ap-name-error" className="mt-1 text-sm text-red-300">{s.form.errName}</p>}
                 </div>
 
                 <div>
@@ -369,7 +371,7 @@ export default function AdiosPedroPage() {
                     aria-invalid={!!fieldErrors.email}
                     aria-describedby={fieldErrors.email ? "ap-email-error" : undefined}
                   />
-                  {fieldErrors.email && <p id="ap-email-error" className="mt-1 text-sm text-destructive">{s.form.errEmail}</p>}
+                  {fieldErrors.email && <p id="ap-email-error" className="mt-1 text-sm text-red-300">{s.form.errEmail}</p>}
                 </div>
 
                 <div className="space-y-4">
@@ -391,7 +393,7 @@ export default function AdiosPedroPage() {
                       aria-invalid={!!fieldErrors.phone}
                       aria-describedby={fieldErrors.phone ? "ap-phone-error" : undefined}
                     />
-                    {fieldErrors.phone && <p id="ap-phone-error" className="mt-1 text-sm text-destructive">{s.form.errPhone}</p>}
+                    {fieldErrors.phone && <p id="ap-phone-error" className="mt-1 text-sm text-red-300">{s.form.errPhone}</p>}
                   </div>
                   <div>
                     <label htmlFor="ap-ig" className="sr-only">{s.form.instagram}</label>
@@ -412,31 +414,31 @@ export default function AdiosPedroPage() {
                       aria-invalid={!!fieldErrors.instagram}
                       aria-describedby={fieldErrors.instagram ? "ap-ig-error" : undefined}
                     />
-                    {fieldErrors.instagram && <p id="ap-ig-error" className="mt-1 text-sm text-destructive">{s.form.errInstagram}</p>}
+                    {fieldErrors.instagram && <p id="ap-ig-error" className="mt-1 text-sm text-red-300">{s.form.errInstagram}</p>}
                   </div>
                 </div>
 
-                <label className="flex cursor-pointer items-start gap-3 text-sm text-muted-foreground">
+                <label className="flex cursor-pointer items-start gap-3 text-sm text-white/80">
                   <input
                     type="checkbox"
                     checked={marketing}
                     onChange={e => setMarketing(e.target.checked)}
-                    className="mt-0.5 h-5 w-5 shrink-0 rounded border-border accent-[hsl(var(--cta))] [color-scheme:light]"
+                    className="mt-0.5 h-5 w-5 shrink-0 rounded border-border accent-[hsl(38_95%_62%)] [color-scheme:light]"
                   />
                   <span className="text-pretty">{s.form.marketing}</span>
                 </label>
 
                 {status === "error" && (
-                  <p role="alert" className="text-sm text-destructive">{s.form.errGeneric}</p>
+                  <p role="alert" className="text-sm text-red-300">{s.form.errGeneric}</p>
                 )}
 
-                <button type="submit" disabled={status === "submitting"} className={`${CTA_CLASS} w-full`}>
+                <button type="submit" disabled={status === "submitting"} className={`${FORM_CTA_CLASS} w-full`}>
                   {status === "submitting" ? s.form.submitting : s.form.submit}
                 </button>
 
-                <p className="text-xs leading-relaxed text-muted-foreground text-pretty">
+                <p className="text-xs leading-relaxed text-white/70 text-pretty">
                   {s.form.privacy}{" "}
-                  <a href={localizedPath("privacyPolicy")} className="underline underline-offset-2 hover:text-foreground">
+                  <a href={localizedPath("privacyPolicy")} className="underline underline-offset-2 hover:text-white">
                     {s.form.privacyLink}
                   </a>
                   .

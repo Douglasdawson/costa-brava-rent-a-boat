@@ -4797,7 +4797,7 @@ export const fr: Translations = {
     },
     stepsTitle: "Merci Pedro, je veux mon code",
     steps: [
-      { t: "Inscrivez-vous", d: "Laissez-nous votre prénom, e-mail, mobile et Instagram et nous générons votre code personnel. Nous le gardons dans ce navigateur." },
+      { t: "Inscrivez-vous", d: "Laissez-nous votre prénom, e-mail, mobile et Instagram et nous générons votre code personnel." },
       { t: "Partagez et suivez-nous", d: "Partagez la publication dans votre story Instagram et suivez @costabravarentaboat." },
       { t: "Demandez votre bateau", d: "Utilisez votre code avec le même mobile : il retire 10 % du prix de la location. Choisissez une date de 2027." },
     ],

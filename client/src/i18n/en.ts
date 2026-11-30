@@ -4829,7 +4829,7 @@ export const en: Translations = {
     },
     stepsTitle: "Thanks Pedro, I want my code",
     steps: [
-      { t: "Sign up", d: "Leave us your name, email, mobile and Instagram and we generate your personal code. We keep it in this browser." },
+      { t: "Sign up", d: "Leave us your name, email, mobile and Instagram and we generate your personal code." },
       { t: "Share and follow us", d: "Share the post on your Instagram story and follow @costabravarentaboat." },
       { t: "Request your boat", d: "Use your code with the same mobile: it takes 10% off the rental price. Pick a 2027 date." },
     ],

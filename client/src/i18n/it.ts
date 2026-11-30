@@ -4790,7 +4790,7 @@ export const it: Translations = {
     },
     stepsTitle: "Grazie Pedro, voglio il mio codice",
     steps: [
-      { t: "Registrati", d: "Lasciaci nome, email, cellulare e Instagram e generiamo il tuo codice personale. Lo salviamo in questo browser." },
+      { t: "Registrati", d: "Lasciaci nome, email, cellulare e Instagram e generiamo il tuo codice personale." },
       { t: "Condividi e seguici", d: "Condividi il post nella tua storia Instagram e segui @costabravarentaboat." },
       { t: "Richiedi la tua barca", d: "Usa il codice con lo stesso cellulare: toglie il 10 % dal prezzo del noleggio. Scegli una data del 2027." },
     ],

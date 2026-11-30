@@ -4781,8 +4781,8 @@ export const ca: Translations = {
     },
     stepsTitle: "Gràcies Pedro, vull el meu codi",
     steps: [
-      { t: "Registra't", d: "Deixa'ns el teu nom, correu, mòbil i Instagram i generem el teu codi personal. El guardem en aquest navegador." },
-      { t: "Comparteix i segueix-nos", d: "Comparteix la publicació a la teva història d'Instagram i segueix @costabravarentaboat." },
+      { t: "Registra't", d: "Deixa'ns el teu nom, correu, mòbil i Instagram i generem el teu codi personal." },
+      { t: "Comparteix i segueix-nos", d: "Comparteix el post a la teva història i segueix @costabravarentaboat." },
       { t: "Demana el teu vaixell", d: "Fes servir el codi amb el mateix mòbil: resta el 10 % al preu del lloguer. Tria una data del 2027." },
     ],
     follow: "Seguir a Instagram",

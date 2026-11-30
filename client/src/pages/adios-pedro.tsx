@@ -241,7 +241,7 @@ export default function AdiosPedroPage() {
           />
           <div className="absolute inset-0 -z-10 bg-cta/75" />
 
-          <div className="mx-auto grid w-full max-w-6xl flex-1 content-center gap-x-16 gap-y-8 px-4 pb-10 pt-28 sm:px-6 lg:grid-cols-[1.1fr_0.9fr] lg:pb-12 lg:pt-32">
+          <div className="mx-auto grid w-full max-w-6xl flex-1 content-between gap-x-16 gap-y-8 px-4 pb-4 pt-28 sm:px-6 sm:pb-6 lg:grid-cols-[1.1fr_0.9fr] lg:content-center lg:pb-12 lg:pt-32">
             <div className="lg:col-start-1 lg:row-start-1 lg:self-center">
               <h1 className="font-heading text-[clamp(2.5rem,5vw,4.5rem)] font-semibold leading-[0.98] tracking-[-0.025em] text-balance">
                 {s.hero.title.split(/(\d+\s?%)/).map((part, i) =>
@@ -279,7 +279,7 @@ export default function AdiosPedroPage() {
         </section>
       </div>
 
-      <Sheet tone="page" next="muted" containerClassName="max-w-5xl">
+      <Sheet tone="page" next="navy" containerClassName="max-w-5xl">
         <HowItWorks title={s.stepsTitle} steps={s.steps} follow={s.follow} />
       </Sheet>
 

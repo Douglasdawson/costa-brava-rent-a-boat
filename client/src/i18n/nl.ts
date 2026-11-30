@@ -4795,7 +4795,7 @@ export const nl: Translations = {
     },
     stepsTitle: "Bedankt Pedro, ik wil mijn code",
     steps: [
-      { t: "Meld je aan", d: "Laat je naam, e-mail, mobiele nummer en Instagram achter en we maken je persoonlijke code aan. We bewaren hem in deze browser." },
+      { t: "Meld je aan", d: "Laat je naam, e-mail, mobiele nummer en Instagram achter en we maken je persoonlijke code aan." },
       { t: "Deel en volg ons", d: "Deel de post in je Instagram-story en volg @costabravarentaboat." },
       { t: "Vraag je boot aan", d: "Gebruik je code met hetzelfde mobiele nummer: hij trekt 10% af van de huurprijs. Kies een datum in 2027." },
     ],

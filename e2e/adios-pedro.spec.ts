@@ -1,4 +1,4 @@
-import { test, expect, type APIRequestContext } from "@playwright/test";
+import { test, expect, devices, type APIRequestContext } from "@playwright/test";
 import { ADMIN_PIN, BASE_URL, adminApi, findInquiryByPhone, publicApi } from "./helpers";
 
 // ADIOSPEDRO campaign, end to end: a visitor lands from Instagram, registers, gets a personal
@@ -74,9 +74,9 @@ test("ADIOSPEDRO: landing -> personal code -> request with the code -> visible i
   const admin = await adminApi(playwright);
   const pub = await publicApi(playwright, { "X-Forwarded-For": ip });
   const visitor = await browser.newContext({
+    ...devices["iPhone 13"],
     baseURL: BASE_URL,
     extraHTTPHeaders: { "X-Forwarded-For": ip },
-    viewport: { width: 1280, height: 900 },
     reducedMotion: "reduce",
     serviceWorkers: "block",
   });
@@ -158,7 +158,14 @@ test("ADIOSPEDRO: landing -> personal code -> request with the code -> visible i
       expect(res.status(), await res.text()).toBe(201);
       expect(await res.json()).toMatchObject({ success: true, code, phone: `+34${phone9}` });
 
-      await expect(page.locator("#codigo").getByRole("status")).toContainText(code);
+      const panel = page.locator("#codigo").getByRole("status");
+      await expect(panel).toContainText(code);
+      // The form is taller than this panel: without a scroll the code ends up above the screen
+      // (seen on iPhone: the panel started at -143px). Below the floating header, not hidden by it.
+      await expect
+        .poll(async () => (await panel.boundingBox())?.y ?? -1000, { timeout: 5_000 })
+        .toBeGreaterThanOrEqual(80);
+      await expect(panel.getByText(code)).toBeInViewport();
       // The WhatsApp the visitor sends to Costa Brava carries the code.
       await expect(page.locator("#codigo a[href^='https://wa.me/']")).toHaveAttribute(
         "href",

@@ -137,6 +137,15 @@ export default function AdiosPedroPage() {
   const [fieldErrors, setFieldErrors] = useState<{ name?: boolean; email?: boolean; phone?: boolean; instagram?: boolean }>({});
   const [copied, setCopied] = useState(false);
   const [code, setCode] = useState(PROMO_CODE);
+  const successRef = useRef<HTMLDivElement>(null);
+
+  // The tall form is swapped for the shorter code panel, so the browser keeps the old scroll
+  // offset and lands below the code (seen on iPhone). Bring the panel into view.
+  useEffect(() => {
+    if (status !== "success") return;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    successRef.current?.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+  }, [status]);
 
   // Anonymous visit counter for the monitor. attribution is first-touch (sessionStorage),
   // so a reload does not lose the Instagram source.
@@ -287,7 +296,7 @@ export default function AdiosPedroPage() {
       <Sheet id="codigo" tone="navy" next="page" className="scroll-mt-20" containerClassName="max-w-xl">
         <Rise>
           {status === "success" ? (
-            <div role="status" className="rounded-2xl border border-border bg-card p-6 text-center sm:p-8">
+            <div ref={successRef} role="status" className="scroll-mt-24 rounded-2xl border border-border bg-card p-6 text-center sm:p-8">
               <h2 className={`${H2} mb-2 text-cta`}>{s.success.title}</h2>
               <p className="text-muted-foreground text-pretty">{s.success.text}</p>
               <p className="mt-6 text-sm text-muted-foreground">{s.success.codeLabel}</p>

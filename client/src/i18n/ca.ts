@@ -5094,9 +5094,9 @@ export const ca: Translations = {
     hero: {
       title: "Lloguer de scooters i motos a Lloret de Mar",
       subtitle:
-        "Recorre la Costa Brava per carretera amb Coast Rent: scooters, motos i bicicletes a Lloret de Mar des de 15€/dia, amb assegurança, casc i quilometratge il·limitat inclosos.",
+        "Recorre la Costa Brava per carretera amb Coast Rent: scooters des de 45€/dia, motos des de 75€/dia i bicicletes des de 15€/dia a Lloret de Mar, amb assegurança, casc i quilometratge il·limitat inclosos.",
     },
-    chips: ["Des de 15€/dia", "Assegurança inclosa", "Reserva sense targeta", "Cancel·lació gratuïta"],
+    chips: ["Scooters des de 45€/dia", "Assegurança inclosa", "Reserva sense targeta", "Cancel·lació gratuïta"],
     intro:
       "El mar no és l'única manera de descobrir la Costa Brava. Amb una moto o un scooter pots enllaçar Lloret de Mar, Tossa de Mar i les carreteres de revolts arran dels penya-segats al teu ritme. Coast Rent, a Lloret de Mar, lloga scooters, motos i bicicletes amb recollida en pocs minuts i cancel·lació gratuïta.",
     vehiclesTitle: "Vehicles disponibles",

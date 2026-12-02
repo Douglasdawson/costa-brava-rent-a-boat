@@ -5110,9 +5110,9 @@ export const fr: Translations = {
     hero: {
       title: "Location de scooters et motos à Lloret de Mar",
       subtitle:
-        "Parcourez la Costa Brava par la route avec Coast Rent : scooters, motos et vélos à Lloret de Mar dès 15€/jour, avec assurance, casque et kilométrage illimité inclus.",
+        "Parcourez la Costa Brava par la route avec Coast Rent : scooters dès 45€/jour, motos dès 75€/jour et vélos dès 15€/jour à Lloret de Mar, avec assurance, casque et kilométrage illimité inclus.",
     },
-    chips: ["Dès 15€/jour", "Assurance incluse", "Réservation sans carte", "Annulation gratuite"],
+    chips: ["Scooters dès 45€/jour", "Assurance incluse", "Réservation sans carte", "Annulation gratuite"],
     intro:
       "La mer n'est pas la seule façon de découvrir la Costa Brava. Avec une moto ou un scooter, vous pouvez relier Lloret de Mar, Tossa de Mar et les routes en lacets le long des falaises à votre rythme. Coast Rent, à Lloret de Mar, loue scooters, motos et vélos avec prise en main en quelques minutes et annulation gratuite.",
     vehiclesTitle: "Véhicules disponibles",

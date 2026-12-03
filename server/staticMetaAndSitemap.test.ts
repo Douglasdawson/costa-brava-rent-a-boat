@@ -247,7 +247,7 @@ describe("locations: post-era meta fits the snippet (es)", () => {
 });
 
 describe("/es/destinos/:slug SSR body", () => {
-  it("serves one h1, the sheet content, the nearby list and the four internal links", async () => {
+  it("serves one h1, the sheet content, the nearby list and the internal links", async () => {
     const r = await request(app).get("/es/destinos/cala-bona").set("User-Agent", "Googlebot");
     expect(r.status).toBe(200);
     expect((r.text.match(/<h1>/g) ?? []).length).toBe(1);
@@ -258,7 +258,23 @@ describe("/es/destinos/:slug SSR body", () => {
     expect(r.text).toContain("<strong>Aguas cristalinas</strong>");
     expect(r.text).toMatch(/<ol>\s*<li><strong>Snorkel<\/strong>/);
     expect(r.text).toContain("<h2>Atracciones cercanas</h2>");
-    for (const p of ["alquiler-barcos-blanes", "barcos-con-licencia", "alquiler-barco-con-patron", "precios"]) {
+    for (const p of ["destinos", "alquiler-barcos-blanes", "barcos-con-licencia", "alquiler-barco-con-patron", "precios"]) {
+      expect(r.text).toContain(`href="/es/${p}"`);
+    }
+  });
+});
+
+describe("satellite towns SSR (es)", () => {
+  const SLUGS = [
+    "alquiler-barcos-malgrat-de-mar", "alquiler-barcos-santa-susanna", "alquiler-barcos-calella",
+    "alquiler-barcos-pineda-de-mar", "alquiler-barcos-palafolls", "alquiler-barcos-tordera", "alquiler-barcos-cerca-barcelona",
+  ];
+  it.each(SLUGS)("%s: one h1, h2 sections and the four money links", async (slug) => {
+    const r = await request(app).get(`/es/${slug}`).set("User-Agent", "Googlebot");
+    expect(r.status).toBe(200);
+    expect((r.text.match(/<h1>/g) ?? []).length).toBe(1);
+    expect((r.text.match(/<h2>/g) ?? []).length).toBeGreaterThanOrEqual(2);
+    for (const p of ["barcos-con-licencia", "alquiler-barco-con-patron", "precios", "alquiler-barcos-blanes"]) {
       expect(r.text).toContain(`href="/es/${p}"`);
     }
   });

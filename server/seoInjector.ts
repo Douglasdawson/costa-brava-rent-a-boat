@@ -207,7 +207,7 @@ function jetskiProductLabel(product: JetSkiProduct, lang: LangCode): string {
 // (that goes through escolaNauticaHandoff, only es/ca/en).
 // ---------------------------------------------------------------------------
 export type InternalLinkKey =
-  | "home" | "licensed" | "captained" | "titulin" | "boatClub" | "pricing" | "blanes" | "lloret" | "tossa" | "costaBrava"
+  | "home" | "destinations" | "licensed" | "captained" | "titulin" | "boatClub" | "pricing" | "blanes" | "lloret" | "tossa" | "costaBrava"
   | `boat:${string}`;
 
 /** Self-drive boats sold today (3): licence required, not the captained excursion, not retired. */
@@ -220,6 +220,7 @@ function internalLink(lang: LangCode, key: InternalLinkKey): { href: string; lab
   const t = I18N_BY_LANG[lang] ?? i18nEs;
   switch (key) {
     case "home": return { href: getLocalizedPath("home", lang), label: t.nav.home };
+    case "destinations": return { href: getLocalizedPath("destinations", lang), label: t.footer?.destinations ?? "" };
     case "licensed": return { href: getLocalizedPath("categoryLicensed", lang), label: t.features.exploreLinks?.licensed ?? i18nEs.features.exploreLinks?.licensed ?? "" };
     case "captained": return { href: getLocalizedPath("categoryCaptained", lang), label: t.captainedPage?.crossLinkLabel ?? "" };
     case "titulin": return { href: getLocalizedPath("navigationLicense", lang), label: t.navigationLicensePage?.navLabel ?? "" };
@@ -2673,6 +2674,21 @@ async function resolveMeta(pathname: string, lang: LangCode): Promise<ResolvedPa
 <p><a href="https://wa.me/34611500372">${esc(ctaLabel)}</a></p>
     `.trim();
 
+    // Satellite towns: each title/description pair the page already shows becomes an h2 + p,
+    // then the four money links (licensed, captained, pricing, Blanes) in the page language.
+    const buildTownBody = (
+      heading: string,
+      summary: string,
+      sections: Array<[string | undefined, string | undefined]>,
+      ctaLabel: string,
+    ): string => `
+<h1>${esc(heading)}</h1>
+<p>${esc(summary)}</p>
+${sections.filter((p) => p[0] && p[1]).map((p) => `<h2>${esc(p[0])}</h2>\n<p>${esc(p[1])}</p>`).join("\n")}
+${internalLinksHtml(lang, ["licensed", "captained", "pricing", "blanes"])}
+<p><a href="https://wa.me/34611500372">${esc(ctaLabel)}</a></p>
+    `.trim();
+
     // Structured SSR pieces for the category pages: h2 sections, plain lists, FAQ as h3 + p.
     const ulHtml = (items: string[]): string => `<ul>\n${items.map((i) => `  <li>${esc(i)}</li>`).join("\n")}\n</ul>`;
     const olHtml = (items: string[]): string => `<ol>\n${items.map((i) => `  <li>${esc(i)}</li>`).join("\n")}\n</ol>`;
@@ -3814,7 +3830,7 @@ ${renderList(activitatumPicksBySlot("rainyDay") as (keyof typeof ACTIVITATUM_PIC
       const breadcrumb = buildBreadcrumb([homeCrumb, { name: isEn ? "Boats near Malgrat de Mar" : "Barcos cerca de Malgrat de Mar", url: `${BASE_URL}/alquiler-barcos-malgrat-de-mar` }]);
       const lpMalgrat = (I18N_BY_LANG[lang] ?? i18nEs).locationPages.malgrat;
       const secMalgrat = lpMalgrat?.sections;
-      const bodyFallback = buildLocationBodyFallback(
+      const bodyFallback = buildTownBody(
         lpMalgrat?.hero?.title ?? destination.name,
         lpMalgrat?.hero?.subtitle ?? destination.description,
         ([
@@ -3822,8 +3838,7 @@ ${renderList(activitatumPicksBySlot("rainyDay") as (keyof typeof ACTIVITATUM_PIC
           [secMalgrat?.varietyBoats, secMalgrat?.varietyBoatsDesc],
           [secMalgrat?.fuelIncluded, secMalgrat?.fuelIncludedDesc],
           [secMalgrat?.noExperience, secMalgrat?.noExperienceDesc],
-        ] as Array<[string | undefined, string | undefined]>)
-          .filter((p) => p[0] && p[1]).map((p) => `${p[0]} — ${p[1]}`),
+        ] as Array<[string | undefined, string | undefined]>),
         secMalgrat?.ctaButton ?? (isEn ? "Book via WhatsApp" : "Reserva por WhatsApp"),
       );
       return { meta, jsonLd: { "@context": "https://schema.org", "@graph": [service, destination, faq, breadcrumb] }, availableLanguages, bodyFallback };
@@ -3890,7 +3905,7 @@ ${renderList(activitatumPicksBySlot("rainyDay") as (keyof typeof ACTIVITATUM_PIC
       const breadcrumb = buildBreadcrumb([homeCrumb, { name: isEn ? "Boats near Santa Susanna" : "Barcos cerca de Santa Susanna", url: `${BASE_URL}/alquiler-barcos-santa-susanna` }]);
       const lpSanta = (I18N_BY_LANG[lang] ?? i18nEs).locationPages.santaSusanna;
       const secSanta = lpSanta?.sections;
-      const bodyFallback = buildLocationBodyFallback(
+      const bodyFallback = buildTownBody(
         lpSanta?.hero?.title ?? destination.name,
         lpSanta?.hero?.subtitle ?? destination.description,
         ([
@@ -3898,8 +3913,7 @@ ${renderList(activitatumPicksBySlot("rainyDay") as (keyof typeof ACTIVITATUM_PIC
           [secSanta?.varietyBoats, secSanta?.varietyBoatsDesc],
           [secSanta?.fuelIncluded, secSanta?.fuelIncludedDesc],
           [secSanta?.noExperience, secSanta?.noExperienceDesc],
-        ] as Array<[string | undefined, string | undefined]>)
-          .filter((p) => p[0] && p[1]).map((p) => `${p[0]} — ${p[1]}`),
+        ] as Array<[string | undefined, string | undefined]>),
         secSanta?.ctaButton ?? (isEn ? "Book via WhatsApp" : "Reserva por WhatsApp"),
       );
       return { meta, jsonLd: { "@context": "https://schema.org", "@graph": [service, destination, faq, breadcrumb] }, availableLanguages, bodyFallback };
@@ -3977,7 +3991,7 @@ ${renderList(activitatumPicksBySlot("rainyDay") as (keyof typeof ACTIVITATUM_PIC
       const breadcrumb = buildBreadcrumb([homeCrumb, { name: isEn ? "Boats near Calella" : "Barcos cerca de Calella", url: `${BASE_URL}/alquiler-barcos-calella` }]);
       const lpCalella = (I18N_BY_LANG[lang] ?? i18nEs).locationPages.calella;
       const secCalella = lpCalella?.sections;
-      const bodyFallback = buildLocationBodyFallback(
+      const bodyFallback = buildTownBody(
         lpCalella?.hero?.title ?? destination.name,
         lpCalella?.hero?.subtitle ?? destination.description,
         ([
@@ -3985,8 +3999,7 @@ ${renderList(activitatumPicksBySlot("rainyDay") as (keyof typeof ACTIVITATUM_PIC
           [secCalella?.varietyBoats, secCalella?.varietyBoatsDesc],
           [secCalella?.fuelIncluded, secCalella?.fuelIncludedDesc],
           [secCalella?.noExperience, secCalella?.noExperienceDesc],
-        ] as Array<[string | undefined, string | undefined]>)
-          .filter((p) => p[0] && p[1]).map((p) => `${p[0]} — ${p[1]}`),
+        ] as Array<[string | undefined, string | undefined]>),
         secCalella?.ctaButton ?? (isEn ? "Book via WhatsApp" : "Reserva por WhatsApp"),
       );
       return { meta, jsonLd: { "@context": "https://schema.org", "@graph": [service, destination, faq, breadcrumb] }, availableLanguages, bodyFallback };
@@ -4669,9 +4682,8 @@ ${nl.boatClub ? `<p>${esc(nl.boatClub.text)} <a href="${esc(getLocalizedPath("bo
         [sec?.whyCard1Title, sec?.whyCard1Desc],
         [sec?.whyCard3Title, sec?.whyCard3Desc],
         [sec?.whyCard4Title, sec?.whyCard4Desc],
-      ] as Array<[string | undefined, string | undefined]>)
-        .filter((p) => p[0] && p[1]).map((p) => `${p[0]} — ${p[1]}`);
-      const body = buildLocationBodyFallback(heading, summary, bullets, sec?.ctaButton ?? heading);
+      ] as Array<[string | undefined, string | undefined]>);
+      const body = buildTownBody(heading, summary, bullets, sec?.ctaButton ?? heading);
       return { meta, jsonLd: { "@context": "https://schema.org", "@graph": [service, breadcrumb] }, availableLanguages, bodyFallback: body };
     }
 
@@ -4685,9 +4697,8 @@ ${nl.boatClub ? `<p>${esc(nl.boatClub.text)} <a href="${esc(getLocalizedPath("bo
         [sec?.whyCard1Title, sec?.whyCard1Desc],
         [sec?.whyCard3Title, sec?.whyCard3Desc],
         [sec?.whyCard4Title, sec?.whyCard4Desc],
-      ] as Array<[string | undefined, string | undefined]>)
-        .filter((p) => p[0] && p[1]).map((p) => `${p[0]} — ${p[1]}`);
-      const body = buildLocationBodyFallback(heading, summary, bullets, sec?.ctaButton ?? heading);
+      ] as Array<[string | undefined, string | undefined]>);
+      const body = buildTownBody(heading, summary, bullets, sec?.ctaButton ?? heading);
       return { meta, jsonLd: { "@context": "https://schema.org", "@graph": [service, breadcrumb] }, availableLanguages, bodyFallback: body };
     }
 
@@ -4754,9 +4765,8 @@ ${nl.boatClub ? `<p>${esc(nl.boatClub.text)} <a href="${esc(getLocalizedPath("bo
         [sec?.whyCard1Title, sec?.whyCard1Desc],
         [sec?.whyCard3Title, sec?.whyCard3Desc],
         [sec?.whyCard4Title, sec?.whyCard4Desc],
-      ] as Array<[string | undefined, string | undefined]>)
-        .filter((p) => p[0] && p[1]).map((p) => `${p[0]} — ${p[1]}`);
-      const body = buildLocationBodyFallback(heading, summary, bullets, sec?.ctaButton ?? heading);
+      ] as Array<[string | undefined, string | undefined]>);
+      const body = buildTownBody(heading, summary, bullets, sec?.ctaButton ?? heading);
       return { meta, jsonLd: { "@context": "https://schema.org", "@graph": [service, destination, faq, breadcrumb] }, availableLanguages, bodyFallback: body };
     }
 
@@ -5030,6 +5040,7 @@ ${block(bt.noLicenseTitle, bt.noLicenseBody)}
 ${block(bt.licensedTitle, bt.licensedBody)}
 <h2>${esc(lb.faqTitle)}</h2>
 ${faqItems.map((i) => `<h3>${esc(i.question)}</h3>\n<p>${esc(i.answer)}</p>`).join("\n")}
+${internalLinksHtml(lang, ["licensed", "captained", "pricing", "blanes"])}
 <p><a href="https://wa.me/34611500372">${esc(lb.cta.reserveButton)}</a></p>
       `.trim();
       return { meta, jsonLd: { "@context": "https://schema.org", "@graph": [faqPage, breadcrumb] }, availableLanguages, bodyFallback };
@@ -5753,7 +5764,7 @@ ${bd.whatToBringItems.map((i) => `  <li>${esc(i)}</li>`).join("\n")}
 <p>${esc(dest.description)}${distance}</p>
 ${destinationMarkdownToHtml(dest.content ?? "")}
 ${nearby.length ? `<h2>${isEnDest ? "Nearby attractions" : "Atracciones cercanas"}</h2>\n<ul>\n${nearby.map((a) => `  <li>${esc(a)}</li>`).join("\n")}\n</ul>` : ""}
-${internalLinksHtml(lang, ["blanes", "licensed", "captained", "pricing"])}
+${internalLinksHtml(lang, ["destinations", "licensed", "captained", "blanes", "pricing"])}
         `.trim();
 
         return { meta, jsonLd: { "@context": "https://schema.org", "@graph": [touristAttraction, breadcrumb] }, bodyFallback };

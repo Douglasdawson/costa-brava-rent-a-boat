@@ -5279,7 +5279,7 @@ export const nl: Translations = {
       },
     ],
     plansFootnote:
-      "Prijzen gepland voor de lancering, inclusief btw, plus een eenmalig inschrijfgeld van 250 € waarop de korting niet geldt. Het contract geldt voor één seizoen, van april tot oktober (7 maandbijdragen). We bevestigen alles schriftelijk voordat je iets betaalt.",
+      "Prijzen gepland voor de lancering, inclusief btw, plus een eenmalig inschrijfgeld van 250 € waarop de korting niet geldt. Het contract geldt voor één seizoen, van april tot oktober (7 maandbijdragen). We bevestigen alles schriftelijk voordat je iets betaalt. Weekendreserveringen worden bevestigd op basis van beschikbaarheid: op drukke dagen heeft de bootverhuur voorrang.",
     pricing: {
       payLabel: "Betaalwijze",
       payMonthly: "Maandelijks betalen",

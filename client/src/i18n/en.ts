@@ -5310,7 +5310,7 @@ export const en: Translations = {
       },
     ],
     plansFootnote:
-      "Prices planned for launch, VAT included, plus a one-off joining fee of €250 that is not part of the discount. The contract covers one season, April to October (7 monthly payments). We confirm everything in writing before you pay anything.",
+      "Prices planned for launch, VAT included, plus a one-off joining fee of €250 that is not part of the discount. The contract covers one season, April to October (7 monthly payments). We confirm everything in writing before you pay anything. Weekend bookings are confirmed subject to availability: on high-demand dates, boat rentals take priority.",
     pricing: {
       payLabel: "Payment method",
       payMonthly: "Monthly",

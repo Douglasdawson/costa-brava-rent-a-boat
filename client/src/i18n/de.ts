@@ -5283,7 +5283,7 @@ export const de: Translations = {
       },
     ],
     plansFootnote:
-      "Für den Start geplante Preise, inklusive MwSt., zuzüglich einer einmaligen Aufnahmegebühr von 250 €, auf die der Rabatt nicht gilt. Der Vertrag gilt für eine Saison von April bis Oktober (7 Monatsbeiträge). Wir bestätigen Ihnen alles schriftlich, bevor Sie etwas zahlen.",
+      "Für den Start geplante Preise, inklusive MwSt., zuzüglich einer einmaligen Aufnahmegebühr von 250 €, auf die der Rabatt nicht gilt. Der Vertrag gilt für eine Saison von April bis Oktober (7 Monatsbeiträge). Wir bestätigen Ihnen alles schriftlich, bevor Sie etwas zahlen. Wochenendbuchungen werden nach Verfügbarkeit bestätigt: an Tagen mit hoher Nachfrage hat die Bootsvermietung Vorrang.",
     pricing: {
       payLabel: "Zahlungsweise",
       payMonthly: "Monatlich zahlen",

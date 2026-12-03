@@ -6525,7 +6525,7 @@ export const es: Translations = {
       },
     ],
     plansFootnote:
-      "Precios previstos para el lanzamiento, IVA incluido, más un alta única de 250 € que no entra en el descuento. El contrato es por temporada, de abril a octubre (7 cuotas). Te lo confirmamos todo por escrito antes de que pagues nada.",
+      "Precios previstos para el lanzamiento, IVA incluido, más un alta única de 250 € que no entra en el descuento. El contrato es por temporada, de abril a octubre (7 cuotas). Te lo confirmamos todo por escrito antes de que pagues nada. Las reservas de fin de semana se confirman según disponibilidad: en fechas de alta demanda tiene prioridad el alquiler de barcos.",
     pricing: {
       payLabel: "Forma de pago",
       payMonthly: "Pago mensual",

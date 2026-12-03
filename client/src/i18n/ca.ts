@@ -5265,7 +5265,7 @@ export const ca: Translations = {
       },
     ],
     plansFootnote:
-      "Preus previstos per al llançament, IVA inclòs, més una alta única de 250 € que no entra en el descompte. El contracte és per temporada, d'abril a octubre (7 quotes). T'ho confirmem tot per escrit abans que paguis res.",
+      "Preus previstos per al llançament, IVA inclòs, més una alta única de 250 € que no entra en el descompte. El contracte és per temporada, d'abril a octubre (7 quotes). T'ho confirmem tot per escrit abans que paguis res. Les reserves de cap de setmana es confirmen segons disponibilitat: en dates d'alta demanda té prioritat el lloguer de vaixells.",
     pricing: {
       payLabel: "Forma de pagament",
       payMonthly: "Pagament mensual",

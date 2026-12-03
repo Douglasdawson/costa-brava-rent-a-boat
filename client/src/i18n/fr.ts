@@ -5281,7 +5281,7 @@ export const fr: Translations = {
       },
     ],
     plansFootnote:
-      "Tarifs prévus pour le lancement, TVA incluse, plus des frais d'inscription uniques de 250 € qui ne bénéficient pas de la remise. Le contrat porte sur une saison, d'avril à octobre (7 mensualités). Nous vous confirmons tout par écrit avant que vous ne payiez quoi que ce soit.",
+      "Tarifs prévus pour le lancement, TVA incluse, plus des frais d'inscription uniques de 250 € qui ne bénéficient pas de la remise. Le contrat porte sur une saison, d'avril à octobre (7 mensualités). Nous vous confirmons tout par écrit avant que vous ne payiez quoi que ce soit. Les réservations de week-end sont confirmées selon les disponibilités : aux dates de forte demande, la location de bateaux est prioritaire.",
     pricing: {
       payLabel: "Mode de paiement",
       payMonthly: "Paiement mensuel",

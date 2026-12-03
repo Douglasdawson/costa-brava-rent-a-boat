@@ -5274,7 +5274,7 @@ export const it: Translations = {
       },
     ],
     plansFootnote:
-      "Prezzi previsti per il lancio, IVA inclusa, più una quota di iscrizione unica di 250 € a cui non si applica lo sconto. Il contratto vale per una stagione, da aprile a ottobre (7 quote). Ti confermiamo tutto per iscritto prima che tu paghi qualsiasi cosa.",
+      "Prezzi previsti per il lancio, IVA inclusa, più una quota di iscrizione unica di 250 € a cui non si applica lo sconto. Il contratto vale per una stagione, da aprile a ottobre (7 quote). Ti confermiamo tutto per iscritto prima che tu paghi qualsiasi cosa. Le prenotazioni del fine settimana sono confermate in base alla disponibilità: nelle date di forte richiesta ha la precedenza il noleggio di barche.",
     pricing: {
       payLabel: "Modalità di pagamento",
       payMonthly: "Pagamento mensile",

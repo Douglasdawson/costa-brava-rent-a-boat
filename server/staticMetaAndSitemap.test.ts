@@ -293,6 +293,17 @@ describe("occasion matrix (es)", () => {
     }
   });
 
+  it.each([
+    ["snorkel-blanes", "excursion-snorkel-barco-blanes", "alquiler-barcos-blanes"],
+    ["atardecer-lloret-de-mar", "paseo-atardecer-barco-blanes", "alquiler-barcos-lloret-de-mar"],
+  ])("/es/%s links its parent activity (%s) and parent location (%s)", async (slug, activity, location) => {
+    const r = await request(app).get(`/es/${slug}`).set("User-Agent", "Googlebot");
+    expect(r.status).toBe(200);
+    for (const p of [activity, location, "precios", "barcos-con-licencia", "alquiler-barco-con-patron"]) {
+      expect(r.text).toContain(`href="/es/${p}"`);
+    }
+  });
+
   it("SSR body links the location, the categories, pricing and the Boat Club (never licence-free)", async () => {
     const r = await request(app).get("/es/snorkel-blanes").set("User-Agent", "Googlebot");
     expect(r.status).toBe(200);

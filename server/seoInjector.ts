@@ -208,7 +208,8 @@ function jetskiProductLabel(product: JetSkiProduct, lang: LangCode): string {
 // ---------------------------------------------------------------------------
 export type InternalLinkKey =
   | "home" | "destinations" | "licensed" | "captained" | "titulin" | "boatClub" | "pricing" | "blanes" | "lloret" | "tossa" | "costaBrava"
-  | `boat:${string}`;
+  | `boat:${string}`
+  | `activity:${"activitySnorkel" | "activityFamilies" | "activitySunset" | "activityFishing"}`;
 
 /** Self-drive boats sold today (3): licence required, not the captained excursion, not retired. */
 export const LICENSED_BOAT_IDS: readonly string[] = Object.values(BOAT_DATA)
@@ -231,6 +232,10 @@ function internalLink(lang: LangCode, key: InternalLinkKey): { href: string; lab
     case "costaBrava": return { href: getLocalizedPath("locationCostaBrava", lang), label: t.locationPages?.costaBrava?.hero?.title ?? "" };
     case "tossa": return { href: getLocalizedPath("locationTossa", lang), label: t.categoryLicensed?.linksTossa ?? "" };
     default: {
+      if (key.startsWith("activity:")) {
+        const page = key.slice("activity:".length) as "activitySnorkel" | "activityFamilies" | "activitySunset" | "activityFishing";
+        return { href: getLocalizedPath(page, lang), label: t[page]?.heroTitle ?? "" };
+      }
       const id = key.slice("boat:".length);
       return { href: getLocalizedPath("boatDetail", lang, { slug: id }), label: translateBoatText(BOAT_DATA[id]?.name ?? id, lang) };
     }
@@ -5356,7 +5361,7 @@ ${data.boats.map((b) => `  <li>${esc(b.name)} — ${esc(b.capacity)}</li>`).join
 </ul>
 <p>${esc(copy.practicalBody)}</p>
 <p><a href="https://wa.me/34611500372">${esc(copy.ctaTitle)}</a></p>
-${internalLinksHtml(lang, [MATRIX_LOCATION_LINK[matrixCombo.locationKey], "licensed", "captained", "pricing", "boatClub"])}
+${internalLinksHtml(lang, [`activity:${matrixCombo.occasion.routeKey}`, MATRIX_LOCATION_LINK[matrixCombo.locationKey], "licensed", "captained", "pricing", "boatClub"])}
         `.trim();
         return {
           meta,

@@ -5253,10 +5253,10 @@ export const it: Translations = {
         name: "Settimana intera",
         price: "350 €",
         per: "al mese",
-        summary: "Nei giorni feriali e anche qualche weekend.",
+        summary: "Nei giorni feriali e nel weekend in base alla disponibilità.",
         features: [
           "2 prenotazioni attive dal lunedì al venerdì",
-          "1 prenotazione attiva nel fine settimana",
+          "1 prenotazione attiva nel fine settimana, in base alla disponibilità",
           "Prenotazione fino a 14 giorni prima",
         ],
       },
@@ -5267,7 +5267,7 @@ export const it: Translations = {
         summary: "Per due soci che condividono il piano.",
         features: [
           "3 prenotazioni attive dal lunedì al venerdì",
-          "2 prenotazioni attive nel fine settimana",
+          "2 prenotazioni attive nel fine settimana, in base alla disponibilità",
           "Prenotazione fino a 28 giorni prima",
           "Secondo socio incluso",
         ],

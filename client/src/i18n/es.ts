@@ -6504,10 +6504,10 @@ export const es: Translations = {
         name: "Semana Completa",
         price: "350 €",
         per: "al mes",
-        summary: "Entre semana y también algún fin de semana.",
+        summary: "Entre semana y fines de semana según disponibilidad.",
         features: [
           "2 reservas activas de lunes a viernes",
-          "1 reserva activa en fin de semana",
+          "1 reserva activa en fin de semana, según disponibilidad",
           "Reserva con hasta 14 días de antelación",
         ],
       },
@@ -6518,7 +6518,7 @@ export const es: Translations = {
         summary: "Para dos socios que comparten el plan.",
         features: [
           "3 reservas activas de lunes a viernes",
-          "2 reservas activas en fin de semana",
+          "2 reservas activas en fin de semana, según disponibilidad",
           "Reserva con hasta 28 días de antelación",
           "Segundo socio incluido",
         ],

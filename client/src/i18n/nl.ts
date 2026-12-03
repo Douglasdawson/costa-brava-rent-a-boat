@@ -5258,10 +5258,10 @@ export const nl: Translations = {
         name: "Volledige week",
         price: "350 €",
         per: "per maand",
-        summary: "Doordeweeks en ook af en toe in het weekend.",
+        summary: "Doordeweeks en in het weekend afhankelijk van beschikbaarheid.",
         features: [
           "2 actieve reserveringen van maandag tot vrijdag",
-          "1 actieve reservering in het weekend",
+          "1 actieve reservering in het weekend, afhankelijk van beschikbaarheid",
           "Reserveren tot 14 dagen vooruit",
         ],
       },
@@ -5272,7 +5272,7 @@ export const nl: Translations = {
         summary: "Voor twee leden die het plan delen.",
         features: [
           "3 actieve reserveringen van maandag tot vrijdag",
-          "2 actieve reserveringen in het weekend",
+          "2 actieve reserveringen in het weekend, afhankelijk van beschikbaarheid",
           "Reserveren tot 28 dagen vooruit",
           "Tweede lid inbegrepen",
         ],

@@ -5262,10 +5262,10 @@ export const de: Translations = {
         name: "Ganze Woche",
         price: "350 €",
         per: "pro Monat",
-        summary: "Unter der Woche und auch mal am Wochenende.",
+        summary: "Unter der Woche und am Wochenende nach Verfügbarkeit.",
         features: [
           "2 aktive Buchungen von Montag bis Freitag",
-          "1 aktive Buchung am Wochenende",
+          "1 aktive Buchung am Wochenende, nach Verfügbarkeit",
           "Buchung bis zu 14 Tage im Voraus",
         ],
       },
@@ -5276,7 +5276,7 @@ export const de: Translations = {
         summary: "Für zwei Mitglieder, die sich den Tarif teilen.",
         features: [
           "3 aktive Buchungen von Montag bis Freitag",
-          "2 aktive Buchungen am Wochenende",
+          "2 aktive Buchungen am Wochenende, nach Verfügbarkeit",
           "Buchung bis zu 28 Tage im Voraus",
           "Zweites Mitglied inklusive",
         ],

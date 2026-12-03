@@ -5289,10 +5289,10 @@ export const en: Translations = {
         name: "Full Week",
         price: "€350",
         per: "per month",
-        summary: "Weekdays and the odd weekend too.",
+        summary: "Weekdays, plus weekends subject to availability.",
         features: [
           "2 active bookings Monday to Friday",
-          "1 active weekend booking",
+          "1 active weekend booking, subject to availability",
           "Book up to 14 days ahead",
         ],
       },
@@ -5303,7 +5303,7 @@ export const en: Translations = {
         summary: "For two members sharing the plan.",
         features: [
           "3 active bookings Monday to Friday",
-          "2 active weekend bookings",
+          "2 active weekend bookings, subject to availability",
           "Book up to 28 days ahead",
           "Second member included",
         ],

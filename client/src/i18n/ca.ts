@@ -5244,10 +5244,10 @@ export const ca: Translations = {
         name: "Setmana Completa",
         price: "350 €",
         per: "al mes",
-        summary: "Entre setmana i també algun cap de setmana.",
+        summary: "Entre setmana i caps de setmana segons disponibilitat.",
         features: [
           "2 reserves actives de dilluns a divendres",
-          "1 reserva activa en cap de setmana",
+          "1 reserva activa en cap de setmana, segons disponibilitat",
           "Reserva amb fins a 14 dies d'antelació",
         ],
       },
@@ -5258,7 +5258,7 @@ export const ca: Translations = {
         summary: "Per a dos socis que comparteixen el pla.",
         features: [
           "3 reserves actives de dilluns a divendres",
-          "2 reserves actives en cap de setmana",
+          "2 reserves actives en cap de setmana, segons disponibilitat",
           "Reserva amb fins a 28 dies d'antelació",
           "Segon soci inclòs",
         ],

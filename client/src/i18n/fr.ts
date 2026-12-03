@@ -5260,10 +5260,10 @@ export const fr: Translations = {
         name: "Semaine complète",
         price: "350 €",
         per: "par mois",
-        summary: "En semaine, et aussi quelques week-ends.",
+        summary: "En semaine, et le week-end selon les disponibilités.",
         features: [
           "2 réservations actives du lundi au vendredi",
-          "1 réservation active le week-end",
+          "1 réservation active le week-end, selon disponibilité",
           "Réservation jusqu'à 14 jours à l'avance",
         ],
       },
@@ -5274,7 +5274,7 @@ export const fr: Translations = {
         summary: "Pour deux membres qui partagent la formule.",
         features: [
           "3 réservations actives du lundi au vendredi",
-          "2 réservations actives le week-end",
+          "2 réservations actives le week-end, selon disponibilité",
           "Réservation jusqu'à 28 jours à l'avance",
           "Second membre inclus",
         ],

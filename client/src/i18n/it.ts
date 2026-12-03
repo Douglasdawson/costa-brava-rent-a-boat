@@ -3597,6 +3597,9 @@ export const it: Translations = {
         { title: "Barca senza patente vs con patente", description: "Guida comparativa completa" },
         { title: "Pesca dalla barca", description: "Barche con patente per le zone di pesca" },
         { title: "Escursione a Tossa de Mar", description: "Arrivaci in 30 min con una barca con patente" },
+        { title: "La rotta in barca da Blanes a Tossa", description: "Tempi, calette e consigli per farla al timone" },
+        { title: "Escursione privata con skipper", description: "Senza titolo e senza pilotare: lo skipper vi porta a Tossa" },
+        { title: "Boat Club a Blanes", description: "Naviga con quota mensile. Lista d'attesa aperta" },
       ],
       jetskiHub: [
         { title: "Circuito in moto d'acqua", description: "Guida una moto d'acqua senza patente in un circuito sorvegliato davanti a Blanes" },

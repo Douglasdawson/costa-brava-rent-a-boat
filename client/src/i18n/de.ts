@@ -3609,6 +3609,9 @@ export const de: Translations = {
         { title: "Boot ohne vs. mit Führerschein", description: "Kompletter Vergleichsratgeber" },
         { title: "Angeln vom Boot", description: "Boote mit Führerschein für Angelgebiete" },
         { title: "Ausflug nach Tossa de Mar", description: "In 30 Min. mit einem Boot mit Führerschein erreichbar" },
+        { title: "Die Bootsroute von Blanes nach Tossa", description: "Zeiten, Buchten und Tipps für die Fahrt am eigenen Steuer" },
+        { title: "Private Tour mit Skipper", description: "Ohne Schein und ohne Steuern: Der Skipper bringt Sie nach Tossa" },
+        { title: "Boat Club in Blanes", description: "Fahren mit Monatsbeitrag. Warteliste offen" },
       ],
       jetskiHub: [
         { title: "Jetski-Rundkurs", description: "Fahren Sie einen Jetski ohne Führerschein auf einem überwachten Rundkurs vor Blanes" },

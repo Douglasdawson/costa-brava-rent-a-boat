@@ -33,8 +33,8 @@ const R = BUSINESS_RATING_STR;
 /** Satellite towns: same message, the town name and the drive time change. */
 const TOWN: Record<string, (name: string, min: number) => PostEraFields> = {
   es: (n, m) => ({
-    title: `Alquiler Barco ${n} | Puerto Blanes a ${m} min | Titulín o Patrón`,
-    description: `¿Alojado en ${n}? El Puerto de Blanes está a ${m} min. Desde el 1 de octubre de 2026 alquilas con la Licencia de Navegación (se saca en 1 día, sin examen) o sales con patrón. ★${R} Google.`,
+    title: `Alquiler Barco ${n} | Puerto Blanes (${m} min)`,
+    description: `Alquila barco cerca de ${n} desde Blanes (a ${m} min). Lanchas con Licencia de Navegación (titulín) o excursión con patrón. ★${R} Google.`,
   }),
   en: (n, m) => ({
     title: `Boat Rental ${n} | Blanes Port ${m} min | Licence or Skipper`,
@@ -105,8 +105,8 @@ function activity(copy: Record<(typeof LANGS)[number], [head: string, lead: stri
 export const POST_ERA_META: Record<string, LangMap> = {
   "/barcos-sin-licencia": {
     es: {
-      title: `Barcos Sin Licencia Blanes: desde octubre 2026, Titulín o Patrón · ★${R}`,
-      description: `Desde el 1 de octubre de 2026 ya no alquilamos barcos sin licencia en Blanes: la ley exige título para alquilar cualquier barco a motor. Con el titulín (se saca en 1 día, sin examen) llevas nuestras lanchas, o sales con patrón profesional. ★${R} Google.`,
+      title: `Barcos Sin Licencia Blanes: desde oct 2026, Titulín o Patrón`,
+      description: `Desde octubre 2026 ya no alquilamos barcos sin licencia en Blanes. Alquila con Licencia de Navegación (titulín) o reserva excursión con patrón. ★${R} Google.`,
     },
     en: {
       title: `Licence-Free Boats Blanes: from October 2026, Titulín or Skipper · ★${R}`,
@@ -140,7 +140,7 @@ export const POST_ERA_META: Record<string, LangMap> = {
   "/alquiler-barcos-blanes": {
     es: {
       title: "Alquiler Barcos Puerto Blanes | Con Titulín o Patrón",
-      description: `Alquila barco en el Puerto de Blanes. Desde el 1 de octubre de 2026 con la Licencia de Navegación (se saca en 1 día, sin examen) o con patrón. Parking gratis. ★${R} Google.`,
+      description: `Alquila barcos en el Puerto de Blanes (Costa Brava): lanchas con Licencia de Navegación o excursión con patrón. Hasta 115 CV y 7 plazas. ★${R} Google.`,
     },
     en: {
       title: "Boat Rental Blanes Port | Licence or Skipper",
@@ -173,8 +173,8 @@ export const POST_ERA_META: Record<string, LangMap> = {
   },
   "/alquiler-barcos-lloret-de-mar": {
     es: {
-      title: `Alquilar Barco Lloret de Mar · Santa Cristina 25 min · Titulín o Patrón · ★${R}`,
-      description: `Alquiler de barco a Lloret de Mar desde Blanes: Santa Cristina y Sa Boadella a 25 min. Desde el 1 de octubre de 2026 con la Licencia de Navegación (se saca en 1 día) o con patrón. ★${R} Google. Reserva WhatsApp.`,
+      title: "Alquiler Barco Lloret de Mar | Desde Blanes (Titulín o Patrón)",
+      description: `Navega frente a Lloret de Mar y Cala Santa Cristina saliendo del Puerto de Blanes. Lanchas con Licencia de Navegación o excursión con patrón. ★${R} Google.`,
     },
     en: {
       title: `Boat Rental Lloret de Mar · Santa Cristina 25 min · Licence or Skipper · ★${R}`,
@@ -215,7 +215,7 @@ export const POST_ERA_META: Record<string, LangMap> = {
   "/alquiler-barcos-costa-brava": {
     es: {
       title: `Alquiler Barcos Costa Brava | Titulín en 1 Día o Patrón | ★${R}`,
-      description: `Alquila barco en la Costa Brava desde el Puerto de Blanes. Desde el 1 de octubre de 2026 con la Licencia de Navegación (se saca en 1 día, sin examen) o con patrón. ★${R} Google.`,
+      description: `Alquiler de barcos en la Costa Brava desde Blanes: lanchas con Licencia de Navegación (titulín) o excursión con patrón hasta Tossa de Mar. ★${R} Google.`,
     },
     en: {
       title: `Boat Rental Costa Brava | Licence or Skipper | ★${R}`,

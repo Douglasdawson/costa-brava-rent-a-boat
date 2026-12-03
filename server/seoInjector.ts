@@ -32,7 +32,7 @@ import { NAUTICAL_GLOSSARY_ES } from "../shared/nauticalGlossary";
 import { getNativeOverride, type NativeLanguageOverride } from "./seo/nativeLanguageOverrides";
 import { hasStaticTranslation } from "./seo/translatedStaticPaths";
 import { shouldNoindexThinContent } from "./seo/thinContentGuard";
-import { OCCASION_MATRIX_ENABLED, liveMatrixCombos, type MatrixCombo } from "../shared/occasionMatrix";
+import { OCCASION_MATRIX_ENABLED, liveMatrixCombos, type MatrixCombo, type MatrixLocationKey } from "../shared/occasionMatrix";
 import { resolveMatrixSlug, resolveMatrixCombo, matrixSlug, matrixPath, comboId } from "../shared/occasionMatrixPage";
 import { get404Meta } from "./seo/helpers";
 import { getCurrentStats } from "./lib/businessStatsCache";
@@ -207,7 +207,7 @@ function jetskiProductLabel(product: JetSkiProduct, lang: LangCode): string {
 // (that goes through escolaNauticaHandoff, only es/ca/en).
 // ---------------------------------------------------------------------------
 export type InternalLinkKey =
-  | "home" | "licensed" | "captained" | "titulin" | "boatClub" | "pricing" | "blanes" | "lloret" | "tossa"
+  | "home" | "licensed" | "captained" | "titulin" | "boatClub" | "pricing" | "blanes" | "lloret" | "tossa" | "costaBrava"
   | `boat:${string}`;
 
 /** Self-drive boats sold today (3): licence required, not the captained excursion, not retired. */
@@ -227,6 +227,7 @@ function internalLink(lang: LangCode, key: InternalLinkKey): { href: string; lab
     case "pricing": return { href: getLocalizedPath("pricing", lang), label: t.categoryLicensed?.linksPricing ?? "" };
     case "blanes": return { href: getLocalizedPath("locationBlanes", lang), label: t.categoryLicensed?.linksBlanes ?? "" };
     case "lloret": return { href: getLocalizedPath("locationLloret", lang), label: t.locationPages?.lloret?.hero?.title ?? "" };
+    case "costaBrava": return { href: getLocalizedPath("locationCostaBrava", lang), label: t.locationPages?.costaBrava?.hero?.title ?? "" };
     case "tossa": return { href: getLocalizedPath("locationTossa", lang), label: t.categoryLicensed?.linksTossa ?? "" };
     default: {
       const id = key.slice("boat:".length);
@@ -471,6 +472,14 @@ interface MatrixPageCopy {
   ctaTitle: string;
   ctaText: string;
 }
+
+// Internal link for each matrix location (the page a combo's location refers to).
+const MATRIX_LOCATION_LINK: Record<MatrixLocationKey, InternalLinkKey> = {
+  locationBlanes: "blanes",
+  locationLloret: "lloret",
+  locationTossa: "tossa",
+  locationCostaBrava: "costaBrava",
+};
 
 function getMatrixCopy(lang: LangCode, id: string): MatrixPageCopy | undefined {
   const pages = (I18N_BY_LANG[lang] ?? i18nEs).occasionMatrix?.pages as
@@ -2587,6 +2596,39 @@ function localizedAlternatePath(pathname: string, targetLang: LangCode): string 
   return switchLanguagePath(pathname, targetLang);
 }
 
+// Light Markdown to HTML for the destination sheets (their content only uses #/##/### headings,
+// bullet and numbered lists, bold and plain paragraphs). Every "#" becomes an <h2>: the page
+// already has its own <h1> (the destination name), so the body never carries a second one.
+function destinationMarkdownToHtml(md: string): string {
+  const inline = (t: string) => esc(t).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+  const out: string[] = [];
+  let list: "ul" | "ol" | null = null;
+  const close = () => {
+    if (list) out.push(`</${list}>`);
+    list = null;
+  };
+  for (const raw of md.split("\n")) {
+    const line = raw.trim();
+    if (!line) { close(); continue; }
+    const heading = line.match(/^(#{1,3})\s+(.*)$/);
+    const item = line.match(/^(?:[-*]\s+|(\d+)\.\s+)(.*)$/);
+    if (heading) {
+      close();
+      const tag = heading[1].length === 3 ? "h3" : "h2";
+      out.push(`<${tag}>${inline(heading[2])}</${tag}>`);
+    } else if (item) {
+      const kind = item[1] ? "ol" : "ul";
+      if (list !== kind) { close(); out.push(`<${kind}>`); list = kind; }
+      out.push(`<li>${inline(item[2])}</li>`);
+    } else {
+      close();
+      out.push(`<p>${inline(line)}</p>`);
+    }
+  }
+  close();
+  return out.join("\n");
+}
+
 async function resolveMeta(pathname: string, lang: LangCode): Promise<ResolvedPage | null> {
   // Resolve the STATIC_META key from the i18n path
   const { metaKey } = pathToStaticMetaKey(pathname);
@@ -2627,12 +2669,15 @@ async function resolveMeta(pathname: string, lang: LangCode): Promise<ResolvedPa
       linksHtml = "",
     ): string => `
 <h1>${esc(heading)}</h1>
-<p>${esc(summary)}</p>${linksHtml ? `\n${linksHtml}` : ""}
-<ul>
-${bullets.map((b) => `  <li>${esc(b)}</li>`).join("\n")}
-</ul>
+<p>${esc(summary)}</p>${linksHtml ? `\n${linksHtml}` : ""}${bullets.length ? `\n<ul>\n${bullets.map((b) => `  <li>${esc(b)}</li>`).join("\n")}\n</ul>` : ""}
 <p><a href="https://wa.me/34611500372">${esc(ctaLabel)}</a></p>
     `.trim();
+
+    // Structured SSR pieces for the category pages: h2 sections, plain lists, FAQ as h3 + p.
+    const ulHtml = (items: string[]): string => `<ul>\n${items.map((i) => `  <li>${esc(i)}</li>`).join("\n")}\n</ul>`;
+    const olHtml = (items: string[]): string => `<ol>\n${items.map((i) => `  <li>${esc(i)}</li>`).join("\n")}\n</ol>`;
+    const faqSectionHtml = (title: string, pairs: Array<[string, string]>): string =>
+      `<h2>${esc(title)}</h2>\n${pairs.map(([q, a]) => `<h3>${esc(q)}</h3>\n<p>${esc(a)}</p>`).join("\n")}`;
 
     // Live FAQ/price variables ({licBaja2h}...) for SSR copy; static catalog figures when the DB is down.
     const loadFaqVars = async (): Promise<FaqVars> => {
@@ -4063,6 +4108,8 @@ ${renderList(activitatumPicksBySlot("rainyDay") as (keyof typeof ACTIVITATUM_PIC
           `${cf.completeEquipment} — ${cf.completeEquipmentDesc}`,
         ], []),
         eraCopy(cf.ctaButton, cf.postEraCtaButton ?? cf.ctaButton),
+        // Never links itself; the titulín pillar and the school come with the post-era notice below.
+        internalLinksHtml(lang, ["licensed", "captained", "pricing", "boatClub"]),
       );
       // Post-era: the crawler body also carries what changed and where to get the titulín
       // (the pillar in every language, the sister school only where it speaks the language).
@@ -4131,19 +4178,20 @@ ${schoolSmall ? `<p><a href="${esc(schoolSmall.url)}" rel="noopener">${esc(schoo
       const cl = (I18N_BY_LANG[lang] ?? i18nEs).categoryLicensed!;
       // FAQPage mirrors the 9 questions the page renders visibly (FAQSection),
       // in the visitor's language. Never emit schema without visible content.
+      const licFaqPairs: Array<[string, string]> = [
+        [cl.faqSinPatronQuestion, cl.faqSinPatronAnswer],
+        [cl.faqTossaQuestion, cl.faqTossaAnswer],
+        [cl.faqLanchaQuestion, cl.faqLanchaAnswer],
+        [cl.faqTitulacionQuestion, cl.faqTitulacionAnswer],
+        [cl.faqForeignLicenseQuestion, cl.faqForeignLicenseAnswer],
+        [cl.faqPriceQuestion, cl.faqPriceAnswer],
+        [cl.faqFuelQuestion, cl.faqFuelAnswer],
+        [cl.faqDepositQuestion, cl.faqDepositAnswer],
+        [cl.faqWeatherQuestion, cl.faqWeatherAnswer],
+      ];
       const faqLicense = {
         "@type": "FAQPage",
-        mainEntity: [
-          [cl.faqSinPatronQuestion, cl.faqSinPatronAnswer],
-          [cl.faqTossaQuestion, cl.faqTossaAnswer],
-          [cl.faqLanchaQuestion, cl.faqLanchaAnswer],
-          [cl.faqTitulacionQuestion, cl.faqTitulacionAnswer],
-          [cl.faqForeignLicenseQuestion, cl.faqForeignLicenseAnswer],
-          [cl.faqPriceQuestion, cl.faqPriceAnswer],
-          [cl.faqFuelQuestion, cl.faqFuelAnswer],
-          [cl.faqDepositQuestion, cl.faqDepositAnswer],
-          [cl.faqWeatherQuestion, cl.faqWeatherAnswer],
-        ].map(([q, a]) => ({
+        mainEntity: licFaqPairs.map(([q, a]) => ({
           "@type": "Question",
           name: q,
           acceptedAnswer: { "@type": "Answer", text: a },
@@ -4181,36 +4229,36 @@ ${schoolSmall ? `<p><a href="${esc(schoolSmall.url)}" rel="noopener">${esc(schoo
           : "3 lanchas sin patrón (80-115 CV) para alquilar en Blanes, Costa Brava. Basta la Licencia de Navegación o un título extranjero equivalente (ICC, UE). Pilota tú mismo hasta Lloret (15 min) y Tossa de Mar (30-45 min). Gasolina aparte.",
         getSegmentPriceRange("licensed"),
       );
-      const licensedBodyFallback = buildLocationBodyFallback(
-        cl.heroTitle,
-        cl.heroDescription,
-        [
-          `${cl.advancedNavigation}: ${cl.advancedNavigationDesc}`,
-          `${cl.greaterFreedom}: ${cl.greaterFreedomDesc}`,
-          `${cl.professionalEquipment}: ${cl.professionalEquipmentDesc}`,
-          `${cl.superiorPerformance}: ${cl.superiorPerformanceDesc}`,
-          cl.synonymsBody,
-          `${cl.routeTitle}: ${cl.routeIntro}`,
-          cl.routeStopLloret,
-          cl.routeStopSantaCristina,
-          cl.routeStopCanyelles,
-          cl.routeStopTossa,
-          cl.regulationIntro,
-          cl.regulationForeign,
-          cl.regulationFuelDeposit,
-          `${cl.faqSinPatronQuestion} ${cl.faqSinPatronAnswer}`,
-          `${cl.faqTossaQuestion} ${cl.faqTossaAnswer}`,
-          `${cl.faqLanchaQuestion} ${cl.faqLanchaAnswer}`,
-          `${cl.faqTitulacionQuestion} ${cl.faqTitulacionAnswer}`,
-          `${cl.faqForeignLicenseQuestion} ${cl.faqForeignLicenseAnswer}`,
-          `${cl.faqPriceQuestion} ${cl.faqPriceAnswer}`,
-          `${cl.faqFuelQuestion} ${cl.faqFuelAnswer}`,
-          `${cl.faqDepositQuestion} ${cl.faqDepositAnswer}`,
-          `${cl.faqWeatherQuestion} ${cl.faqWeatherAnswer}`,
-        ],
-        cl.ctaButton,
-        internalLinksHtml(lang, ["captained", "titulin", "pricing", ...LICENSED_BOAT_IDS.map((id): InternalLinkKey => `boat:${id}`), "blanes", "home", "tossa"]),
-      );
+      const licensedBodyFallback = `
+<h1>${esc(cl.heroTitle)}</h1>
+<p>${esc(cl.heroDescription)}</p>
+${internalLinksHtml(lang, ["captained", "titulin", "boatClub", "pricing", ...LICENSED_BOAT_IDS.map((id): InternalLinkKey => `boat:${id}`), "blanes", "home", "tossa"])}
+<h2>${esc(cl.whatAreTitle)}</h2>
+${ulHtml([
+  `${cl.advancedNavigation}: ${cl.advancedNavigationDesc}`,
+  `${cl.greaterFreedom}: ${cl.greaterFreedomDesc}`,
+  `${cl.professionalEquipment}: ${cl.professionalEquipmentDesc}`,
+  `${cl.superiorPerformance}: ${cl.superiorPerformanceDesc}`,
+])}
+<p>${esc(cl.synonymsBody)}</p>
+<h2>${esc(cl.routeTitle)}</h2>
+<p>${esc(cl.routeIntro)}</p>
+${ulHtml([cl.routeStopLloret, cl.routeStopSantaCristina, cl.routeStopCanyelles, cl.routeStopTossa])}
+<h2>${esc(cl.requirementsTitle)}</h2>
+<h3>${esc(cl.acceptedLicenses)}</h3>
+${ulHtml([cl.licenciaNavegacion, cl.per, cl.pnb, cl.yachtCaptain, cl.icc, cl.euEquivalent])}
+<h3>${esc(cl.additionalRequirements)}</h3>
+${ulHtml([cl.minAge, cl.validId, cl.validLicense, cl.deposit, cl.technicalBriefing])}
+<h2>${esc(cl.regulationTitle)}</h2>
+<p>${esc(cl.regulationIntro)}</p>
+<p>${esc(cl.regulationForeign)}</p>
+<p>${esc(cl.regulationFuelDeposit)}</p>
+<h2>${esc(cl.howToTitle)}</h2>
+<p>${esc(cl.howToIntro)}</p>
+${olHtml(howToSteps.map(([title, text]) => `${title}: ${text}`))}
+${faqSectionHtml((I18N_BY_LANG[lang] ?? i18nEs).faqPreview?.title ?? "FAQ", licFaqPairs)}
+<p><a href="https://wa.me/34611500372">${esc(cl.ctaButton)}</a></p>
+      `.trim();
       return { meta, jsonLd: { "@context": "https://schema.org", "@graph": [service, itemList, faqLicense, howTo, breadcrumb] }, availableLanguages, bodyFallback: licensedBodyFallback };
     }
 
@@ -4255,28 +4303,47 @@ ${schoolSmall ? `<p><a href="${esc(schoolSmall.url)}" rel="noopener">${esc(schoo
           : "Excursión privada en barco con patrón profesional desde Blanes, Costa Brava: calas y cuevas marinas entre Blanes y Tossa de Mar con parada para nadar. Hasta 6 personas a bordo de una Pacific Craft 625, desde 265€/2h. Sin licencia; combustible aparte.",
         getSegmentPriceRange("captained"),
       );
-      const captainedBodyFallback = buildLocationBodyFallback(
-        cap.heroTitle,
-        cap.heroDescription,
-        [
-          cap.whatIsIntro,
-          `${cap.cardSkipperTitle}: ${cap.cardSkipperDesc}`,
-          `${cap.cardCovesTitle}: ${cap.cardCovesDesc}`,
-          `${cap.cardSwimTitle}: ${cap.cardSwimDesc}`,
-          `${cap.cardComfortTitle}: ${cap.cardComfortDesc}`,
-          cap.synonymsBody,
-          `${cap.routeTitle}: ${cap.routeIntro}`,
-          ...cap.routeStops,
-          `${cap.includedTitle}: ${cap.includedItems.join(". ")}`,
-          cap.fuelNote,
-          `${cap.boatTitle}: ${cap.boatIntro}`,
-          `${cap.pricingTitle}: ${cap.pricingIntro} ${cap.pricingNote}`,
-          cap.vsIntro,
-          ...cap.faq.map(f => `${f.q} ${f.a}`),
-        ],
-        cap.ctaButton,
-        internalLinksHtml(lang, ["licensed", "titulin", "pricing", `boat:${CAPTAINED_BOAT_ID}`, "blanes", "home", "tossa"]),
-      );
+      const captainedBodyFallback = `
+<h1>${esc(cap.heroTitle)}</h1>
+<p>${esc(cap.heroDescription)}</p>
+${internalLinksHtml(lang, ["licensed", "titulin", "pricing", `boat:${CAPTAINED_BOAT_ID}`, "blanes", "home", "tossa"])}
+<h2>${esc(cap.whatIsTitle)}</h2>
+<p>${esc(cap.whatIsIntro)}</p>
+${ulHtml([
+  `${cap.cardSkipperTitle}: ${cap.cardSkipperDesc}`,
+  `${cap.cardCovesTitle}: ${cap.cardCovesDesc}`,
+  `${cap.cardSwimTitle}: ${cap.cardSwimDesc}`,
+  `${cap.cardComfortTitle}: ${cap.cardComfortDesc}`,
+])}
+<p>${esc(cap.synonymsBody)}</p>
+<h2>${esc(cap.routeTitle)}</h2>
+<p>${esc(cap.routeIntro)}</p>
+${ulHtml(cap.routeStops)}
+<p>${esc(cap.routeNote)}</p>
+<h2>${esc(cap.includedTitle)}</h2>
+${ulHtml(cap.includedItems)}
+<h2>${esc(cap.notIncludedTitle)}</h2>
+${ulHtml(cap.notIncludedItems)}
+<p>${esc(cap.fuelNote)}</p>
+<h2>${esc(cap.boatTitle)}</h2>
+<p>${esc(cap.boatIntro)}</p>
+<h2>${esc(cap.pricingTitle)}</h2>
+<p>${esc(cap.pricingIntro)}</p>
+<p>${esc(cap.pricingNote)}</p>
+<h2>${esc(cap.forWhomTitle)}</h2>
+${ulHtml(cap.forWhomItems.map((i) => `${i.title}: ${i.text}`))}
+<h2>${esc(cap.howToTitle)}</h2>
+<p>${esc(cap.howToIntro)}</p>
+${olHtml(cap.howToSteps.map((i) => `${i.title}: ${i.text}`))}
+<h2>${esc(cap.vsTitle)}</h2>
+<p>${esc(cap.vsIntro)}</p>
+<h3>${esc(cap.vsCaptainedTitle)}</h3>
+<p>${esc(cap.vsCaptainedText)}</p>
+<h3>${esc(cap.vsSelfDriveTitle)}</h3>
+<p>${esc(cap.vsSelfDriveText)}</p>
+${faqSectionHtml((I18N_BY_LANG[lang] ?? i18nEs).faqPreview?.title ?? "FAQ", cap.faq.map((f): [string, string] => [f.q, f.a]))}
+<p><a href="https://wa.me/34611500372">${esc(cap.ctaButton)}</a></p>
+      `.trim();
       return { meta, jsonLd: { "@context": "https://schema.org", "@graph": [serviceCaptained, faqCaptained, howToCaptained, breadcrumbCaptained] }, availableLanguages, bodyFallback: captainedBodyFallback };
     }
 
@@ -5278,6 +5345,7 @@ ${data.boats.map((b) => `  <li>${esc(b.name)} — ${esc(b.capacity)}</li>`).join
 </ul>
 <p>${esc(copy.practicalBody)}</p>
 <p><a href="https://wa.me/34611500372">${esc(copy.ctaTitle)}</a></p>
+${internalLinksHtml(lang, [MATRIX_LOCATION_LINK[matrixCombo.locationKey], "licensed", "captained", "pricing", "boatClub"])}
         `.trim();
         return {
           meta,
@@ -5673,7 +5741,22 @@ ${bd.whatToBringItems.map((i) => `  <li>${esc(i)}</li>`).join("\n")}
           ],
         };
 
-        return { meta, jsonLd: { "@context": "https://schema.org", "@graph": [touristAttraction, breadcrumb] } };
+        // Body for crawlers without JS: name, intro + distance, the sheet's Markdown, nearby points
+        // and the four money/context links. dest.recommendedBoats is ignored on purpose (legacy ids).
+        const isEnDest = lang === "en";
+        const distance = dest.distanceFromPort
+          ? ` ${isEnDest ? "Distance from the port" : "Distancia desde el puerto"}: ${esc(dest.distanceFromPort)}.`
+          : "";
+        const nearby = (dest.nearbyAttractions ?? []).filter(Boolean);
+        const bodyFallback = `
+<h1>${esc(dest.name)}</h1>
+<p>${esc(dest.description)}${distance}</p>
+${destinationMarkdownToHtml(dest.content ?? "")}
+${nearby.length ? `<h2>${isEnDest ? "Nearby attractions" : "Atracciones cercanas"}</h2>\n<ul>\n${nearby.map((a) => `  <li>${esc(a)}</li>`).join("\n")}\n</ul>` : ""}
+${internalLinksHtml(lang, ["blanes", "licensed", "captained", "pricing"])}
+        `.trim();
+
+        return { meta, jsonLd: { "@context": "https://schema.org", "@graph": [touristAttraction, breadcrumb] }, bodyFallback };
       }
     } catch {
       // fall through

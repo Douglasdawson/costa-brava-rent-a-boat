@@ -3588,6 +3588,9 @@ export const ca: Translations = {
         { title: "Vaixell sense llicència vs amb llicència", description: "Guia comparativa completa" },
         { title: "Pesca des de vaixell", description: "Vaixells amb llicència per a zones de pesca" },
         { title: "Excursió a Tossa de Mar", description: "Arriba-hi en 30 min amb vaixell amb llicència" },
+        { title: "La ruta de Blanes a Tossa en vaixell", description: "Temps, cales i consells per fer-la pilotant tu" },
+        { title: "Excursió privada amb patró", description: "Sense títol i sense pilotar: el patró us porta fins a Tossa" },
+        { title: "Boat Club a Blanes", description: "Navega amb quota mensual. Llista d'espera oberta" },
       ],
       jetskiHub: [
         { title: "Circuit en moto d'aigua", description: "Pilota una moto d'aigua sense llicència en un circuit vigilat davant de Blanes" },

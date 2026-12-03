@@ -3636,6 +3636,9 @@ export const en: Translations = {
         { title: "License-free vs licensed boat", description: "Complete comparison guide" },
         { title: "Boat fishing", description: "Licensed boats for fishing areas" },
         { title: "Trip to Tossa de Mar", description: "Get there in 30 min with a licensed boat" },
+        { title: "The Blanes to Tossa boat route", description: "Times, coves and tips for doing it at the helm yourself" },
+        { title: "Private excursion with skipper", description: "No licence and no steering: the skipper takes you to Tossa" },
+        { title: "Boat Club in Blanes", description: "Sail for a monthly fee. Waiting list open" },
       ],
       jetskiHub: [
         { title: "Jet ski circuit", description: "Ride a license-free jet ski on a supervised circuit off Blanes" },

@@ -9,6 +9,20 @@ import fs from "fs";
 import os from "os";
 import path from "path";
 
+const DEST = vi.hoisted(() => ({
+  slug: "cala-bona",
+  name: "Cala Bona",
+  description: "Cala de aguas turquesa a 15 minutos del puerto de Blanes.",
+  content: "# Cala Bona: Paraíso Turquesa\n\nIntro de la cala.\n\n## Por qué visitar Cala Bona\n\n- **Aguas cristalinas**: más de 10 metros\n- **Protegida del viento**: ideal para fondear\n\n## Actividades\n\n1. **Snorkel**: peces mediterráneos\n2. **Natación**: baño refrescante",
+  metaDescription: "Descubre Cala Bona en barco desde Blanes.",
+  distanceFromPort: "2.5 km (15-20 min)",
+  nearbyAttractions: ["Snorkel", "Fondeo seguro"],
+  recommendedBoats: ["1", "2"],
+  coordinates: { lat: 41.7, lng: 2.8 },
+  featuredImage: null,
+  isPublished: true,
+}));
+
 const POSTS = vi.hoisted(() => {
   // sitemaps.ts pulls in auth-middleware (needs JWT_SECRET). The DB URL is a dummy so dotenv can
   // never hand this test a real connection string (./db is mocked anyway).
@@ -25,7 +39,11 @@ const POSTS = vi.hoisted(() => {
 });
 
 vi.mock("./storage", async () => {
-  const handler = (k: string | symbol) => (k === "getAllBlogPosts" ? async () => POSTS : async () => []);
+  const handler = (k: string | symbol) => {
+    if (k === "getAllBlogPosts") return async () => POSTS;
+    if (k === "getDestinationBySlug") return async (slug: string) => (slug === DEST.slug ? DEST : undefined);
+    return async () => [];
+  };
   return {
     storage: new Proxy({}, { get: (_t, k) => handler(k) }),
     shopRepo: new Proxy({}, { get: () => async () => [] }),
@@ -45,6 +63,9 @@ import { serveWithSEO } from "./seoInjector";
 import { registerSitemapRoutes } from "./routes/sitemaps";
 import { TOSSA_DUPLICATE_REDIRECTS } from "./seo/redirects";
 import { getSEOConfig } from "../client/src/utils/seo-config";
+import { es } from "../client/src/i18n/es";
+import { postEraMeta, SEO_PAGE_TO_META_KEY } from "../shared/postEraMeta";
+import { getSlugForPage, type PageKey } from "../shared/i18n-routes";
 
 const HOME_URL = "https://www.costabravarentaboat.com";
 const HOME_TITLE = "HOME-TITLE-DO-NOT-LEAK";
@@ -180,6 +201,89 @@ describe("/es/licencia-navegacion-titulin", () => {
     expect((r.text.match(/<h3>/g) ?? []).length).toBeGreaterThanOrEqual(7);
     expect(r.text).toContain("<h3>¿Y si no quiero sacarme ningún título?</h3>");
     expect(r.text).toContain('<a href="/es/boat-club-blanes">');
+  });
+});
+
+describe("category pages SSR (es)", () => {
+  const get = async (path: string) => (await request(app).get(path).set("User-Agent", "Googlebot")).text;
+
+  it("licensed: h2 sections, 9 FAQ as h3 + p, links Boat Club, no empty lists", async () => {
+    const t = await get("/es/barcos-con-licencia");
+    expect((t.match(/<h2>/g) ?? []).length).toBeGreaterThanOrEqual(5);
+    expect((t.match(/<h3>/g) ?? []).length).toBeGreaterThanOrEqual(9);
+    expect(t).toContain('<a href="/es/boat-club-blanes">');
+    expect(t).not.toMatch(/<ul>\s*<\/ul>/);
+  });
+
+  it("captained: h2 sections and every FAQ as h3 + p", async () => {
+    const t = await get("/es/alquiler-barco-con-patron");
+    expect((t.match(/<h2>/g) ?? []).length).toBeGreaterThanOrEqual(6);
+    expect((t.match(/<h3>/g) ?? []).length).toBeGreaterThanOrEqual(8);
+  });
+
+  it("licence-free: no empty <ul>, links the other verticals and never itself", async () => {
+    const t = await get("/es/barcos-sin-licencia");
+    expect(t).not.toMatch(/<ul>\s*<\/ul>/);
+    for (const p of ["barcos-con-licencia", "alquiler-barco-con-patron", "precios", "boat-club-blanes", "licencia-navegacion-titulin"]) {
+      expect(t).toContain(`href="/es/${p}"`);
+    }
+    expect(t).not.toContain('href="/es/barcos-sin-licencia"');
+  });
+});
+
+describe("locations: post-era meta fits the snippet (es)", () => {
+  const PAGES = [
+    "locationBlanes", "locationLloret", "locationMalgrat", "locationSantaSusanna", "locationCalella",
+    "locationPinedaDeMar", "locationPalafolls", "locationTordera", "locationBarcelona", "locationCostaBrava",
+  ];
+  it.each(PAGES)("%s: title <= 65, description <= 160, names the titulin or a skipper", (key) => {
+    const mk = SEO_PAGE_TO_META_KEY[key] ?? `/${getSlugForPage(key as PageKey, "es")}`;
+    const m = postEraMeta(mk, "es", { title: "x", description: "y" }, new Date("2026-12-03T12:00:00+01:00"));
+    expect(m.title).not.toBe("x");
+    expect(m.title.length, m.title).toBeLessThanOrEqual(65);
+    expect(m.description.length, m.description).toBeLessThanOrEqual(160);
+    expect(`${m.title} ${m.description}`).toMatch(/titul|licencia de navegaci|patr[óo]n/i);
+  });
+});
+
+describe("/es/destinos/:slug SSR body", () => {
+  it("serves one h1, the sheet content, the nearby list and the four internal links", async () => {
+    const r = await request(app).get("/es/destinos/cala-bona").set("User-Agent", "Googlebot");
+    expect(r.status).toBe(200);
+    expect((r.text.match(/<h1>/g) ?? []).length).toBe(1);
+    expect(r.text).toContain("<h1>Cala Bona</h1>");
+    expect(r.text).toContain("Distancia desde el puerto: 2.5 km (15-20 min).");
+    // the Markdown "# " title is demoted, never a second h1
+    expect(r.text).toContain("<h2>Cala Bona: Paraíso Turquesa</h2>");
+    expect(r.text).toContain("<strong>Aguas cristalinas</strong>");
+    expect(r.text).toMatch(/<ol>\s*<li><strong>Snorkel<\/strong>/);
+    expect(r.text).toContain("<h2>Atracciones cercanas</h2>");
+    for (const p of ["alquiler-barcos-blanes", "barcos-con-licencia", "alquiler-barco-con-patron", "precios"]) {
+      expect(r.text).toContain(`href="/es/${p}"`);
+    }
+  });
+});
+
+describe("occasion matrix (es)", () => {
+  const pages = es.occasionMatrix.pages as Record<string, { seoTitle: string; seoDescription: string }>;
+
+  it("the 16 combos fit the snippet: title <= 65, description <= 160", () => {
+    const ids = Object.keys(pages);
+    expect(ids).toHaveLength(16);
+    for (const id of ids) {
+      expect(pages[id].seoTitle.length, `${id} title: ${pages[id].seoTitle}`).toBeLessThanOrEqual(65);
+      expect(pages[id].seoDescription.length, `${id} description`).toBeLessThanOrEqual(160);
+      expect(`${pages[id].seoTitle}${pages[id].seoDescription}`, id).not.toMatch(/[\u2013\u2014]|sin licencia/i);
+    }
+  });
+
+  it("SSR body links the location, the categories, pricing and the Boat Club (never licence-free)", async () => {
+    const r = await request(app).get("/es/snorkel-blanes").set("User-Agent", "Googlebot");
+    expect(r.status).toBe(200);
+    for (const p of ["alquiler-barcos-blanes", "barcos-con-licencia", "alquiler-barco-con-patron", "precios", "boat-club-blanes"]) {
+      expect(r.text).toContain(`href="/es/${p}"`);
+    }
+    expect(r.text).not.toContain("barcos-sin-licencia");
   });
 });
 

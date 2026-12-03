@@ -321,6 +321,12 @@ const RELATED_CONTENT: Record<string, RelatedItemDef[]> = {
       pageKey: "categoryCaptained",
       type: "actividad",
     },
+    {
+      title: "Boat Club en Blanes",
+      description: "Navega con cuota mensual. Lista de espera abierta",
+      pageKey: "boatClub",
+      type: "guia",
+    },
   ],
   categoryCaptained: [
     {

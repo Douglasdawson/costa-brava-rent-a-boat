@@ -3604,6 +3604,9 @@ export const fr: Translations = {
         { title: "Bateau sans permis vs avec permis", description: "Guide comparatif complet" },
         { title: "Pêche en bateau", description: "Bateaux avec permis pour les zones de pêche" },
         { title: "Excursion à Tossa de Mar", description: "Rejoignez-la en 30 min avec un bateau avec permis" },
+        { title: "La route de Blanes à Tossa en bateau", description: "Durées, criques et conseils pour la faire en pilotant vous-même" },
+        { title: "Excursion privée avec skipper", description: "Sans permis et sans piloter : le skipper vous emmène à Tossa" },
+        { title: "Boat Club à Blanes", description: "Naviguez avec une cotisation mensuelle. Liste d'attente ouverte" },
       ],
       jetskiHub: [
         { title: "Circuit en jet ski", description: "Pilotez un jet ski sans permis sur un circuit surveillé face à Blanes" },

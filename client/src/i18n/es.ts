@@ -869,6 +869,9 @@ export const es: Translations = {
         { title: "Barco sin licencia vs con licencia", description: "Guía comparativa completa" },
         { title: "Pesca desde barco", description: "Barcos con licencia para zonas de pesca" },
         { title: "Excursión a Tossa de Mar", description: "Llega en 30 min con barco con licencia" },
+        { title: "La ruta de Blanes a Tossa en barco", description: "Tiempos, calas y consejos para hacerla pilotando tú" },
+        { title: "Excursión privada con patrón", description: "Sin título y sin pilotar: el patrón os lleva hasta Tossa" },
+        { title: "Boat Club en Blanes", description: "Navega con cuota mensual. Lista de espera abierta" },
       ],
       jetskiHub: [
         { title: "Circuito en moto de agua", description: "Pilota una moto de agua sin licencia en un circuito vigilado frente a Blanes" },
@@ -921,9 +924,9 @@ export const es: Translations = {
   occasionMatrix: {
     pages: {
       snorkel__locationBlanes: {
-        seoTitle: "Snorkel en barco desde Blanes: las mejores calas | Costa Brava Rent a Boat",
+        seoTitle: "Snorkel en barco desde Blanes: las mejores calas",
         seoDescription:
-          "Snorkel en barco desde Blanes en Cala Sant Francesc, Sa Forcanera o Cala Treumal. Desde el 1 de octubre de 2026, con el titulín en nuestras lanchas o con patrón en la excursión privada.",
+          "Snorkel en barco desde Blanes: Cala Sant Francesc, Sa Forcanera y Treumal. Con Licencia de Navegación (titulín) o con patrón en la excursión privada.",
         h1: "Snorkel en barco desde Blanes",
         intro:
           "Desde el Puerto de Blanes, en pocos minutos de navegación llegas a calas de aguas cristalinas y fondos rocosos perfectos para el snorkel. Con el titulín llevas una de nuestras lanchas, eliges tu cala, fondeas y te lanzas al agua a tu ritmo; sin título, sales con patrón en la excursión privada.",
@@ -949,9 +952,9 @@ export const es: Translations = {
         ctaText: "Elige fecha y barco, con titulín o con patrón, y prepara la mejor jornada de snorkel por las calas de Blanes.",
       },
       snorkel__locationLloret: {
-        seoTitle: "Snorkel en barco en Lloret de Mar: calas Boadella y Banys | Costa Brava Rent a Boat",
+        seoTitle: "Snorkel en barco en Lloret de Mar: Boadella y Banys",
         seoDescription:
-          "Descubre las mejores calas de snorkel de Lloret de Mar en barco desde Blanes: Cala Boadella, Cala Banys, Cala dels Frares. Barco con licencia, unos 25 minutos de navegación.",
+          "Snorkel en Lloret de Mar en barco desde Blanes: Cala Boadella, Banys y dels Frares, a unos 25 minutos. Con titulín o con patrón en la excursión privada.",
         h1: "Snorkel en barco en Lloret de Mar",
         intro:
           "Lloret de Mar esconde algunas de las calas con mejor agua de la Costa Brava sur, muchas accesibles solo por mar. Saliendo desde Blanes en unos 25 minutos de navegación llegas a sus rincones rocosos y los recorres haciendo snorkel sin las multitudes de la playa.",
@@ -977,9 +980,9 @@ export const es: Translations = {
         ctaText: "Elige fecha y barco con licencia, y descubre las calas de snorkel de Lloret saliendo desde Blanes.",
       },
       snorkel__locationTossa: {
-        seoTitle: "Snorkel en barco en Tossa de Mar: calas vírgenes y aguas protegidas | Costa Brava Rent a Boat",
+        seoTitle: "Snorkel en barco en Tossa de Mar: calas vírgenes | Blanes",
         seoDescription:
-          "Haz snorkel en las aguas limpias de Tossa de Mar: La Mar Menuda, Cala Giverola, Cala Pola. Salida en barco con licencia desde Blanes, 30-45 minutos de navegación.",
+          "Snorkel en Tossa de Mar: La Mar Menuda, Cala Giverola y Cala Pola, a 30-45 minutos de Blanes. Con titulín en nuestras lanchas o con patrón.",
         h1: "Snorkel en barco en Tossa de Mar",
         intro:
           "Tossa de Mar es uno de los mejores destinos de snorkel de la Costa Brava: parte de su litoral está protegido, con fondos rocosos y praderas rebosantes de vida. Desde Blanes son unos 30-45 minutos de navegación con un barco con licencia hasta sus calas más vírgenes.",
@@ -1005,9 +1008,9 @@ export const es: Translations = {
         ctaText: "Elige fecha y barco con licencia, y dedica el día a las calas protegidas de Tossa saliendo desde Blanes.",
       },
       snorkel__locationCostaBrava: {
-        seoTitle: "Snorkel en barco por la Costa Brava: las mejores calas desde Blanes | Costa Brava Rent a Boat",
+        seoTitle: "Snorkel en barco por la Costa Brava desde Blanes",
         seoDescription:
-          "Recorre en barco las mejores calas de snorkel de la Costa Brava sur, de Blanes a Tossa de Mar, con el titulín en nuestras lanchas o con patrón en la excursión privada.",
+          "Las mejores calas de snorkel de la Costa Brava sur, de Blanes a Tossa de Mar, en barco: con titulín en nuestras lanchas o con patrón en la excursión privada.",
         h1: "Snorkel en barco por la Costa Brava",
         intro:
           "El tramo sur de la Costa Brava, de Blanes a Tossa de Mar, concentra decenas de calas de fondo rocoso y agua transparente ideales para el snorkel. Desde el Puerto de Blanes puedes elegir entre una salida corta a las calas más cercanas o una jornada completa recorriendo la costa.",
@@ -1033,9 +1036,9 @@ export const es: Translations = {
         ctaText: "Elige tu barco según hasta dónde quieras llegar y descubre las mejores calas de la costa saliendo desde Blanes.",
       },
       families__locationBlanes: {
-        seoTitle: "Alquiler de barco para familias en Blanes | Costa Brava Rent a Boat",
+        seoTitle: "Alquiler de barco para familias en Blanes | Costa Brava",
         seoDescription:
-          "Un día de barco en familia desde Blanes: calas tranquilas, agua poco profunda y barcos amplios y estables de hasta 7 plazas. Con el titulín o con patrón en la excursión privada.",
+          "Día de barco en familia desde Blanes: calas tranquilas, poca profundidad y barcos estables de hasta 7 plazas. Con titulín o con patrón en la excursión privada.",
         h1: "Alquiler de barco para familias en Blanes",
         intro:
           "Un día de barco en familia desde el Puerto de Blanes es de los mejores planes de la Costa Brava: calas resguardadas a pocos minutos, agua tranquila donde los niños se bañan con calma y barcos amplios y estables. Con el titulín llevas tú el timón; con patrón, solo os preocupáis de disfrutar.",
@@ -1060,9 +1063,9 @@ export const es: Translations = {
         ctaText: "Elige fecha y barco, y disfruta de un día en el mar con los tuyos saliendo del Puerto de Blanes.",
       },
       families__locationLloret: {
-        seoTitle: "Alquiler de barco para familias en Lloret de Mar | Costa Brava Rent a Boat",
+        seoTitle: "Barco para familias en Lloret de Mar | Desde Blanes",
         seoDescription:
-          "Día de barco en familia en Lloret de Mar saliendo desde Blanes (~25 min con barco con licencia): playas de arena, calas tranquilas y barcos amplios de hasta 7 plazas.",
+          "Día de barco en familia en Lloret de Mar desde Blanes (unos 25 min): playas de arena, calas tranquilas y barcos de hasta 7 plazas. Con titulín o con patrón.",
         h1: "Alquiler de barco para familias en Lloret de Mar",
         intro:
           "Lloret de Mar combina playas amplias de arena y calas resguardadas, perfectas para un día en familia. Saliendo desde Blanes llegas en unos 25 minutos de navegación tranquila y recorres sus playas con la libertad de fondear donde quieras.",
@@ -1087,9 +1090,9 @@ export const es: Translations = {
         ctaText: "Elige fecha y barco con licencia, y disfruta de las playas de Lloret en familia saliendo desde Blanes.",
       },
       families__locationTossa: {
-        seoTitle: "Alquiler de barco para familias en Tossa de Mar | Costa Brava Rent a Boat",
+        seoTitle: "Barco para familias en Tossa de Mar | Desde Blanes",
         seoDescription:
-          "Día de barco en familia en Tossa de Mar desde Blanes (30-45 min con barco con licencia): la Platja Gran, calas resguardadas y barcos amplios de hasta 7 plazas.",
+          "Día de barco en familia en Tossa de Mar desde Blanes (30-45 min): la Platja Gran, calas resguardadas y barcos de hasta 7 plazas. Con titulín o con patrón.",
         h1: "Alquiler de barco para familias en Tossa de Mar",
         intro:
           "Tossa de Mar regala a las familias una postal inolvidable: la Vila Vella medieval sobre el mar y calas de aguas limpias. Desde Blanes son unos 30-45 minutos de navegación con un barco con licencia, ideal para una excursión de día completo.",
@@ -1114,9 +1117,9 @@ export const es: Translations = {
         ctaText: "Elige fecha y barco con licencia, y vive un día en familia en Tossa de Mar saliendo desde Blanes.",
       },
       families__locationCostaBrava: {
-        seoTitle: "Alquiler de barco para familias en la Costa Brava | Costa Brava Rent a Boat",
+        seoTitle: "Barco para familias en la Costa Brava | Desde Blanes",
         seoDescription:
-          "Día de barco en familia por la Costa Brava sur desde Blanes: calas tranquilas y playas de arena de Blanes a Tossa, con el titulín en nuestras lanchas o con patrón en la excursión privada.",
+          "Día de barco en familia por la Costa Brava sur desde Blanes: calas tranquilas y playas de arena hasta Tossa. Con titulín en nuestras lanchas o con patrón.",
         h1: "Alquiler de barco para familias por la Costa Brava",
         intro:
           "La Costa Brava sur, de Blanes a Tossa de Mar, está hecha para disfrutarla en familia: calas resguardadas, playas de arena y agua tranquila. Desde el Puerto de Blanes eliges entre una salida corta a las calas cercanas o una jornada explorando la costa.",
@@ -1141,9 +1144,9 @@ export const es: Translations = {
         ctaText: "Elige tu barco según hasta dónde quieras llegar y disfruta de la costa en familia saliendo desde Blanes.",
       },
       sunset__locationBlanes: {
-        seoTitle: "Paseo en barco al atardecer en Blanes | Costa Brava Rent a Boat",
+        seoTitle: "Paseo en barco al atardecer en Blanes | Costa Brava",
         seoDescription:
-          "Navega a última hora de la tarde desde Blanes y disfruta de la luz dorada sobre la costa, el peñón de Sa Palomera y la bahía. Paseo tranquilo en barco, con el titulín o con patrón.",
+          "Navega al atardecer desde Blanes con luz dorada sobre la costa, Sa Palomera y la bahía. Paseo tranquilo en barco, con titulín o con patrón en la excursión.",
         h1: "Paseo en barco al atardecer en Blanes",
         intro:
           "A última hora de la tarde, cuando la luz se vuelve dorada, la costa de Blanes ofrece su cara más bonita desde el mar. Un paseo tranquilo en barco saliendo del Puerto de Blanes para ver el peñón de Sa Palomera y los acantilados encenderse con los últimos rayos.",
@@ -1168,9 +1171,9 @@ export const es: Translations = {
         ctaText: "Elige fecha y barco, y disfruta de la hora dorada en el mar saliendo del Puerto de Blanes.",
       },
       sunset__locationLloret: {
-        seoTitle: "Paseo en barco al atardecer en Lloret de Mar | Costa Brava Rent a Boat",
+        seoTitle: "Paseo en barco al atardecer en Lloret de Mar | Blanes",
         seoDescription:
-          "Atardecer en barco en Lloret de Mar saliendo desde Blanes (~25 min con barco con licencia): luz dorada sobre los acantilados de Cala Banys y el castillo de Lloret.",
+          "Atardecer en barco en Lloret de Mar desde Blanes (unos 25 min): luz dorada sobre los acantilados de Cala Banys y el castillo. Con titulín o con patrón.",
         h1: "Paseo en barco al atardecer en Lloret de Mar",
         intro:
           "La costa de Lloret de Mar, con sus acantilados y su castillo sobre el mar, se vuelve espectacular a última hora de la tarde. Saliendo desde Blanes en unos 25 minutos con un barco con licencia llegas a tiempo para la mejor luz del día.",
@@ -1195,9 +1198,9 @@ export const es: Translations = {
         ctaText: "Elige fecha y barco con licencia, y vive la hora dorada en la costa de Lloret saliendo desde Blanes.",
       },
       sunset__locationTossa: {
-        seoTitle: "Paseo en barco al atardecer en Tossa de Mar | Costa Brava Rent a Boat",
+        seoTitle: "Paseo en barco al atardecer en Tossa de Mar | Blanes",
         seoDescription:
-          "Atardecer en barco en Tossa de Mar desde Blanes (30-45 min con barco con licencia): la Vila Vella medieval iluminada y la luz dorada sobre las calas.",
+          "Atardecer en barco en Tossa de Mar desde Blanes (30-45 min): la Vila Vella iluminada y luz dorada sobre las calas. Con titulín o con patrón.",
         h1: "Paseo en barco al atardecer en Tossa de Mar",
         intro:
           "Pocas imágenes de la Costa Brava igualan la Vila Vella de Tossa de Mar iluminada al caer la tarde, vista desde el mar. Desde Blanes son unos 30-45 minutos de navegación con un barco con licencia hasta este escenario único.",
@@ -1222,9 +1225,9 @@ export const es: Translations = {
         ctaText: "Elige fecha y barco con licencia, y contempla la Vila Vella iluminada desde el mar saliendo desde Blanes.",
       },
       sunset__locationCostaBrava: {
-        seoTitle: "Paseo en barco al atardecer por la Costa Brava | Costa Brava Rent a Boat",
+        seoTitle: "Paseo en barco al atardecer por la Costa Brava | Blanes",
         seoDescription:
-          "Atardecer en barco por la Costa Brava sur desde Blanes: luz dorada sobre acantilados, calas y la Vila Vella de Tossa. Con el titulín en nuestras lanchas o con patrón en la excursión privada.",
+          "Atardecer en barco por la Costa Brava sur desde Blanes: luz dorada sobre acantilados, calas y la Vila Vella de Tossa. Con titulín o con patrón.",
         h1: "Paseo en barco al atardecer por la Costa Brava",
         intro:
           "La Costa Brava sur, de Blanes a Tossa, ofrece a última hora de la tarde una sucesión de acantilados, calas y pueblos que se encienden con la luz dorada. Desde el Puerto de Blanes eliges entre un paseo corto cerca o una salida más larga por la costa.",
@@ -1249,9 +1252,9 @@ export const es: Translations = {
         ctaText: "Elige tu barco según hasta dónde quieras llegar y persigue la hora dorada saliendo desde Blanes.",
       },
       fishing__locationBlanes: {
-        seoTitle: "Alquiler de barco para pescar en Blanes | Costa Brava Rent a Boat",
+        seoTitle: "Alquiler de barco para pescar en Blanes | Costa Brava",
         seoDescription:
-          "Sal a pescar en barco desde Blanes con nuestras embarcaciones con licencia. Aguas y fondos rocosos frente a la costa. Necesitas licencia de pesca recreativa; te informamos.",
+          "Sal a pescar en barco desde Blanes con lanchas con Licencia de Navegación (titulín). Fondos rocosos frente a la costa. Necesitas licencia de pesca recreativa.",
         h1: "Alquiler de barco para pescar en Blanes",
         intro:
           "Salir a pescar en barco desde el Puerto de Blanes es una forma estupenda de disfrutar el mar de la Costa Brava. Te alquilamos una embarcación con licencia con la que acercarte a las aguas y fondos cercanos a la costa para una jornada de pesca recreativa.",
@@ -1276,9 +1279,9 @@ export const es: Translations = {
         ctaText: "Elige fecha y barco con licencia, y prepara tu jornada de pesca recreativa saliendo del Puerto de Blanes.",
       },
       fishing__locationLloret: {
-        seoTitle: "Alquiler de barco para pescar en Lloret de Mar | Costa Brava Rent a Boat",
+        seoTitle: "Barco para pescar en Lloret de Mar | Desde Blanes",
         seoDescription:
-          "Pesca recreativa en barco en Lloret de Mar desde Blanes (~25 min con barco con licencia). Fondos rocosos frente a la costa. Licencia de pesca a cargo del cliente.",
+          "Pesca recreativa en barco en Lloret de Mar desde Blanes (unos 25 min), con titulín. Fondos rocosos frente a la costa. Licencia de pesca a cargo del cliente.",
         h1: "Alquiler de barco para pescar en Lloret de Mar",
         intro:
           "La costa de Lloret de Mar, de acantilados y fondos rocosos, ofrece buenas zonas para la pesca recreativa. Saliendo desde Blanes con un barco con licencia llegas en unos 25 minutos y dispones de autonomía para moverte entre puntos.",
@@ -1303,9 +1306,9 @@ export const es: Translations = {
         ctaText: "Elige fecha y barco con licencia, y prepara tu jornada de pesca frente a Lloret saliendo desde Blanes.",
       },
       fishing__locationTossa: {
-        seoTitle: "Alquiler de barco para pescar en Tossa de Mar | Costa Brava Rent a Boat",
+        seoTitle: "Barco para pescar en Tossa de Mar | Desde Blanes",
         seoDescription:
-          "Pesca recreativa en barco cerca de Tossa de Mar desde Blanes (30-45 min con barco con licencia). Ojo: parte del litoral es reserva protegida donde la pesca está restringida.",
+          "Pesca recreativa en barco cerca de Tossa de Mar desde Blanes (30-45 min), con titulín. Parte del litoral es reserva protegida con pesca restringida.",
         h1: "Alquiler de barco para pescar en Tossa de Mar",
         intro:
           "Las aguas de Tossa de Mar son célebres por su riqueza, en buena parte gracias a su protección. Desde Blanes son unos 30-45 minutos con un barco con licencia, pero conviene tener muy presente que parte de este litoral es zona protegida con la pesca restringida.",
@@ -1330,9 +1333,9 @@ export const es: Translations = {
         ctaText: "Elige fecha y barco con licencia, respeta las zonas protegidas y prepara tu jornada de pesca saliendo desde Blanes.",
       },
       fishing__locationCostaBrava: {
-        seoTitle: "Alquiler de barco para pescar en la Costa Brava | Costa Brava Rent a Boat",
+        seoTitle: "Barco para pescar en la Costa Brava | Desde Blanes",
         seoDescription:
-          "Pesca recreativa en barco por la Costa Brava sur desde Blanes. Barcos con licencia para moverte entre zonas. Licencia de pesca a cargo del cliente; respeta las áreas protegidas.",
+          "Pesca recreativa en barco por la Costa Brava sur desde Blanes, con titulín. Licencia de pesca a cargo del cliente; respeta las áreas protegidas.",
         h1: "Alquiler de barco para pescar por la Costa Brava",
         intro:
           "La Costa Brava sur, de Blanes a Tossa, alterna fondos rocosos, puntas y aguas abiertas que la convierten en un buen destino de pesca recreativa. Desde el Puerto de Blanes te alquilamos un barco con licencia para moverte entre las distintas zonas.",

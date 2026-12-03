@@ -3602,6 +3602,9 @@ export const nl: Translations = {
         { title: "Boot zonder vs. met vaarbewijs", description: "Complete vergelijkingsgids" },
         { title: "Vissen vanaf de boot", description: "Boten met vaarbewijs voor visgebieden" },
         { title: "Tocht naar Tossa de Mar", description: "Bereikbaar in 30 min met een boot met vaarbewijs" },
+        { title: "De botenroute van Blanes naar Tossa", description: "Tijden, baaien en tips om hem zelf te varen" },
+        { title: "Privé-excursie met schipper", description: "Zonder vaarbewijs en zonder sturen: de schipper brengt jullie naar Tossa" },
+        { title: "Boat Club in Blanes", description: "Vaar met een maandelijkse bijdrage. Wachtlijst open" },
       ],
       jetskiHub: [
         { title: "Jetski-circuit", description: "Bestuur een jetski zonder vaarbewijs op een bewaakt circuit voor Blanes" },

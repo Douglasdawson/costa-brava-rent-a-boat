@@ -9,6 +9,7 @@ import { H2, ON_NAVY_MUTED, PageHeader, Rise, Sheet } from "@/components/content
 import { cn } from "@/lib/utils";
 import { useLanguage } from "@/hooks/use-language";
 import { useTranslations } from "@/lib/translations";
+import { generateCanonicalUrl } from "@/utils/seo-config";
 import { LastUpdated } from "@/components/LastUpdated";
 import {
   NAUTICAL_GLOSSARY_ES,
@@ -138,7 +139,7 @@ export default function GlosarioPage() {
           g?.seo?.keywords ??
           "glosario nautico, que es LNB, que es PER, que es PNB, millas nauticas, nudos, eslora, fondear, glosario barcos"
         }
-        canonical="https://www.costabravarentaboat.com/glosario"
+        canonical={generateCanonicalUrl("glossary", language)}
         jsonLd={schema}
       />
       <Navigation />

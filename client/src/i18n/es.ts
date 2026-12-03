@@ -4783,7 +4783,7 @@ export const es: Translations = {
   },
 
   pricingPage: {
-    heroTitle: "Precios Alquiler de Barcos en Blanes 2026",
+    heroTitle: "Precios Alquiler de Barcos en Blanes",
     heroSubtitle:
       "Consulta y compara los precios de nuestras lanchas con licencia y de la excursión privada con patrón. Temporada baja, media y alta.",
     fuelBadge: "Gasolina aparte, según consumo",
@@ -5107,9 +5107,9 @@ export const es: Translations = {
 
   glossaryPage: {
     seo: {
-      title: "Glosario Náutico · Alquiler Barcos Costa Brava | Costa Brava Rent a Boat",
+      title: "Glosario Náutico: términos y titulaciones | Blanes",
       description:
-        "Glosario de términos náuticos esenciales: LNB, PER, PNB, nudos, millas náuticas, eslora, fondear, calas y partes del barco. Diccionario práctico para alquilar un barco en Blanes.",
+        "Diccionario práctico de términos náuticos: LNB, PER, PNB, nudos, eslora, fondear y partes del barco para navegar por la Costa Brava desde Blanes.",
       keywords:
         "glosario nautico, que es LNB, que es PER, que es PNB, millas nauticas, nudos, eslora, fondear, glosario barcos",
     },

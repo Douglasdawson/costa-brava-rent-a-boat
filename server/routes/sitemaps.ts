@@ -22,6 +22,7 @@ import { hasStaticTranslation } from "../seo/translatedStaticPaths";
 import { OCCASION_MATRIX_ENABLED, liveMatrixCombos } from "../../shared/occasionMatrix";
 import { enumerateMatrixSitemapEntries } from "../../shared/occasionMatrixPage";
 import { getNativeOverride } from "../seo/nativeLanguageOverrides";
+import { isRedirectedPath } from "../seo/redirects";
 import { resolveBoatImagePath } from "../../shared/boatImages";
 import { resolveMediaAbsoluteUrl } from "../../shared/mediaUrl";
 // Static destination slugs for sitemap fallback (when DB has no published destinations)
@@ -538,6 +539,9 @@ ${boatHreflang}  </url>
             ? ((post as Record<string, unknown>).slugByLang as Record<string, string>)[lang] || post.slug
             : post.slug;
           const blogPath = getLocalizedPath("blogDetail", lang) + `/${postSlug}`;
+          // A post that the redirect middleware 301s (e.g. the Tossa duplicates) must not be
+          // announced: the sitemap lists canonical, 200 URLs only.
+          if (isRedirectedPath(blogPath)) return;
           const blogPriority = getLanguagePriority(priority, lang);
           sitemap += `  <url>
     <loc>${baseUrl}${blogPath}</loc>

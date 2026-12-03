@@ -1944,7 +1944,7 @@ export const ca: Translations = {
     seasonOff: "La temporada obre l'abril",
   },
   pricingPage: {
-    heroTitle: "Preus Lloguer de Barques a Blanes 2026",
+    heroTitle: "Preus Lloguer de Barques a Blanes",
     heroSubtitle:
       "Consulta i compara els preus de les nostres llanxes amb llicència i de l'excursió privada amb patró. Temporada baixa, mitjana i alta.",
     fuelBadge: "Gasolina a part, segons consum",

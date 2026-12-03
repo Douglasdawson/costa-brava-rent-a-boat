@@ -1953,7 +1953,7 @@ export const fr: Translations = {
     seasonOff: "La saison ouvre en avril",
   },
   pricingPage: {
-    heroTitle: "Tarifs Location de Bateaux à Blanes 2026",
+    heroTitle: "Tarifs Location de Bateaux à Blanes",
     heroSubtitle:
       "Consultez et comparez les tarifs de nos bateaux à moteur avec permis et de l'excursion privée avec skipper. Basse, moyenne et haute saison.",
     fuelBadge: "Carburant en sus, selon la consommation",

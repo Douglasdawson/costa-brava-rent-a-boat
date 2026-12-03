@@ -15,7 +15,7 @@ import {
   Sheet,
   splitSentences,
 } from "@/components/content-kit";
-import { generateBreadcrumbSchema } from "@/utils/seo-config";
+import { generateBreadcrumbSchema, generateCanonicalUrl } from "@/utils/seo-config";
 import { useLanguage, type Language } from "@/hooks/use-language";
 import { useTranslations } from "@/lib/translations";
 import { useState } from "react";
@@ -91,9 +91,8 @@ const t: Record<
 > = {
   es: {
     title: "Sobre Nosotros",
-    metaTitle: "Sobre Nosotros - Costa Brava Rent a Boat | Alquiler de Barcos en Blanes",
-    metaDescription:
-      "Costa Brava Rent a Boat es una empresa familiar de alquiler de barcos en el Puerto de Blanes, Girona. La flota m\u00e1s grande de Blanes con 8 barcos, 4.8 estrellas en Google Maps y m\u00e1s de 300 rese\u00f1as. Temporada de abril a octubre.",
+    metaTitle: "Sobre Nosotros | Costa Brava Rent a Boat Blanes",
+    metaDescription: `Empresa familiar de alquiler de barcos en el Puerto de Blanes. Lanchas con titulación y excursiones con patrón en la Costa Brava. ${BUSINESS_RATING_STR} estrellas en Google.`,
     heroHeading: "Sobre Costa Brava Rent a Boat",
     heroSubheading:
       "Empresa familiar de alquiler de barcos en el Puerto de Blanes, Costa Brava. La flota m\u00e1s grande de Blanes con 8 embarcaciones y m\u00e1s de 300 rese\u00f1as positivas en Google Maps.",
@@ -687,7 +686,7 @@ type PostEraKey =
 
 const tPostEra: Record<Language, Pick<typeof t.es, PostEraKey>> = {
   es: {
-    metaDescription: `Costa Brava Rent a Boat es una empresa familiar de alquiler de barcos en el Puerto de Blanes, Girona. Barcos con licencia (titulín en 1 día) y excursión privada con patrón. ${BUSINESS_RATING_STR} estrellas en Google Maps. Temporada de abril a octubre.`,
+    metaDescription: `Empresa familiar de alquiler de barcos en el Puerto de Blanes. Lanchas con titulación y excursiones con patrón en la Costa Brava. ${BUSINESS_RATING_STR} estrellas en Google.`,
     heroSubheading: `Empresa familiar de alquiler de barcos en el Puerto de Blanes, Costa Brava. Barcos con licencia y excursión privada con patrón, con ${BUSINESS_REVIEW_COUNT_STR} reseñas en Google Maps.`,
     badgeFleet: "3 barcos con licencia y excursión con patrón",
     whoWeAreP1:
@@ -1092,7 +1091,7 @@ export default function AboutPage() {
       <SEO
         title={txt.metaTitle}
         description={txt.metaDescription}
-        canonical="https://www.costabravarentaboat.com/about"
+        canonical={generateCanonicalUrl("about", language)}
         jsonLd={jsonLd}
       />
       <Navigation />

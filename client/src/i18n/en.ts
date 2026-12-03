@@ -1993,7 +1993,7 @@ export const en: Translations = {
     seasonOff: "The season opens in April",
   },
   pricingPage: {
-    heroTitle: "Boat Rental Prices in Blanes 2026",
+    heroTitle: "Boat Rental Prices in Blanes",
     heroSubtitle:
       "Check and compare the prices of our licensed motorboats and the private excursion with a skipper. Low, mid and high season.",
     fuelBadge: "Fuel extra, by consumption",

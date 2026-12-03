@@ -1946,7 +1946,7 @@ export const it: Translations = {
     seasonOff: "La stagione apre ad aprile",
   },
   pricingPage: {
-    heroTitle: "Prezzi Noleggio Barche a Blanes 2026",
+    heroTitle: "Prezzi Noleggio Barche a Blanes",
     heroSubtitle:
       "Consulta e confronta i prezzi dei nostri motoscafi con patente e dell'escursione privata con skipper. Stagione bassa, media e alta.",
     fuelBadge: "Carburante a parte, secondo consumo",

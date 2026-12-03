@@ -1950,7 +1950,7 @@ export const nl: Translations = {
     seasonOff: "Het seizoen opent in april",
   },
   pricingPage: {
-    heroTitle: "Prijzen Bootverhuur in Blanes 2026",
+    heroTitle: "Prijzen Bootverhuur in Blanes",
     heroSubtitle:
       "Bekijk en vergelijk de prijzen van onze motorboten met vaarbewijs en van de privé-excursie met schipper. Laag-, midden- en hoogseizoen.",
     fuelBadge: "Brandstof apart, op basis van verbruik",

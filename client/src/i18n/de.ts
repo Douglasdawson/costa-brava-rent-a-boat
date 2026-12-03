@@ -1950,7 +1950,7 @@ export const de: Translations = {
     seasonOff: "Die Saison beginnt im April",
   },
   pricingPage: {
-    heroTitle: "Preise für Bootsvermietung in Blanes 2026",
+    heroTitle: "Preise für Bootsvermietung in Blanes",
     heroSubtitle:
       "Sehen und vergleichen Sie die Preise unserer führerscheinpflichtigen Motorboote und der privaten Tour mit Skipper. Neben-, Mittel- und Hochsaison.",
     fuelBadge: "Benzin extra, nach Verbrauch",

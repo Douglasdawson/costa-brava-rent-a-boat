@@ -64,7 +64,7 @@ export function validateRedirect(fromPath: string, toPath: string): { valid: boo
 // Three blog posts covered the same Blanes → Tossa route (2026-03-18, 2026-03-30, 2026-07-26).
 // The two older ones are unpublished in the seed and 301 to the one that ranks, in every
 // locale, so the query "alquiler barco tossa de mar" consolidates on a single URL.
-const TOSSA_DUPLICATE_REDIRECTS: Record<string, string> = (() => {
+export const TOSSA_DUPLICATE_REDIRECTS: Record<string, string> = (() => {
   const target = "alquiler-barco-tossa-de-mar-desde-blanes";
   const out: Record<string, string> = {};
   for (const dup of ["excursion-barco-tossa-de-mar-desde-blanes", "barco-tossa-de-mar-desde-blanes"]) {
@@ -173,6 +173,17 @@ export const HARDCODED_REDIRECTS: Readonly<Record<string, string>> = Object.from
     ...CAPTAINED_REDIRECTS,
   }).map(([from, to]) => [from, finalTarget(to)]),
 );
+
+/**
+ * True when `pathname` is a 301 source that does not depend on the request: the hardcoded
+ * duplicate/consolidation maps above, or a row already loaded in the DB cache. Sitemaps use
+ * it so they never announce a URL that redirects (blog sitemap listed the two Tossa
+ * duplicates while the middleware 301'd them). The DB cache is only warm after the
+ * middleware's first refresh, so the hardcoded maps are the guaranteed part.
+ */
+export function isRedirectedPath(pathname: string): boolean {
+  return pathname in TOSSA_DUPLICATE_REDIRECTS || pathname in JETSKI_REDIRECTS || redirectCache.has(pathname);
+}
 
 // Express middleware for dynamic redirects
 export function redirectMiddleware() {

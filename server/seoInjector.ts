@@ -516,6 +516,22 @@ const STATIC_META: Record<string, Partial<Record<LangCode, SEOMeta>>> = {
   "/fuegos-blanes": buildFuegosBlanesStaticMeta(),
   "/adios-pedro": buildAdiosPedroStaticMeta(),
   "/garantias": buildGarantiasStaticMeta(),
+  // About + glossary had no entry: resolveMeta returned null and serveWithSEO sent the raw
+  // index.html, i.e. the HOME title/description/canonical (live audit 2026-12-03). ES-only on
+  // purpose: other locales stay noindex+canonical→ES (not in translatedStaticPaths). Mirror of
+  // client/src/pages/about.tsx (tPostEra/t.es) and t.glossaryPage.seo in es.ts.
+  "/sobre-nosotros": {
+    es: {
+      title: "Sobre Nosotros | Costa Brava Rent a Boat Blanes",
+      description: `Empresa familiar de alquiler de barcos en el Puerto de Blanes. Lanchas con titulación y excursiones con patrón en la Costa Brava. ${BUSINESS_RATING_STR} estrellas en Google.`,
+    },
+  },
+  "/glosario": {
+    es: {
+      title: "Glosario Náutico: términos y titulaciones | Blanes",
+      description: "Diccionario práctico de términos náuticos: LNB, PER, PNB, nudos, eslora, fondear y partes del barco para navegar por la Costa Brava desde Blanes.",
+    },
+  },
   // Social Boat (salidas compartidas) — ES-only launch (translatedStaticPaths
   // gates indexability); was served as raw index.html with no SSR meta at all.
   "/salidas-compartidas": {
@@ -667,7 +683,7 @@ const STATIC_META: Record<string, Partial<Record<LangCode, SEOMeta>>> = {
   "/galeria": {
     es: {
       title: "Galería de Fotos | Costa Brava Rent a Boat",
-      description: "Fotos reales de nuestros clientes disfrutando en barco por la Costa Brava desde Blanes. ¡Comparte tu experiencia!",
+      description: "Fotos reales de nuestros clientes navegando en barco por la Costa Brava desde Blanes. ¡Comparte tu experiencia!",
     },
     en: {
       title: "Photo Gallery | Costa Brava Rent a Boat",
@@ -701,7 +717,7 @@ const STATIC_META: Record<string, Partial<Record<LangCode, SEOMeta>>> = {
   "/rutas": {
     es: {
       title: "Rutas en Barco desde Blanes | Costa Brava",
-      description: "Descubre las mejores rutas en barco desde Blanes. Desde Sa Palomera hasta Tossa de Mar. Mapas interactivos y guía de navegación.",
+      description: "Descubre las mejores rutas en barco por la Costa Brava desde el Puerto de Blanes: Sa Palomera, Cala Sant Francesc, Lloret, Tossa y Cala Llevad\u00f3.",
       ogTitle: `Rutas en Barco desde Blanes | Costa Brava ${SEASON_YEAR}`,
       ogDescription: "5 rutas en barco desde Blanes. Sa Palomera, Cala Sant Francesc, Lloret de Mar, Tossa de Mar.",
     },
@@ -772,10 +788,10 @@ const STATIC_META: Record<string, Partial<Record<LangCode, SEOMeta>>> = {
   },
   "/testimonios": {
     es: {
-      title: "Opiniones Clientes Alquiler Barcos Blanes",
-      description: "Lee opiniones reales de clientes que alquilaron barcos en Blanes. +100 reviews verificadas. Experiencias en Costa Brava.",
-      ogTitle: "Opiniones Verificadas Alquiler Barcos Blanes | Costa Brava",
-      ogDescription: "+100 opiniones reales de clientes satisfechos. Descubre experiencias únicas navegando por la Costa Brava desde Blanes.",
+      title: `Opiniones Alquiler Barcos Blanes | ${BUSINESS_RATING_STR}\u2605 en Google`,
+      description: `Lee opiniones reales de clientes que alquilaron barcos en la Costa Brava desde Blanes. ${BUSINESS_RATING_STR}\u2605 con ${BUSINESS_REVIEW_COUNT_STR} rese\u00f1as verificadas en Google.`,
+      ogTitle: `Opiniones Alquiler Barcos Costa Brava | ${BUSINESS_RATING_STR}\u2605 ${BUSINESS_REVIEW_COUNT_STR} Reviews`,
+      ogDescription: `${BUSINESS_REVIEW_COUNT_STR} opiniones reales verificadas. Descubre por qué nos eligen para alquilar barcos en la Costa Brava desde Blanes.`,
     },
     en: {
       title: "Customer Reviews Boat Rental Blanes | Costa Brava",
@@ -2574,6 +2590,16 @@ ${bullets.map((b) => `  <li>${esc(b)}</li>`).join("\n")}
 </ul>
 <p><a href="https://wa.me/34611500372">${esc(ctaLabel)}</a></p>
     `.trim();
+
+    // Live FAQ/price variables ({licBaja2h}...) for SSR copy; static catalog figures when the DB is down.
+    const loadFaqVars = async (): Promise<FaqVars> => {
+      try {
+        return computeFaqVars(await storage.getAllBoats());
+      } catch {
+        return computeFaqVars(undefined);
+      }
+    };
+    const plainText = (html: string): string => html.replace(/<[^>]+>/g, "");
 
     // Oficina de reservas en Lloret (Coast Rent, Centro Comercial Carabela, desde el 1-feb-2027).
     // Misma frase que CoastrentOfficeNote.tsx, para los crawlers sin JS: dice siempre que los
@@ -4646,6 +4672,35 @@ ${school ? `<p>${esc(school.body)} <a href="${esc(school.url)}">${esc(school.cta
       return { meta, jsonLd: { "@context": "https://schema.org", "@graph": [itemList, howTo, breadcrumb, speakable] }, availableLanguages };
     }
 
+    // /sobre-nosotros y /glosario: meta propia + h1 y texto para crawlers sin JS. Sin JSON-LD
+    // propio a propósito (el cliente lo emite al hidratar; fuera del alcance de esta pasada).
+    else if (metaKey === "/sobre-nosotros") {
+      const bodyFallback = `
+<h1>Sobre Costa Brava Rent a Boat</h1>
+<p>Costa Brava Rent a Boat es una empresa familiar de alquiler de barcos con base en el Puerto de Blanes (Girona). Alquilamos lanchas con titulación y organizamos excursiones con patrón por la Costa Brava.</p>
+<p>
+  <a href="${BASE_URL}${getLocalizedPath("home", "es")}">Inicio</a> ·
+  <a href="${BASE_URL}${getLocalizedPath("categoryLicensed", "es")}">Barcos con licencia</a> ·
+  <a href="${BASE_URL}${getLocalizedPath("categoryCaptained", "es")}">Barco con patrón</a> ·
+  <a href="${BASE_URL}${getLocalizedPath("pricing", "es")}">Precios</a>
+</p>
+      `.trim();
+      return { meta, availableLanguages, bodyFallback };
+    }
+
+    else if (metaKey === "/glosario") {
+      const g = i18nEs.glossaryPage!;
+      const bodyFallback = `
+<h1>${esc(g.h1)}</h1>
+<p>${esc(g.intro.replace("{count}", String(NAUTICAL_GLOSSARY_ES.length)))}</p>
+<ul>
+${NAUTICAL_GLOSSARY_ES.map((t) => `  <li>${esc(t.term)}: ${esc(t.definition)}</li>`).join("\n")}
+</ul>
+<p><a href="${BASE_URL}${getLocalizedPath("home", "es")}">Inicio</a></p>
+      `.trim();
+      return { meta, availableLanguages, bodyFallback };
+    }
+
     // /galeria - CollectionPage + BreadcrumbList
     else if (metaKey === "/galeria") {
       const gallery = {
@@ -4775,7 +4830,76 @@ ${school ? `<p>${esc(school.body)} <a href="${esc(school.url)}">${esc(school.cta
         "@type": "SpeakableSpecification",
         cssSelector: ["h1", "h2", "h3", ".pricing-amount", "[data-speakable]", "[data-pricing-amount]"],
       };
-      return { meta, jsonLd: { "@context": "https://schema.org", "@graph": [service, { ...faq, speakable }, offerCatalog, breadcrumb] }, availableLanguages };
+      // Production does not prerender: JS-less crawlers only see this. Same copy as pricing.tsx
+      // (t.pricingPage); per-boat prices live in the DB-driven table, so only seasons are listed.
+      const pp = (I18N_BY_LANG[lang] ?? i18nEs).pricingPage ?? i18nEs.pricingPage!;
+      const ppFaqVars = await loadFaqVars();
+      const ppFaq = pp.faq as Record<string, string>;
+      const pricingFaqHtml = [1, 2, 3, 4].map((n) => {
+        const a = ppFaq[`a${n}`] ?? ppFaq[`a${n}Template`] ?? "";
+        return `<h3>${esc(ppFaq[`q${n}`] ?? "")}</h3>\n<p>${esc(substituteFaqVars(a, ppFaqVars))}</p>`;
+      }).join("\n");
+      const pricingBodyFallback = `
+<h1>${esc(pp.heroTitle)}</h1>
+<p>${esc(pp.heroSubtitle)}</p>
+<ul>
+${(["BAJA", "MEDIA", "ALTA"] as const).map((k) => `  <li>${esc(pp.seasonNames[k])}: ${esc(pp.seasonLabels[k])}</li>`).join("\n")}
+</ul>
+<h2>${esc(pp.info.whatIncludesTitle)}</h2>
+<ul>
+${[pp.info.fuelIncludedItem, pp.info.insurance, pp.info.briefing, pp.info.equipment].map((t) => `  <li>${esc(plainText(t))}</li>`).join("\n")}
+</ul>
+<h2>${esc(pp.info.importantTitle)}</h2>
+<ul>
+${[pp.info.minPerHour, pp.info.deposit, pp.info.freeCancellation, pp.info.licenseRequired].map((t) => `  <li>${esc(plainText(t))}</li>`).join("\n")}
+</ul>
+<h2>${esc(pp.faqTitle)}</h2>
+${pricingFaqHtml}
+<p><a href="https://wa.me/34611500372">${esc(pp.cta.button)}</a></p>
+      `.trim();
+      return { meta, jsonLd: { "@context": "https://schema.org", "@graph": [service, { ...faq, speakable }, offerCatalog, breadcrumb] }, availableLanguages, bodyFallback: pricingBodyFallback };
+    }
+
+    // /alquiler-barcos-cerca-barcelona: no branch before, so the SSR shell had no h1, no body and no
+    // JSON-LD. Copy and FAQ come from t.locationBarcelona, the same source as location-barcelona.tsx.
+    else if (metaKey === "/alquiler-barcos-cerca-barcelona") {
+      const lb = (I18N_BY_LANG[lang] ?? i18nEs).locationBarcelona ?? i18nEs.locationBarcelona!;
+      const lbVars = await loadFaqVars();
+      const sub = (t: string) => substituteFaqVars(t, lbVars);
+      const faqItems = (lb.faqItems ?? []).map((i) => ({ question: i.question, answer: sub(i.answer) }));
+      const faqPage = {
+        "@type": "FAQPage",
+        mainEntity: faqItems.map((i) => ({
+          "@type": "Question",
+          name: i.question,
+          acceptedAnswer: { "@type": "Answer", text: i.answer },
+        })),
+      };
+      const breadcrumb = buildBreadcrumb([homeCrumb, { name: lb.hero.title, url: `${BASE_URL}/alquiler-barcos-cerca-barcelona` }]);
+      const why = lb.whyBlanes;
+      const how = lb.howToGet;
+      const bt = lb.boats;
+      const block = (title: string, body: string) => `<h3>${esc(title)}</h3>\n<p>${esc(plainText(sub(body)))}</p>`;
+      const bodyFallback = `
+<h1>${esc(lb.hero.title)}</h1>
+<p>${esc(sub(lb.hero.description))}</p>
+<h2>${esc(why.title)}</h2>
+${block(why.betterPricesTitle, why.betterPricesBody)}
+${block(why.crystalWatersTitle, why.crystalWatersBody)}
+${block(why.lessTrafficTitle, why.lessTrafficBody)}
+${block(why.realCostaBravaTitle, why.realCostaBravaBody)}
+<h2>${esc(how.title)}</h2>
+${block(how.carTitle, `${how.carDuration}. ${how.carBody}`)}
+${block(how.trainTitle, `${how.trainDuration}. ${how.trainBody}`)}
+${block(how.busTitle, `${how.busDuration}. ${how.busBody}`)}
+<h2>${esc(bt.title)}</h2>
+${block(bt.noLicenseTitle, bt.noLicenseBody)}
+${block(bt.licensedTitle, bt.licensedBody)}
+<h2>${esc(lb.faqTitle)}</h2>
+${faqItems.map((i) => `<h3>${esc(i.question)}</h3>\n<p>${esc(i.answer)}</p>`).join("\n")}
+<p><a href="https://wa.me/34611500372">${esc(lb.cta.reserveButton)}</a></p>
+      `.trim();
+      return { meta, jsonLd: { "@context": "https://schema.org", "@graph": [faqPage, breadcrumb] }, availableLanguages, bodyFallback };
     }
 
     // /alquiler-barcos-costa-brava - regional landing for the whole Costa Brava.

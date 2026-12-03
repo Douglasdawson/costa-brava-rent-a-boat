@@ -101,7 +101,7 @@ export const SEO_CONFIGS: Record<Language, Record<string, SEOConfig>> = {
     },
     faq: {
       title: "Preguntas Frecuentes Alquiler Barcos Blanes | FAQ",
-      description: "¿Necesito licencia? ¿Qué incluye? ¿Cuánto cuesta? Resuelve todas tus dudas sobre alquiler de barcos en Blanes. ¡Respuestas claras!",
+      description: "¿Necesito licencia? ¿Qué incluye? ¿Cuánto cuesta? Resuelve todas tus dudas sobre alquiler de barcos en Blanes.",
       keywords: "faq alquiler barcos, preguntas frecuentes embarcaciones, dudas alquiler barcos costa brava, información barcos blanes",
       ogTitle: "FAQ Alquiler Barcos Blanes | Resuelve Tus Dudas Costa Brava",
       ogDescription: "¿Licencia necesaria? ¿Qué incluye? ¿Precios? Todas las respuestas sobre alquilar barcos en Blanes. ¡Información clara y completa!"
@@ -136,11 +136,11 @@ export const SEO_CONFIGS: Record<Language, Record<string, SEOConfig>> = {
       // sin rating ni hook visual) era el m\u00e1s flojo del set con 210 imp pos 10.7
       // CTR 1.4% \u2014 el de m\u00e1s impresiones de todas las locations. Estilo Lloret:
       // hook concreto (Vila Vella + tiempo) + rating delante.
-      title: `Alquiler Barco a Tossa de Mar \u00b7 Vila Vella 30-45 min \u00b7 \u2605${BUSINESS_RATING_STR} \u00b7 desde Blanes`,
-      description: "Alquiler de barco a Tossa de Mar desde Blanes: Vila Vella en 30-45 min. Con Licencia de Navegación desde 175€ (2h) o excursión con patrón desde 265€ (2h).",
+      title: "Barco a Tossa de Mar desde Blanes | Con Titul\u00edn o Patr\u00f3n",
+      description: "Alquila barco con licencia o excursi\u00f3n con patr\u00f3n desde Blanes a Tossa de Mar. Navega frente a la Vila Vella en 30-45 min: Cala Pola y Giverola.",
       keywords: "alquiler barco tossa de mar, vila vella tossa barco, licencia de navegacion basica tossa, LNB tossa, excursion privada tossa, charter con patron tossa blanes, barco tossa con licencia",
-      ogTitle: `Alquiler Barco a Tossa de Mar \u00b7 Vila Vella 30-45 min \u00b7 \u2605${BUSINESS_RATING_STR}`,
-      ogDescription: `Vila Vella de Tossa en 30-45 min desde Blanes. Con la Licencia de Navegación desde 175€ (2h) o excursión con patrón desde 265€ (2h). Combustible aparte. ★${BUSINESS_RATING_STR} Google.`,
+      ogTitle: "Barco a Tossa de Mar desde Blanes | Con Titul\u00edn o Patr\u00f3n",
+      ogDescription: `Vila Vella de Tossa en 30-45 min desde Blanes, con titul\u00edn o con patr\u00f3n. ${BUSINESS_RATING_STR}\u2605 en Google.`,
     },
     locationMalgrat: {
       title: "Alquiler Barco Malgrat de Mar | Puerto Blanes a 10 min | Sin Licencia 85\u20ac/h",
@@ -188,30 +188,30 @@ export const SEO_CONFIGS: Record<Language, Record<string, SEOConfig>> = {
       ogDescription: `3 lanchas 80-115 CV. T\u00fa al tim\u00f3n con tu Licencia de Navegaci\u00f3n. Verificamos t\u00edtulos extranjeros online. ${BUSINESS_RATING_STR}\u2605 Google.`
     },
     testimonios: {
-      title: `Opiniones Clientes Alquiler Barcos Costa Brava | ${BUSINESS_RATING_STR}\u2605 · ${BUSINESS_REVIEW_COUNT_STR} Reviews Google | Blanes`,
-      description: `Lee opiniones reales de clientes que alquilaron barcos en la Costa Brava desde Blanes. ${BUSINESS_RATING_STR}\u2605 con ${BUSINESS_REVIEW_COUNT_STR} reviews verificadas. Descubre por qu\u00e9 nos eligen.`,
+      title: `Opiniones Alquiler Barcos Blanes | ${BUSINESS_RATING_STR}\u2605 en Google`,
+      description: `Lee opiniones reales de clientes que alquilaron barcos en la Costa Brava desde Blanes. ${BUSINESS_RATING_STR}\u2605 con ${BUSINESS_REVIEW_COUNT_STR} rese\u00f1as verificadas en Google.`,
       keywords: "opiniones alquiler barcos costa brava, reviews costa brava rent boat, testimonios alquiler barcos blanes, experiencias alquiler barcos costa brava, rese\u00f1as barcos costa brava",
       ogTitle: `Opiniones Alquiler Barcos Costa Brava | ${BUSINESS_RATING_STR}\u2605 ${BUSINESS_REVIEW_COUNT_STR} Reviews`,
-      ogDescription: `${BUSINESS_REVIEW_COUNT_STR} opiniones reales verificadas. Descubre por qu\u00e9 somos la opci\u00f3n #1 para alquilar barcos en la Costa Brava desde Blanes.`
+      ogDescription: `${BUSINESS_REVIEW_COUNT_STR} opiniones reales verificadas. Descubre por qu\u00e9 nos eligen para alquilar barcos en la Costa Brava desde Blanes.`
     },
     privacyPolicy: {
       title: "Política de Privacidad | Costa Brava Rent a Boat",
-      description: "Política de privacidad y protección de datos de Costa Brava Rent a Boat. Información sobre el tratamiento de tus datos personales.",
+      description: "Política de privacidad y protección de datos de Costa Brava Rent a Boat.",
       keywords: "política privacidad, protección datos, rgpd costa brava rent boat"
     },
     termsConditions: {
       title: "Términos y Condiciones | Costa Brava Rent a Boat",
-      description: "Términos y condiciones del servicio de alquiler de barcos en Blanes, Costa Brava. Normas y condiciones de uso.",
+      description: "Términos y condiciones del servicio de alquiler de barcos en Blanes, Costa Brava.",
       keywords: "términos condiciones, condiciones alquiler barcos, normas uso embarcaciones"
     },
     condicionesGenerales: {
       title: "Condiciones Generales de Alquiler | Costa Brava Rent a Boat",
-      description: "Condiciones generales para el alquiler de embarcaciones en Blanes, Costa Brava. Términos y responsabilidades.",
+      description: "Condiciones generales para el alquiler de embarcaciones en Blanes, Costa Brava.",
       keywords: "condiciones generales alquiler, términos alquiler barcos blanes"
     },
     cookiesPolicy: {
       title: "Política de Cookies | Costa Brava Rent a Boat",
-      description: "Información sobre el uso de cookies en Costa Brava Rent a Boat. Aprende cómo utilizamos cookies para mejorar tu experiencia.",
+      description: "Información sobre el uso de cookies en Costa Brava Rent a Boat.",
       keywords: "política cookies, cookies costa brava rent boat, uso cookies, privacidad navegación"
     },
     legalNotice: {
@@ -226,7 +226,7 @@ export const SEO_CONFIGS: Record<Language, Record<string, SEOConfig>> = {
     },
     blog: {
       title: "Blog de Navegación y Destinos | Costa Brava",
-      description: "Guías, consejos y destinos para alquilar barcos en Blanes y la Costa Brava. Descubre calas secretas, rutas náuticas y tips de navegación.",
+      description: "Guías, consejos y destinos para alquilar barcos en Blanes y la Costa Brava. Descubre calas secretas, rutas náuticas y tips.",
       keywords: "blog alquiler barcos, guías navegación costa brava, destinos en barco blanes, calas secretas costa brava, rutas náuticas",
       ogTitle: "Blog de Navegación Costa Brava | Guías y Destinos en Barco",
       ogDescription: "Descubre guías completas, consejos de navegación y los mejores destinos de la Costa Brava. Calas secretas, rutas y tips para tu aventura en barco."
@@ -243,25 +243,25 @@ export const SEO_CONFIGS: Record<Language, Record<string, SEOConfig>> = {
       keywords: "excursión privada barco blanes, excursión con capitán costa brava, paseo en barco blanes"
     },
     gallery: {
-      title: "Galeria de Fotos Clientes | Costa Brava Rent a Boat",
-      description: "Fotos reales de nuestros clientes disfrutando en barco por la Costa Brava desde Blanes. Comparte tu experiencia nautica!",
+      title: "Galer\u00eda de Fotos | Costa Brava Rent a Boat",
+      description: "Fotos reales de nuestros clientes navegando en barco por la Costa Brava desde Blanes. \u00a1Comparte tu experiencia!",
       keywords: "fotos clientes barcos blanes, galeria alquiler barcos costa brava, experiencias barco blanes",
       ogTitle: "Galeria de Fotos | Costa Brava Rent a Boat",
       ogDescription: "Fotos reales de clientes navegando por la Costa Brava desde Blanes. Comparte tu experiencia!"
     },
     routes: {
-      title: `Rutas en Barco Costa Brava | Itinerarios desde Blanes ${SEASON_YEAR} | Mapas y Gu\u00edas`,
-      description: "Descubre las mejores rutas en barco por la Costa Brava desde el Puerto de Blanes. Sa Palomera, Cala Sant Francesc, Lloret, Tossa y Cala Llev\u00e1d\u00f3. Mapas interactivos y gu\u00edas.",
+      title: "Rutas en Barco desde Blanes | Costa Brava",
+      description: "Descubre las mejores rutas en barco por la Costa Brava desde el Puerto de Blanes: Sa Palomera, Cala Sant Francesc, Lloret, Tossa y Cala Llevad\u00f3.",
       keywords: "rutas barco costa brava, itinerarios barco costa brava, excursiones barco costa brava, mapa rutas n\u00e1uticas costa brava, rutas barco blanes, tossa barco ruta, lloret barco ruta",
       ogTitle: `Rutas en Barco Costa Brava desde Blanes | ${SEASON_YEAR}`,
       ogDescription: "5 rutas en barco por la Costa Brava desde Blanes. Sa Palomera, Sant Francesc, Lloret, Tossa. Mapas interactivos y guias!"
     },
     giftCards: {
       title: "Tarjetas Regalo Alquiler Barcos | Costa Brava Rent a Boat",
-      description: "Regala una experiencia náutica en la Costa Brava. Tarjetas regalo desde 50 € para alquilar barcos en Blanes. Válidas 1 año.",
+      description: "Regala una experiencia náutica en la Costa Brava. Tarjetas regalo desde 50€ para alquilar barcos en Blanes. Válidas 1 año.",
       keywords: "tarjetas regalo barcos, regalo alquiler barco blanes, experiencia náutica regalo, costa brava regalo",
       ogTitle: "Tarjetas Regalo | Costa Brava Rent a Boat",
-      ogDescription: "Regala una experiencia náutica inolvidable. Tarjetas desde 50 € canjeables en todos nuestros barcos en Blanes."
+      ogDescription: "Regala una experiencia náutica inolvidable. Tarjetas desde 50€ canjeables en todos nuestros barcos en Blanes."
     },
     pricing: {
       title: `Precios Alquiler Barcos por Horas Costa Brava ${SEASON_YEAR} | Blanes`,

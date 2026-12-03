@@ -3252,6 +3252,7 @@ export interface Translations {
     faqTitle: string;
     faq: { q: string; a: string }[];
     alternative: { title: string; body: string; cta: string };
+    boatClub: { text: string; cta: string };
     ctaTitle: string;
     ctaText: string;
     ctaButton: string;

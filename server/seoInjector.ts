@@ -207,7 +207,7 @@ function jetskiProductLabel(product: JetSkiProduct, lang: LangCode): string {
 // (that goes through escolaNauticaHandoff, only es/ca/en).
 // ---------------------------------------------------------------------------
 export type InternalLinkKey =
-  | "home" | "licensed" | "captained" | "titulin" | "pricing" | "blanes" | "lloret" | "tossa"
+  | "home" | "licensed" | "captained" | "titulin" | "boatClub" | "pricing" | "blanes" | "lloret" | "tossa"
   | `boat:${string}`;
 
 /** Self-drive boats sold today (3): licence required, not the captained excursion, not retired. */
@@ -223,6 +223,7 @@ function internalLink(lang: LangCode, key: InternalLinkKey): { href: string; lab
     case "licensed": return { href: getLocalizedPath("categoryLicensed", lang), label: t.features.exploreLinks?.licensed ?? i18nEs.features.exploreLinks?.licensed ?? "" };
     case "captained": return { href: getLocalizedPath("categoryCaptained", lang), label: t.captainedPage?.crossLinkLabel ?? "" };
     case "titulin": return { href: getLocalizedPath("navigationLicense", lang), label: t.navigationLicensePage?.navLabel ?? "" };
+    case "boatClub": return { href: getLocalizedPath("boatClub", lang), label: t.boatClubPage?.navLabel ?? "" };
     case "pricing": return { href: getLocalizedPath("pricing", lang), label: t.categoryLicensed?.linksPricing ?? "" };
     case "blanes": return { href: getLocalizedPath("locationBlanes", lang), label: t.categoryLicensed?.linksBlanes ?? "" };
     case "lloret": return { href: getLocalizedPath("locationLloret", lang), label: t.locationPages?.lloret?.hero?.title ?? "" };
@@ -556,9 +557,9 @@ const STATIC_META: Record<string, Partial<Record<LangCode, SEOMeta>>> = {
     // baseline 70€ (applyFleetStatsToText lo reescribe al floor vivo).
     es: {
       title: `Alquiler Barco Costa Brava · Lanchas con Titulación · ★${BUSINESS_RATING_STR} Blanes`,
-      description: `Alquila una lancha en la Costa Brava desde el Puerto de Blanes: hasta 115CV, 7 plazas y rumbo libre hasta Tossa de Mar. Basta la Licencia de Navegación y verificamos títulos extranjeros online. ¿Sin título? Sales con patrón; con el titulín pilotas tú. ★${BUSINESS_RATING_STR} Google (${BUSINESS_REVIEW_COUNT_STR} reseñas).`,
+      description: `Alquiler de barcos en Blanes (Costa Brava): lanchas con licencia, barco con patrón y Boat Club. Hasta 115 CV y 7 plazas. ★${BUSINESS_RATING_STR} en Google (${BUSINESS_REVIEW_COUNT_STR} reseñas).`,
       ogTitle: `Costa Brava Rent a Boat ${SEASON_YEAR} | Alquiler Barco con Titulación · ★${BUSINESS_RATING_STR} · Blanes`,
-      ogDescription: `Alquiler de embarcaciones con titulación en la Costa Brava desde Blanes. Hasta 115CV y 7 plazas. Con titulín o salida con patrón. ★${BUSINESS_RATING_STR} Google (${BUSINESS_REVIEW_COUNT_STR} reseñas). Reserva WhatsApp.`,
+      ogDescription: `Alquiler de barcos en Blanes (Costa Brava): lanchas con licencia, barco con patrón y Boat Club. Hasta 115 CV y 7 plazas. ★${BUSINESS_RATING_STR} en Google (${BUSINESS_REVIEW_COUNT_STR} reseñas).`,
     },
     en: {
       title: `Costa Brava Boat Rental · Licensed Powerboats · ★${BUSINESS_RATING_STR} Blanes`,
@@ -2328,6 +2329,48 @@ function buildSiteNavigation(lang: LangCode): object {
       },
     },
     {
+      key: "categoryCaptained",
+      name: { es: "Barco con patrón", en: "Boat with Skipper", ca: "Vaixell amb patró", fr: "Bateau avec skipper", de: "Boot mit Skipper", nl: "Boot met schipper", it: "Barca con skipper", ru: "Лодка со шкипером" },
+      description: {
+        es: "Excursión privada con patrón profesional, sin necesidad de título.",
+        en: "Private excursion with a professional skipper, no licence needed.",
+        ca: "Excursió privada amb patró professional, sense necessitat de títol.",
+        fr: "Excursion privée avec skipper professionnel, sans permis.",
+        de: "Private Ausfahrt mit professionellem Skipper, ohne Bootsführerschein.",
+        nl: "Privé-excursie met professionele schipper, geen vaarbewijs nodig.",
+        it: "Escursione privata con skipper professionista, senza patente.",
+        ru: "Частная экскурсия с профессиональным шкипером, лицензия не нужна.",
+      },
+    },
+    {
+      key: "navigationLicense",
+      name: { es: "Licencia de Navegación", en: "Navigation Licence", ca: "Llicència de Navegació", fr: "Licencia de Navegación", de: "Licencia de Navegación", nl: "Licencia de Navegación", it: "Licencia de Navegación", ru: "Licencia de Navegación" },
+      description: {
+        es: "El titulín: título náutico de un día y sin examen para pilotar nuestras lanchas.",
+        en: "The titulín: a one-day boating licence with no exam to pilot our powerboats.",
+        ca: "El titulí: títol nàutic d'un dia i sense examen per pilotar les nostres llanxes.",
+        fr: "Le titulín : permis bateau d'un jour, sans examen, pour piloter nos bateaux.",
+        de: "Das Titulín: Bootsführerschein an einem Tag ohne Prüfung für unsere Motorboote.",
+        nl: "Het titulín: vaarbewijs van één dag zonder examen voor onze motorboten.",
+        it: "Il titulín: patente nautica di un giorno, senza esame, per le nostre barche.",
+        ru: "Titulín: однодневные права на лодку без экзамена для наших катеров.",
+      },
+    },
+    {
+      key: "boatClub",
+      name: { es: "Boat Club", en: "Boat Club", ca: "Boat Club", fr: "Boat Club", de: "Boat Club", nl: "Boat Club", it: "Boat Club", ru: "Boat Club" },
+      description: {
+        es: "Un barco compartido con cuota mensual. Lista de espera abierta.",
+        en: "A shared boat with a monthly fee. Waiting list open.",
+        ca: "Un vaixell compartit amb quota mensual. Llista d'espera oberta.",
+        fr: "Un bateau partagé avec cotisation mensuelle. Liste d'attente ouverte.",
+        de: "Ein geteiltes Boot mit Monatsbeitrag. Warteliste offen.",
+        nl: "Een gedeelde boot met maandelijkse bijdrage. Wachtlijst open.",
+        it: "Una barca condivisa con quota mensile. Lista d'attesa aperta.",
+        ru: "Общая лодка с ежемесячным взносом. Список ожидания открыт.",
+      },
+    },
+    {
       key: "routes",
       name: { es: "Rutas", en: "Routes", ca: "Rutes", fr: "Itinéraires", de: "Routen", nl: "Routes", it: "Itinerari", ru: "Маршруты" },
       description: {
@@ -2687,7 +2730,7 @@ ${bullets.map((b) => `  <li>${esc(b)}</li>`).join("\n")}
           "Navegación a 5 nudos", "Matrícula lista 6ª", "Título náutico",
           // Actividades / servicios
           "Alquiler de barcos con licencia", ...eraCopy(["Alquiler de barcos sin licencia"], []),
-          "Licencia de Navegación (titulín)", "RD 1188/2025",
+          "Licencia de Navegación (titulín)", "RD 1188/2025", "Boat Club",
           "Verificación de títulos náuticos extranjeros",
           "Excursión privada con capitán", "Snorkel Costa Brava",
           "Pesca recreativa marítima", "Fondeo en calas",
@@ -2948,6 +2991,19 @@ ${bullets.map((b) => `  <li>${esc(b)}</li>`).join("\n")}
         .slice(0, 8)
         .map((i) => `<h3>${esc(faqSub(i.question))}</h3>\n<p>${esc(faqSub(i.answer))}</p>`)
         .join("\n");
+      // The three business lines as real links (rental, Boat Club, school): a JS-less crawler used to
+      // read the tiles as plain text and the only Boat Club link sat in a row of unrelated anchors.
+      // The school tile points at the titulín pillar (its own site is linked from there); its status
+      // text comes from i18n, always future tense.
+      const businessLines = tHome.businessLinesSection;
+      const lineHrefs = [licensedHref, `${BASE_URL}${getLocalizedPath("boatClub", lang)}`, titulinHref];
+      const businessLinesHtml = businessLines?.title && businessLines.tiles?.length
+        ? [
+            `<h2>${esc(businessLines.title)}</h2>`,
+            businessLines.subtitle ? `<p>${esc(businessLines.subtitle)}</p>` : "",
+            ...businessLines.tiles.map((x, i) => `<p><a href="${lineHrefs[i] ?? titulinHref}">${esc(x.name)}</a>: ${esc(x.status)}</p>`),
+          ].filter(Boolean).join("\n")
+        : "";
       const bodyFallback = `
 <h1>${esc(homeH1)}</h1>
 <p>${esc(homeSummary)}</p>
@@ -2955,7 +3011,7 @@ ${bullets.map((b) => `  <li>${esc(b)}</li>`).join("\n")}
 ${section(fe.withLicense?.title, [fe.withLicense?.description, heroT?.licenseNote])}
 ${section(tHome.captainedPage?.crossLinkLabel, [tHome.captainedPage?.heroDescription])}
 ${section(tHome.navigationLicensePage?.hero?.title, [tHome.navigationLicensePage?.fleet?.body, heroT?.subtitleLine2])}
-${section(tHome.businessLinesSection?.title, [tHome.businessLinesSection?.subtitle, ...(tHome.businessLinesSection?.tiles ?? []).map((x) => `${x.name}: ${x.status}`)])}
+${businessLinesHtml}
 <h2>${esc(fe.title)}</h2>
 <ul>
 ${facts.map((f) => `  <li>${esc(f)}</li>`).join("\n")}
@@ -4247,16 +4303,26 @@ ${schoolSmall ? `<p><a href="${esc(schoolSmall.url)}" rel="noopener">${esc(schoo
       const licenseBodyFallback = `
 <h1>${esc(heading)}</h1>
 <p>${esc(summary)}</p>
-${internalLinksHtml(lang, ["licensed", "captained", ...LICENSED_BOAT_IDS.map((id): InternalLinkKey => `boat:${id}`), "pricing"])}
-<p>${esc(nl.newRule.title)}: ${esc(nl.newRule.body)}</p>
+${internalLinksHtml(lang, ["licensed", "captained", ...LICENSED_BOAT_IDS.map((id): InternalLinkKey => `boat:${id}`), "boatClub", "pricing"])}
+<h2>${esc(nl.newRule.title)}</h2>
+<p>${esc(nl.newRule.body)}</p>
+<p>${esc(nl.newRule.note)}</p>
+<h2>${esc(nl.whatIs.title)}</h2>
+<p>${esc(nl.whatIs.body)}</p>
+<h3>${esc(nl.allows.title)}</h3>
 <ul>
 ${nl.allows.items.map((item) => `  <li>${esc(item)}</li>`).join("\n")}
 </ul>
+<p>${esc(nl.allows.note)}</p>
+<h2>${esc(nl.course.title)}</h2>
 <ul>
 ${nl.course.steps.map((step) => `  <li>${esc(step.title)}: ${esc(step.description)}</li>`).join("\n")}
 </ul>
 <p>${esc(nl.course.note)}</p>
 ${school ? `<p>${esc(school.body)} <a href="${esc(school.url)}">${esc(school.cta)}</a></p>` : ""}
+<h2>${esc(nl.faqTitle)}</h2>
+${nl.faq.map((f) => `<h3>${esc(f.q)}</h3>\n<p>${esc(f.a)}</p>`).join("\n")}
+${nl.boatClub ? `<p>${esc(nl.boatClub.text)} <a href="${esc(getLocalizedPath("boatClub", lang))}">${esc(nl.boatClub.cta)}</a></p>` : ""}
 <p><a href="https://wa.me/34611500372">${esc(nl.ctaButton ?? nl.hero.title)}</a></p>
       `.trim();
       return { meta, jsonLd: { "@context": "https://schema.org", "@graph": [faqLicense, breadcrumbLicense] }, availableLanguages, bodyFallback: licenseBodyFallback };

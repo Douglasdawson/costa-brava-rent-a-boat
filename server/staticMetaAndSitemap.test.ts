@@ -52,7 +52,7 @@ const HOME_TITLE = "HOME-TITLE-DO-NOT-LEAK";
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "static-meta-"));
 fs.writeFileSync(
   path.join(tmp, "index.html"),
-  `<!doctype html><html><head><title>${HOME_TITLE}</title><meta name="description" content="home description"><link rel="canonical" href="${HOME_URL}"></head><body><div id="root"></div></body></html>`,
+  `<!doctype html><html><head><title>${HOME_TITLE}</title><meta name="description" content="home description"><link rel="canonical" href="${HOME_URL}"><meta property="og:description" content="home og"></head><body><div id="root"></div></body></html>`,
 );
 afterAll(() => fs.rmSync(tmp, { recursive: true, force: true }));
 
@@ -135,6 +135,51 @@ describe("money pages carry an SSR body", () => {
     const faq = nodes.find((n) => n["@type"] === "FAQPage");
     expect(faq.mainEntity).toHaveLength(3);
     expect(nodes.some((n) => n["@type"] === "BreadcrumbList")).toBe(true);
+  });
+});
+
+describe("home /es/", () => {
+  it("meta fits the snippet, mirrors seo-config and the h1 leads with rental + Boat Club", async () => {
+    const r = await request(app).get("/es/").set("User-Agent", "Googlebot");
+    const cfg = getSEOConfig("home", "es");
+    const desc = unescape(tag(r.text, /<meta name="description" content="([^"]*)"/));
+    expect(desc).toBe(cfg.description);
+    expect(desc.length).toBeLessThanOrEqual(160);
+    expect(unescape(tag(r.text, /<meta property="og:description" content="([^"]*)"/))).toBe(cfg.ogDescription);
+    expect(cfg.ogDescription!.length).toBeLessThanOrEqual(160);
+    expect(tag(r.text, /<h1>([^<]+)<\/h1>/)).toBe("Alquiler de barcos en Blanes (Costa Brava) y Boat Club");
+    // The school is never promised in present tense in the title/description.
+    expect(desc).not.toMatch(/escuela/i);
+  });
+
+  it("the three business lines are real links in the SSR body", async () => {
+    const r = await request(app).get("/es/").set("User-Agent", "Googlebot");
+    for (const [name, path] of [
+      ["Alquiler de barcos", "/es/barcos-con-licencia"],
+      ["Boat Club", "/es/boat-club-blanes"],
+      ["Escuela náutica", "/es/licencia-navegacion-titulin"],
+    ]) {
+      expect(r.text).toMatch(new RegExp(`<p><a href="[^"]*${path}">${name}</a>: `));
+    }
+  });
+
+  it("JSON-LD: knowsAbout lists Boat Club and the site navigation reaches the three verticals", async () => {
+    const r = await request(app).get("/es/").set("User-Agent", "Googlebot");
+    const nodes = jsonLd(r.text);
+    expect(nodes.find((n) => n["@type"] === "LocalBusiness").knowsAbout).toContain("Boat Club");
+    const urls = nodes.find((n) => n["@type"] === "ItemList").itemListElement.map((i: { url: string }) => i.url.replace(HOME_URL, ""));
+    for (const u of ["/es/boat-club-blanes", "/es/licencia-navegacion-titulin", "/es/alquiler-barco-con-patron"]) expect(urls).toContain(u);
+  });
+});
+
+describe("/es/licencia-navegacion-titulin", () => {
+  it("SSR body is structured (h2/h3), carries the 6 FAQ answers and links the Boat Club", async () => {
+    const r = await request(app).get("/es/licencia-navegacion-titulin").set("User-Agent", "Googlebot");
+    expect(tag(r.text, /<h1>([^<]+)<\/h1>/)).toBe("Licencia de Navegación (Titulín) en Blanes: qué es y qué lanchas puedes llevar");
+    expect((r.text.match(/<h2>/g) ?? []).length).toBeGreaterThanOrEqual(4);
+    expect((r.text.match(/<h3>/g) ?? []).length).toBeGreaterThanOrEqual(7);
+    expect(r.text).toContain("<h3>¿Y si no quiero sacarme ningún título?</h3>");
+    expect(r.text).toContain('<a href="/es/boat-club-blanes">');
   });
 });
 

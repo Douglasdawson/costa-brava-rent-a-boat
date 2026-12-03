@@ -5028,6 +5028,11 @@ export const it: Translations = {
         "Con l'escursione privata con skipper non serve nessun titolo, né ora né con la nuova legge: uno skipper professionista vi porta a calette e grotte marine tra Blanes e Tossa de Mar mentre voi vi godete solo il viaggio.",
       cta: "Vedi l'escursione con skipper",
     },
+    boatClub: {
+      text:
+        "Con il titulín potrai anche navigare con una quota mensile al Boat Club di Blanes, che ha la lista d'attesa aperta.",
+      cta: "Scopri il Boat Club di Blanes",
+    },
     ctaTitle: "Con il titulín in mano, la barca ti aspetta",
     ctaText:
       "Scrivici su WhatsApp per vedere date e barche disponibili. Se non hai ancora un titolo, l'escursione privata con skipper non ne richiede.",

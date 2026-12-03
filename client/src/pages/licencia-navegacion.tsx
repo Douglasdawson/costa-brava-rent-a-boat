@@ -161,6 +161,7 @@ export default function NavigationLicensePage() {
   const canonical = generateCanonicalUrl("navigationLicense", language);
   const licensedFleetPath = getLocalizedPath("categoryLicensed", language);
   const captainedPath = getLocalizedPath("categoryCaptained", language);
+  const boatClubPath = getLocalizedPath("boatClub", language);
   const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(p?.whatsappMessage || "")}`;
   // null fuera de es/ca/en: la escuela hermana existe solo en castellano. Es un enlace
   // SECUNDARIO (no vende: aun no esta autorizada); el CTA principal es reservar o ver las
@@ -409,6 +410,18 @@ export default function NavigationLicensePage() {
             >
               {p?.fleet?.cta}
             </InteractiveHoverButton>
+            {p?.boatClub && (
+              <p className="mt-6 max-w-xl text-sm leading-relaxed text-muted-foreground text-pretty">
+                {p.boatClub.text}{" "}
+                <Link
+                  href={boatClubPath}
+                  className="font-medium text-foreground underline underline-offset-4"
+                  data-testid="link-titulin-boat-club"
+                >
+                  {p.boatClub.cta}
+                </Link>
+              </p>
+            )}
           </Rise>
         </div>
       </section>

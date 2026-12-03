@@ -32,7 +32,7 @@ export const es: Translations = {
     altFallback: "Foto de experiencia náutica en la Costa Brava de {name}",
   },
   hero: {
-    title: "Alquiler de barcos, Boat Club y escuela náutica en Blanes",
+    title: "Alquiler de barcos en Blanes (Costa Brava) y Boat Club",
     // Also the SSR/GEO fallback paragraph for locales without summaryGeo
     // (server/seoInjector.ts reads summaryGeo ?? subtitle for the home body).
     subtitle:
@@ -6248,7 +6248,7 @@ export const es: Translations = {
       "Qué es la Licencia de Navegación (titulín), qué te permite y qué lanchas llevas con ella. Sin examen. Desde octubre de 2026 la ley la pide para alquilar.",
     navLabel: "Titulín",
     hero: {
-      title: "La Licencia de Navegación: qué es el titulín y qué lanchas puedes llevar",
+      title: "Licencia de Navegación (Titulín) en Blanes: qué es y qué lanchas puedes llevar",
       subtitle:
         "El titulín es el título náutico más rápido de España: se saca en 6 horas en una escuela náutica autorizada, sin examen, y no caduca. Te abre las lanchas de hasta 6 metros y, desde octubre de 2026, es la llave para seguir alquilando barcos por tu cuenta.",
     },
@@ -6363,6 +6363,11 @@ export const es: Translations = {
       body:
         "Con la excursión privada con patrón no necesitas ningún título, ni ahora ni con la nueva ley: un patrón profesional os lleva a calas y cuevas entre Blanes y Tossa de Mar mientras vosotros solo disfrutáis.",
       cta: "Ver la excursión con patrón",
+    },
+    boatClub: {
+      text:
+        "Con el titulín también podrás navegar con cuota mensual en el Boat Club de Blanes, que tiene la lista de espera abierta.",
+      cta: "Conocer el Boat Club de Blanes",
     },
     ctaTitle: "Con el titulín en la mano, la lancha te espera",
     ctaText:

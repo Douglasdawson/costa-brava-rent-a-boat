@@ -5019,6 +5019,11 @@ export const ca: Translations = {
         "Amb l'excursió privada amb patró no necessites cap títol, ni ara ni amb la nova llei: un patró professional us porta a cales i coves entre Blanes i Tossa de Mar mentre vosaltres només en gaudiu.",
       cta: "Veure l'excursió amb patró",
     },
+    boatClub: {
+      text:
+        "Amb el titulí també podràs navegar amb quota mensual al Boat Club de Blanes, que té la llista d'espera oberta.",
+      cta: "Conèixer el Boat Club de Blanes",
+    },
     ctaTitle: "Amb el titulí a la mà, la llanxa t'espera",
     ctaText:
       "Escriu-nos per WhatsApp per veure dates i llanxes disponibles. Si encara no tens títol, l'excursió privada amb patró no en requereix cap.",

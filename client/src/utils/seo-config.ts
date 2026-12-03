@@ -89,10 +89,10 @@ export const SEO_CONFIGS: Record<Language, Record<string, SEOConfig>> = {
       // de STATIC_META["/"] en server/seoInjector.ts; si divergen, Google ve
       // un title en el SSR y otro al hidratar.
       title: `Alquiler Barco Costa Brava \u00b7 Lanchas con Titulaci\u00f3n \u00b7 \u2605${BUSINESS_RATING_STR} Blanes`,
-      description: `Alquila una lancha en la Costa Brava desde el Puerto de Blanes: hasta 115CV, 7 plazas y rumbo libre hasta Tossa de Mar. Basta la Licencia de Navegaci\u00f3n y verificamos t\u00edtulos extranjeros online. \u00bfSin t\u00edtulo? Sales con patr\u00f3n; con el titul\u00edn pilotas t\u00fa. \u2605${BUSINESS_RATING_STR} Google (${BUSINESS_REVIEW_COUNT_STR} rese\u00f1as).`,
+      description: `Alquiler de barcos en Blanes (Costa Brava): lanchas con licencia, barco con patrón y Boat Club. Hasta 115 CV y 7 plazas. ★${BUSINESS_RATING_STR} en Google (${BUSINESS_REVIEW_COUNT_STR} reseñas).`,
       keywords: "alquiler barco costa brava, alquiler barcos costa brava, alquilar barco costa brava, alquiler barco blanes, alquiler embarcaciones costa brava, alquiler lancha costa brava, alquiler barco con titulacion, alquiler barco con licencia costa brava, licencia de navegacion titulin, rent a boat costa brava",
       ogTitle: `Costa Brava Rent a Boat ${SEASON_YEAR} | Alquiler Barco con Titulaci\u00f3n \u00b7 \u2605${BUSINESS_RATING_STR} \u00b7 Blanes`,
-      ogDescription: `Alquiler de embarcaciones con titulaci\u00f3n en la Costa Brava desde Blanes. Hasta 115CV y 7 plazas. Con titul\u00edn o salida con patr\u00f3n. \u2605${BUSINESS_RATING_STR} Google (${BUSINESS_REVIEW_COUNT_STR} rese\u00f1as). Reserva WhatsApp.`
+      ogDescription: `Alquiler de barcos en Blanes (Costa Brava): lanchas con licencia, barco con patrón y Boat Club. Hasta 115 CV y 7 plazas. ★${BUSINESS_RATING_STR} en Google (${BUSINESS_REVIEW_COUNT_STR} reseñas).`
     },
     booking: {
       title: "Solicitar Reserva de Barco en Blanes | Costa Brava",
@@ -1785,6 +1785,7 @@ export function generateLocalBusinessSchema(language: Language = 'es', rating?: 
       "Costa Brava",
       "Blanes",
       "Boat Rental",
+      "Boat Club",
       "Boat Navigation",
       "Maritime Safety",
       "License-Free Boating",
@@ -2076,6 +2077,48 @@ export function generateSiteNavigationSchema(language: Language = 'es') {
         nl: "Krachtige boten met vaarbewijs of excursie met kapitein.",
         it: "Barche potenti con patente o escursione con capitano.",
         ru: "Мощные лодки с лицензией или экскурсия с капитаном.",
+      },
+    },
+    {
+      key: "categoryCaptained",
+      name: { es: "Barco con patrón", en: "Boat with Skipper", ca: "Vaixell amb patró", fr: "Bateau avec skipper", de: "Boot mit Skipper", nl: "Boot met schipper", it: "Barca con skipper", ru: "Лодка со шкипером" },
+      description: {
+        es: "Excursión privada con patrón profesional, sin necesidad de título.",
+        en: "Private excursion with a professional skipper, no licence needed.",
+        ca: "Excursió privada amb patró professional, sense necessitat de títol.",
+        fr: "Excursion privée avec skipper professionnel, sans permis.",
+        de: "Private Ausfahrt mit professionellem Skipper, ohne Bootsführerschein.",
+        nl: "Privé-excursie met professionele schipper, geen vaarbewijs nodig.",
+        it: "Escursione privata con skipper professionista, senza patente.",
+        ru: "Частная экскурсия с профессиональным шкипером, лицензия не нужна.",
+      },
+    },
+    {
+      key: "navigationLicense",
+      name: { es: "Licencia de Navegación", en: "Navigation Licence", ca: "Llicència de Navegació", fr: "Licencia de Navegación", de: "Licencia de Navegación", nl: "Licencia de Navegación", it: "Licencia de Navegación", ru: "Licencia de Navegación" },
+      description: {
+        es: "El titulín: título náutico de un día y sin examen para pilotar nuestras lanchas.",
+        en: "The titulín: a one-day boating licence with no exam to pilot our powerboats.",
+        ca: "El titulí: títol nàutic d'un dia i sense examen per pilotar les nostres llanxes.",
+        fr: "Le titulín : permis bateau d'un jour, sans examen, pour piloter nos bateaux.",
+        de: "Das Titulín: Bootsführerschein an einem Tag ohne Prüfung für unsere Motorboote.",
+        nl: "Het titulín: vaarbewijs van één dag zonder examen voor onze motorboten.",
+        it: "Il titulín: patente nautica di un giorno, senza esame, per le nostre barche.",
+        ru: "Titulín: однодневные права на лодку без экзамена для наших катеров.",
+      },
+    },
+    {
+      key: "boatClub",
+      name: { es: "Boat Club", en: "Boat Club", ca: "Boat Club", fr: "Boat Club", de: "Boat Club", nl: "Boat Club", it: "Boat Club", ru: "Boat Club" },
+      description: {
+        es: "Un barco compartido con cuota mensual. Lista de espera abierta.",
+        en: "A shared boat with a monthly fee. Waiting list open.",
+        ca: "Un vaixell compartit amb quota mensual. Llista d'espera oberta.",
+        fr: "Un bateau partagé avec cotisation mensuelle. Liste d'attente ouverte.",
+        de: "Ein geteiltes Boot mit Monatsbeitrag. Warteliste offen.",
+        nl: "Een gedeelde boot met maandelijkse bijdrage. Wachtlijst open.",
+        it: "Una barca condivisa con quota mensile. Lista d'attesa aperta.",
+        ru: "Общая лодка с ежемесячным взносом. Список ожидания открыт.",
       },
     },
     {

@@ -5035,6 +5035,11 @@ export const fr: Translations = {
         "Avec l'excursion privée avec skipper, aucun titre n'est nécessaire, ni maintenant ni avec la nouvelle loi : un skipper professionnel vous emmène dans les criques et grottes marines entre Blanes et Tossa de Mar pendant que vous profitez simplement.",
       cta: "Voir l'excursion avec skipper",
     },
+    boatClub: {
+      text:
+        "Avec le titulín, vous pourrez aussi naviguer avec une cotisation mensuelle au Boat Club de Blanes, dont la liste d'attente est ouverte.",
+      cta: "Découvrir le Boat Club de Blanes",
+    },
     ctaTitle: "Avec le titulín en main, le bateau vous attend",
     ctaText:
       "Écrivez-nous sur WhatsApp pour voir les dates et les bateaux disponibles. Si vous n'avez pas encore de permis, l'excursion privée avec skipper n'en exige aucun.",

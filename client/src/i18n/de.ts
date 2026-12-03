@@ -5040,6 +5040,11 @@ export const de: Translations = {
         "Beim privaten Ausflug mit Skipper brauchen Sie keinerlei Schein, weder jetzt noch mit dem neuen Gesetz: Ein professioneller Skipper bringt Sie zu Buchten und Meereshöhlen zwischen Blanes und Tossa de Mar, während Sie einfach nur genießen.",
       cta: "Ausflug mit Skipper ansehen",
     },
+    boatClub: {
+      text:
+        "Mit dem Titulín können Sie auch mit einem Monatsbeitrag im Boat Club in Blanes fahren, dessen Warteliste offen ist.",
+      cta: "Boat Club in Blanes ansehen",
+    },
     ctaTitle: "Mit dem Titulín in der Hand wartet das Boot",
     ctaText:
       "Schreiben Sie uns per WhatsApp, um freie Termine und verfügbare Boote zu sehen. Wenn Sie noch keinen Schein haben, braucht die private Tour mit Skipper keinen.",

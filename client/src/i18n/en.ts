@@ -5067,6 +5067,11 @@ export const en: Translations = {
         "With the private captained excursion you need no qualification at all, now or under the new law: a professional skipper takes you to coves and sea caves between Blanes and Tossa de Mar while you simply enjoy the ride.",
       cta: "See the captained excursion",
     },
+    boatClub: {
+      text:
+        "With the titulín you will also be able to sail for a monthly fee at the Boat Club in Blanes, which has its waiting list open.",
+      cta: "See the Boat Club in Blanes",
+    },
     ctaTitle: "With the titulín in hand, the powerboat is waiting",
     ctaText:
       "Write to us on WhatsApp to check dates and available powerboats. If you do not have a licence yet, the private skippered excursion needs none.",

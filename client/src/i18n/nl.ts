@@ -5033,6 +5033,11 @@ export const nl: Translations = {
         "Bij de privé-excursie met schipper heb je geen enkel vaarbewijs nodig, nu niet en ook niet onder de nieuwe wet: een professionele schipper brengt jullie naar baaien en zeegrotten tussen Blanes en Tossa de Mar terwijl jullie er alleen maar van genieten.",
       cta: "Bekijk de excursie met schipper",
     },
+    boatClub: {
+      text:
+        "Met de titulín kun je ook varen met een maandelijkse bijdrage bij de Boat Club in Blanes, waarvan de wachtlijst open is.",
+      cta: "Bekijk de Boat Club in Blanes",
+    },
     ctaTitle: "Met de titulín in handen wacht de boot op je",
     ctaText:
       "Schrijf ons via WhatsApp voor beschikbare data en boten. Heb je nog geen vaarbewijs, dan vraagt de privé-excursie met schipper er geen.",

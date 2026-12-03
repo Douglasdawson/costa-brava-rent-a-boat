@@ -5,6 +5,7 @@ import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import { SEO } from "@/components/SEO";
 import RelatedContent from "@/components/RelatedContent";
+import { PlansComparison } from "@/components/boat-club/PlansComparison";
 import BoatClubWaitlistModal from "@/components/BoatClubWaitlistModal";
 import { MobileStickyBar } from "@/components/MobileStickyBar";
 import { useLanguage } from "@/hooks/use-language";
@@ -265,30 +266,7 @@ export default function BoatClubPage() {
           <p className="mx-auto mt-3 max-w-2xl text-center text-muted-foreground text-pretty">
             {s.plansIntro}
           </p>
-          <div className="mt-8 grid divide-y divide-border overflow-hidden rounded-2xl border border-border bg-card md:grid-cols-3 md:divide-x md:divide-y-0">
-            {s.plans.map(plan => (
-              <div
-                key={plan.name}
-                className="flex flex-col p-5 md:row-span-4 md:grid md:grid-rows-subgrid md:p-6 lg:p-8"
-              >
-                <h3 className="font-heading text-lg font-semibold text-foreground">{plan.name}</h3>
-                <p className="mt-1 text-sm text-muted-foreground text-pretty">{plan.summary}</p>
-                <p className="mt-4 flex items-baseline gap-2 sm:mt-5">
-                  <span className="font-heading text-4xl font-semibold tabular-nums tracking-tight text-foreground sm:text-5xl">
-                    {plan.price}
-                  </span>
-                  <span className="text-sm text-muted-foreground">{plan.per}</span>
-                </p>
-                <ul className="mt-4 divide-y divide-border/70 text-sm text-foreground sm:mt-5">
-                  {plan.features.map(f => (
-                    <li key={f} className="py-2 text-pretty sm:py-2.5">
-                      {f}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
+          <PlansComparison plans={s.plans} copy={s.pricing} lang={language} />
           <p className="mx-auto mt-5 max-w-2xl text-center text-sm text-muted-foreground text-pretty">
             {s.plansFootnote}
           </p>

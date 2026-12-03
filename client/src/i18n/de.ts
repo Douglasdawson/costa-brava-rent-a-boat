@@ -66,7 +66,7 @@ export const de: Translations = {
     askWhatsApp: "Fragen Sie uns per WhatsApp",
     testimonialQuote: "Unglaubliche Erfahrung, wir kommen wieder",
     testimonialQuoteShort: "Wir kommen wieder",
-    summaryGeoPostEra: "Costa Brava Rent a Boat betreibt im Hafen von Blanes drei Bereiche: die Vermietung von Motorbooten mit 80 bis 115 PS für Skipper mit Schein und eine private Ausfahrt mit Kapitän, dazu Jetskis und eFoil; den Boat Club, ein gemeinsames Boot mit Monatsbeitrag ab 200 € und offener Warteliste; und eine Nautikschule, die im Hafen eröffnen wird und noch keine Anmeldung hat. Seit dem 1. Oktober 2026 verlangt das RD 1188/2025 für die Miete einen Bootsführerschein: Es reicht die Licencia de Navegación, an 1 Tag ohne Prüfung erhältlich, oder ein gleichwertiger ausländischer Schein, den wir online prüfen. Service in 8 Sprachen. Saison von April bis Oktober.",
+    summaryGeoPostEra: "Costa Brava Rent a Boat betreibt im Hafen von Blanes drei Bereiche: die Vermietung von Motorbooten mit 80 bis 115 PS für Skipper mit Schein und eine private Ausfahrt mit Kapitän, dazu Jetskis und eFoil; den Boat Club, ein gemeinsames Boot mit Monatsbeitrag ab 220 € und offener Warteliste; und eine Nautikschule, die im Hafen eröffnen wird und noch keine Anmeldung hat. Seit dem 1. Oktober 2026 verlangt das RD 1188/2025 für die Miete einen Bootsführerschein: Es reicht die Licencia de Navegación, an 1 Tag ohne Prüfung erhältlich, oder ein gleichwertiger ausländischer Schein, den wir online prüfen. Service in 8 Sprachen. Saison von April bis Oktober.",
     summaryGeo:
       "Costa Brava Rent a Boat betreibt die gr\u00F6\u00DFte Bootsverleihflotte im Hafen von Blanes mit 9 Boote: 3 Motorboote von 80 bis 115 PS f\u00FCr Skipper mit Schein, 5 Boote ohne F\u00FChrerschein (mietbar bis zum 30. September 2026, wenn das RD 1188/2025 von jedem Mieter einen Bootsf\u00FChrerschein verlangt) und 1 Privatausflug mit Skipper. Die Licencia de Navegaci\u00F3n, der eint\u00E4gige Titul\u00EDn ohne Pr\u00FCfung, oder ein gleichwertiger ausl\u00E4ndischer Schein, den wir online pr\u00FCfen. Beratung in 8 Sprachen. Saison April bis Oktober. 4,8\u2605 bei Google mit \u00FCber 300 Bewertungen.",
   },
@@ -5253,7 +5253,7 @@ export const de: Translations = {
     plans: [
       {
         name: "Wochentags",
-        price: "200 €",
+        price: "220 €",
         per: "pro Monat",
         summary: "Zum Fahren von Montag bis Freitag.",
         features: ["2 aktive Buchungen von Montag bis Freitag", "Buchung bis zu 14 Tage im Voraus"],
@@ -5271,7 +5271,7 @@ export const de: Translations = {
       },
       {
         name: "Duo",
-        price: "540 €",
+        price: "490 €",
         per: "pro Monat",
         summary: "Für zwei Mitglieder, die sich den Tarif teilen.",
         features: [
@@ -5283,7 +5283,14 @@ export const de: Translations = {
       },
     ],
     plansFootnote:
-      "Für den Start geplante Preise, inklusive MwSt., zuzüglich einer einmaligen Aufnahmegebühr von 500 €. Der Vertrag sieht eine Mindestlaufzeit von 12 Monaten vor. Wir bestätigen Ihnen alles schriftlich, bevor Sie etwas zahlen.",
+      "Für den Start geplante Preise, inklusive MwSt., zuzüglich einer einmaligen Aufnahmegebühr von 250 €, auf die der Rabatt nicht gilt. Der Vertrag gilt für eine Saison von April bis Oktober (7 Monatsbeiträge). Wir bestätigen Ihnen alles schriftlich, bevor Sie etwas zahlen.",
+    pricing: {
+      payLabel: "Zahlungsweise",
+      payMonthly: "Monatlich zahlen",
+      payUpfront: "Einmalzahlung (-10 %)",
+      monthlyLine: "{months} Monatsbeiträge von April bis Oktober: {total} pro Saison",
+      upfrontLine: "Pro Saison, in einer Zahlung. Monat für Monat wären es {total}",
+    },
     compareTitle: "Boat Club, Mieten oder eigenes Boot in Blanes?",
     compareIntro: "Es gibt keine einheitliche Antwort: Es hängt davon ab, wie oft Sie rausfahren.",
     compare: [
@@ -5330,7 +5337,7 @@ export const de: Translations = {
       },
       {
         q: "Was kostet der Boat Club in Blanes?",
-        a: "Die geplanten Tarife reichen von 200 bis 540 Euro pro Monat, inklusive MwSt., zuzüglich einer einmaligen Aufnahmegebühr von 500 Euro. Der Vertrag sieht eine Mindestlaufzeit von 12 Monaten vor. Alles wird schriftlich bestätigt, bevor Sie zahlen.",
+        a: "Die geplanten Tarife reichen von 220 bis 490 Euro pro Monat über die Saison von April bis Oktober (7 Monatsbeiträge), inklusive MwSt., zuzüglich einer einmaligen Aufnahmegebühr von 250 Euro. Sie können Monat für Monat zahlen oder einmalig mit 10 % Rabatt auf die Beiträge. Alles wird schriftlich bestätigt, bevor Sie zahlen.",
       },
       {
         q: "Was muss ich selbst beisteuern?",
@@ -6637,7 +6644,7 @@ export const de: Translations = {
       },
       {
         name: "Boat Club",
-        status: "Ein gemeinsames Boot mit Monatsbeitrag ab 200 €. Warteliste offen, es wird nichts abgebucht.",
+        status: "Ein gemeinsames Boot mit Monatsbeitrag ab 220 €. Warteliste offen, es wird nichts abgebucht.",
         cta: "Boat Club ansehen",
         imageAlt: "Drei Freunde auf einem Boot in einer Bucht der Costa Brava",
       },

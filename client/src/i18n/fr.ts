@@ -66,7 +66,7 @@ export const fr: Translations = {
     askWhatsApp: "Demandez-nous sur WhatsApp",
     testimonialQuote: "Exp\u00E9rience incroyable, nous reviendrons",
     testimonialQuoteShort: "Nous reviendrons",
-    summaryGeoPostEra: "Costa Brava Rent a Boat exploite depuis le port de Blanes trois activités : la location de bateaux à moteur de 80 à 115 CV pour skippers diplômés et une excursion privée avec capitaine, ainsi que des jet skis et de l'eFoil ; le Boat Club, un bateau partagé avec une cotisation mensuelle à partir de 200 € et une liste d'attente ouverte ; et une école nautique qui ouvrira dans le port et n'a pas encore d'inscription. Depuis le 1er octobre 2026, le RD 1188/2025 exige un permis bateau pour louer : la Licencia de Navegación, que l'on obtient en 1 jour sans examen, suffit, tout comme un permis étranger équivalent que nous vérifions en ligne. Accueil en 8 langues. Saison d'avril à octobre.",
+    summaryGeoPostEra: "Costa Brava Rent a Boat exploite depuis le port de Blanes trois activités : la location de bateaux à moteur de 80 à 115 CV pour skippers diplômés et une excursion privée avec capitaine, ainsi que des jet skis et de l'eFoil ; le Boat Club, un bateau partagé avec une cotisation mensuelle à partir de 220 € et une liste d'attente ouverte ; et une école nautique qui ouvrira dans le port et n'a pas encore d'inscription. Depuis le 1er octobre 2026, le RD 1188/2025 exige un permis bateau pour louer : la Licencia de Navegación, que l'on obtient en 1 jour sans examen, suffit, tout comme un permis étranger équivalent que nous vérifions en ligne. Accueil en 8 langues. Saison d'avril à octobre.",
     summaryGeo:
       "Costa Brava Rent a Boat exploite la plus grande flotte de location de bateaux du Port de Blanes avec 9 bateaux : 3 bateaux \u00E0 moteur de 80 \u00E0 115 CV pour skippers dipl\u00F4m\u00E9s, 5 bateaux sans permis (louables jusqu'au 30 septembre 2026, date \u00E0 laquelle le RD 1188/2025 exige un titre nautique de tout locataire) et 1 excursion priv\u00E9e avec capitaine. La Licencia de Navegaci\u00F3n, le titul\u00EDn d'une journ\u00E9e sans examen, ou un titre \u00E9tranger \u00E9quivalent que nous v\u00E9rifions en ligne. Service en 8 langues. Saison d'avril \u00E0 octobre. 4,8\u2605 sur Google avec plus de 300 avis.",
   },
@@ -5248,7 +5248,7 @@ export const fr: Translations = {
     plans: [
       {
         name: "En semaine",
-        price: "200 €",
+        price: "220 €",
         per: "par mois",
         summary: "Pour naviguer du lundi au vendredi.",
         features: [
@@ -5269,7 +5269,7 @@ export const fr: Translations = {
       },
       {
         name: "Duo",
-        price: "540 €",
+        price: "490 €",
         per: "par mois",
         summary: "Pour deux membres qui partagent la formule.",
         features: [
@@ -5281,7 +5281,14 @@ export const fr: Translations = {
       },
     ],
     plansFootnote:
-      "Tarifs prévus pour le lancement, TVA incluse, plus des frais d'inscription uniques de 500 €. Le contrat prévoit un engagement de 12 mois. Nous vous confirmons tout par écrit avant que vous ne payiez quoi que ce soit.",
+      "Tarifs prévus pour le lancement, TVA incluse, plus des frais d'inscription uniques de 250 € qui ne bénéficient pas de la remise. Le contrat porte sur une saison, d'avril à octobre (7 mensualités). Nous vous confirmons tout par écrit avant que vous ne payiez quoi que ce soit.",
+    pricing: {
+      payLabel: "Mode de paiement",
+      payMonthly: "Paiement mensuel",
+      payUpfront: "Paiement unique (-10 %)",
+      monthlyLine: "{months} mensualités d'avril à octobre : {total} la saison",
+      upfrontLine: "Par saison, en un seul paiement. Mois par mois, ce serait {total}",
+    },
     compareTitle: "Boat Club, location ou bateau personnel à Blanes ?",
     compareIntro: "Il n'y a pas de réponse unique : cela dépend du nombre de fois où vous sortez.",
     compare: [
@@ -5328,7 +5335,7 @@ export const fr: Translations = {
       },
       {
         q: "Combien coûte le Boat Club à Blanes ?",
-        a: "Les formules prévues vont de 200 à 540 euros par mois, TVA incluse, plus des frais d'inscription uniques de 500 euros. Le contrat prévoit un engagement de 12 mois. Tout est confirmé par écrit avant de payer.",
+        a: "Les formules prévues vont de 220 à 490 euros par mois sur la saison d'avril à octobre (7 mensualités), TVA incluse, plus des frais d'inscription uniques de 250 euros. Vous pouvez payer mois par mois ou en un seul paiement avec 10 % de remise sur les mensualités. Tout est confirmé par écrit avant de payer.",
       },
       {
         q: "Qu'est-ce que je dois fournir ?",
@@ -6635,7 +6642,7 @@ export const fr: Translations = {
       },
       {
         name: "Boat Club",
-        status: "Un bateau partagé avec une cotisation mensuelle à partir de 200 €. Liste d'attente ouverte, rien n'est facturé.",
+        status: "Un bateau partagé avec une cotisation mensuelle à partir de 220 €. Liste d'attente ouverte, rien n'est facturé.",
         cta: "Découvrir le Boat Club",
         imageAlt: "Trois amis naviguant à bord d'un bateau dans une crique de la Costa Brava",
       },

@@ -64,7 +64,7 @@ export const nl: Translations = {
     askWhatsApp: "Vraag ons via WhatsApp",
     testimonialQuote: "Ongelooflijke ervaring, we komen terug",
     testimonialQuoteShort: "We komen terug",
-    summaryGeoPostEra: "Costa Brava Rent a Boat heeft vanuit de haven van Blanes drie takken: de verhuur van motorboten van 80 tot 115 pk voor schippers met vaarbewijs en een privé-excursie met kapitein, plus jetski's en eFoil; de Boat Club, een gedeelde boot met een maandelijkse bijdrage vanaf 200 € en een open wachtlijst; en een vaarschool die in de haven zal openen en nog geen inschrijving heeft. Sinds 1 oktober 2026 eist het RD 1188/2025 een vaarbewijs om te huren: de Licencia de Navegación, die je in 1 dag haalt zonder examen, volstaat, net als een gelijkwaardig buitenlands vaarbewijs dat we online controleren. Service in 8 talen. Seizoen van april tot oktober.",
+    summaryGeoPostEra: "Costa Brava Rent a Boat heeft vanuit de haven van Blanes drie takken: de verhuur van motorboten van 80 tot 115 pk voor schippers met vaarbewijs en een privé-excursie met kapitein, plus jetski's en eFoil; de Boat Club, een gedeelde boot met een maandelijkse bijdrage vanaf 220 € en een open wachtlijst; en een vaarschool die in de haven zal openen en nog geen inschrijving heeft. Sinds 1 oktober 2026 eist het RD 1188/2025 een vaarbewijs om te huren: de Licencia de Navegación, die je in 1 dag haalt zonder examen, volstaat, net als een gelijkwaardig buitenlands vaarbewijs dat we online controleren. Service in 8 talen. Seizoen van april tot oktober.",
     summaryGeo:
       "Costa Brava Rent a Boat beheert de grootste bootverhuurvloot van de haven van Blanes met 9 boten: 3 motorboten van 80 tot 115 pk voor schippers met vaarbewijs, 5 boten zonder vaarbewijs (te huren tot 30 september 2026, wanneer RD 1188/2025 van elke huurder een vaarbewijs gaat eisen) en 1 priv\u00E9-excursie met schipper. De Licencia de Navegaci\u00F3n, de eendaagse titul\u00EDn zonder examen, of een gelijkwaardig buitenlands vaarbewijs dat wij online verifi\u00EBren. Service in 8 talen. Seizoen van april tot oktober. 4.8\u2605 op Google met meer dan 300 beoordelingen.",
   },
@@ -5246,7 +5246,7 @@ export const nl: Translations = {
     plans: [
       {
         name: "Doordeweeks",
-        price: "200 €",
+        price: "220 €",
         per: "per maand",
         summary: "Om van maandag tot vrijdag te varen.",
         features: [
@@ -5267,7 +5267,7 @@ export const nl: Translations = {
       },
       {
         name: "Duo",
-        price: "540 €",
+        price: "490 €",
         per: "per maand",
         summary: "Voor twee leden die het plan delen.",
         features: [
@@ -5279,7 +5279,14 @@ export const nl: Translations = {
       },
     ],
     plansFootnote:
-      "Prijzen gepland voor de lancering, inclusief btw, plus een eenmalig inschrijfgeld van 500 €. Het contract bepaalt een minimale looptijd van 12 maanden. We bevestigen alles schriftelijk voordat je iets betaalt.",
+      "Prijzen gepland voor de lancering, inclusief btw, plus een eenmalig inschrijfgeld van 250 € waarop de korting niet geldt. Het contract geldt voor één seizoen, van april tot oktober (7 maandbijdragen). We bevestigen alles schriftelijk voordat je iets betaalt.",
+    pricing: {
+      payLabel: "Betaalwijze",
+      payMonthly: "Maandelijks betalen",
+      payUpfront: "Eenmalig betalen (-10 %)",
+      monthlyLine: "{months} maandbijdragen van april tot oktober: {total} per seizoen",
+      upfrontLine: "Per seizoen, in één betaling. Maand voor maand zou het {total} zijn",
+    },
     compareTitle: "Boat Club, huren of een eigen boot in Blanes?",
     compareIntro: "Er is geen eenduidig antwoord: het hangt af van hoe vaak je uitvaart.",
     compare: [
@@ -5326,7 +5333,7 @@ export const nl: Translations = {
       },
       {
         q: "Wat kost de Boat Club in Blanes?",
-        a: "De geplande plannen lopen van 200 tot 540 euro per maand, inclusief btw, plus een eenmalig inschrijfgeld van 500 euro. Het contract bepaalt een minimale looptijd van 12 maanden. Alles wordt schriftelijk bevestigd voordat je betaalt.",
+        a: "De geplande plannen lopen van 220 tot 490 euro per maand over het seizoen van april tot oktober (7 maandbijdragen), inclusief btw, plus een eenmalig inschrijfgeld van 250 euro. Je kunt maand voor maand betalen of eenmalig met 10 % korting op de bijdragen. Alles wordt schriftelijk bevestigd voordat je betaalt.",
       },
       {
         q: "Wat moet ik zelf doen?",
@@ -6633,7 +6640,7 @@ export const nl: Translations = {
       },
       {
         name: "Boat Club",
-        status: "Een gedeelde boot met een maandelijkse bijdrage vanaf 200 €. Wachtlijst open, er wordt niets afgeschreven.",
+        status: "Een gedeelde boot met een maandelijkse bijdrage vanaf 220 €. Wachtlijst open, er wordt niets afgeschreven.",
         cta: "Bekijk de Boat Club",
         imageAlt: "Drie vrienden varen met een boot door een baai van de Costa Brava",
       },

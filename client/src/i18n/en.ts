@@ -67,7 +67,7 @@ export const en: Translations = {
     askWhatsApp: "Ask us on WhatsApp",
     testimonialQuote: "Amazing experience, we will definitely come back",
     testimonialQuoteShort: "We will be back",
-    summaryGeoPostEra: "Costa Brava Rent a Boat runs three lines from the Port of Blanes: rental of 80 to 115 HP powerboats for licensed skippers and a private excursion with a captain, plus jet skis and eFoil; the Boat Club, a shared boat with a monthly fee from €200 and an open waitlist; and a nautical school that will open in the port and has no enrolment yet. From 1 October 2026 Spanish law (RD 1188/2025) requires a boating licence to rent: the Licencia de Navegación, which takes 1 day with no exam, is enough, as is an equivalent foreign licence that we verify online. Service in 8 languages. Season from April to October.",
+    summaryGeoPostEra: "Costa Brava Rent a Boat runs three lines from the Port of Blanes: rental of 80 to 115 HP powerboats for licensed skippers and a private excursion with a captain, plus jet skis and eFoil; the Boat Club, a shared boat with a monthly fee from €220 and an open waitlist; and a nautical school that will open in the port and has no enrolment yet. From 1 October 2026 Spanish law (RD 1188/2025) requires a boating licence to rent: the Licencia de Navegación, which takes 1 day with no exam, is enough, as is an equivalent foreign licence that we verify online. Service in 8 languages. Season from April to October.",
     summaryGeo:
       "Costa Brava Rent a Boat operates the largest boat rental fleet in the Port of Blanes with 9 boats: 3 powerboats of 80 to 115 HP for licensed skippers, 5 boats without a licence (rentable through September 30, 2026, when Royal Decree 1188/2025 starts requiring a nautical qualification from every renter) and 1 private excursion with skipper. The basic Navigation Licence, the one-day no-exam titul\u00EDn, or an equivalent foreign title we verify online. Assistance in 8 languages. Season from April to October. 4.8\u2605 on Google with over 300 reviews.",
   },
@@ -5280,7 +5280,7 @@ export const en: Translations = {
     plans: [
       {
         name: "Weekday",
-        price: "€200",
+        price: "€220",
         per: "per month",
         summary: "For sailing Monday to Friday.",
         features: ["2 active bookings Monday to Friday", "Book up to 14 days ahead"],
@@ -5298,7 +5298,7 @@ export const en: Translations = {
       },
       {
         name: "Duo",
-        price: "€540",
+        price: "€490",
         per: "per month",
         summary: "For two members sharing the plan.",
         features: [
@@ -5310,7 +5310,14 @@ export const en: Translations = {
       },
     ],
     plansFootnote:
-      "Prices planned for launch, VAT included, plus a one-off joining fee of €500. The contract sets a 12-month minimum term. We confirm everything in writing before you pay anything.",
+      "Prices planned for launch, VAT included, plus a one-off joining fee of €250 that is not part of the discount. The contract covers one season, April to October (7 monthly payments). We confirm everything in writing before you pay anything.",
+    pricing: {
+      payLabel: "Payment method",
+      payMonthly: "Monthly",
+      payUpfront: "Pay once (-10%)",
+      monthlyLine: "{months} payments, April to October: {total} for the season",
+      upfrontLine: "Per season, in one payment. Month by month it would be {total}",
+    },
     compareTitle: "Boat Club, rental or your own boat in Blanes?",
     compareIntro: "There is no single answer: it depends on how often you go out.",
     compare: [
@@ -5357,7 +5364,7 @@ export const en: Translations = {
       },
       {
         q: "How much does the Boat Club in Blanes cost?",
-        a: "The planned membership plans range from €200 to €540 a month, VAT included, plus a one-off joining fee of €500. The contract sets a 12-month minimum term. Everything is confirmed in writing before you pay.",
+        a: "The planned membership plans cost €220 to €490 a month over the April to October season (7 monthly payments), VAT included, plus a one-off joining fee of €250. You can pay month by month or in one payment with a 10% discount on the fees. Everything is confirmed in writing before you pay.",
       },
       {
         q: "What do I have to put in?",
@@ -6662,7 +6669,7 @@ export const en: Translations = {
       },
       {
         name: "Boat Club",
-        status: "A shared boat with a monthly fee from €200. Waitlist open, nothing is charged.",
+        status: "A shared boat with a monthly fee from €220. Waitlist open, nothing is charged.",
         cta: "See the Boat Club",
         imageAlt: "Three friends sailing on a boat in a Costa Brava cove",
       },

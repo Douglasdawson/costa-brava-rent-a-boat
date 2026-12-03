@@ -66,7 +66,7 @@ export const it: Translations = {
     askWhatsApp: "Chiedici su WhatsApp",
     testimonialQuote: "Esperienza incredibile, torneremo sicuramente",
     testimonialQuoteShort: "Torneremo sicuramente",
-    summaryGeoPostEra: "Costa Brava Rent a Boat gestisce dal Porto di Blanes tre linee: il noleggio di motoscafi da 80 a 115 CV per skipper patentati e un'escursione privata con capitano, oltre a moto d'acqua ed eFoil; il Boat Club, una barca condivisa con quota mensile da 200 € e lista d'attesa aperta; e una scuola nautica che aprirà nel porto e non ha ancora iscrizioni. Dal 1° ottobre 2026 il RD 1188/2025 richiede la patente nautica per noleggiare: basta la Licencia de Navegación, che si ottiene in 1 giorno senza esame, o una patente straniera equivalente che verifichiamo online. Assistenza in 8 lingue. Stagione da aprile a ottobre.",
+    summaryGeoPostEra: "Costa Brava Rent a Boat gestisce dal Porto di Blanes tre linee: il noleggio di motoscafi da 80 a 115 CV per skipper patentati e un'escursione privata con capitano, oltre a moto d'acqua ed eFoil; il Boat Club, una barca condivisa con quota mensile da 220 € e lista d'attesa aperta; e una scuola nautica che aprirà nel porto e non ha ancora iscrizioni. Dal 1° ottobre 2026 il RD 1188/2025 richiede la patente nautica per noleggiare: basta la Licencia de Navegación, che si ottiene in 1 giorno senza esame, o una patente straniera equivalente che verifichiamo online. Assistenza in 8 lingue. Stagione da aprile a ottobre.",
     summaryGeo:
       "Costa Brava Rent a Boat gestisce la flotta di noleggio imbarcazioni pi\u00F9 grande del Porto di Blanes con 9 barche: 3 motoscafi da 80 a 115 CV per skipper patentati, 5 barche senza patente (noleggiabili fino al 30 settembre 2026, quando il RD 1188/2025 inizia a richiedere un titolo nautico a ogni noleggiatore) e 1 escursione privata con skipper. Basta la Licencia de Navegaci\u00F3n, il titul\u00EDn di un giorno senza esame, o un titolo estero equivalente che verifichiamo online. Assistenza in 8 lingue. Stagione da aprile a ottobre. 4.8\u2605 su Google con oltre 300 recensioni.",
   },
@@ -5241,7 +5241,7 @@ export const it: Translations = {
     plans: [
       {
         name: "Giorni feriali",
-        price: "200 €",
+        price: "220 €",
         per: "al mese",
         summary: "Per navigare dal lunedì al venerdì.",
         features: [
@@ -5262,7 +5262,7 @@ export const it: Translations = {
       },
       {
         name: "Duo",
-        price: "540 €",
+        price: "490 €",
         per: "al mese",
         summary: "Per due soci che condividono il piano.",
         features: [
@@ -5274,7 +5274,14 @@ export const it: Translations = {
       },
     ],
     plansFootnote:
-      "Prezzi previsti per il lancio, IVA inclusa, più una quota di iscrizione unica di 500 €. Il contratto prevede una durata minima di 12 mesi. Ti confermiamo tutto per iscritto prima che tu paghi qualsiasi cosa.",
+      "Prezzi previsti per il lancio, IVA inclusa, più una quota di iscrizione unica di 250 € a cui non si applica lo sconto. Il contratto vale per una stagione, da aprile a ottobre (7 quote). Ti confermiamo tutto per iscritto prima che tu paghi qualsiasi cosa.",
+    pricing: {
+      payLabel: "Modalità di pagamento",
+      payMonthly: "Pagamento mensile",
+      payUpfront: "Pagamento unico (-10 %)",
+      monthlyLine: "{months} quote da aprile a ottobre: {total} a stagione",
+      upfrontLine: "A stagione, in un solo pagamento. Mese per mese sarebbero {total}",
+    },
     compareTitle: "Boat Club, noleggio o barca di proprietà a Blanes?",
     compareIntro: "Non esiste una risposta unica: dipende da quante volte esci.",
     compare: [
@@ -5321,7 +5328,7 @@ export const it: Translations = {
       },
       {
         q: "Quanto costa il Boat Club a Blanes?",
-        a: "I piani previsti vanno da 200 a 540 euro al mese, IVA inclusa, più una quota di iscrizione unica di 500 euro. Il contratto prevede una durata minima di 12 mesi. Tutto viene confermato per iscritto prima di pagare.",
+        a: "I piani previsti vanno da 220 a 490 euro al mese nella stagione da aprile a ottobre (7 quote), IVA inclusa, più una quota di iscrizione unica di 250 euro. Puoi pagare mese per mese o in un'unica soluzione con il 10 % di sconto sulle quote. Tutto viene confermato per iscritto prima di pagare.",
       },
       {
         q: "Cosa devo metterci io?",
@@ -6627,7 +6634,7 @@ export const it: Translations = {
       },
       {
         name: "Boat Club",
-        status: "Una barca condivisa con quota mensile da 200 €. Lista d'attesa aperta, non viene addebitato nulla.",
+        status: "Una barca condivisa con quota mensile da 220 €. Lista d'attesa aperta, non viene addebitato nulla.",
         cta: "Scopri il Boat Club",
         imageAlt: "Tre amici in barca in una cala della Costa Brava",
       },

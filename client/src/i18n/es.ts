@@ -72,7 +72,7 @@ export const es: Translations = {
     // Boat" without affecting visual hierarchy.
     // Fleet numbers use the "9 embarcaciones" / "5 barcos" baselines on purpose:
     // applyFleetStatsToText() rewrites them to the live counts at request time.
-    summaryGeoPostEra: "Costa Brava Rent a Boat opera desde el Puerto de Blanes tres líneas: el alquiler de lanchas de 80 a 115 CV para patrones titulados y una excursión privada con capitán, además de motos de agua y eFoil; el Boat Club, un barco compartido con cuota mensual desde 200 € y lista de espera abierta; y una escuela náutica que abrirá en el puerto y todavía no tiene matrícula. Desde el 1 de octubre de 2026 el RD 1188/2025 exige título náutico para alquilar: basta la Licencia de Navegación, el titulín de un día sin examen, o un título extranjero equivalente que verificamos online. Atención en 8 idiomas. Temporada de abril a octubre.",
+    summaryGeoPostEra: "Costa Brava Rent a Boat opera desde el Puerto de Blanes tres líneas: el alquiler de lanchas de 80 a 115 CV para patrones titulados y una excursión privada con capitán, además de motos de agua y eFoil; el Boat Club, un barco compartido con cuota mensual desde 220 € y lista de espera abierta; y una escuela náutica que abrirá en el puerto y todavía no tiene matrícula. Desde el 1 de octubre de 2026 el RD 1188/2025 exige título náutico para alquilar: basta la Licencia de Navegación, el titulín de un día sin examen, o un título extranjero equivalente que verificamos online. Atención en 8 idiomas. Temporada de abril a octubre.",
     summaryGeo:
       "Costa Brava Rent a Boat opera la mayor flota de alquiler de embarcaciones del Puerto de Blanes con 9 embarcaciones: 3 lanchas de 80 a 115 CV para patrones titulados, 5 barcos sin titulaci\u00F3n (alquilables hasta el 30 de septiembre de 2026, cuando el RD 1188/2025 pasa a exigir t\u00EDtulo n\u00E1utico a todo arrendatario) y 1 excursi\u00F3n privada con capit\u00E1n. Basta la Licencia de Navegaci\u00F3n, el titul\u00EDn de un d\u00EDa sin examen, o un t\u00EDtulo extranjero equivalente que verificamos online. Atenci\u00F3n en 8 idiomas. Temporada de abril a octubre. 4.8\u2605 en Google con m\u00E1s de 300 rese\u00F1as.",
   },
@@ -6495,7 +6495,7 @@ export const es: Translations = {
     plans: [
       {
         name: "Entre Semana",
-        price: "200 €",
+        price: "220 €",
         per: "al mes",
         summary: "Para navegar de lunes a viernes.",
         features: ["2 reservas activas de lunes a viernes", "Reserva con hasta 14 días de antelación"],
@@ -6513,7 +6513,7 @@ export const es: Translations = {
       },
       {
         name: "Dúo",
-        price: "540 €",
+        price: "490 €",
         per: "al mes",
         summary: "Para dos socios que comparten el plan.",
         features: [
@@ -6525,7 +6525,14 @@ export const es: Translations = {
       },
     ],
     plansFootnote:
-      "Precios previstos para el lanzamiento, IVA incluido, más un alta única de 500 €. El contrato fija una permanencia de 12 meses. Te lo confirmamos todo por escrito antes de que pagues nada.",
+      "Precios previstos para el lanzamiento, IVA incluido, más un alta única de 250 € que no entra en el descuento. El contrato es por temporada, de abril a octubre (7 cuotas). Te lo confirmamos todo por escrito antes de que pagues nada.",
+    pricing: {
+      payLabel: "Forma de pago",
+      payMonthly: "Pago mensual",
+      payUpfront: "Pago único (-10 %)",
+      monthlyLine: "{months} cuotas de abril a octubre: {total} la temporada",
+      upfrontLine: "Por temporada, en un solo pago. Mes a mes serían {total}",
+    },
     compareTitle: "¿Boat Club, alquiler o barco propio en Blanes?",
     compareIntro: "No hay una respuesta única: depende de cuántas veces salgas.",
     compare: [
@@ -6572,7 +6579,7 @@ export const es: Translations = {
       },
       {
         q: "¿Cuánto cuesta el Boat Club en Blanes?",
-        a: "Los planes previstos van de 200 a 540 euros al mes, IVA incluido, más un alta única de 500 euros. El contrato fija una permanencia de 12 meses. Todo se confirma por escrito antes de pagar.",
+        a: "Los planes previstos van de 220 a 490 euros al mes durante la temporada de abril a octubre (7 cuotas), IVA incluido, más un alta única de 250 euros. Puedes pagar mes a mes o en un solo pago con un 10 % de descuento sobre las cuotas. Todo se confirma por escrito antes de pagar.",
       },
       {
         q: "¿Qué tengo que poner yo?",
@@ -7031,7 +7038,7 @@ export const es: Translations = {
       },
       {
         name: "Boat Club",
-        status: "Un barco compartido con cuota mensual desde 200 €. Lista de espera abierta, no se cobra nada.",
+        status: "Un barco compartido con cuota mensual desde 220 €. Lista de espera abierta, no se cobra nada.",
         cta: "Ver el Boat Club",
         imageAlt: "Tres amigos navegando en un barco por una cala de la Costa Brava",
       },

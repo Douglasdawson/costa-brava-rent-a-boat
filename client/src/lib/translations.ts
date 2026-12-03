@@ -3307,6 +3307,13 @@ export interface Translations {
     plansIntro: string;
     plans: { name: string; price: string; per: string; summary: string; features: string[] }[];
     plansFootnote: string;
+    pricing: {
+      payLabel: string;
+      payMonthly: string;
+      payUpfront: string;
+      monthlyLine: string;
+      upfrontLine: string;
+    };
     compareTitle: string;
     compareIntro: string;
     compare: { title: string; text: string }[];

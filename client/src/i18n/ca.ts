@@ -64,7 +64,7 @@ export const ca: Translations = {
     askWhatsApp: "Pregunta'ns per WhatsApp",
     testimonialQuote: "Experi\u00E8ncia incre\u00EFble, repetirem segur",
     testimonialQuoteShort: "Repetirem segur",
-    summaryGeoPostEra: "Costa Brava Rent a Boat opera des del Port de Blanes tres línies: el lloguer de llanxes de 80 a 115 CV per a patrons titulats i una excursió privada amb capità, a més de motos d'aigua i eFoil; el Boat Club, un vaixell compartit amb quota mensual des de 200 € i llista d'espera oberta; i una escola nàutica que obrirà al port i encara no té matrícula. Des de l'1 d'octubre de 2026 el RD 1188/2025 exigeix títol nàutic per llogar: n'hi ha prou amb la Llicència de Navegació, el titulet d'un dia sense examen, o un títol estranger equivalent que verifiquem en línia. Atenció en 8 idiomes. Temporada d'abril a octubre.",
+    summaryGeoPostEra: "Costa Brava Rent a Boat opera des del Port de Blanes tres línies: el lloguer de llanxes de 80 a 115 CV per a patrons titulats i una excursió privada amb capità, a més de motos d'aigua i eFoil; el Boat Club, un vaixell compartit amb quota mensual des de 220 € i llista d'espera oberta; i una escola nàutica que obrirà al port i encara no té matrícula. Des de l'1 d'octubre de 2026 el RD 1188/2025 exigeix títol nàutic per llogar: n'hi ha prou amb la Llicència de Navegació, el titulet d'un dia sense examen, o un títol estranger equivalent que verifiquem en línia. Atenció en 8 idiomes. Temporada d'abril a octubre.",
     summaryGeo:
       "Costa Brava Rent a Boat opera la flota de lloguer d'embarcacions m\u00E9s gran del Port de Blanes amb 9 vaixells: 3 llanxes de 80 a 115 CV per a patrons titulats, 5 vaixells sense titulaci\u00F3 (llogables fins al 30 de setembre de 2026, quan el RD 1188/2025 passa a exigir t\u00EDtol n\u00E0utic a tot arrendatari) i 1 excursi\u00F3 privada amb patr\u00F3. N'hi ha prou amb la Llic\u00E8ncia de Navegaci\u00F3, el titul\u00EDn d'un dia sense examen, o un t\u00EDtol estranger equivalent que verifiquem en l\u00EDnia. Atenci\u00F3 en 8 idiomes. Temporada d'abril a octubre. 4,8\u2605 a Google amb m\u00E9s de 300 ressenyes.",
   },
@@ -5232,7 +5232,7 @@ export const ca: Translations = {
     plans: [
       {
         name: "Entre Setmana",
-        price: "200 €",
+        price: "220 €",
         per: "al mes",
         summary: "Per navegar de dilluns a divendres.",
         features: [
@@ -5253,7 +5253,7 @@ export const ca: Translations = {
       },
       {
         name: "Duo",
-        price: "540 €",
+        price: "490 €",
         per: "al mes",
         summary: "Per a dos socis que comparteixen el pla.",
         features: [
@@ -5265,7 +5265,14 @@ export const ca: Translations = {
       },
     ],
     plansFootnote:
-      "Preus previstos per al llançament, IVA inclòs, més una alta única de 500 €. El contracte fixa una permanència de 12 mesos. T'ho confirmem tot per escrit abans que paguis res.",
+      "Preus previstos per al llançament, IVA inclòs, més una alta única de 250 € que no entra en el descompte. El contracte és per temporada, d'abril a octubre (7 quotes). T'ho confirmem tot per escrit abans que paguis res.",
+    pricing: {
+      payLabel: "Forma de pagament",
+      payMonthly: "Pagament mensual",
+      payUpfront: "Pagament únic (-10 %)",
+      monthlyLine: "{months} quotes d'abril a octubre: {total} la temporada",
+      upfrontLine: "Per temporada, en un sol pagament. Mes a mes serien {total}",
+    },
     compareTitle: "Boat Club, lloguer o vaixell propi a Blanes?",
     compareIntro: "No hi ha una resposta única: depèn de quantes vegades surtis.",
     compare: [
@@ -5312,7 +5319,7 @@ export const ca: Translations = {
       },
       {
         q: "Quant costa el Boat Club a Blanes?",
-        a: "Els plans previstos van de 200 a 540 euros al mes, IVA inclòs, més una alta única de 500 euros. El contracte fixa una permanència de 12 mesos. Tot es confirma per escrit abans de pagar.",
+        a: "Els plans previstos van de 220 a 490 euros al mes durant la temporada d'abril a octubre (7 quotes), IVA inclòs, més una alta única de 250 euros. Pots pagar mes a mes o en un sol pagament amb un 10 % de descompte sobre les quotes. Tot es confirma per escrit abans de pagar.",
       },
       {
         q: "Què hi he de posar jo?",
@@ -6616,7 +6623,7 @@ export const ca: Translations = {
       },
       {
         name: "Boat Club",
-        status: "Un vaixell compartit amb quota mensual des de 200 €. Llista d'espera oberta, no es cobra res.",
+        status: "Un vaixell compartit amb quota mensual des de 220 €. Llista d'espera oberta, no es cobra res.",
         cta: "Veure el Boat Club",
         imageAlt: "Tres amics navegant en un vaixell per una cala de la Costa Brava",
       },

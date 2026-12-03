@@ -7,6 +7,12 @@ import { fr } from "@/i18n/fr";
 import { it as itLocale } from "@/i18n/it";
 import { nl } from "@/i18n/nl";
 import { ru } from "@/i18n/ru";
+import {
+  BOAT_CLUB_MONTHLY_EUR,
+  BOAT_CLUB_SEASON_MONTHS,
+  BOAT_CLUB_SIGNUP_EUR,
+  boatClubSeasonTotals,
+} from "./boatClubPricing";
 
 // El Boat Club esta en pre-lanzamiento: lista de espera, sin cobros, sin fecha, sin poliza
 // documentada ni cifra de plazas cerrada. Este guardian vigila que la landing no prometa en
@@ -18,7 +24,8 @@ const LOCALES = { es, ca, en, de, fr, it: itLocale, nl, ru };
 const FORBIDDEN: Array<[string, RegExp]> = [
   ["seguro todo riesgo", /todo riesgo|all[- ]risks?|tous risques|vollkasko|tot risc|tutto rischio|allrisk|все риски|всех рисков/i],
   ["navegacion ilimitada", /ilimitad|unlimited|illimit|unbegrenzt|onbeperkt|sense l[ií]mit|безлимит|неограничен/i],
-  ["LNB incluida valorada en 250", /\b250\s?(€|eur)/i],
+  // El alta (250 EUR) es legitima; lo prohibido es valorar la LNB en euros dentro de la misma frase.
+  ["LNB incluida valorada en euros", /(lnb|licen[cs]\w*|lizenz|licentie|лицензи\w*)[^"]{0,80}\b250\s?(€|eur)|\b250\s?(€|eur)[^"]{0,80}(lnb|licen[cs]\w*|lizenz|licentie|лицензи\w*)/i],
   ["cifra de plazas", /\b(8|9|12|15)\s+(plazas|spots|places|pla[cç]es|pl[aä]tze|plekken|posti|мест)\b/i],
   ["em/en dash", /[–—]/],
   ["competidor", /blanes boats|skipperi|click\s?&\s?boat/i],
@@ -100,8 +107,21 @@ describe("boatClubPage", () => {
         expect(page.plans.map(p => p.price.replace(/\D/g, ""))).toEqual(
           base.plans.map(p => p.price.replace(/\D/g, ""))
         );
-        expect(page.plansFootnote).toMatch(/500/);
-        expect(page.plansFootnote).toMatch(/12/);
+        expect(page.plansFootnote).toMatch(new RegExp(String(BOAT_CLUB_SIGNUP_EUR)));
+        // Temporada de abril a octubre: 7 cuotas, ya no hay permanencia de 12 meses.
+        expect(page.plansFootnote).toMatch(new RegExp(`\\b${BOAT_CLUB_SEASON_MONTHS}\\b`));
+        expect(page.plansFootnote).not.toMatch(/\b12\b/);
+        expect(page.faq[5].a).not.toMatch(/\b12\b/);
+      });
+
+      it("las cifras de la landing salen de shared/boatClubPricing.ts", () => {
+        expect(page.plans.map(p => Number(p.price.replace(/\D/g, "")))).toEqual([...BOAT_CLUB_MONTHLY_EUR]);
+        expect(Object.keys(page.pricing).sort()).toEqual(Object.keys(base.pricing).sort());
+        // Los dos textos con {total} llevan el marcador, y la linea mensual tambien {months}.
+        expect(page.pricing.monthlyLine).toContain("{months}");
+        expect(page.pricing.monthlyLine).toContain("{total}");
+        expect(page.pricing.upfrontLine).toContain("{total}");
+        expect(boatClubSeasonTotals(220)).toEqual({ monthlyTotal: 1540, upfrontTotal: 1386 });
       });
 
       it("no promete lo que no puede cumplir", () => {

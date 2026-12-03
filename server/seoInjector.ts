@@ -3208,6 +3208,7 @@ ${(sp.includes ?? []).map((i) => `  <li>${esc(i)}</li>`).join("\n")}
 <ul>
 ${(sp.plans ?? []).map((pl) => `  <li>${esc(pl.name)}, ${esc(pl.price)} ${esc(pl.per)}: ${esc(pl.summary)} ${esc((pl.features ?? []).join("; "))}</li>`).join("\n")}
 </ul>
+<p>${esc(sp.pricing.payLabel)}: ${esc(sp.pricing.payMonthly)}; ${esc(sp.pricing.payUpfront)}.</p>
 <p>${esc(sp.plansFootnote)}</p>
 <h2>${esc(sp.compareTitle)}</h2>
 <p>${esc(sp.compareIntro)}</p>

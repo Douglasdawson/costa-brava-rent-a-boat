@@ -5213,7 +5213,7 @@ export const it: Translations = {
     ctaNote: "Pre-lancio: iscriverti è gratuito e senza impegno.",
     closeTitle: "Iscriviti alla lista d'attesa del Boat Club a Blanes",
     howTitle: "Come funzionerà il Boat Club a Blanes",
-    howImageAlt: "Amici a bordo di una barca in una cala della Costa Brava, vicino a Blanes",
+    howImageAlt: "Coppia a bordo del Trimarchi 57S, una delle barche della flotta, in navigazione nel porto",
     steps: [
       {
         title: "Ti iscrivi e scegliamo il piano",

@@ -1,5 +1,6 @@
 import { useCallback, useState, type ImgHTMLAttributes } from "react";
-import { ArrowRight, ChevronDown, MessageCircle } from "lucide-react";
+import { ArrowRight, ChevronDown } from "lucide-react";
+import { SiWhatsapp } from "@/components/icons/BrandIcons";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import { SEO } from "@/components/SEO";
@@ -41,12 +42,14 @@ const WA_MESSAGE = {
   en: "Hi! I'd like some information about the Costa Brava Rent a Boat Boat Club.",
 } as const;
 
-// Hero background: a vertical photo (sky on top for the headline on phones, the boat in the lower half).
-const FONDO = "/images/boat-club/boat-club-blanes-fondo.webp";
+// Hero background, full-bleed on every screen. Phones and portrait tablets get a vertical photo (sky on top for
+// the headline, boat below); landscape screens get a 16:9 one with the subject in the right 55% and clean
+// sky/sea top-left for the headline.
+const FONDO = "/images/boat-club/boat-club-blanes-fondo-desktop.webp";
 const FONDO_MOBILE = "/images/boat-club/boat-club-blanes-fondo-mobile.webp";
 // Landscape photo for og:image and the Service schema (mirrored in server/seoInjector.ts).
 const OG_IMAGE = "/images/boat-club/boat-club-blanes-hero.webp";
-const MEMBERS = "/images/boat-club/boat-club-blanes-socios.webp";
+const MEMBERS = "/images/boats/trimarchi/alquiler-barco-trimarchi-57s-rent-a-boat-costa-brava-blanes-pareja-navegando-yates.webp";
 
 // react-dom 18.3 drops camelCase `fetchPriority`: the lowercase attribute is the one that reaches the DOM.
 const HIGH_PRIORITY = { fetchpriority: "high" } as unknown as ImgHTMLAttributes<HTMLImageElement>;
@@ -83,6 +86,7 @@ export default function BoatClubPage() {
   const { language, localizedPath } = useLanguage();
   const t = useTranslations();
   const s = t.boatClubPage;
+  const heroTitle = s.hero.title.match(/^(.+?\s?:)\s+(.+)$/);
 
   const [waitlistOpen, setWaitlistOpen] = useState(false);
   const [pastHero, setPastHero] = useState(false);
@@ -130,32 +134,47 @@ export default function BoatClubPage() {
       />
       <Navigation />
 
-      {/* HERO: the photo is the background. Full-bleed on phones (headline over the sky, boat below);
-          on desktop it fills the right half edge to edge, because the boat spans most of the width
-          and any text over it would cover the people. */}
-      <section className={`${NAVY} relative isolate overflow-hidden`}>
-        <picture className="absolute inset-0 -z-10 lg:left-1/2">
-          <source media="(max-width: 639px)" srcSet={FONDO_MOBILE} />
+      {/* HERO: the photo is the background and the section fills the viewport on every screen. Phones:
+          headline over the sky, boat below. Desktop: headline top-left over sky and sea, boat on the right. */}
+      <section className={`${NAVY} relative isolate overflow-hidden rounded-b-[2.5rem]`}>
+        <picture className="absolute inset-0 -z-10">
+          <source media="(max-width: 639px), (orientation: portrait)" srcSet={FONDO_MOBILE} />
           <img
             src={FONDO}
             alt=""
-            width={1536}
-            height={2752}
+            width={2400}
+            height={1340}
             decoding="async"
             draggable={false}
             {...HIGH_PRIORITY}
-            className="h-full w-full object-cover object-bottom lg:object-[50%_96%]"
+            className="h-full w-full object-cover object-[50%_100%] sm:object-[100%_70%]"
           />
         </picture>
         <div
           aria-hidden="true"
           className="absolute inset-0 -z-10 bg-gradient-to-b from-black/65 via-black/45 via-55% to-transparent to-80% lg:hidden"
         />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 -z-10 hidden bg-gradient-to-r from-black/40 via-black/15 via-45% to-transparent to-65% lg:block"
+        />
 
-        <div className="mx-auto flex min-h-[100svh] w-full max-w-6xl flex-col px-4 pb-10 pt-24 sm:px-6 lg:min-h-[640px] lg:justify-center lg:pb-16 lg:pt-32">
-          <div className="lg:max-w-[calc(50vw-max(1.5rem,(100vw-72rem)/2)-2.5rem)]">
+        <div className="mx-auto flex min-h-[100svh] w-full max-w-6xl flex-col min-[1700px]:mx-0 min-[1700px]:max-w-none min-[1700px]:pl-[10vw] px-4 pb-10 pt-24 sm:px-6 lg:min-h-[100svh] lg:justify-center lg:pb-44 lg:pt-32">
+          <div className="lg:max-w-[min(30rem,38vw)]">
             <p className="mb-3 text-sm font-semibold tracking-wide text-primary-foreground/90 dark:text-foreground/90">{s.hero.eyebrow}</p>
-            <h1 className="font-heading text-display font-semibold text-balance">{s.hero.title}</h1>
+            <h1 className="font-heading text-display font-semibold text-balance lg:w-max lg:max-w-[60vw]">
+              {/* Desktop: the headline's two halves ("Boat Club en Blanes:" / "navega sin comprar barco") sit on their own line */}
+              {heroTitle ? (
+                <>
+                  {heroTitle[1]}
+                  <br className="hidden lg:block" />
+                  <span className="lg:hidden"> </span>
+                  {heroTitle[2]}
+                </>
+              ) : (
+                s.hero.title
+              )}
+            </h1>
             <p className={`mt-4 max-w-[46ch] text-base text-pretty sm:mt-5 sm:text-lg text-primary-foreground/90 dark:text-foreground/90 lg:text-primary-foreground/80 lg:dark:text-foreground/80`}>
               {s.hero.subtitle}
             </p>
@@ -166,7 +185,7 @@ export default function BoatClubPage() {
               </button>
               {/* Phones already have the floating WhatsApp button */}
               <button type="button" onClick={() => askWhatsApp("boat_club_hero")} className={`${TEXT_LINK} hidden whitespace-nowrap sm:inline-flex`}>
-                <MessageCircle className="h-5 w-5" aria-hidden="true" />
+                <SiWhatsapp className="h-5 w-5" aria-hidden="true" />
                 {s.ctaWhatsapp}
               </button>
             </div>
@@ -178,22 +197,23 @@ export default function BoatClubPage() {
       </section>
 
       {/* HOW IT WORKS + WHAT THE FEE COVERS: one block, steps on one side, photo on the other */}
-      <section className={SECTION} aria-labelledby="bc-how-title">
+      <section className={`${SECTION} relative z-10 rounded-b-[2.5rem] bg-background`} aria-labelledby="bc-how-title">
         <div className="mx-auto max-w-6xl">
           <h2 id="bc-how-title" className={H2}>
             {s.howTitle}
           </h2>
           <div className="mt-8 grid items-stretch gap-8 sm:mt-10 lg:grid-cols-2 lg:gap-14">
-            <div className="relative aspect-[16/10] overflow-hidden rounded-2xl sm:aspect-[4/3] lg:aspect-auto">
+            <div className="relative aspect-[16/10] overflow-hidden rounded-2xl rounded-b-[2.5rem] sm:aspect-[4/3] lg:aspect-auto">
               <img
                 src={MEMBERS}
                 alt={s.howImageAlt}
                 width={1200}
-                height={896}
+                height={707}
                 loading="lazy"
                 decoding="async"
-                className="absolute inset-0 h-full w-full object-cover"
+                className="absolute inset-0 h-full w-full object-cover object-[22%_50%]"
               />
+              <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-1/4 bg-gradient-to-t from-black/30 to-transparent" />
             </div>
             <div>
               <ol>
@@ -237,7 +257,7 @@ export default function BoatClubPage() {
       </section>
 
       {/* PLANS: the decision. The only tinted band on the page, one panel split in three. */}
-      <section className={`${SECTION} bg-muted/50`} aria-labelledby="bc-plans-title">
+      <section className={`${SECTION} -mt-10 rounded-b-[2.5rem] bg-muted/50 pt-20 sm:pt-[5.5rem] lg:pt-[6.5rem]`} aria-labelledby="bc-plans-title">
         <div className="mx-auto max-w-5xl">
           <h2 id="bc-plans-title" className={H2}>
             {s.plansTitle}
@@ -318,7 +338,7 @@ export default function BoatClubPage() {
       </section>
 
       {/* FAQ: native <details>, born folded; answers stay in the DOM for SEO/JSON-LD */}
-      <section className={`${SECTION} border-t border-border`} aria-labelledby="bc-faq-title">
+      <section className={`${SECTION} relative z-10 rounded-b-[2.5rem] border-t border-border bg-background`} aria-labelledby="bc-faq-title">
         <div className="mx-auto max-w-5xl">
           <h2 id="bc-faq-title" className={H2}>
             {s.faqTitle}
@@ -341,7 +361,7 @@ export default function BoatClubPage() {
       </section>
 
       {/* CLOSE */}
-      <section className={`${NAVY} px-4 py-12 sm:px-6 lg:py-14`} aria-labelledby="bc-close-title">
+      <section className={`${NAVY} -mt-10 rounded-b-[2.5rem] px-4 pb-12 pt-[5.5rem] sm:px-6 lg:pb-14 lg:pt-24`} aria-labelledby="bc-close-title">
         <div className="mx-auto max-w-2xl text-center">
           <h2 id="bc-close-title" className="font-heading text-h2 font-semibold tracking-tight text-balance">
             {s.closeTitle}
@@ -353,7 +373,7 @@ export default function BoatClubPage() {
               <ArrowRight className="h-5 w-5" aria-hidden="true" />
             </button>
             <button type="button" onClick={() => askWhatsApp("boat_club_footer")} className={TEXT_LINK}>
-              <MessageCircle className="h-5 w-5" aria-hidden="true" />
+              <SiWhatsapp className="h-5 w-5" aria-hidden="true" />
               {s.ctaWhatsapp}
             </button>
           </div>

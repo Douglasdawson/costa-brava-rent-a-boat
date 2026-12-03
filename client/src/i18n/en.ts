@@ -5252,7 +5252,7 @@ export const en: Translations = {
     ctaNote: "Pre-launch: joining the waitlist is free and non-binding.",
     closeTitle: "Join the Boat Club waitlist in Blanes",
     howTitle: "How the Boat Club in Blanes will work",
-    howImageAlt: "Friends aboard a boat in a cove on the Costa Brava, near Blanes",
+    howImageAlt: "Couple aboard the Trimarchi 57S, one of the boats in the fleet, cruising in the harbour",
     steps: [
       {
         title: "You join and we pick a plan",

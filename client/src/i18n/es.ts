@@ -6467,7 +6467,7 @@ export const es: Translations = {
     ctaNote: "Pre-lanzamiento: apuntarte es gratis y sin compromiso.",
     closeTitle: "Apúntate a la lista de espera del Boat Club en Blanes",
     howTitle: "Cómo funcionará el Boat Club en Blanes",
-    howImageAlt: "Grupo de amigos a bordo de un barco en una cala de la Costa Brava, cerca de Blanes",
+    howImageAlt: "Pareja a bordo del Trimarchi 57S, uno de los barcos de la flota, navegando en el puerto",
     steps: [
       {
         title: "Te apuntas y elegimos plan",

@@ -128,7 +128,7 @@ export default function CookieBanner() {
       } ${animateIn ? "translate-y-0 opacity-100" : dockTop ? "-translate-y-4 opacity-0" : "translate-y-4 opacity-0"}`}
     >
       <div className="flex flex-col gap-3 p-4 md:flex-row md:items-center md:gap-5 md:px-5 md:py-3">
-        <div className="flex flex-1 items-center gap-3">
+        <div className="flex flex-1 flex-col items-center gap-2 text-center md:flex-row md:gap-3 md:text-left">
           <Cookie
             className="h-5 w-5 flex-shrink-0 text-primary dark:text-chart-1"
             aria-hidden="true"

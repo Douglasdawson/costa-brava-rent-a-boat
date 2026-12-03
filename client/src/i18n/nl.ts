@@ -5218,7 +5218,7 @@ export const nl: Translations = {
     ctaNote: "Pre-launch: je inschrijven is gratis en vrijblijvend.",
     closeTitle: "Schrijf je in op de wachtlijst van de Boat Club in Blanes",
     howTitle: "Zo werkt de Boat Club in Blanes",
-    howImageAlt: "Vrienden aan boord van een boot in een baai aan de Costa Brava, vlak bij Blanes",
+    howImageAlt: "Stel aan boord van de Trimarchi 57S, een van de boten van de vloot, varend in de haven",
     steps: [
       {
         title: "Je schrijft je in en we kiezen een plan",

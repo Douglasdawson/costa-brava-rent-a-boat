@@ -5220,7 +5220,7 @@ export const fr: Translations = {
     ctaNote: "Pré-lancement : vous inscrire est gratuit et sans engagement.",
     closeTitle: "Inscrivez-vous sur la liste d'attente du Boat Club à Blanes",
     howTitle: "Comment fonctionnera le Boat Club à Blanes",
-    howImageAlt: "Groupe d'amis à bord d'un bateau dans une crique de la Costa Brava, près de Blanes",
+    howImageAlt: "Couple à bord du Trimarchi 57S, l'un des bateaux de la flotte, naviguant dans le port",
     steps: [
       {
         title: "Vous vous inscrivez et nous choisissons une formule",

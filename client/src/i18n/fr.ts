@@ -5162,6 +5162,164 @@ export const fr: Translations = {
       },
     ],
   },
+  boatClubPage: {
+    seoTitle: "Boat Club à Blanes : bateau avec cotisation mensuelle",
+    seoDescription:
+      "Costa Brava Boat Club : accès à un bateau à Blanes avec cotisation mensuelle, sans rien acheter. Liste d'attente ouverte, rien à payer avant le lancement.",
+    navLabel: "Boat Club",
+    hero: {
+      title: "Naviguez quand vous voulez, sans acheter de bateau",
+      subtitle:
+        "Costa Brava Boat Club est un club de membres avec un bateau amarré dans le port de Blanes. Vous payez une cotisation mensuelle et réservez vos sorties ; l'amarrage, l'entretien et la gestion du bateau, c'est nous.",
+    },
+    cta: "Rejoindre la liste d'attente",
+    ctaWhatsapp: "Poser une question sur WhatsApp",
+    ctaNote: "Pré-lancement : vous inscrire ne coûte rien et ne vous engage à rien.",
+    intro:
+      "Un bateau à soi passe la plupart de l'année à quai et vous coûte de l'argent. Une location ponctuelle revient bien si vous naviguez peu. Le club se place entre les deux : nous vendons un accès, pas une propriété. Vous êtes membre, vous avez votre quota de sorties et un bateau que vous connaissez déjà chaque fois que vous montez à bord.",
+    howTitle: "Comment ça fonctionnera",
+    steps: [
+      {
+        title: "Vous vous inscrivez et nous choisissons une formule",
+        text: "Vous laissez vos coordonnées sur la liste d'attente. À l'ouverture des places, nous vous écrivons, nous vous expliquons les formules et vous signez par écrit avant de payer quoi que ce soit.",
+      },
+      {
+        title: "Vous réservez votre créneau",
+        text: "Depuis l'appli du club, vous choisissez le jour et le créneau : en saison, matin, midi ou après-midi. Le calendrier vous indique ce qui est libre.",
+      },
+      {
+        title: "Vous montez à bord et partez naviguer",
+        text: "Sans skipper, avec votre propre titre. Au retour, vous faites le check-out du bateau et c'est tout jusqu'à votre prochaine sortie.",
+      },
+    ],
+    includesTitle: "Ce que comprend la cotisation",
+    includes: [
+      "Amarrage du bateau au port de Blanes",
+      "Entretien et gestion de l'embarcation",
+      "Réservations depuis l'appli du club, avec calendrier",
+      "Un bateau que vous connaissez, avec les mêmes règles pour tous les membres",
+    ],
+    plansTitle: "Formules prévues",
+    plansIntro:
+      "Chaque formule se mesure en réservations actives : une sortie réservée que vous n'avez pas encore faite. Une fois effectuée, elle se libère et vous pouvez en réserver une autre.",
+    plans: [
+      {
+        name: "En semaine",
+        price: "200 €",
+        per: "par mois",
+        summary: "Pour naviguer du lundi au vendredi.",
+        features: [
+          "2 réservations actives du lundi au vendredi",
+          "Réservation jusqu'à 14 jours à l'avance",
+        ],
+      },
+      {
+        name: "Semaine complète",
+        price: "350 €",
+        per: "par mois",
+        summary: "En semaine, et aussi quelques week-ends.",
+        features: [
+          "2 réservations actives du lundi au vendredi",
+          "1 réservation active le week-end",
+          "Réservation jusqu'à 14 jours à l'avance",
+        ],
+      },
+      {
+        name: "Duo",
+        price: "540 €",
+        per: "par mois",
+        summary: "Pour deux membres qui partagent la formule.",
+        features: [
+          "3 réservations actives du lundi au vendredi",
+          "2 réservations actives le week-end",
+          "Réservation jusqu'à 28 jours à l'avance",
+          "Second membre inclus",
+        ],
+      },
+    ],
+    plansFootnote:
+      "Tarifs prévus pour le lancement, TVA incluse, plus des frais d'inscription uniques de 500 €. Le contrat prévoit un engagement de 12 mois. Nous vous confirmons tout par écrit avant que vous ne payiez quoi que ce soit.",
+    compareTitle: "Club, location ou bateau à vous ?",
+    compareIntro: "Il n'y a pas de réponse unique : cela dépend du nombre de fois où vous sortez.",
+    compare: [
+      {
+        title: "Louer à l'heure",
+        text: "Vous ne payez que lorsque vous sortez et ne vous engagez à rien. C'est idéal si vous naviguez peu dans l'année, et nous continuons à louer comme toujours.",
+      },
+      {
+        title: "Devenir membre du club",
+        text: "Cotisation fixe et quota de sorties sur un bateau amarré à Blanes, sans amarrage ni entretien à votre charge. C'est pertinent si vous voulez sortir régulièrement pendant la saison.",
+      },
+      {
+        title: "Acheter un bateau",
+        text: "Il est à vous quand vous voulez, mais vous assumez l'amarrage, l'assurance, l'entretien et la valeur qu'il perd chaque année. Cela vaut le coup si vous naviguez énormément.",
+      },
+    ],
+    requirementsTitle: "Ce qu'il faut pour devenir membre",
+    requirements: [
+      "Une Licencia de Navegación Básica (LNB, permis de navigation espagnol de base) en cours de validité : on navigue sans skipper et nous vérifions le titre avant chaque sortie.",
+      "Prendre soin du bateau : le carburant de vos sorties est à votre charge, vous faites le check-out au retour, vous rendez les clés et vous le laissez propre.",
+      "Si vous n'avez pas encore le titre, écrivez-nous et nous vous orienterons.",
+    ],
+    faqTitle: "Questions fréquentes sur le Boat Club",
+    faq: [
+      {
+        q: "Qu'est-ce qu'un boat club ?",
+        a: "Un club de membres qui partagent l'usage d'un bateau. Vous payez une cotisation mensuelle, vous réservez vos sorties et le club s'occupe de l'amarrage, de l'entretien et de la gestion de l'embarcation.",
+      },
+      {
+        q: "Est-ce comme acheter une part de bateau ?",
+        a: "Non. Vous achetez un accès, pas une propriété. Vous êtes membre du club, pas copropriétaire du bateau, et ce que vous souscrivez, c'est un quota de sorties.",
+      },
+      {
+        q: "Puis-je m'inscrire et payer dès maintenant ?",
+        a: "Pour l'instant, il n'y a qu'une liste d'attente. Nous ne facturons rien pour vous inscrire et vous ne vous engagez à rien. À l'ouverture des places, nous vous écrivons avec les conditions par écrit.",
+      },
+      {
+        q: "Ai-je besoin d'un titre de navigation ?",
+        a: "Oui. On navigue sans skipper et il faut une Licencia de Navegación Básica (LNB) en cours de validité. Nous la vérifions avant chaque sortie.",
+      },
+      {
+        q: "Combien de membres y aura-t-il par bateau ?",
+        a: "Les places sont limitées par bateau. Le nombre exact sera fixé à l'ouverture, pour que réserver reste facile.",
+      },
+      {
+        q: "Combien ça coûte ?",
+        a: "Les formules prévues vont de 200 à 540 euros par mois, TVA incluse, plus des frais d'inscription uniques de 500 euros. Le contrat prévoit un engagement de 12 mois. Tout est confirmé par écrit avant de payer.",
+      },
+      {
+        q: "Qu'est-ce que je dois fournir ?",
+        a: "Le carburant de vos sorties, le check-out au retour, rendre les clés et laisser le bateau propre. L'amarrage et l'entretien sont pris en charge par le club.",
+      },
+      {
+        q: "Est-ce mieux que louer ?",
+        a: "Cela dépend du nombre de sorties. Si vous naviguez peu dans l'année, louer à l'heure est généralement plus avantageux et nous continuons à le proposer. Le club s'adresse à ceux qui veulent sortir régulièrement.",
+      },
+    ],
+    waitlist: {
+      title: "Liste d'attente du Boat Club",
+      intro:
+        "Laissez-nous vos coordonnées et nous vous écrivons à l'ouverture des places. Vous ne payez rien maintenant.",
+      firstName: "Prénom",
+      lastName: "Nom",
+      phone: "Téléphone",
+      email: "E-mail (facultatif)",
+      license: "Avez-vous la Licencia de Navegación Básica (LNB) ?",
+      licenseYes: "Oui, je l'ai",
+      licenseNo: "Pas encore",
+      planLabel: "Formule qui vous intéresse",
+      planAny: "Je ne sais pas encore",
+      submit: "M'inscrire",
+      submitting: "Envoi en cours…",
+      successTitle: "Vous êtes sur la liste",
+      successText:
+        "Nous vous avons inscrit sur la liste. Nous vous écrirons sur WhatsApp à l'ouverture des places.",
+      error:
+        "Nous n'avons pas pu l'envoyer. Vérifiez votre nom et votre téléphone, ou écrivez-nous sur WhatsApp.",
+      privacy: "Nous utilisons vos données uniquement pour vous informer du Boat Club.",
+      close: "Fermer",
+    },
+  },
   captainedPage: {
     seoTitle: "Location Bateau avec Skipper Costa Brava | Blanes",
     seoDescription:

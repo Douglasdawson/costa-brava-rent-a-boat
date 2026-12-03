@@ -78,6 +78,7 @@ const JetSkiExcursionPage = lazy(() => import("@/pages/jet-ski-excursion"));
 const EfoilBlanesPage = lazy(() => import("@/pages/efoil-blanes"));
 const JetSkiBlanesHubPage = lazy(() => import("@/pages/jet-ski-blanes"));
 const ScootersPage = lazy(() => import("@/pages/scooters"));
+const BoatClubPage = lazy(() => import("@/pages/boat-club"));
 const ActivitiesPage = lazy(() => import("@/pages/actividades"));
 const CategoryCaptainedPage = lazy(() => import("@/pages/category-captained"));
 const NavigationLicensePage = lazy(() => import("@/pages/licencia-navegacion"));
@@ -343,6 +344,7 @@ const PAGE_COMPONENTS: Record<string, React.LazyExoticComponent<any> | React.Com
   efoilBlanes: EfoilBlanesPage,
   jetskiHub: JetSkiBlanesHubPage,
   scooters: ScootersPage,
+  boatClub: BoatClubPage,
   activities: ActivitiesPage,
   categoryCaptained: CategoryCaptainedPage,
   navigationLicense: NavigationLicensePage,

@@ -252,6 +252,7 @@ export default function Navigation({ cartCount = 0, onCartClick }: NavigationPro
     },
     jetski: { label: t.nav.jetski, href: localizedPath("jetskiHub") },
     scooters: { label: t.nav.scooters, href: localizedPath("scooters") },
+    boatClub: { label: t.boatClubPage?.navLabel ?? "Boat Club", href: localizedPath("boatClub") },
     tienda: { label: t.nav.tienda, href: localizedPath("tienda") },
     // Activitatum (sister OTA): our guide page, curated without our own boats/jet skis.
     activities: {
@@ -274,7 +275,7 @@ export default function Navigation({ cartCount = 0, onCartClick }: NavigationPro
     nav.titulin,
     nav.jetski,
     nav.activities,
-    { id: "more", label: t.nav.more, items: [nav.scooters, nav.tienda, nav.garantias, nav.blog] },
+    { id: "more", label: t.nav.more, items: [nav.boatClub, nav.scooters, nav.tienda, nav.garantias, nav.blog] },
   ];
 
   const [openGroup, setOpenGroup] = useState<string | null>(null);

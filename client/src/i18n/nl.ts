@@ -5160,6 +5160,164 @@ export const nl: Translations = {
       },
     ],
   },
+  boatClubPage: {
+    seoTitle: "Boat Club in Blanes: boot met maandelijkse bijdrage",
+    seoDescription:
+      "Costa Brava Boat Club: toegang tot een boot in Blanes voor een maandbedrag, zonder koop of onderhoud. Wachtlijst open, tot de lancering betaal je niets.",
+    navLabel: "Boat Club",
+    hero: {
+      title: "Vaar wanneer je wilt, zonder een boot te kopen",
+      subtitle:
+        "Costa Brava Boat Club is een ledenclub met een boot aan de steiger in de haven van Blanes. Je betaalt een maandelijkse bijdrage en reserveert je tochten; de ligplaats, het onderhoud en het beheer van de boot regelen wij.",
+    },
+    cta: "Zet me op de wachtlijst",
+    ctaWhatsapp: "Vraag het via WhatsApp",
+    ctaNote: "Pre-launch: je inschrijven kost niets en verplicht je tot niets.",
+    intro:
+      "Een eigen boot ligt het grootste deel van het jaar aan de kant en kost je geld. Een losse huur komt goed uit als je weinig vaart. De club zit daartussenin: wij verkopen toegang, geen eigendom. Je bent lid, hebt je eigen aantal tochten en een boot die je al kent elke keer dat je aan boord stapt.",
+    howTitle: "Hoe het gaat werken",
+    steps: [
+      {
+        title: "Je schrijft je in en we kiezen een plan",
+        text: "Je laat je gegevens achter op de wachtlijst. Zodra we plekken openen, schrijven we je, leggen we de plannen uit en teken je schriftelijk voordat je iets betaalt.",
+      },
+      {
+        title: "Je reserveert je tijdslot",
+        text: "In de club-app kies je dag en tijdslot: in het seizoen ochtend, middag of namiddag. De agenda laat zien wat vrij is.",
+      },
+      {
+        title: "Je stapt aan boord en vaart uit",
+        text: "Zonder schipper, met je eigen vaarbewijs. Terug aan de steiger doe je de check-out van de boot en dan ben je klaar tot je volgende tocht.",
+      },
+    ],
+    includesTitle: "Wat de bijdrage omvat",
+    includes: [
+      "Ligplaats van de boot in de haven van Blanes",
+      "Onderhoud en beheer van het vaartuig",
+      "Reserveren via de club-app, met agenda",
+      "Een boot die je kent, met dezelfde regels voor alle leden",
+    ],
+    plansTitle: "Geplande plannen",
+    plansIntro:
+      "Elk plan wordt gemeten in actieve reserveringen: een geboekte tocht die je nog niet hebt gemaakt. Zodra je hem hebt gemaakt, komt hij vrij en kun je een nieuwe reserveren.",
+    plans: [
+      {
+        name: "Doordeweeks",
+        price: "200 €",
+        per: "per maand",
+        summary: "Om van maandag tot vrijdag te varen.",
+        features: [
+          "2 actieve reserveringen van maandag tot vrijdag",
+          "Reserveren tot 14 dagen vooruit",
+        ],
+      },
+      {
+        name: "Volledige week",
+        price: "350 €",
+        per: "per maand",
+        summary: "Doordeweeks en ook af en toe in het weekend.",
+        features: [
+          "2 actieve reserveringen van maandag tot vrijdag",
+          "1 actieve reservering in het weekend",
+          "Reserveren tot 14 dagen vooruit",
+        ],
+      },
+      {
+        name: "Duo",
+        price: "540 €",
+        per: "per maand",
+        summary: "Voor twee leden die het plan delen.",
+        features: [
+          "3 actieve reserveringen van maandag tot vrijdag",
+          "2 actieve reserveringen in het weekend",
+          "Reserveren tot 28 dagen vooruit",
+          "Tweede lid inbegrepen",
+        ],
+      },
+    ],
+    plansFootnote:
+      "Prijzen gepland voor de lancering, inclusief btw, plus een eenmalig inschrijfgeld van 500 €. Het contract bepaalt een minimale looptijd van 12 maanden. We bevestigen alles schriftelijk voordat je iets betaalt.",
+    compareTitle: "Club, huur of eigen boot?",
+    compareIntro: "Er is geen eenduidig antwoord: het hangt af van hoe vaak je uitvaart.",
+    compare: [
+      {
+        title: "Per uur huren",
+        text: "Je betaalt alleen als je vaart en je zit nergens aan vast. Het beste als je een paar keer per jaar vaart, en we blijven verhuren zoals altijd.",
+      },
+      {
+        title: "Lid worden van de club",
+        text: "Vaste bijdrage en een aantal tochten op een boot aan de steiger in Blanes, zonder ligplaats of onderhoud voor jouw rekening. Het loont als je tijdens het seizoen regelmatig wilt uitvaren.",
+      },
+      {
+        title: "Een boot kopen",
+        text: "Hij is van jou wanneer je wilt, maar ligplaats, verzekering, onderhoud en de waarde die hij elk jaar verliest zijn voor jouw rekening. Het loont als je ontzettend veel vaart.",
+      },
+    ],
+    requirementsTitle: "Wat je nodig hebt om lid te worden",
+    requirements: [
+      "Een geldige Licencia de Navegación Básica (LNB, het Spaanse basisvaarbewijs): je vaart zonder schipper en we controleren het bewijs voor elke tocht.",
+      "Zorg dragen voor de boot: de brandstof van je tochten is voor jouw rekening, je doet bij terugkomst de check-out, geeft de sleutels terug en laat de boot schoon achter.",
+      "Heb je het bewijs nog niet, schrijf ons dan en we wijzen je de weg.",
+    ],
+    faqTitle: "Veelgestelde vragen over de Boat Club",
+    faq: [
+      {
+        q: "Wat is een boat club?",
+        a: "Een ledenclub waarvan de leden samen een boot gebruiken. Je betaalt een maandelijkse bijdrage, reserveert je tochten en de club regelt de ligplaats, het onderhoud en het beheer van het vaartuig.",
+      },
+      {
+        q: "Is het zoals een deel van een boot kopen?",
+        a: "Nee. Je koopt toegang, geen eigendom. Je bent lid van de club, geen mede-eigenaar van de boot, en wat je afneemt is een aantal tochten.",
+      },
+      {
+        q: "Kan ik me nu al inschrijven en betalen?",
+        a: "Op dit moment is er alleen een wachtlijst. Inschrijven kost niets en verplicht je tot niets. Zodra we plekken openen, schrijven we je met de voorwaarden schriftelijk.",
+      },
+      {
+        q: "Heb ik een vaarbewijs nodig?",
+        a: "Ja. Je vaart zonder schipper en er is een geldige Licencia de Navegación Básica (LNB) nodig. We controleren die voor elke tocht.",
+      },
+      {
+        q: "Hoeveel leden komen er per boot?",
+        a: "De plekken zijn per boot beperkt. Het exacte aantal bepalen we bij de opening, zodat reserveren makkelijk blijft.",
+      },
+      {
+        q: "Wat kost het?",
+        a: "De geplande plannen lopen van 200 tot 540 euro per maand, inclusief btw, plus een eenmalig inschrijfgeld van 500 euro. Het contract bepaalt een minimale looptijd van 12 maanden. Alles wordt schriftelijk bevestigd voordat je betaalt.",
+      },
+      {
+        q: "Wat moet ik zelf doen?",
+        a: "De brandstof van je tochten betalen, bij terugkomst de check-out doen, de sleutels teruggeven en de boot schoon achterlaten. De ligplaats en het onderhoud regelt de club.",
+      },
+      {
+        q: "Is het beter dan huren?",
+        a: "Dat hangt af van hoe vaak je uitvaart. Als je een paar keer per jaar vaart, is per uur huren meestal voordeliger, en dat blijven we doen. De club is voor wie regelmatig wil varen.",
+      },
+    ],
+    waitlist: {
+      title: "Wachtlijst van de Boat Club",
+      intro:
+        "Laat je gegevens achter en we schrijven je zodra we plekken openen. Je betaalt nu niets.",
+      firstName: "Voornaam",
+      lastName: "Achternaam",
+      phone: "Telefoon",
+      email: "E-mail (optioneel)",
+      license: "Heb je de Licencia de Navegación Básica (LNB)?",
+      licenseYes: "Ja, die heb ik",
+      licenseNo: "Nog niet",
+      planLabel: "Plan waarin je geïnteresseerd bent",
+      planAny: "Dat weet ik nog niet",
+      submit: "Inschrijven",
+      submitting: "Verzenden…",
+      successTitle: "Je staat op de lijst",
+      successText:
+        "We hebben je ingeschreven. We schrijven je via WhatsApp zodra we plekken openen.",
+      error:
+        "We konden het niet verzenden. Controleer naam en telefoonnummer, of schrijf ons via WhatsApp.",
+      privacy: "We gebruiken je gegevens alleen om je over de Boat Club te informeren.",
+      close: "Sluiten",
+    },
+  },
   captainedPage: {
     seoTitle: "Bootverhuur met Schipper Costa Brava | Vanuit Blanes",
     seoDescription:

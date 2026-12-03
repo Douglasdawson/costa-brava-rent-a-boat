@@ -5146,6 +5146,161 @@ export const ca: Translations = {
       },
     ],
   },
+  boatClubPage: {
+    seoTitle: "Boat Club a Blanes: vaixell amb quota mensual",
+    seoDescription:
+      "Costa Brava Boat Club: accés a un vaixell a Blanes amb quota mensual, sense comprar ni mantenir res. Llista d'espera oberta, sense pagar fins al llançament.",
+    navLabel: "Boat Club",
+    hero: {
+      title: "Navega quan vulguis, sense comprar un vaixell",
+      subtitle:
+        "Costa Brava Boat Club és un club de socis amb un vaixell amarrat al port de Blanes. Pagues una quota mensual i reserves les teves sortides; l'amarratge, el manteniment i la gestió del vaixell els portem nosaltres.",
+    },
+    cta: "Apunta'm a la llista d'espera",
+    ctaWhatsapp: "Pregunta per WhatsApp",
+    ctaNote: "Pre-llançament: apuntar-te no costa res ni et compromet a res.",
+    intro:
+      "Un vaixell propi passa la major part de l'any amarrat i et costa diners. Un lloguer solt et surt bé si navegues poc. El club és al mig: venem accés, no propietat. Ets soci, tens el teu cupo de sortides i un vaixell que ja coneixes cada cop que hi puges.",
+    howTitle: "Com funcionarà",
+    steps: [
+      {
+        title: "T'apuntes i triem pla",
+        text: "Deixes les teves dades a la llista d'espera. Quan obrim places t'escrivim, t'expliquem els plans i signes per escrit abans de pagar res.",
+      },
+      {
+        title: "Reserves la teva franja",
+        text: "Des de l'app del club tries dia i franja: en temporada, matí, migdia o tarda. El calendari et diu què hi ha lliure.",
+      },
+      {
+        title: "Puges i surts a navegar",
+        text: "Sense patró, amb la teva titulació. En tornar fas el check-out del vaixell i ja està fins a la teva propera sortida.",
+      },
+    ],
+    includesTitle: "Què inclou la quota",
+    includes: [
+      "Amarratge del vaixell al Port de Blanes",
+      "Manteniment i gestió de l'embarcació",
+      "Reserves des de l'app del club, amb calendari",
+      "Un vaixell que coneixes, amb les mateixes normes per a tots els socis",
+    ],
+    plansTitle: "Plans previstos",
+    plansIntro:
+      "Cada pla es mesura en reserves actives: una sortida reservada que encara no has fet. Quan la fas, s'allibera i en pots reservar una altra.",
+    plans: [
+      {
+        name: "Entre Setmana",
+        price: "200 €",
+        per: "al mes",
+        summary: "Per navegar de dilluns a divendres.",
+        features: [
+          "2 reserves actives de dilluns a divendres",
+          "Reserva amb fins a 14 dies d'antelació",
+        ],
+      },
+      {
+        name: "Setmana Completa",
+        price: "350 €",
+        per: "al mes",
+        summary: "Entre setmana i també algun cap de setmana.",
+        features: [
+          "2 reserves actives de dilluns a divendres",
+          "1 reserva activa en cap de setmana",
+          "Reserva amb fins a 14 dies d'antelació",
+        ],
+      },
+      {
+        name: "Duo",
+        price: "540 €",
+        per: "al mes",
+        summary: "Per a dos socis que comparteixen el pla.",
+        features: [
+          "3 reserves actives de dilluns a divendres",
+          "2 reserves actives en cap de setmana",
+          "Reserva amb fins a 28 dies d'antelació",
+          "Segon soci inclòs",
+        ],
+      },
+    ],
+    plansFootnote:
+      "Preus previstos per al llançament, IVA inclòs, més una alta única de 500 €. El contracte fixa una permanència de 12 mesos. T'ho confirmem tot per escrit abans que paguis res.",
+    compareTitle: "Club, lloguer o vaixell propi?",
+    compareIntro: "No hi ha una resposta única: depèn de quantes vegades surtis.",
+    compare: [
+      {
+        title: "Llogar per hores",
+        text: "Pagues només quan surts i no et compromets a res. És el millor si navegues poques vegades a l'any, i continuem llogant com sempre.",
+      },
+      {
+        title: "Ser soci del club",
+        text: "Quota fixa i un cupo de sortides en un vaixell amarrat a Blanes, sense amarratge ni manteniment a càrrec teu. Té sentit si vols sortir amb regularitat durant la temporada.",
+      },
+      {
+        title: "Comprar un vaixell",
+        text: "És teu quan vulguis, però assumeixes amarratge, assegurança, manteniment i el valor que perd cada any. Compensa si navegues moltíssim.",
+      },
+    ],
+    requirementsTitle: "Què necessites per ser soci",
+    requirements: [
+      "Llicència de Navegació Bàsica (Licencia de Navegación Básica, LNB) vigent: es navega sense patró i comprovem la titulació abans de cada sortida.",
+      "Tenir cura del vaixell: el combustible de les teves sortides va a càrrec teu, fas el check-out en tornar, tornes les claus i el deixes net.",
+      "Si encara no tens el títol, escriu-nos i t'orientem.",
+    ],
+    faqTitle: "Preguntes freqüents sobre el Boat Club",
+    faq: [
+      {
+        q: "Què és un boat club?",
+        a: "Un club de socis que comparteixen l'ús d'un vaixell. Pagues una quota mensual, reserves les teves sortides i el club s'encarrega de l'amarratge, el manteniment i la gestió de l'embarcació.",
+      },
+      {
+        q: "És com comprar una part d'un vaixell?",
+        a: "No. Compres accés, no propietat. Ets soci del club, no copropietari del vaixell, i el que contractes és un cupo de sortides.",
+      },
+      {
+        q: "Puc apuntar-me ja i pagar?",
+        a: "Avui només hi ha llista d'espera. No cobrem res per apuntar-te i no et compromets a res. Quan obrim places t'escrivim amb les condicions per escrit.",
+      },
+      {
+        q: "Necessito titulació?",
+        a: "Sí. Es navega sense patró i cal la Llicència de Navegació Bàsica (LNB) vigent. La comprovem abans de cada sortida.",
+      },
+      {
+        q: "Quants socis hi haurà per vaixell?",
+        a: "Les places són limitades per vaixell. El nombre exacte el fixarem en obrir, perquè reservar continuï sent fàcil.",
+      },
+      {
+        q: "Quant costa?",
+        a: "Els plans previstos van de 200 a 540 euros al mes, IVA inclòs, més una alta única de 500 euros. El contracte fixa una permanència de 12 mesos. Tot es confirma per escrit abans de pagar.",
+      },
+      {
+        q: "Què hi he de posar jo?",
+        a: "El combustible de les teves sortides, el check-out en tornar, tornar les claus i deixar el vaixell net. L'amarratge i el manteniment els porta el club.",
+      },
+      {
+        q: "És millor que llogar?",
+        a: "Depèn de quantes vegades surtis. Si navegues poques vegades a l'any, llogar per hores sol sortir millor i ho continuem fent. El club és per a qui vol sortir amb regularitat.",
+      },
+    ],
+    waitlist: {
+      title: "Llista d'espera del Boat Club",
+      intro: "Deixa'ns les teves dades i t'escrivim quan obrim places. No pagues res ara.",
+      firstName: "Nom",
+      lastName: "Cognoms",
+      phone: "Telèfon",
+      email: "Email (opcional)",
+      license: "Tens la Llicència de Navegació Bàsica (LNB)?",
+      licenseYes: "Sí, la tinc",
+      licenseNo: "Encara no",
+      planLabel: "Pla que t'interessa",
+      planAny: "Encara no ho sé",
+      submit: "Apunta'm",
+      submitting: "Enviant…",
+      successTitle: "Ets a la llista",
+      successText: "T'hem apuntat. T'escriurem per WhatsApp quan obrim places.",
+      error: "No hem pogut enviar-ho. Revisa nom i telèfon, o escriu-nos per WhatsApp.",
+      privacy: "Fem servir les teves dades només per avisar-te del Boat Club.",
+      close: "Tancar",
+    },
+  },
   captainedPage: {
     seoTitle: "Lloguer de Barca amb Patró Costa Brava | Des de Blanes",
     seoDescription:

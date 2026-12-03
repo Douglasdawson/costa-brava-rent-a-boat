@@ -6409,6 +6409,158 @@ export const es: Translations = {
       },
     ],
   },
+  boatClubPage: {
+    seoTitle: "Boat Club en Blanes: barco con cuota mensual",
+    seoDescription:
+      "Costa Brava Boat Club: acceso a un barco en el puerto de Blanes con cuota mensual, sin comprar ni mantener nada. Lista de espera abierta, sin pagar nada.",
+    navLabel: "Boat Club",
+    hero: {
+      title: "Navega cuando quieras, sin comprar un barco",
+      subtitle:
+        "Costa Brava Boat Club es un club de socios con un barco amarrado en el puerto de Blanes. Pagas una cuota mensual y reservas tus salidas; el amarre, el mantenimiento y la gestión del barco los llevamos nosotros.",
+    },
+    cta: "Apuntarme a la lista de espera",
+    ctaWhatsapp: "Preguntar por WhatsApp",
+    ctaNote: "Pre-lanzamiento: apuntarte no cuesta nada ni te compromete a nada.",
+    intro:
+      "Un barco propio pasa la mayor parte del año amarrado y te cuesta dinero. Un alquiler suelto te sale bien si navegas poco. El club está en medio: vendemos acceso, no propiedad. Eres socio, tienes tu cupo de salidas y un barco que ya conoces cada vez que subes.",
+    howTitle: "Cómo funcionará",
+    steps: [
+      {
+        title: "Te apuntas y elegimos plan",
+        text: "Dejas tus datos en la lista de espera. Cuando abramos plazas te escribimos, te explicamos los planes y firmas por escrito antes de pagar nada.",
+      },
+      {
+        title: "Reservas tu franja",
+        text: "Desde la app del club eliges día y franja: en temporada, mañana, mediodía o tarde. El calendario te dice qué hay libre.",
+      },
+      {
+        title: "Subes y sales a navegar",
+        text: "Sin patrón, con tu titulación. Al volver haces el check-out del barco y listo hasta tu próxima salida.",
+      },
+    ],
+    includesTitle: "Qué incluye la cuota",
+    includes: [
+      "Amarre del barco en el Puerto de Blanes",
+      "Mantenimiento y gestión de la embarcación",
+      "Reservas desde la app del club, con calendario",
+      "Un barco que conoces, con las mismas normas para todos los socios",
+    ],
+    plansTitle: "Planes previstos",
+    plansIntro:
+      "Cada plan se mide en reservas activas: una salida reservada que todavía no has hecho. Cuando la haces, se libera y puedes reservar otra.",
+    plans: [
+      {
+        name: "Entre Semana",
+        price: "200 €",
+        per: "al mes",
+        summary: "Para navegar de lunes a viernes.",
+        features: ["2 reservas activas de lunes a viernes", "Reserva con hasta 14 días de antelación"],
+      },
+      {
+        name: "Semana Completa",
+        price: "350 €",
+        per: "al mes",
+        summary: "Entre semana y también algún fin de semana.",
+        features: [
+          "2 reservas activas de lunes a viernes",
+          "1 reserva activa en fin de semana",
+          "Reserva con hasta 14 días de antelación",
+        ],
+      },
+      {
+        name: "Dúo",
+        price: "540 €",
+        per: "al mes",
+        summary: "Para dos socios que comparten el plan.",
+        features: [
+          "3 reservas activas de lunes a viernes",
+          "2 reservas activas en fin de semana",
+          "Reserva con hasta 28 días de antelación",
+          "Segundo socio incluido",
+        ],
+      },
+    ],
+    plansFootnote:
+      "Precios previstos para el lanzamiento, IVA incluido, más un alta única de 500 €. El contrato fija una permanencia de 12 meses. Te lo confirmamos todo por escrito antes de que pagues nada.",
+    compareTitle: "¿Club, alquiler o barco propio?",
+    compareIntro: "No hay una respuesta única: depende de cuántas veces salgas.",
+    compare: [
+      {
+        title: "Alquilar por horas",
+        text: "Pagas solo cuando sales y no te comprometes a nada. Es lo mejor si navegas pocas veces al año, y seguimos alquilando como siempre.",
+      },
+      {
+        title: "Ser socio del club",
+        text: "Cuota fija y un cupo de salidas en un barco amarrado en Blanes, sin amarre ni mantenimiento a tu cargo. Tiene sentido si quieres salir con regularidad durante la temporada.",
+      },
+      {
+        title: "Comprar un barco",
+        text: "Es tuyo cuando quieras, pero asumes amarre, seguro, mantenimiento y el valor que pierde cada año. Compensa si navegas muchísimo.",
+      },
+    ],
+    requirementsTitle: "Qué necesitas para ser socio",
+    requirements: [
+      "Licencia de Navegación Básica vigente: se navega sin patrón y comprobamos la titulación antes de cada salida.",
+      "Cuidar el barco: el combustible de tus salidas corre de tu cuenta, haces el check-out al volver, devuelves las llaves y lo dejas limpio.",
+      "Si aún no tienes el título, escríbenos y te orientamos.",
+    ],
+    faqTitle: "Preguntas frecuentes sobre el Boat Club",
+    faq: [
+      {
+        q: "¿Qué es un boat club?",
+        a: "Un club de socios que comparten el uso de un barco. Pagas una cuota mensual, reservas tus salidas y el club se encarga del amarre, el mantenimiento y la gestión de la embarcación.",
+      },
+      {
+        q: "¿Es como comprar parte de un barco?",
+        a: "No. Compras acceso, no propiedad. Eres socio del club, no copropietario del barco, y lo que contratas es un cupo de salidas.",
+      },
+      {
+        q: "¿Puedo apuntarme ya y pagar?",
+        a: "Hoy solo hay lista de espera. No cobramos nada por apuntarte y no te comprometes a nada. Cuando abramos plazas te escribimos con las condiciones por escrito.",
+      },
+      {
+        q: "¿Necesito titulación?",
+        a: "Sí. Se navega sin patrón y hace falta la Licencia de Navegación Básica vigente. La comprobamos antes de cada salida.",
+      },
+      {
+        q: "¿Cuántos socios habrá por barco?",
+        a: "Las plazas son limitadas por barco. El número exacto lo fijaremos al abrir, para que reservar siga siendo fácil.",
+      },
+      {
+        q: "¿Cuánto cuesta?",
+        a: "Los planes previstos van de 200 a 540 euros al mes, IVA incluido, más un alta única de 500 euros. El contrato fija una permanencia de 12 meses. Todo se confirma por escrito antes de pagar.",
+      },
+      {
+        q: "¿Qué tengo que poner yo?",
+        a: "El combustible de tus salidas, el check-out al volver, devolver las llaves y dejar el barco limpio. El amarre y el mantenimiento los lleva el club.",
+      },
+      {
+        q: "¿Es mejor que alquilar?",
+        a: "Depende de cuántas veces salgas. Si navegas pocas veces al año, alquilar por horas suele salir mejor y lo seguimos haciendo. El club es para quien quiere salir con regularidad.",
+      },
+    ],
+    waitlist: {
+      title: "Lista de espera del Boat Club",
+      intro: "Déjanos tus datos y te escribimos cuando abramos plazas. No pagas nada ahora.",
+      firstName: "Nombre",
+      lastName: "Apellidos",
+      phone: "Teléfono",
+      email: "Email (opcional)",
+      license: "¿Tienes la Licencia de Navegación Básica?",
+      licenseYes: "Sí, la tengo",
+      licenseNo: "Todavía no",
+      planLabel: "Plan que te interesa",
+      planAny: "Aún no lo sé",
+      submit: "Apuntarme",
+      submitting: "Enviando…",
+      successTitle: "Estás en la lista",
+      successText: "Te hemos apuntado. Te escribiremos por WhatsApp cuando abramos plazas.",
+      error: "No hemos podido enviarlo. Revisa nombre y teléfono, o escríbenos por WhatsApp.",
+      privacy: "Usamos tus datos solo para avisarte del Boat Club.",
+      close: "Cerrar",
+    },
+  },
   activitiesPage: {
     seoTitle: "Qué hacer en Blanes y Lloret de Mar además del barco | Actividades",
     seoDescription:

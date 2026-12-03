@@ -5194,6 +5194,159 @@ export const en: Translations = {
       },
     ],
   },
+  boatClubPage: {
+    seoTitle: "Boat Club in Blanes: a boat for a monthly fee",
+    seoDescription:
+      "Costa Brava Boat Club: access to a boat moored in Blanes harbour for a monthly fee, nothing to buy or maintain. Waitlist open, nothing to pay until launch.",
+    navLabel: "Boat Club",
+    hero: {
+      title: "Sail whenever you want, without buying a boat",
+      subtitle:
+        "Costa Brava Boat Club is a members' club with a boat moored in Blanes harbour. You pay a monthly fee and book your outings; we take care of the mooring, maintenance and management of the boat.",
+    },
+    cta: "Join the waitlist",
+    ctaWhatsapp: "Ask on WhatsApp",
+    ctaNote: "Pre-launch: joining the waitlist costs nothing and commits you to nothing.",
+    intro:
+      "A boat of your own spends most of the year moored and costs you money. A one-off rental works out well if you only sail a little. The club sits in between: we sell access, not ownership. You are a member, you have your allowance of outings and a boat you already know every time you step aboard.",
+    howTitle: "How it will work",
+    steps: [
+      {
+        title: "You join and we pick a plan",
+        text: "You leave your details on the waitlist. When we open places we write to you, explain the plans and you sign in writing before paying anything.",
+      },
+      {
+        title: "You book your slot",
+        text: "From the club app you pick a day and a slot: in season, morning, midday or afternoon. The calendar shows you what is free.",
+      },
+      {
+        title: "You step aboard and sail",
+        text: "No skipper, with your own licence. When you get back you do the boat's check-out and that's it until your next outing.",
+      },
+    ],
+    includesTitle: "What the fee includes",
+    includes: [
+      "Mooring of the boat in Blanes Harbour",
+      "Maintenance and management of the vessel",
+      "Bookings from the club app, with a calendar",
+      "A boat you know, with the same rules for all members",
+    ],
+    plansTitle: "Planned membership plans",
+    plansIntro:
+      "Each plan is measured in active bookings: an outing you have booked but not yet taken. When you take it, it is freed up and you can book another.",
+    plans: [
+      {
+        name: "Weekday",
+        price: "€200",
+        per: "per month",
+        summary: "For sailing Monday to Friday.",
+        features: ["2 active bookings Monday to Friday", "Book up to 14 days ahead"],
+      },
+      {
+        name: "Full Week",
+        price: "€350",
+        per: "per month",
+        summary: "Weekdays and the odd weekend too.",
+        features: [
+          "2 active bookings Monday to Friday",
+          "1 active weekend booking",
+          "Book up to 14 days ahead",
+        ],
+      },
+      {
+        name: "Duo",
+        price: "€540",
+        per: "per month",
+        summary: "For two members sharing the plan.",
+        features: [
+          "3 active bookings Monday to Friday",
+          "2 active weekend bookings",
+          "Book up to 28 days ahead",
+          "Second member included",
+        ],
+      },
+    ],
+    plansFootnote:
+      "Prices planned for launch, VAT included, plus a one-off joining fee of €500. The contract sets a 12-month minimum term. We confirm everything in writing before you pay anything.",
+    compareTitle: "Club, rental or your own boat?",
+    compareIntro: "There is no single answer: it depends on how often you go out.",
+    compare: [
+      {
+        title: "Rent by the hour",
+        text: "You pay only when you go out and commit to nothing. It is the best option if you sail a few times a year, and we keep renting as always.",
+      },
+      {
+        title: "Become a club member",
+        text: "A fixed fee and an allowance of outings on a boat moored in Blanes, with no mooring or maintenance to look after. It makes sense if you want to go out regularly during the season.",
+      },
+      {
+        title: "Buy a boat",
+        text: "It is yours whenever you want, but you take on mooring, insurance, maintenance and the value it loses every year. It pays off if you sail a great deal.",
+      },
+    ],
+    requirementsTitle: "What you need to be a member",
+    requirements: [
+      "A valid Basic Navigation Licence (Licencia de Navegación Básica, LNB): you sail without a skipper and we check your licence before every outing.",
+      "Looking after the boat: the fuel for your outings is at your own cost, you do the check-out when you return, hand back the keys and leave it clean.",
+      "If you don't have the licence yet, write to us and we will point you in the right direction.",
+    ],
+    faqTitle: "Boat Club frequently asked questions",
+    faq: [
+      {
+        q: "What is a boat club?",
+        a: "A members' club that shares the use of a boat. You pay a monthly fee, book your outings and the club takes care of the mooring, maintenance and management of the vessel.",
+      },
+      {
+        q: "Is it like buying part of a boat?",
+        a: "No. You buy access, not ownership. You are a member of the club, not a co-owner of the boat, and what you sign up for is an allowance of outings.",
+      },
+      {
+        q: "Can I sign up and pay now?",
+        a: "Right now there is only a waitlist. We charge nothing to put you on it and you commit to nothing. When we open places we will write to you with the terms in writing.",
+      },
+      {
+        q: "Do I need a licence?",
+        a: "Yes. You sail without a skipper and a valid Basic Navigation Licence (LNB) is required. We check it before every outing.",
+      },
+      {
+        q: "How many members will there be per boat?",
+        a: "Places are limited per boat. We will set the exact number at launch, so that booking stays easy.",
+      },
+      {
+        q: "How much does it cost?",
+        a: "The planned membership plans range from €200 to €540 a month, VAT included, plus a one-off joining fee of €500. The contract sets a 12-month minimum term. Everything is confirmed in writing before you pay.",
+      },
+      {
+        q: "What do I have to put in?",
+        a: "The fuel for your outings, the check-out when you return, handing back the keys and leaving the boat clean. The club handles mooring and maintenance.",
+      },
+      {
+        q: "Is it better than renting?",
+        a: "It depends on how often you go out. If you sail a few times a year, renting by the hour usually works out better and we still do that. The club is for people who want to go out regularly.",
+      },
+    ],
+    waitlist: {
+      title: "Boat Club waitlist",
+      intro:
+        "Leave us your details and we will write to you when we open places. You pay nothing now.",
+      firstName: "First name",
+      lastName: "Last name",
+      phone: "Phone",
+      email: "Email (optional)",
+      license: "Do you hold the Basic Navigation Licence (LNB)?",
+      licenseYes: "Yes, I do",
+      licenseNo: "Not yet",
+      planLabel: "Plan you are interested in",
+      planAny: "I don't know yet",
+      submit: "Sign me up",
+      submitting: "Sending…",
+      successTitle: "You are on the list",
+      successText: "We have added you. We will write to you on WhatsApp when we open places.",
+      error: "We could not send it. Check your name and phone, or write to us on WhatsApp.",
+      privacy: "We use your details only to let you know about the Boat Club.",
+      close: "Close",
+    },
+  },
   captainedPage: {
     seoTitle: "Boat Rental with Skipper Costa Brava | From Blanes",
     seoDescription:

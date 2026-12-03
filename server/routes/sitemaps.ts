@@ -346,6 +346,7 @@ export function registerSitemapRoutes(app: Express) {
       sitemap += generateUrlEntry(baseUrl, "jetskiExcursion", "0.7", null, "monthly");
       sitemap += generateUrlEntry(baseUrl, "efoilBlanes", "0.7", null, "monthly");
       sitemap += generateUrlEntry(baseUrl, "scooters", "0.6", null, "monthly");
+      sitemap += generateUrlEntry(baseUrl, "boatClub", "0.7", null, "monthly");
       sitemap += generateUrlEntry(baseUrl, "activities", "0.6", null, "monthly");
       sitemap += generateUrlEntry(baseUrl, "categoryCaptained", "0.8", CAPTAINED_LANDING_LASTMOD, "monthly");
       sitemap += generateUrlEntry(baseUrl, "navigationLicense", "0.8", TITULIN_PILLAR_LASTMOD, "weekly");

@@ -3258,6 +3258,52 @@ export interface Translations {
     faqTitle: string;
     faq: { q: string; a: string }[];
   };
+  // Boat Club landing (/boat-club): pre-launch waitlist for the subscription boat club.
+  boatClubPage: {
+    seoTitle: string;
+    seoDescription: string;
+    navLabel: string;
+    hero: { title: string; subtitle: string };
+    cta: string;
+    ctaWhatsapp: string;
+    ctaNote: string;
+    intro: string;
+    howTitle: string;
+    steps: { title: string; text: string }[];
+    includesTitle: string;
+    includes: string[];
+    plansTitle: string;
+    plansIntro: string;
+    plans: { name: string; price: string; per: string; summary: string; features: string[] }[];
+    plansFootnote: string;
+    compareTitle: string;
+    compareIntro: string;
+    compare: { title: string; text: string }[];
+    requirementsTitle: string;
+    requirements: string[];
+    faqTitle: string;
+    faq: { q: string; a: string }[];
+    waitlist: {
+      title: string;
+      intro: string;
+      firstName: string;
+      lastName: string;
+      phone: string;
+      email: string;
+      license: string;
+      licenseYes: string;
+      licenseNo: string;
+      planLabel: string;
+      planAny: string;
+      submit: string;
+      submitting: string;
+      successTitle: string;
+      successText: string;
+      error: string;
+      privacy: string;
+      close: string;
+    };
+  };
   // Activities bridge page (/actividades-costa-brava) — everything on the coast
   // that is NOT a boat or a jet ski, operated by local companies and booked on
   // Activitatum. The activity keys must match ACTIVITATUM_PICKS in

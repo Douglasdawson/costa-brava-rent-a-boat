@@ -134,6 +134,7 @@ export default function Footer() {
     { label: t.jetskiHub?.hero?.title ?? t.nav.jetski, to: "jetskiHub" },
     { label: t.jetskiLanding?.efoil?.navLabel ?? "eFoil", to: "efoilBlanes" },
     { label: t.scootersPage?.hero?.title ?? t.nav.scooters, to: "scooters" },
+    { label: t.boatClubPage?.navLabel ?? "Boat Club", to: "boatClub" },
     {
       label: t.activitiesPage?.navLabel ?? t.nav.activities,
       to: "activities",

@@ -336,6 +336,17 @@ function buildScootersStaticMeta(): Partial<Record<LangCode, SEOMeta>> {
   return out;
 }
 
+// Boat Club landing (pre-launch waitlist). Copy lives in i18n boatClubPage, so all 8 locales
+// get a native title/description and the client SEO config mirrors it automatically.
+function buildBoatClubStaticMeta(): Partial<Record<LangCode, SEOMeta>> {
+  const out: Partial<Record<LangCode, SEOMeta>> = {};
+  for (const lang of Object.keys(I18N_BY_LANG) as LangCode[]) {
+    const sp = (I18N_BY_LANG[lang] ?? i18nEs).boatClubPage;
+    out[lang] = { title: sp.seoTitle, description: sp.seoDescription };
+  }
+  return out;
+}
+
 // Activities bridge page (Activitatum, sister agency). Same shape as the
 // scooters one: copy lives in i18n activitiesPage, so all 8 locales get a
 // native title/description.
@@ -493,6 +504,7 @@ const STATIC_META: Record<string, Partial<Record<LangCode, SEOMeta>>> = {
   "/efoil-blanes": buildJetskiStaticMeta("efoil", 95),
   "/alquiler-moto-de-agua-blanes": buildJetskiHubStaticMeta(),
   "/alquiler-motos-lloret": buildScootersStaticMeta(),
+  "/boat-club-blanes": buildBoatClubStaticMeta(),
   "/actividades-costa-brava": buildActivitiesStaticMeta(),
   "/alquiler-barco-con-patron": buildCaptainedStaticMeta(),
   "/licencia-navegacion-titulin": buildNavigationLicenseStaticMeta(),
@@ -2990,6 +3002,82 @@ ${placeLinksHtml}
         meta,
         jsonLd: { "@context": "https://schema.org", "@graph": [...products, shopFaq, breadcrumb] },
         availableLanguages,
+      };
+    }
+
+    // /boat-club-blanes - landing del club de barcos por suscripcion (lista de espera, sin
+    // cobros). El bodyFallback es lo unico que ven los bots sin JS (el prerender no corre en
+    // prod): lleva el contenido entero y enlaces internos. Sin Offer ni precios en el JSON-LD
+    // mientras el modelo comercial no este cerrado. Espejo del Service de boat-club.tsx.
+    else if (metaKey === "/boat-club-blanes") {
+      const t = I18N_BY_LANG[lang] ?? i18nEs;
+      const sp = t.boatClubPage;
+      const pageUrl = `${BASE_URL}${getLocalizedPath("boatClub", lang)}`;
+      const service = {
+        "@type": "Service",
+        "@id": `${BASE_URL}/#service-boat-club`,
+        name: sp.hero.title,
+        serviceType: sp.navLabel,
+        description: sp.seoDescription,
+        url: pageUrl,
+        image: `${BASE_URL}/images/boat-club/boat-club-blanes-hero.webp`,
+        provider: { "@type": "LocalBusiness", "@id": `${BASE_URL}/#organization` },
+        areaServed: { "@type": "Place", name: "Blanes, Costa Brava" },
+      };
+      const faq = {
+        "@type": "FAQPage",
+        "@id": `${BASE_URL}${metaKey}#faq`,
+        mainEntity: (sp.faq ?? []).map((f) => ({
+          "@type": "Question",
+          name: f.q,
+          acceptedAnswer: { "@type": "Answer", text: f.a },
+        })),
+      };
+      const breadcrumb = buildBreadcrumb([homeCrumb, { name: sp.navLabel, url: pageUrl }]);
+
+      const bodyFallback = `
+<h1>${esc(sp.hero.title)}</h1>
+<p>${esc(sp.hero.subtitle)}</p>
+<p>${esc(sp.ctaNote)}</p>
+<p>${esc(sp.intro)}</p>
+<h2>${esc(sp.howTitle)}</h2>
+<ol>
+${(sp.steps ?? []).map((st) => `  <li>${esc(st.title)}: ${esc(st.text)}</li>`).join("\n")}
+</ol>
+<h2>${esc(sp.includesTitle)}</h2>
+<ul>
+${(sp.includes ?? []).map((i) => `  <li>${esc(i)}</li>`).join("\n")}
+</ul>
+<h2>${esc(sp.plansTitle)}</h2>
+<p>${esc(sp.plansIntro)}</p>
+<ul>
+${(sp.plans ?? []).map((pl) => `  <li>${esc(pl.name)}, ${esc(pl.price)} ${esc(pl.per)}: ${esc(pl.summary)} ${esc((pl.features ?? []).join("; "))}</li>`).join("\n")}
+</ul>
+<p>${esc(sp.plansFootnote)}</p>
+<h2>${esc(sp.compareTitle)}</h2>
+<p>${esc(sp.compareIntro)}</p>
+<ul>
+${(sp.compare ?? []).map((c) => `  <li>${esc(c.title)}: ${esc(c.text)}</li>`).join("\n")}
+</ul>
+<h2>${esc(sp.requirementsTitle)}</h2>
+<ul>
+${(sp.requirements ?? []).map((r) => `  <li>${esc(r)}</li>`).join("\n")}
+</ul>
+<h2>${esc(sp.faqTitle)}</h2>
+${(sp.faq ?? []).map((f) => `<h3>${esc(f.q)}</h3>\n<p>${esc(f.a)}</p>`).join("\n")}
+<p>
+  <a href="${BASE_URL}${getLocalizedPath("home", lang)}">${esc(t.nav.home)}</a> ·
+  <a href="${BASE_URL}${getLocalizedPath("categoryLicensed", lang)}">${esc(t.boats.withLicense)}</a> ·
+  <a href="${BASE_URL}${getLocalizedPath("categoryCaptained", lang)}">${esc(t.nav.captained ?? "")}</a> ·
+  <a href="${BASE_URL}${getLocalizedPath("navigationLicense", lang)}">${esc(t.navigationLicensePage?.navLabel ?? "")}</a>
+</p>
+      `.trim();
+
+      return {
+        meta,
+        jsonLd: { "@context": "https://schema.org", "@graph": [service, faq, breadcrumb] },
+        availableLanguages,
+        bodyFallback,
       };
     }
 

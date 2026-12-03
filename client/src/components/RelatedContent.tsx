@@ -523,6 +523,26 @@ const RELATED_CONTENT: Record<string, RelatedItemDef[]> = {
       type: "ubicacion",
     },
   ],
+  boatClub: [
+    {
+      title: "Alquiler barcos Blanes",
+      description: "Todo sobre alquilar barco en Puerto de Blanes",
+      pageKey: "locationBlanes",
+      type: "ubicacion",
+    },
+    {
+      title: "Barcos con licencia",
+      description: "Pilota tu propia lancha con el titulin",
+      pageKey: "categoryLicensed",
+      type: "guia",
+    },
+    {
+      title: "Alquiler de barco con patron",
+      description: "Excursion privada con patron desde el puerto de Blanes",
+      pageKey: "categoryCaptained",
+      type: "actividad",
+    },
+  ],
 };
 
 export default function RelatedContent({ currentPage }: RelatedContentProps) {

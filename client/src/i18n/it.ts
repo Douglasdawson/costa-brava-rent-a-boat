@@ -5155,6 +5155,163 @@ export const it: Translations = {
       },
     ],
   },
+  boatClubPage: {
+    seoTitle: "Boat Club a Blanes: barca con quota mensile",
+    seoDescription:
+      "Costa Brava Boat Club: accesso a una barca a Blanes con quota mensile, senza comprare né mantenere. Lista d'attesa aperta, nessun pagamento fino al lancio.",
+    navLabel: "Boat Club",
+    hero: {
+      title: "Naviga quando vuoi, senza comprare una barca",
+      subtitle:
+        "Costa Brava Boat Club è un club di soci con una barca ormeggiata nel porto di Blanes. Paghi una quota mensile e prenoti le tue uscite; ormeggio, manutenzione e gestione della barca li curiamo noi.",
+    },
+    cta: "Iscrivimi alla lista d'attesa",
+    ctaWhatsapp: "Chiedi su WhatsApp",
+    ctaNote: "Pre-lancio: iscriverti non costa nulla e non ti impegna a niente.",
+    intro:
+      "Una barca tutta tua passa la maggior parte dell'anno ormeggiata e ti costa denaro. Un noleggio singolo conviene se navighi poco. Il club sta nel mezzo: vendiamo accesso, non proprietà. Sei socio, hai il tuo numero di uscite e una barca che già conosci ogni volta che sali a bordo.",
+    howTitle: "Come funzionerà",
+    steps: [
+      {
+        title: "Ti iscrivi e scegliamo il piano",
+        text: "Lasci i tuoi dati nella lista d'attesa. Quando apriremo i posti ti scriviamo, ti spieghiamo i piani e firmi per iscritto prima di pagare qualsiasi cosa.",
+      },
+      {
+        title: "Prenoti la tua fascia",
+        text: "Dall'app del club scegli giorno e fascia: in stagione, mattina, mezzogiorno o pomeriggio. Il calendario ti mostra cosa è libero.",
+      },
+      {
+        title: "Sali a bordo e parti",
+        text: "Senza skipper, con la tua patente nautica. Al ritorno fai il check-out della barca e sei a posto fino alla prossima uscita.",
+      },
+    ],
+    includesTitle: "Cosa include la quota",
+    includes: [
+      "Ormeggio della barca nel Porto di Blanes",
+      "Manutenzione e gestione dell'imbarcazione",
+      "Prenotazioni dall'app del club, con calendario",
+      "Una barca che conosci, con le stesse regole per tutti i soci",
+    ],
+    plansTitle: "Piani previsti",
+    plansIntro:
+      "Ogni piano si misura in prenotazioni attive: un'uscita prenotata che non hai ancora fatto. Quando la fai, si libera e puoi prenotarne un'altra.",
+    plans: [
+      {
+        name: "Giorni feriali",
+        price: "200 €",
+        per: "al mese",
+        summary: "Per navigare dal lunedì al venerdì.",
+        features: [
+          "2 prenotazioni attive dal lunedì al venerdì",
+          "Prenotazione fino a 14 giorni prima",
+        ],
+      },
+      {
+        name: "Settimana intera",
+        price: "350 €",
+        per: "al mese",
+        summary: "Nei giorni feriali e anche qualche weekend.",
+        features: [
+          "2 prenotazioni attive dal lunedì al venerdì",
+          "1 prenotazione attiva nel fine settimana",
+          "Prenotazione fino a 14 giorni prima",
+        ],
+      },
+      {
+        name: "Duo",
+        price: "540 €",
+        per: "al mese",
+        summary: "Per due soci che condividono il piano.",
+        features: [
+          "3 prenotazioni attive dal lunedì al venerdì",
+          "2 prenotazioni attive nel fine settimana",
+          "Prenotazione fino a 28 giorni prima",
+          "Secondo socio incluso",
+        ],
+      },
+    ],
+    plansFootnote:
+      "Prezzi previsti per il lancio, IVA inclusa, più una quota di iscrizione unica di 500 €. Il contratto prevede una durata minima di 12 mesi. Ti confermiamo tutto per iscritto prima che tu paghi qualsiasi cosa.",
+    compareTitle: "Club, noleggio o barca di proprietà?",
+    compareIntro: "Non esiste una risposta unica: dipende da quante volte esci.",
+    compare: [
+      {
+        title: "Noleggiare a ore",
+        text: "Paghi solo quando esci e non ti impegni a niente. È la scelta migliore se navighi poche volte all'anno, e continuiamo a noleggiare come sempre.",
+      },
+      {
+        title: "Essere socio del club",
+        text: "Quota fissa e un numero di uscite su una barca ormeggiata a Blanes, senza ormeggio né manutenzione a tuo carico. Ha senso se vuoi uscire con regolarità durante la stagione.",
+      },
+      {
+        title: "Comprare una barca",
+        text: "È tua quando vuoi, ma ti accolli ormeggio, assicurazione, manutenzione e il valore che perde ogni anno. Conviene se navighi moltissimo.",
+      },
+    ],
+    requirementsTitle: "Cosa serve per essere socio",
+    requirements: [
+      "Licencia de Navegación Básica (LNB, la patente nautica di base spagnola) in corso di validità: si naviga senza skipper e verifichiamo il titolo prima di ogni uscita.",
+      "Aver cura della barca: il carburante delle tue uscite è a tuo carico, fai il check-out al ritorno, restituisci le chiavi e la lasci pulita.",
+      "Se non hai ancora il titolo, scrivici e ti orientiamo.",
+    ],
+    faqTitle: "Domande frequenti sul Boat Club",
+    faq: [
+      {
+        q: "Che cos'è un boat club?",
+        a: "Un club di soci che condividono l'uso di una barca. Paghi una quota mensile, prenoti le tue uscite e il club si occupa di ormeggio, manutenzione e gestione dell'imbarcazione.",
+      },
+      {
+        q: "È come comprare una parte di una barca?",
+        a: "No. Compri accesso, non proprietà. Sei socio del club, non comproprietario della barca, e ciò che sottoscrivi è un numero di uscite.",
+      },
+      {
+        q: "Posso iscrivermi subito e pagare?",
+        a: "Oggi c'è solo la lista d'attesa. Non addebitiamo nulla per l'iscrizione e non ti impegni a niente. Quando apriremo i posti ti scriviamo con le condizioni per iscritto.",
+      },
+      {
+        q: "Serve la patente nautica?",
+        a: "Sì. Si naviga senza skipper e serve la Licencia de Navegación Básica (LNB) in corso di validità. La verifichiamo prima di ogni uscita.",
+      },
+      {
+        q: "Quanti soci ci saranno per barca?",
+        a: "I posti sono limitati per barca. Il numero esatto lo fisseremo all'apertura, perché prenotare resti facile.",
+      },
+      {
+        q: "Quanto costa?",
+        a: "I piani previsti vanno da 200 a 540 euro al mese, IVA inclusa, più una quota di iscrizione unica di 500 euro. Il contratto prevede una durata minima di 12 mesi. Tutto viene confermato per iscritto prima di pagare.",
+      },
+      {
+        q: "Cosa devo metterci io?",
+        a: "Il carburante delle tue uscite, il check-out al ritorno, la restituzione delle chiavi e la barca lasciata pulita. Ormeggio e manutenzione li gestisce il club.",
+      },
+      {
+        q: "È meglio che noleggiare?",
+        a: "Dipende da quante volte esci. Se navighi poche volte all'anno, noleggiare a ore di solito conviene di più e continuiamo a farlo. Il club è per chi vuole uscire con regolarità.",
+      },
+    ],
+    waitlist: {
+      title: "Lista d'attesa del Boat Club",
+      intro: "Lasciaci i tuoi dati e ti scriviamo quando apriremo i posti. Ora non paghi nulla.",
+      firstName: "Nome",
+      lastName: "Cognome",
+      phone: "Telefono",
+      email: "Email (facoltativa)",
+      license: "Hai la Licencia de Navegación Básica (LNB)?",
+      licenseYes: "Sì, ce l'ho",
+      licenseNo: "Non ancora",
+      planLabel: "Piano che ti interessa",
+      planAny: "Non lo so ancora",
+      submit: "Iscrivimi",
+      submitting: "Invio in corso…",
+      successTitle: "Sei in lista",
+      successText:
+        "Ti abbiamo inserito in lista. Ti scriveremo su WhatsApp quando apriremo i posti.",
+      error:
+        "Non siamo riusciti a inviarlo. Controlla nome e telefono, oppure scrivici su WhatsApp.",
+      privacy: "Usiamo i tuoi dati solo per avvisarti del Boat Club.",
+      close: "Chiudi",
+    },
+  },
   captainedPage: {
     seoTitle: "Noleggio Barca con Skipper Costa Brava | Da Blanes",
     seoDescription:

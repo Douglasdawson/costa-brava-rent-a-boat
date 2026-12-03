@@ -77,6 +77,8 @@ const MONEY_PAGE_METAKEYS = new Set<string>([
   // Captained landing: same WhatsApp tap-out conversion; it held ~1,000 imp/90d of "con patrón"
   // demand and a noindex would hand that cluster back to the home.
   "/alquiler-barco-con-patron",
+  // Boat Club waitlist landing: converts via WhatsApp tap-out + inquiry form, same bounce noise.
+  "/boat-club-blanes",
   // Activity landings (sunset/snorkel/families/fishing) — same tap-out pattern.
   "/paseo-atardecer-barco-blanes",
   "/excursion-snorkel-barco-blanes",

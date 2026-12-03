@@ -5167,6 +5167,161 @@ export const de: Translations = {
       },
     ],
   },
+  boatClubPage: {
+    seoTitle: "Boat Club in Blanes: Boot mit Monatsbeitrag",
+    seoDescription:
+      "Costa Brava Boat Club: Zugang zu einem Boot in Blanes gegen Monatsbeitrag, ohne Kauf und Wartung. Warteliste offen, bis zum Start zahlen Sie nichts.",
+    navLabel: "Boat Club",
+    hero: {
+      title: "Fahren Sie aufs Meer, wann Sie wollen, ohne ein Boot zu kaufen",
+      subtitle:
+        "Der Costa Brava Boat Club ist ein Mitgliederclub mit einem Boot am Liegeplatz im Hafen von Blanes. Sie zahlen einen Monatsbeitrag und buchen Ihre Ausfahrten; Liegeplatz, Wartung und Verwaltung des Boots übernehmen wir.",
+    },
+    cta: "Auf die Warteliste",
+    ctaWhatsapp: "Per WhatsApp nachfragen",
+    ctaNote: "Vorstart: Die Eintragung kostet nichts und verpflichtet Sie zu nichts.",
+    intro:
+      "Ein eigenes Boot liegt den größten Teil des Jahres am Steg und kostet Sie Geld. Eine einzelne Miete lohnt sich, wenn Sie nur wenig fahren. Der Club liegt dazwischen: Wir verkaufen Zugang, kein Eigentum. Sie sind Mitglied, haben Ihr Kontingent an Ausfahrten und ein Boot, das Sie bei jedem Einsteigen schon kennen.",
+    howTitle: "So wird es funktionieren",
+    steps: [
+      {
+        title: "Sie tragen sich ein und wir wählen einen Tarif",
+        text: "Sie hinterlassen Ihre Daten auf der Warteliste. Sobald wir Plätze öffnen, schreiben wir Ihnen, erklären die Tarife und Sie unterschreiben schriftlich, bevor Sie etwas zahlen.",
+      },
+      {
+        title: "Sie buchen Ihr Zeitfenster",
+        text: "In der Club-App wählen Sie Tag und Zeitfenster: in der Saison vormittags, mittags oder nachmittags. Der Kalender zeigt Ihnen, was frei ist.",
+      },
+      {
+        title: "Sie steigen ein und legen ab",
+        text: "Ohne Skipper, mit Ihrem eigenen Bootsführerschein. Nach der Rückkehr machen Sie den Check-out des Boots, und bis zur nächsten Ausfahrt ist alles erledigt.",
+      },
+    ],
+    includesTitle: "Was im Beitrag enthalten ist",
+    includes: [
+      "Liegeplatz des Boots im Hafen von Blanes",
+      "Wartung und Verwaltung des Boots",
+      "Buchungen über die Club-App, mit Kalender",
+      "Ein Boot, das Sie kennen, mit denselben Regeln für alle Mitglieder",
+    ],
+    plansTitle: "Geplante Tarife",
+    plansIntro:
+      "Jeder Tarif wird in aktiven Buchungen gemessen: eine gebuchte Ausfahrt, die Sie noch nicht gemacht haben. Sobald Sie sie gemacht haben, wird sie frei und Sie können die nächste buchen.",
+    plans: [
+      {
+        name: "Wochentags",
+        price: "200 €",
+        per: "pro Monat",
+        summary: "Zum Fahren von Montag bis Freitag.",
+        features: ["2 aktive Buchungen von Montag bis Freitag", "Buchung bis zu 14 Tage im Voraus"],
+      },
+      {
+        name: "Ganze Woche",
+        price: "350 €",
+        per: "pro Monat",
+        summary: "Unter der Woche und auch mal am Wochenende.",
+        features: [
+          "2 aktive Buchungen von Montag bis Freitag",
+          "1 aktive Buchung am Wochenende",
+          "Buchung bis zu 14 Tage im Voraus",
+        ],
+      },
+      {
+        name: "Duo",
+        price: "540 €",
+        per: "pro Monat",
+        summary: "Für zwei Mitglieder, die sich den Tarif teilen.",
+        features: [
+          "3 aktive Buchungen von Montag bis Freitag",
+          "2 aktive Buchungen am Wochenende",
+          "Buchung bis zu 28 Tage im Voraus",
+          "Zweites Mitglied inklusive",
+        ],
+      },
+    ],
+    plansFootnote:
+      "Für den Start geplante Preise, inklusive MwSt., zuzüglich einer einmaligen Aufnahmegebühr von 500 €. Der Vertrag sieht eine Mindestlaufzeit von 12 Monaten vor. Wir bestätigen Ihnen alles schriftlich, bevor Sie etwas zahlen.",
+    compareTitle: "Club, Miete oder eigenes Boot?",
+    compareIntro: "Es gibt keine einheitliche Antwort: Es hängt davon ab, wie oft Sie rausfahren.",
+    compare: [
+      {
+        title: "Stundenweise mieten",
+        text: "Sie zahlen nur, wenn Sie fahren, und binden sich an nichts. Das ist das Beste, wenn Sie nur wenige Male im Jahr fahren, und wir vermieten weiterhin wie gewohnt.",
+      },
+      {
+        title: "Clubmitglied werden",
+        text: "Fester Beitrag und ein Kontingent an Ausfahrten auf einem Boot am Liegeplatz in Blanes, ohne Liegeplatz und Wartung auf eigene Kosten. Es lohnt sich, wenn Sie während der Saison regelmäßig fahren möchten.",
+      },
+      {
+        title: "Ein Boot kaufen",
+        text: "Es gehört Ihnen, wann immer Sie wollen, aber Sie tragen Liegeplatz, Versicherung, Wartung und den Wertverlust jedes Jahr. Es lohnt sich, wenn Sie sehr viel fahren.",
+      },
+    ],
+    requirementsTitle: "Was Sie als Mitglied brauchen",
+    requirements: [
+      "Einen gültigen spanischen Basis-Bootsführerschein (Licencia de Navegación Básica, LNB): Man fährt ohne Skipper, und wir prüfen den Nachweis vor jeder Ausfahrt.",
+      "Sorgfalt mit dem Boot: Der Treibstoff Ihrer Ausfahrten geht auf Ihre Rechnung, Sie machen bei der Rückkehr den Check-out, geben die Schlüssel zurück und hinterlassen das Boot sauber.",
+      "Wenn Sie den Schein noch nicht haben, schreiben Sie uns, und wir beraten Sie.",
+    ],
+    faqTitle: "Häufige Fragen zum Boat Club",
+    faq: [
+      {
+        q: "Was ist ein Boat Club?",
+        a: "Ein Mitgliederclub, dessen Mitglieder sich die Nutzung eines Boots teilen. Sie zahlen einen Monatsbeitrag, buchen Ihre Ausfahrten, und der Club kümmert sich um Liegeplatz, Wartung und Verwaltung des Boots.",
+      },
+      {
+        q: "Ist das wie der Kauf eines Bootsanteils?",
+        a: "Nein. Sie kaufen Zugang, kein Eigentum. Sie sind Mitglied des Clubs, nicht Miteigentümer des Boots, und was Sie abschließen, ist ein Kontingent an Ausfahrten.",
+      },
+      {
+        q: "Kann ich mich schon eintragen und bezahlen?",
+        a: "Derzeit gibt es nur eine Warteliste. Die Eintragung kostet nichts und verpflichtet Sie zu nichts. Sobald wir Plätze öffnen, schreiben wir Ihnen mit den Bedingungen in schriftlicher Form.",
+      },
+      {
+        q: "Brauche ich einen Bootsführerschein?",
+        a: "Ja. Man fährt ohne Skipper, und es braucht eine gültige Licencia de Navegación Básica (LNB). Wir prüfen sie vor jeder Ausfahrt.",
+      },
+      {
+        q: "Wie viele Mitglieder gibt es pro Boot?",
+        a: "Die Plätze sind pro Boot begrenzt. Die genaue Zahl legen wir bei der Eröffnung fest, damit das Buchen einfach bleibt.",
+      },
+      {
+        q: "Was kostet es?",
+        a: "Die geplanten Tarife reichen von 200 bis 540 Euro pro Monat, inklusive MwSt., zuzüglich einer einmaligen Aufnahmegebühr von 500 Euro. Der Vertrag sieht eine Mindestlaufzeit von 12 Monaten vor. Alles wird schriftlich bestätigt, bevor Sie zahlen.",
+      },
+      {
+        q: "Was muss ich selbst beisteuern?",
+        a: "Den Treibstoff Ihrer Ausfahrten, den Check-out bei der Rückkehr, die Schlüsselrückgabe und ein sauberes Boot. Liegeplatz und Wartung übernimmt der Club.",
+      },
+      {
+        q: "Ist das besser als Mieten?",
+        a: "Das hängt davon ab, wie oft Sie rausfahren. Wenn Sie nur wenige Male im Jahr fahren, ist stundenweises Mieten meist günstiger, und das bieten wir weiterhin an. Der Club ist für alle, die regelmäßig rausfahren möchten.",
+      },
+    ],
+    waitlist: {
+      title: "Warteliste des Boat Club",
+      intro:
+        "Hinterlassen Sie uns Ihre Daten, und wir schreiben Ihnen, sobald wir Plätze öffnen. Sie zahlen jetzt nichts.",
+      firstName: "Vorname",
+      lastName: "Nachname",
+      phone: "Telefon",
+      email: "E-Mail (optional)",
+      license: "Haben Sie die Licencia de Navegación Básica (LNB)?",
+      licenseYes: "Ja, habe ich",
+      licenseNo: "Noch nicht",
+      planLabel: "Tarif, der Sie interessiert",
+      planAny: "Weiß ich noch nicht",
+      submit: "Eintragen",
+      submitting: "Wird gesendet…",
+      successTitle: "Sie stehen auf der Liste",
+      successText:
+        "Wir haben Sie eingetragen. Wir schreiben Ihnen per WhatsApp, sobald wir Plätze öffnen.",
+      error:
+        "Wir konnten es nicht senden. Prüfen Sie Name und Telefonnummer oder schreiben Sie uns per WhatsApp.",
+      privacy: "Wir verwenden Ihre Daten nur, um Sie über den Boat Club zu informieren.",
+      close: "Schließen",
+    },
+  },
   captainedPage: {
     seoTitle: "Bootsverleih mit Skipper Costa Brava | Ab Blanes",
     seoDescription:

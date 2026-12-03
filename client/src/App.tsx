@@ -25,6 +25,7 @@ const FleetSection = lazy(() => import("@/components/FleetSection"));
 const LifetimeStatsSection = lazy(() => import("@/components/LifetimeStatsSection"));
 const ActivitiesSection = lazy(() => import("@/components/ActivitiesSection"));
 const TitulinSection = lazy(() => import("@/components/TitulinSection"));
+const BusinessLinesBento = lazy(() => import("@/components/BusinessLinesBento"));
 const ExtrasSection = lazy(() => import("@/components/ExtrasSection"));
 const FeaturesSection = lazy(() => import("@/components/FeaturesSection"));
 const GuaranteesSection = lazy(() => import("@/components/GuaranteesSection"));
@@ -168,6 +169,9 @@ function HomePage() {
       <Navigation />
       <main id="main-content">
         <Hero />
+        <Suspense fallback={<div className="min-h-[560px]" />}>
+          <BusinessLinesBento />
+        </Suspense>
         {/* Order agreed 2026-09-24: boats, then water activities apart, the
             titulín pitch, extras, trust (guarantees, why us), FAQ and the
             contact + harbour map close. Licence-free boats leave the fleet on

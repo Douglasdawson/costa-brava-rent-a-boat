@@ -338,6 +338,10 @@ function buildScootersStaticMeta(): Partial<Record<LangCode, SEOMeta>> {
 
 // Boat Club landing (pre-launch waitlist). Copy lives in i18n boatClubPage, so all 8 locales
 // get a native title/description and the client SEO config mirrors it automatically.
+/** Boat Club copy marks one link per string as "[[text]]": an <a> in the body, plain text in JSON-LD. */
+const linkMarked = (text: string, href: string) => esc(text).replace(/\[\[(.+?)\]\]/, `<a href="${href}">$1</a>`);
+const unmark = (text: string) => text.replace(/\[\[(.+?)\]\]/g, "$1");
+
 function buildBoatClubStaticMeta(): Partial<Record<LangCode, SEOMeta>> {
   const out: Partial<Record<LangCode, SEOMeta>> = {};
   for (const lang of Object.keys(I18N_BY_LANG) as LangCode[]) {
@@ -2925,6 +2929,7 @@ ${bullets.map((b) => `  <li>${esc(b)}</li>`).join("\n")}
 ${section(fe.withLicense?.title, [fe.withLicense?.description, heroT?.licenseNote])}
 ${section(tHome.captainedPage?.crossLinkLabel, [tHome.captainedPage?.heroDescription])}
 ${section(tHome.navigationLicensePage?.hero?.title, [tHome.navigationLicensePage?.fleet?.body, heroT?.subtitleLine2])}
+${section(tHome.businessLinesSection?.title, [tHome.businessLinesSection?.subtitle, ...(tHome.businessLinesSection?.tiles ?? []).map((x) => `${x.name}: ${x.status}`)])}
 <h2>${esc(fe.title)}</h2>
 <ul>
 ${facts.map((f) => `  <li>${esc(f)}</li>`).join("\n")}
@@ -2935,6 +2940,7 @@ ${tHome.faqPreview?.title ? `<h2>${esc(tHome.faqPreview.title)}</h2>\n${homeFaqH
   <a href="${licensedHref}">${esc(licensedLabel)}</a> ·
   <a href="${titulinHref}">${esc(titulinLabel)}</a> ·
   <a href="${captainedHref}">${esc(captainedLabel)}</a> ·
+  <a href="${BASE_URL}${getLocalizedPath("boatClub", lang)}">${esc(tHome.boatClubPage?.navLabel ?? "Boat Club")}</a> ·
   <a href="${jetskiHref}">${esc(jetskiLabel)}</a> ·
   <a href="${efoilHref}">${esc(efoilLabel)}</a>
 </p>
@@ -3013,6 +3019,7 @@ ${placeLinksHtml}
       const t = I18N_BY_LANG[lang] ?? i18nEs;
       const sp = t.boatClubPage;
       const pageUrl = `${BASE_URL}${getLocalizedPath("boatClub", lang)}`;
+      const licenseHref = `${BASE_URL}${getLocalizedPath("navigationLicense", lang)}`;
       const service = {
         "@type": "Service",
         "@id": `${BASE_URL}/#service-boat-club`,
@@ -3030,21 +3037,21 @@ ${placeLinksHtml}
         mainEntity: (sp.faq ?? []).map((f) => ({
           "@type": "Question",
           name: f.q,
-          acceptedAnswer: { "@type": "Answer", text: f.a },
+          acceptedAnswer: { "@type": "Answer", text: unmark(f.a) },
         })),
       };
       const breadcrumb = buildBreadcrumb([homeCrumb, { name: sp.navLabel, url: pageUrl }]);
 
       const bodyFallback = `
+<p>${esc(sp.hero.eyebrow)}</p>
 <h1>${esc(sp.hero.title)}</h1>
 <p>${esc(sp.hero.subtitle)}</p>
 <p>${esc(sp.ctaNote)}</p>
-<p>${esc(sp.intro)}</p>
 <h2>${esc(sp.howTitle)}</h2>
 <ol>
 ${(sp.steps ?? []).map((st) => `  <li>${esc(st.title)}: ${esc(st.text)}</li>`).join("\n")}
 </ol>
-<h2>${esc(sp.includesTitle)}</h2>
+<h3>${esc(sp.includesTitle)}</h3>
 <ul>
 ${(sp.includes ?? []).map((i) => `  <li>${esc(i)}</li>`).join("\n")}
 </ul>
@@ -3059,17 +3066,14 @@ ${(sp.plans ?? []).map((pl) => `  <li>${esc(pl.name)}, ${esc(pl.price)} ${esc(pl
 <ul>
 ${(sp.compare ?? []).map((c) => `  <li>${esc(c.title)}: ${esc(c.text)}</li>`).join("\n")}
 </ul>
-<h2>${esc(sp.requirementsTitle)}</h2>
+<h3>${esc(sp.requirementsTitle)}</h3>
 <ul>
-${(sp.requirements ?? []).map((r) => `  <li>${esc(r)}</li>`).join("\n")}
+${(sp.requirements ?? []).map((r) => `  <li>${linkMarked(r, licenseHref)}</li>`).join("\n")}
 </ul>
 <h2>${esc(sp.faqTitle)}</h2>
-${(sp.faq ?? []).map((f) => `<h3>${esc(f.q)}</h3>\n<p>${esc(f.a)}</p>`).join("\n")}
+${(sp.faq ?? []).map((f) => `<h3>${esc(f.q)}</h3>\n<p>${linkMarked(f.a, licenseHref)}</p>`).join("\n")}
 <p>
-  <a href="${BASE_URL}${getLocalizedPath("home", lang)}">${esc(t.nav.home)}</a> ·
-  <a href="${BASE_URL}${getLocalizedPath("categoryLicensed", lang)}">${esc(t.boats.withLicense)}</a> ·
-  <a href="${BASE_URL}${getLocalizedPath("categoryCaptained", lang)}">${esc(t.nav.captained ?? "")}</a> ·
-  <a href="${BASE_URL}${getLocalizedPath("navigationLicense", lang)}">${esc(t.navigationLicensePage?.navLabel ?? "")}</a>
+${(["locationBlanes", "categoryLicensed", "categoryCaptained", "navigationLicense"] as const).map((key, i) => `  <a href="${BASE_URL}${getLocalizedPath(key, lang)}">${esc(t.relatedContent?.items?.boatClub?.[i]?.title ?? "")}</a>`).join(" ·\n")}
 </p>
       `.trim();
 

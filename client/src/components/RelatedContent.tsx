@@ -14,6 +14,8 @@ interface RelatedItemDef {
 
 interface RelatedContentProps {
   currentPage: string;
+  /** "cards" (default): the full card grid. "links": one quiet row of text links, for pages that end on a CTA. */
+  variant?: "cards" | "links";
 }
 
 const TYPE_STYLES: Record<ContentType, { label: string; labelEn: string; className: string }> = {
@@ -542,10 +544,16 @@ const RELATED_CONTENT: Record<string, RelatedItemDef[]> = {
       pageKey: "categoryCaptained",
       type: "actividad",
     },
+    {
+      title: "Licencia de Navegación (Titulín)",
+      description: "Qué es y qué te permite pilotar",
+      pageKey: "navigationLicense",
+      type: "guia",
+    },
   ],
 };
 
-export default function RelatedContent({ currentPage }: RelatedContentProps) {
+export default function RelatedContent({ currentPage, variant = "cards" }: RelatedContentProps) {
   const { language, localizedPath } = useLanguage();
   const t = useTranslations();
   const itemDefs = RELATED_CONTENT[currentPage];
@@ -567,6 +575,29 @@ export default function RelatedContent({ currentPage }: RelatedContentProps) {
   const sectionTitle =
     rc?.sectionTitle ?? (isEnglish ? "You might also like" : "Tambien te puede interesar");
   const linkText = rc?.learnMore ?? (isEnglish ? "Learn more" : "Ver mas");
+
+  if (variant === "links") {
+    return (
+      <nav aria-label={sectionTitle} className="border-t border-border px-4 py-8 sm:px-6">
+        <div className="mx-auto flex max-w-5xl flex-col gap-3 md:flex-row md:items-center md:justify-between md:gap-8">
+          <p className="text-sm font-semibold text-muted-foreground">{sectionTitle}</p>
+          <ul className="flex flex-col gap-x-8 gap-y-1 md:flex-row md:flex-wrap md:justify-end">
+            {itemDefs.map((item, index) => (
+              <li key={item.pageKey}>
+                <a
+                  href={localizedPath(item.pageKey, item.param)}
+                  className="group inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-foreground transition-colors hover:text-primary dark:hover:text-chart-1"
+                >
+                  {rcItems?.[index]?.title ?? item.title}
+                  <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 motion-reduce:transition-none" aria-hidden="true" />
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </nav>
+    );
+  }
 
   return (
     <section className="py-12 bg-muted/30">

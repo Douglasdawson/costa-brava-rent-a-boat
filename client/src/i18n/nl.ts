@@ -2,6 +2,7 @@ import type { Translations } from "../lib/translations";
 
 export const nl: Translations = {
   nav: {
+    school: "School",
     home: "Home",
     licensedBoats: "Boten met vaarbewijs",
     captained: "Met schipper",
@@ -31,10 +32,10 @@ export const nl: Translations = {
     altFallback: "Foto van een vaarervaring aan de Costa Brava door {name}",
   },
   hero: {
-    title: "Boot huren met vaarbewijs in Blanes, Costa Brava",
+    title: "Boot huren, Boat Club en vaarschool in Blanes",
     subtitle:
       "Huur een motorboot in de haven van Blanes en vaar hem zelf: tot 115 pk, 7 plaatsen en vrije vaart tot Tossa de Mar. De basis Licencia de Navegación of een gelijkwaardig buitenlands vaarbewijs volstaat, en wij verifiëren het online voordat je boekt. Nog geen vaarbewijs? Dan vaar je met een professionele schipper.",
-    subtitleLine1: "Motorboten tot 115 pk voor schippers met vaarbewijs, vrije vaart tot Tossa de Mar.",
+    subtitleLine1: "Huur een motorboot, deel een boot als lid of haal je vaarbewijs.",
     subtitleLine2:
       "Nog geen vaarbewijs? Je vaart met een schipper, of met de titulín stuur je zelf.",
     subtitleMobile: "Motorboten met vaarbewijs vanuit Blanes. Vrije vaart tot Tossa de Mar.",
@@ -63,7 +64,7 @@ export const nl: Translations = {
     askWhatsApp: "Vraag ons via WhatsApp",
     testimonialQuote: "Ongelooflijke ervaring, we komen terug",
     testimonialQuoteShort: "We komen terug",
-    summaryGeoPostEra: "Costa Brava Rent a Boat verhuurt vanuit de haven van Blanes motorboten van 80 tot 115 pk voor schippers met vaarbewijs en een privé-excursie met kapitein, plus jetski's en eFoil. Sinds 1 oktober 2026 eist het RD 1188/2025 een vaarbewijs om te huren: de Licencia de Navegación, die je in 1 dag haalt zonder examen, volstaat, net als een gelijkwaardig buitenlands vaarbewijs dat we online controleren. Service in 8 talen. Seizoen van april tot oktober.",
+    summaryGeoPostEra: "Costa Brava Rent a Boat heeft vanuit de haven van Blanes drie takken: de verhuur van motorboten van 80 tot 115 pk voor schippers met vaarbewijs en een privé-excursie met kapitein, plus jetski's en eFoil; de Boat Club, een gedeelde boot met een maandelijkse bijdrage vanaf 200 € en een open wachtlijst; en een vaarschool die in de haven zal openen en nog geen inschrijving heeft. Sinds 1 oktober 2026 eist het RD 1188/2025 een vaarbewijs om te huren: de Licencia de Navegación, die je in 1 dag haalt zonder examen, volstaat, net als een gelijkwaardig buitenlands vaarbewijs dat we online controleren. Service in 8 talen. Seizoen van april tot oktober.",
     summaryGeo:
       "Costa Brava Rent a Boat beheert de grootste bootverhuurvloot van de haven van Blanes met 9 boten: 3 motorboten van 80 tot 115 pk voor schippers met vaarbewijs, 5 boten zonder vaarbewijs (te huren tot 30 september 2026, wanneer RD 1188/2025 van elke huurder een vaarbewijs gaat eisen) en 1 priv\u00E9-excursie met schipper. De Licencia de Navegaci\u00F3n, de eendaagse titul\u00EDn zonder examen, of een gelijkwaardig buitenlands vaarbewijs dat wij online verifi\u00EBren. Service in 8 talen. Seizoen van april tot oktober. 4.8\u2605 op Google met meer dan 300 beoordelingen.",
   },
@@ -3301,7 +3302,7 @@ export const nl: Translations = {
   cookieBanner: {
     ariaLabel: "Cookiemelding",
     message:
-      "We gebruiken eigen cookies en, alleen als je ze accepteert, cookies van derden: Google Analytics (statistiek), Google Ads en Meta (advertentiemeting). Je kunt ze allemaal accepteren of alleen de essentiële houden, en je keuze altijd wijzigen via ‘Cookie-instellingen’ onderaan de pagina.",
+      "We gebruiken eigen cookies en, alleen als je accepteert, cookies van derden voor analyse en advertenties.",
     cookiesPolicy: "Cookiebeleid",
     privacyPolicy: "Privacybeleid",
     essentialOnly: "Alleen essentiële",
@@ -3641,6 +3642,12 @@ export const nl: Translations = {
         { title: "Boten met vaarbewijs", description: "Vaar zelf met de titulín, die je in 1 dag haalt zonder examen" },
         { title: "Jetski huren zonder vaarbewijs", description: "Circuit en begeleide jetski-tocht vanuit Blanes" },
         { title: "Tocht naar Tossa de Mar", description: "Ontdek de Vila Vella en haar kristalheldere baaien" },
+      ],
+      boatClub: [
+        { title: "Boot huren in Blanes", description: "Alles over een boot huren in de haven van Blanes" },
+        { title: "Boten met vaarbewijs", description: "Vaar zelf met je vaarbewijs" },
+        { title: "Boot huren met schipper", description: "Privétocht met schipper vanuit de haven van Blanes" },
+        { title: "Vaarbewijs (Titulín)", description: "Wat het is en wat je ermee mag varen" },
       ],
     },
   },
@@ -4938,6 +4945,33 @@ export const nl: Translations = {
       note:
         "Voor grotere boten, nachtvaart of verder uit de kust bestaan de hogere Spaanse vaarbewijzen (PNB en PER), waarvoor wel een examen nodig is.",
     },
+    bento: {
+      durationLabel: "Duur van de cursus",
+      durationFigure: "6",
+      durationUnit: "uur",
+      durationNote: "2 theorie en 4 praktijk, op één dag",
+      durationCellsAria: "2 uur theorie en 4 uur praktijk",
+      validLabel: "Geldigheid",
+      validStatement: "Geldig in heel Spanje",
+      examLabel: "Examen",
+      examFigure: "0",
+      examUnit: "examens",
+      examNote: "De school geeft het bewijs af na afloop",
+      expiryLabel: "Vervaldatum",
+      expiryStatement: "Verloopt nooit",
+      rangeLabel: "Hoe ver je komt",
+      rangeFigure: "2",
+      rangeUnit: "zeemijlen",
+      rangeNote: "Vanaf een haven of beschutte plek, overdag",
+      rangeAria: "Route van 2 zeemijlen vanaf een haven",
+      lengthLabel: "Maximale lengte",
+      lengthFigure: "6",
+      lengthUnit: "m",
+      lengthNote: "Recreatieboten met motor",
+      fleetLabel: "Met de titulín vaar je",
+      fleetCta: "Bekijk de boten",
+      photoAlt: "Boot voor anker in een baai met helder water aan de Costa Brava",
+    },
     course: {
       title: "Zo haal je hem: een cursus van 6 uur, zonder examen",
       steps: [
@@ -5161,21 +5195,22 @@ export const nl: Translations = {
     ],
   },
   boatClubPage: {
-    seoTitle: "Boat Club in Blanes: boot met maandelijkse bijdrage",
+    seoTitle: "Boat Club in Blanes (Costa Brava): varen met maandbijdrage",
     seoDescription:
-      "Costa Brava Boat Club: toegang tot een boot in Blanes voor een maandbedrag, zonder koop of onderhoud. Wachtlijst open, tot de lancering betaal je niets.",
+      "Vaarclub in de haven van Blanes met maandbijdrage. Vaar langs de Costa Brava, ligplaats en onderhoud inbegrepen. Gratis wachtlijst.",
     navLabel: "Boat Club",
     hero: {
-      title: "Vaar wanneer je wilt, zonder een boot te kopen",
-      subtitle:
-        "Costa Brava Boat Club is een ledenclub met een boot aan de steiger in de haven van Blanes. Je betaalt een maandelijkse bijdrage en reserveert je tochten; de ligplaats, het onderhoud en het beheer van de boot regelen wij.",
+      eyebrow: "Haven van Blanes · Costa Brava",
+        title: "Boat Club in Blanes: varen zonder een boot te kopen",
+        subtitle:
+          "Een vaarclub met maandabonnement in de haven van Blanes. Betaal een vaste bijdrage, reserveer je tochten langs de Costa Brava en vergeet ligplaats en onderhoud.",
     },
     cta: "Zet me op de wachtlijst",
     ctaWhatsapp: "Vraag het via WhatsApp",
-    ctaNote: "Pre-launch: je inschrijven kost niets en verplicht je tot niets.",
-    intro:
-      "Een eigen boot ligt het grootste deel van het jaar aan de kant en kost je geld. Een losse huur komt goed uit als je weinig vaart. De club zit daartussenin: wij verkopen toegang, geen eigendom. Je bent lid, hebt je eigen aantal tochten en een boot die je al kent elke keer dat je aan boord stapt.",
-    howTitle: "Hoe het gaat werken",
+    ctaNote: "Pre-launch: je inschrijven is gratis en vrijblijvend.",
+    closeTitle: "Schrijf je in op de wachtlijst van de Boat Club in Blanes",
+    howTitle: "Zo werkt de Boat Club in Blanes",
+    howImageAlt: "Vrienden aan boord van een boot in een baai aan de Costa Brava, vlak bij Blanes",
     steps: [
       {
         title: "Je schrijft je in en we kiezen een plan",
@@ -5187,17 +5222,17 @@ export const nl: Translations = {
       },
       {
         title: "Je stapt aan boord en vaart uit",
-        text: "Zonder schipper, met je eigen vaarbewijs. Terug aan de steiger doe je de check-out van de boot en dan ben je klaar tot je volgende tocht.",
+        text: "Zonder schipper, met je vaarbewijs, vertrekkend uit de haven van Blanes. Terug aan de steiger doe je de check-out van de boot en dan ben je klaar tot je volgende tocht.",
       },
     ],
-    includesTitle: "Wat de bijdrage omvat",
+    includesTitle: "Wat de maandelijkse bijdrage omvat",
     includes: [
       "Ligplaats van de boot in de haven van Blanes",
       "Onderhoud en beheer van het vaartuig",
       "Reserveren via de club-app, met agenda",
       "Een boot die je kent, met dezelfde regels voor alle leden",
     ],
-    plansTitle: "Geplande plannen",
+    plansTitle: "Geplande abonnementen en prijzen van de Boat Club",
     plansIntro:
       "Elk plan wordt gemeten in actieve reserveringen: een geboekte tocht die je nog niet hebt gemaakt. Zodra je hem hebt gemaakt, komt hij vrij en kun je een nieuwe reserveren.",
     plans: [
@@ -5237,7 +5272,7 @@ export const nl: Translations = {
     ],
     plansFootnote:
       "Prijzen gepland voor de lancering, inclusief btw, plus een eenmalig inschrijfgeld van 500 €. Het contract bepaalt een minimale looptijd van 12 maanden. We bevestigen alles schriftelijk voordat je iets betaalt.",
-    compareTitle: "Club, huur of eigen boot?",
+    compareTitle: "Boat Club, huren of een eigen boot in Blanes?",
     compareIntro: "Er is geen eenduidig antwoord: het hangt af van hoe vaak je uitvaart.",
     compare: [
       {
@@ -5253,13 +5288,13 @@ export const nl: Translations = {
         text: "Hij is van jou wanneer je wilt, maar ligplaats, verzekering, onderhoud en de waarde die hij elk jaar verliest zijn voor jouw rekening. Het loont als je ontzettend veel vaart.",
       },
     ],
-    requirementsTitle: "Wat je nodig hebt om lid te worden",
+    requirementsTitle: "Voorwaarden om lid te worden van de Boat Club",
     requirements: [
       "Een geldige Licencia de Navegación Básica (LNB, het Spaanse basisvaarbewijs): je vaart zonder schipper en we controleren het bewijs voor elke tocht.",
       "Zorg dragen voor de boot: de brandstof van je tochten is voor jouw rekening, je doet bij terugkomst de check-out, geeft de sleutels terug en laat de boot schoon achter.",
-      "Heb je het bewijs nog niet, schrijf ons dan en we wijzen je de weg.",
+      "Heb je nog geen vaarbewijs? Lees [[hoe je het kunt halen]] of schrijf ons en we wijzen je de weg.",
     ],
-    faqTitle: "Veelgestelde vragen over de Boat Club",
+    faqTitle: "Veelgestelde vragen over de Boat Club in Blanes",
     faq: [
       {
         q: "Wat is een boat club?",
@@ -5275,14 +5310,14 @@ export const nl: Translations = {
       },
       {
         q: "Heb ik een vaarbewijs nodig?",
-        a: "Ja. Je vaart zonder schipper en er is een geldige Licencia de Navegación Básica (LNB) nodig. We controleren die voor elke tocht.",
+        a: "Ja. Je vaart zonder schipper en er is een geldige [[Licencia de Navegación Básica (LNB)]] nodig. We controleren die voor elke tocht.",
       },
       {
         q: "Hoeveel leden komen er per boot?",
         a: "De plekken zijn per boot beperkt. Het exacte aantal bepalen we bij de opening, zodat reserveren makkelijk blijft.",
       },
       {
-        q: "Wat kost het?",
+        q: "Wat kost de Boat Club in Blanes?",
         a: "De geplande plannen lopen van 200 tot 540 euro per maand, inclusief btw, plus een eenmalig inschrijfgeld van 500 euro. Het contract bepaalt een minimale looptijd van 12 maanden. Alles wordt schriftelijk bevestigd voordat je betaalt.",
       },
       {
@@ -6576,6 +6611,31 @@ export const nl: Translations = {
     ctaPrimary: "Wat de titulín is",
     captainedLine: "Liever niet zelf aan het roer?",
     captainedCta: "Vaar mee met een professionele schipper",
+  },
+  businessLinesSection: {
+    title: "Kies hoe je wilt varen",
+    subtitle:
+      "Per uur, met een maandelijkse ledenbijdrage of lerend voor je vaarbewijs.",
+    tiles: [
+      {
+        name: "Boot huren",
+        status: "Met vaarbewijs of met schipper, per uur vanuit de haven van Blanes.",
+        cta: "Bekijk de vloot",
+        imageAlt: "Huurboot die langs de kust van Blanes vaart",
+      },
+      {
+        name: "Boat Club",
+        status: "Een gedeelde boot met een maandelijkse bijdrage vanaf 200 €. Wachtlijst open, er wordt niets afgeschreven.",
+        cta: "Bekijk de Boat Club",
+        imageAlt: "Drie vrienden varen met een boot door een baai van de Costa Brava",
+      },
+      {
+        name: "Vaarschool",
+        status: "Ze opent in de haven van Blanes. Er is nog geen inschrijving en er zijn nog geen plekken open.",
+        cta: "Bekijk de titulín",
+        imageAlt: "Uitzicht op de haven en kust van Blanes",
+      },
+    ],
   },
   extrasSection: {
     title: "Extra's voor je dag op zee",

@@ -2,6 +2,7 @@ import type { Translations } from "../lib/translations";
 
 export const es: Translations = {
   nav: {
+    school: "Escuela",
     home: "Inicio",
     licensedBoats: "Lanchas con licencia",
     captained: "Con patrón",
@@ -31,13 +32,13 @@ export const es: Translations = {
     altFallback: "Foto de experiencia náutica en la Costa Brava de {name}",
   },
   hero: {
-    title: "Alquiler de embarcaciones con titulación en Blanes, Costa Brava",
+    title: "Alquiler de barcos, Boat Club y escuela náutica en Blanes",
     // Also the SSR/GEO fallback paragraph for locales without summaryGeo
     // (server/seoInjector.ts reads summaryGeo ?? subtitle for the home body).
     subtitle:
       "Alquila una lancha en el puerto de Blanes y pilótala tú mismo: hasta 115 CV, 7 plazas y rumbo libre hasta Tossa de Mar. Basta la Licencia de Navegación o un título extranjero equivalente, que verificamos online antes de que reserves. Si aún no tienes título, sales con patrón profesional.",
     subtitleLine1:
-      "Lanchas de hasta 115 CV para patrones titulados, rumbo libre hasta Tossa de Mar.",
+      "Alquila una lancha, comparte un barco como socio o consigue tu título náutico.",
     subtitleLine2: "¿Aún sin título? Sales con patrón profesional, o con el titulín pilotas tú.",
     subtitleMobile: "Lanchas con titulación en Blanes. Rumbo libre hasta Tossa de Mar.",
     specsLine: "Hasta 115 CV · 7 plazas · Rumbo libre hasta Tossa de Mar y más allá",
@@ -71,7 +72,7 @@ export const es: Translations = {
     // Boat" without affecting visual hierarchy.
     // Fleet numbers use the "9 embarcaciones" / "5 barcos" baselines on purpose:
     // applyFleetStatsToText() rewrites them to the live counts at request time.
-    summaryGeoPostEra: "Costa Brava Rent a Boat alquila desde el Puerto de Blanes lanchas de 80 a 115 CV para patrones titulados y una excursión privada con capitán, además de motos de agua y eFoil. Desde el 1 de octubre de 2026 el RD 1188/2025 exige título náutico para alquilar: basta la Licencia de Navegación, el titulín de un día sin examen, o un título extranjero equivalente que verificamos online. Atención en 8 idiomas. Temporada de abril a octubre.",
+    summaryGeoPostEra: "Costa Brava Rent a Boat opera desde el Puerto de Blanes tres líneas: el alquiler de lanchas de 80 a 115 CV para patrones titulados y una excursión privada con capitán, además de motos de agua y eFoil; el Boat Club, un barco compartido con cuota mensual desde 200 € y lista de espera abierta; y una escuela náutica que abrirá en el puerto y todavía no tiene matrícula. Desde el 1 de octubre de 2026 el RD 1188/2025 exige título náutico para alquilar: basta la Licencia de Navegación, el titulín de un día sin examen, o un título extranjero equivalente que verificamos online. Atención en 8 idiomas. Temporada de abril a octubre.",
     summaryGeo:
       "Costa Brava Rent a Boat opera la mayor flota de alquiler de embarcaciones del Puerto de Blanes con 9 embarcaciones: 3 lanchas de 80 a 115 CV para patrones titulados, 5 barcos sin titulaci\u00F3n (alquilables hasta el 30 de septiembre de 2026, cuando el RD 1188/2025 pasa a exigir t\u00EDtulo n\u00E1utico a todo arrendatario) y 1 excursi\u00F3n privada con capit\u00E1n. Basta la Licencia de Navegaci\u00F3n, el titul\u00EDn de un d\u00EDa sin examen, o un t\u00EDtulo extranjero equivalente que verificamos online. Atenci\u00F3n en 8 idiomas. Temporada de abril a octubre. 4.8\u2605 en Google con m\u00E1s de 300 rese\u00F1as.",
   },
@@ -908,6 +909,12 @@ export const es: Translations = {
         { title: "Barcos con licencia", description: "Pilota con el titulín, que se saca en 1 día sin examen" },
         { title: "Alquiler de moto de agua sin licencia", description: "Circuito y excursión guiada en moto de agua desde Blanes" },
         { title: "Excursión a Tossa de Mar", description: "Descubre la Vila Vella y sus calas cristalinas" },
+      ],
+      boatClub: [
+        { title: "Alquiler de barcos en Blanes", description: "Todo sobre alquilar un barco en el Puerto de Blanes" },
+        { title: "Barcos con licencia", description: "Pilota tu propia lancha con el titulín" },
+        { title: "Alquiler de barco con patrón", description: "Excursión privada con patrón desde el puerto de Blanes" },
+        { title: "Licencia de Navegación (Titulín)", description: "Qué es y qué te permite pilotar" },
       ],
     },
   },
@@ -5577,7 +5584,7 @@ export const es: Translations = {
   cookieBanner: {
     ariaLabel: "Aviso de cookies",
     message:
-      "Utilizamos cookies propias y, solo si las aceptas, de terceros: Google Analytics (estadística), Google Ads y Meta (medición de anuncios). Puedes aceptarlas todas o quedarte solo con las esenciales, y cambiar de opinión cuando quieras desde «Configurar cookies» en el pie de página.",
+      "Usamos cookies propias y, solo si las aceptas, de terceros para analítica y publicidad.",
     cookiesPolicy: "Política de Cookies",
     privacyPolicy: "Política de Privacidad",
     essentialOnly: "Solo esenciales",
@@ -6269,6 +6276,33 @@ export const es: Translations = {
       note:
         "Para esloras mayores, navegación nocturna o alejarse más de la costa existen los títulos superiores (PNB y PER), que ya requieren examen.",
     },
+    bento: {
+      durationLabel: "Duración del curso",
+      durationFigure: "6",
+      durationUnit: "horas",
+      durationNote: "2 de teoría y 4 de prácticas, en un solo día",
+      durationCellsAria: "2 horas de teoría y 4 horas de prácticas",
+      validLabel: "Validez",
+      validStatement: "Válida en toda España",
+      examLabel: "Examen",
+      examFigure: "0",
+      examUnit: "exámenes",
+      examNote: "La escuela expide la licencia al terminar",
+      expiryLabel: "Caducidad",
+      expiryStatement: "No caduca nunca",
+      rangeLabel: "Hasta dónde llegas",
+      rangeFigure: "2",
+      rangeUnit: "millas náuticas",
+      rangeNote: "De un puerto o lugar de abrigo, de día",
+      rangeAria: "Recorrido de 2 millas náuticas desde un puerto",
+      lengthLabel: "Eslora máxima",
+      lengthFigure: "6",
+      lengthUnit: "m",
+      lengthNote: "Embarcaciones de recreo a motor",
+      fleetLabel: "Con el titulín llevas",
+      fleetCta: "Ver los barcos",
+      photoAlt: "Lancha fondeada en una cala de aguas cristalinas de la Costa Brava",
+    },
     course: {
       title: "Cómo se consigue: un curso de 6 horas, sin examen",
       steps: [
@@ -6410,21 +6444,22 @@ export const es: Translations = {
     ],
   },
   boatClubPage: {
-    seoTitle: "Boat Club en Blanes: barco con cuota mensual",
+    seoTitle: "Boat Club en Blanes (Costa Brava): navega con cuota mensual",
     seoDescription:
-      "Costa Brava Boat Club: acceso a un barco en el puerto de Blanes con cuota mensual, sin comprar ni mantener nada. Lista de espera abierta, sin pagar nada.",
+      "Club de navegación en el Puerto de Blanes con cuota mensual. Navega por la Costa Brava con amarre y mantenimiento incluidos. Lista de espera gratuita.",
     navLabel: "Boat Club",
     hero: {
-      title: "Navega cuando quieras, sin comprar un barco",
-      subtitle:
-        "Costa Brava Boat Club es un club de socios con un barco amarrado en el puerto de Blanes. Pagas una cuota mensual y reservas tus salidas; el amarre, el mantenimiento y la gestión del barco los llevamos nosotros.",
+      eyebrow: "Puerto de Blanes · Costa Brava",
+        title: "Boat Club en Blanes: navega sin comprar barco",
+        subtitle:
+          "Club de navegación por suscripción mensual en el Puerto de Blanes. Paga una cuota fija, reserva tus salidas por la Costa Brava y olvídate del amarre y el mantenimiento.",
     },
     cta: "Apuntarme a la lista de espera",
     ctaWhatsapp: "Preguntar por WhatsApp",
-    ctaNote: "Pre-lanzamiento: apuntarte no cuesta nada ni te compromete a nada.",
-    intro:
-      "Un barco propio pasa la mayor parte del año amarrado y te cuesta dinero. Un alquiler suelto te sale bien si navegas poco. El club está en medio: vendemos acceso, no propiedad. Eres socio, tienes tu cupo de salidas y un barco que ya conoces cada vez que subes.",
-    howTitle: "Cómo funcionará",
+    ctaNote: "Pre-lanzamiento: apuntarte es gratis y sin compromiso.",
+    closeTitle: "Apúntate a la lista de espera del Boat Club en Blanes",
+    howTitle: "Cómo funcionará el Boat Club en Blanes",
+    howImageAlt: "Grupo de amigos a bordo de un barco en una cala de la Costa Brava, cerca de Blanes",
     steps: [
       {
         title: "Te apuntas y elegimos plan",
@@ -6436,17 +6471,17 @@ export const es: Translations = {
       },
       {
         title: "Subes y sales a navegar",
-        text: "Sin patrón, con tu titulación. Al volver haces el check-out del barco y listo hasta tu próxima salida.",
+        text: "Sin patrón, con tu titulación náutica, saliendo desde el Puerto de Blanes. Al volver haces el check-out del barco y listo hasta tu próxima salida.",
       },
     ],
-    includesTitle: "Qué incluye la cuota",
+    includesTitle: "Qué incluye la cuota mensual",
     includes: [
       "Amarre del barco en el Puerto de Blanes",
       "Mantenimiento y gestión de la embarcación",
       "Reservas desde la app del club, con calendario",
       "Un barco que conoces, con las mismas normas para todos los socios",
     ],
-    plansTitle: "Planes previstos",
+    plansTitle: "Planes y precios previstos del Boat Club",
     plansIntro:
       "Cada plan se mide en reservas activas: una salida reservada que todavía no has hecho. Cuando la haces, se libera y puedes reservar otra.",
     plans: [
@@ -6483,7 +6518,7 @@ export const es: Translations = {
     ],
     plansFootnote:
       "Precios previstos para el lanzamiento, IVA incluido, más un alta única de 500 €. El contrato fija una permanencia de 12 meses. Te lo confirmamos todo por escrito antes de que pagues nada.",
-    compareTitle: "¿Club, alquiler o barco propio?",
+    compareTitle: "¿Boat Club, alquiler o barco propio en Blanes?",
     compareIntro: "No hay una respuesta única: depende de cuántas veces salgas.",
     compare: [
       {
@@ -6499,13 +6534,13 @@ export const es: Translations = {
         text: "Es tuyo cuando quieras, pero asumes amarre, seguro, mantenimiento y el valor que pierde cada año. Compensa si navegas muchísimo.",
       },
     ],
-    requirementsTitle: "Qué necesitas para ser socio",
+    requirementsTitle: "Requisitos para ser socio del Boat Club",
     requirements: [
       "Licencia de Navegación Básica vigente: se navega sin patrón y comprobamos la titulación antes de cada salida.",
       "Cuidar el barco: el combustible de tus salidas corre de tu cuenta, haces el check-out al volver, devuelves las llaves y lo dejas limpio.",
-      "Si aún no tienes el título, escríbenos y te orientamos.",
+      "Si aún no tienes el título, consulta [[cómo sacarte la Licencia de Navegación]] o escríbenos y te orientamos.",
     ],
-    faqTitle: "Preguntas frecuentes sobre el Boat Club",
+    faqTitle: "Preguntas frecuentes sobre el Boat Club en Blanes",
     faq: [
       {
         q: "¿Qué es un boat club?",
@@ -6521,14 +6556,14 @@ export const es: Translations = {
       },
       {
         q: "¿Necesito titulación?",
-        a: "Sí. Se navega sin patrón y hace falta la Licencia de Navegación Básica vigente. La comprobamos antes de cada salida.",
+        a: "Sí. Se navega sin patrón y hace falta la [[Licencia de Navegación Básica]] vigente. La comprobamos antes de cada salida.",
       },
       {
         q: "¿Cuántos socios habrá por barco?",
         a: "Las plazas son limitadas por barco. El número exacto lo fijaremos al abrir, para que reservar siga siendo fácil.",
       },
       {
-        q: "¿Cuánto cuesta?",
+        q: "¿Cuánto cuesta el Boat Club en Blanes?",
         a: "Los planes previstos van de 200 a 540 euros al mes, IVA incluido, más un alta única de 500 euros. El contrato fija una permanencia de 12 meses. Todo se confirma por escrito antes de pagar.",
       },
       {
@@ -6974,6 +7009,31 @@ export const es: Translations = {
     ctaPrimary: "Qué es el titulín",
     captainedLine: "¿Prefieres no llevar el timón?",
     captainedCta: "Sal con patrón profesional",
+  },
+  businessLinesSection: {
+    title: "Elige cómo quieres navegar",
+    subtitle:
+      "Por horas, con cuota mensual de socio o aprendiendo para sacarte el título.",
+    tiles: [
+      {
+        name: "Alquiler de barcos",
+        status: "Con titulación o con patrón, por horas desde el puerto de Blanes.",
+        cta: "Ver la flota",
+        imageAlt: "Lancha de alquiler navegando por la costa de Blanes",
+      },
+      {
+        name: "Boat Club",
+        status: "Un barco compartido con cuota mensual desde 200 €. Lista de espera abierta, no se cobra nada.",
+        cta: "Ver el Boat Club",
+        imageAlt: "Tres amigos navegando en un barco por una cala de la Costa Brava",
+      },
+      {
+        name: "Escuela náutica",
+        status: "Abrirá en el puerto de Blanes. Todavía no hay matrícula ni plazas abiertas.",
+        cta: "Ver el titulín",
+        imageAlt: "Vista del puerto y la costa de Blanes",
+      },
+    ],
   },
   extrasSection: {
     title: "Extras para tu día en el mar",

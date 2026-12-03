@@ -247,7 +247,7 @@ export default function Navigation({ cartCount = 0, onCartClick }: NavigationPro
     captained: { label: t.nav.captained ?? "Con patrón", href: localizedPath("categoryCaptained") },
     // Pivote 2026 (RD 1188/2025): el pilar del titulín entra en el menú principal.
     titulin: {
-      label: t.navigationLicensePage?.navLabel ?? "Titulín",
+      label: t.nav.school,
       href: localizedPath("navigationLicense"),
     },
     jetski: { label: t.nav.jetski, href: localizedPath("jetskiHub") },
@@ -272,10 +272,10 @@ export default function Navigation({ cartCount = 0, onCartClick }: NavigationPro
       label: t.nav.boats,
       items: [{ ...nav.fleet, label: t.nav.allFleet }, nav.licensed, nav.captained],
     },
+    nav.boatClub,
     nav.titulin,
     nav.jetski,
-    nav.activities,
-    { id: "more", label: t.nav.more, items: [nav.boatClub, nav.scooters, nav.tienda, nav.garantias, nav.blog] },
+    { id: "more", label: t.nav.more, items: [nav.scooters, nav.tienda, nav.garantias, nav.blog] },
   ];
 
   const [openGroup, setOpenGroup] = useState<string | null>(null);

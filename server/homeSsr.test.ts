@@ -166,3 +166,37 @@ describe("home bodyFallback is native in 8 languages", () => {
     });
   }
 });
+
+// The Boat Club landing was cut down on 2026-12-03 (hero over a photo, no separate intro): what
+// crawlers without JS read must still carry every step, plan and question in each language.
+describe("boat club bodyFallback is complete in 8 languages", () => {
+  for (const lang of LANGS) {
+    it(lang, async () => {
+      const r = await get(getLocalizedPath("boatClub", lang));
+      expect(r.status).toBe(200);
+      const body = fallbackOf(r.text);
+      const text = decode(body.replace(/<[^>]+>/g, " ")).replace(/\s+/g, " ");
+      const sp = BUNDLES[lang].boatClubPage;
+
+      expect(decode(body.match(/<h1>([\s\S]*?)<\/h1>/)![1])).toBe(sp.hero.title);
+      for (const s of [sp.hero.subtitle, sp.ctaNote, sp.plansFootnote, ...sp.steps.map((x) => x.title), ...sp.plans.map((p) => p.name), ...sp.faq.map((f) => f.q)]) {
+        expect(text, `missing "${s.slice(0, 40)}"`).toContain(s);
+      }
+      // one h3 per question plus "what the fee includes" and the requirements, same hierarchy as the page
+      expect(body.match(/<h3>/g)).toHaveLength(sp.faq.length + 2);
+      expect(body).toContain(`<h3>${sp.requirementsTitle}</h3>`);
+      expect(body).toMatch(new RegExp(`<li>[^<]*<a href="[^"]*${getLocalizedPath("navigationLicense", lang)}">`));
+      expect(body).toContain(`<h3>${sp.includesTitle}</h3>`);
+      // the closing links are the same four as RelatedContent, from the same i18n
+      const rel = sp && BUNDLES[lang].relatedContent!.items.boatClub;
+      expect(rel).toHaveLength(4);
+      ["locationBlanes", "categoryLicensed", "categoryCaptained", "navigationLicense"].forEach((key, i) => {
+        expect(body).toContain(`<a href="https://www.costabravarentaboat.com${getLocalizedPath(key as never, lang)}">${rel[i].title}</a>`);
+      });
+      expect(text).not.toMatch(/—|–/);
+      // the licence link marker must become an <a> in the body and plain text in the JSON-LD
+      expect(r.text).not.toContain("[[");
+      expect(body).toMatch(/<h3>[^<]*<\/h3>\n<p>[^<]*<a href="[^"]*">/);
+    });
+  }
+});

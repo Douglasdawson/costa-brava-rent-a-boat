@@ -2,6 +2,7 @@ import type { Translations } from "../lib/translations";
 
 export const fr: Translations = {
   nav: {
+    school: "École",
     home: "Accueil",
     licensedBoats: "Bateaux avec permis",
     captained: "Avec skipper",
@@ -31,11 +32,11 @@ export const fr: Translations = {
     altFallback: "Photo d'expérience nautique sur la Costa Brava par {name}",
   },
   hero: {
-    title: "Location de bateaux avec permis \u00E0 Blanes, Costa Brava",
+    title: "Location de bateaux, Boat Club et école nautique à Blanes",
     subtitle:
       "Louez un bateau à moteur au port de Blanes et pilotez-le vous-même : jusqu'à 115 CV, 7 places et cap libre jusqu'à Tossa de Mar. La Licencia de Navegación de base ou un titre étranger équivalent suffit, et nous le vérifions en ligne avant votre réservation. Pas encore de permis ? Vous partez avec un skipper professionnel.",
     subtitleLine1:
-      "Bateaux jusqu'\u00E0 115 CV pour skippers dipl\u00F4m\u00E9s, cap libre jusqu'\u00E0 Tossa de Mar.",
+      "Louez un bateau, partagez-en un comme membre ou obtenez votre permis bateau.",
     subtitleLine2:
       "Pas encore de permis ? Vous partez avec un skipper professionnel, ou avec le titulín vous pilotez vous-même.",
     subtitleMobile: "Bateaux avec permis depuis Blanes. Cap libre jusqu'\u00E0 Tossa de Mar.",
@@ -65,7 +66,7 @@ export const fr: Translations = {
     askWhatsApp: "Demandez-nous sur WhatsApp",
     testimonialQuote: "Exp\u00E9rience incroyable, nous reviendrons",
     testimonialQuoteShort: "Nous reviendrons",
-    summaryGeoPostEra: "Costa Brava Rent a Boat loue depuis le port de Blanes des bateaux à moteur de 80 à 115 CV pour skippers diplômés et une excursion privée avec capitaine, ainsi que des jet skis et de l'eFoil. Depuis le 1er octobre 2026, le RD 1188/2025 exige un permis bateau pour louer : la Licencia de Navegación, que l'on obtient en 1 jour sans examen, suffit, tout comme un permis étranger équivalent que nous vérifions en ligne. Accueil en 8 langues. Saison d'avril à octobre.",
+    summaryGeoPostEra: "Costa Brava Rent a Boat exploite depuis le port de Blanes trois activités : la location de bateaux à moteur de 80 à 115 CV pour skippers diplômés et une excursion privée avec capitaine, ainsi que des jet skis et de l'eFoil ; le Boat Club, un bateau partagé avec une cotisation mensuelle à partir de 200 € et une liste d'attente ouverte ; et une école nautique qui ouvrira dans le port et n'a pas encore d'inscription. Depuis le 1er octobre 2026, le RD 1188/2025 exige un permis bateau pour louer : la Licencia de Navegación, que l'on obtient en 1 jour sans examen, suffit, tout comme un permis étranger équivalent que nous vérifions en ligne. Accueil en 8 langues. Saison d'avril à octobre.",
     summaryGeo:
       "Costa Brava Rent a Boat exploite la plus grande flotte de location de bateaux du Port de Blanes avec 9 bateaux : 3 bateaux \u00E0 moteur de 80 \u00E0 115 CV pour skippers dipl\u00F4m\u00E9s, 5 bateaux sans permis (louables jusqu'au 30 septembre 2026, date \u00E0 laquelle le RD 1188/2025 exige un titre nautique de tout locataire) et 1 excursion priv\u00E9e avec capitaine. La Licencia de Navegaci\u00F3n, le titul\u00EDn d'une journ\u00E9e sans examen, ou un titre \u00E9tranger \u00E9quivalent que nous v\u00E9rifions en ligne. Service en 8 langues. Saison d'avril \u00E0 octobre. 4,8\u2605 sur Google avec plus de 300 avis.",
   },
@@ -3306,7 +3307,7 @@ export const fr: Translations = {
   cookieBanner: {
     ariaLabel: "Information sur les cookies",
     message:
-      "Nous utilisons nos propres cookies et, uniquement si vous les acceptez, des cookies tiers : Google Analytics (statistiques), Google Ads et Meta (mesure publicitaire). Vous pouvez tous les accepter ou ne garder que les essentiels, et changer d'avis à tout moment via « Paramètres des cookies » en bas de page.",
+      "Nous utilisons nos propres cookies et, si vous acceptez, des cookies tiers d'analyse et de publicité.",
     cookiesPolicy: "Politique de Cookies",
     privacyPolicy: "Politique de Confidentialité",
     essentialOnly: "Essentiels uniquement",
@@ -3643,6 +3644,12 @@ export const fr: Translations = {
         { title: "Bateaux avec permis", description: "Pilotez avec le titulín, que l'on obtient en 1 jour sans examen" },
         { title: "Location de jet ski sans permis", description: "Circuit et excursion guidée en jet ski depuis Blanes" },
         { title: "Excursion à Tossa de Mar", description: "Découvrez la Vila Vella et ses criques cristallines" },
+      ],
+      boatClub: [
+        { title: "Location de bateaux à Blanes", description: "Tout savoir sur la location de bateau au port de Blanes" },
+        { title: "Bateaux avec permis", description: "Pilotez votre propre bateau avec le permis" },
+        { title: "Location de bateau avec skipper", description: "Excursion privée avec skipper depuis le port de Blanes" },
+        { title: "Permis bateau (Titulín)", description: "Ce que c'est et ce qu'il permet de piloter" },
       ],
     },
   },
@@ -4940,6 +4947,33 @@ export const fr: Translations = {
       note:
         "Pour des bateaux plus grands, la navigation de nuit ou s'éloigner davantage de la côte, il existe les titres supérieurs (PNB et PER), qui exigent un examen.",
     },
+    bento: {
+      durationLabel: "Durée du cours",
+      durationFigure: "6",
+      durationUnit: "heures",
+      durationNote: "2 de théorie et 4 de pratique, en une seule journée",
+      durationCellsAria: "2 heures de théorie et 4 heures de pratique",
+      validLabel: "Validité",
+      validStatement: "Valable dans toute l'Espagne",
+      examLabel: "Examen",
+      examFigure: "0",
+      examUnit: "examen",
+      examNote: "L'école délivre le permis à la fin du cours",
+      expiryLabel: "Expiration",
+      expiryStatement: "N'expire jamais",
+      rangeLabel: "Jusqu'où vous allez",
+      rangeFigure: "2",
+      rangeUnit: "milles nautiques",
+      rangeNote: "D'un port ou d'un abri, de jour",
+      rangeAria: "Parcours de 2 milles nautiques depuis un port",
+      lengthLabel: "Longueur maximale",
+      lengthFigure: "6",
+      lengthUnit: "m",
+      lengthNote: "Bateaux de plaisance à moteur",
+      fleetLabel: "Avec le titulín, vous pilotez",
+      fleetCta: "Voir les bateaux",
+      photoAlt: "Bateau ancré dans une crique aux eaux cristallines de la Costa Brava",
+    },
     course: {
       title: "Comment l'obtenir : un cours de 6 heures, sans examen",
       steps: [
@@ -5163,21 +5197,22 @@ export const fr: Translations = {
     ],
   },
   boatClubPage: {
-    seoTitle: "Boat Club à Blanes : bateau avec cotisation mensuelle",
+    seoTitle: "Boat Club à Blanes (Costa Brava) : cotisation mensuelle",
     seoDescription:
-      "Costa Brava Boat Club : accès à un bateau à Blanes avec cotisation mensuelle, sans rien acheter. Liste d'attente ouverte, rien à payer avant le lancement.",
+      "Club nautique dans le port de Blanes avec cotisation mensuelle. Naviguez sur la Costa Brava, amarrage et entretien inclus. Liste d'attente gratuite.",
     navLabel: "Boat Club",
     hero: {
-      title: "Naviguez quand vous voulez, sans acheter de bateau",
-      subtitle:
-        "Costa Brava Boat Club est un club de membres avec un bateau amarré dans le port de Blanes. Vous payez une cotisation mensuelle et réservez vos sorties ; l'amarrage, l'entretien et la gestion du bateau, c'est nous.",
+      eyebrow: "Port de Blanes · Costa Brava",
+        title: "Boat Club à Blanes : naviguez sans acheter de bateau",
+        subtitle:
+          "Club nautique par abonnement mensuel dans le port de Blanes. Payez une cotisation fixe, réservez vos sorties sur la Costa Brava et oubliez l'amarrage et l'entretien.",
     },
     cta: "Rejoindre la liste d'attente",
     ctaWhatsapp: "Poser une question sur WhatsApp",
-    ctaNote: "Pré-lancement : vous inscrire ne coûte rien et ne vous engage à rien.",
-    intro:
-      "Un bateau à soi passe la plupart de l'année à quai et vous coûte de l'argent. Une location ponctuelle revient bien si vous naviguez peu. Le club se place entre les deux : nous vendons un accès, pas une propriété. Vous êtes membre, vous avez votre quota de sorties et un bateau que vous connaissez déjà chaque fois que vous montez à bord.",
-    howTitle: "Comment ça fonctionnera",
+    ctaNote: "Pré-lancement : vous inscrire est gratuit et sans engagement.",
+    closeTitle: "Inscrivez-vous sur la liste d'attente du Boat Club à Blanes",
+    howTitle: "Comment fonctionnera le Boat Club à Blanes",
+    howImageAlt: "Groupe d'amis à bord d'un bateau dans une crique de la Costa Brava, près de Blanes",
     steps: [
       {
         title: "Vous vous inscrivez et nous choisissons une formule",
@@ -5189,17 +5224,17 @@ export const fr: Translations = {
       },
       {
         title: "Vous montez à bord et partez naviguer",
-        text: "Sans skipper, avec votre propre titre. Au retour, vous faites le check-out du bateau et c'est tout jusqu'à votre prochaine sortie.",
+        text: "Sans skipper, avec votre titre de navigation, au départ du port de Blanes. Au retour, vous faites le check-out du bateau et c'est tout jusqu'à votre prochaine sortie.",
       },
     ],
-    includesTitle: "Ce que comprend la cotisation",
+    includesTitle: "Ce que comprend la cotisation mensuelle",
     includes: [
       "Amarrage du bateau au port de Blanes",
       "Entretien et gestion de l'embarcation",
       "Réservations depuis l'appli du club, avec calendrier",
       "Un bateau que vous connaissez, avec les mêmes règles pour tous les membres",
     ],
-    plansTitle: "Formules prévues",
+    plansTitle: "Formules et prix prévus du Boat Club",
     plansIntro:
       "Chaque formule se mesure en réservations actives : une sortie réservée que vous n'avez pas encore faite. Une fois effectuée, elle se libère et vous pouvez en réserver une autre.",
     plans: [
@@ -5239,7 +5274,7 @@ export const fr: Translations = {
     ],
     plansFootnote:
       "Tarifs prévus pour le lancement, TVA incluse, plus des frais d'inscription uniques de 500 €. Le contrat prévoit un engagement de 12 mois. Nous vous confirmons tout par écrit avant que vous ne payiez quoi que ce soit.",
-    compareTitle: "Club, location ou bateau à vous ?",
+    compareTitle: "Boat Club, location ou bateau personnel à Blanes ?",
     compareIntro: "Il n'y a pas de réponse unique : cela dépend du nombre de fois où vous sortez.",
     compare: [
       {
@@ -5255,13 +5290,13 @@ export const fr: Translations = {
         text: "Il est à vous quand vous voulez, mais vous assumez l'amarrage, l'assurance, l'entretien et la valeur qu'il perd chaque année. Cela vaut le coup si vous naviguez énormément.",
       },
     ],
-    requirementsTitle: "Ce qu'il faut pour devenir membre",
+    requirementsTitle: "Conditions pour devenir membre du Boat Club",
     requirements: [
       "Une Licencia de Navegación Básica (LNB, permis de navigation espagnol de base) en cours de validité : on navigue sans skipper et nous vérifions le titre avant chaque sortie.",
       "Prendre soin du bateau : le carburant de vos sorties est à votre charge, vous faites le check-out au retour, vous rendez les clés et vous le laissez propre.",
-      "Si vous n'avez pas encore le titre, écrivez-nous et nous vous orienterons.",
+      "Si vous n'avez pas encore le titre, consultez [[comment passer votre permis de navigation]] ou écrivez-nous et nous vous orienterons.",
     ],
-    faqTitle: "Questions fréquentes sur le Boat Club",
+    faqTitle: "Questions fréquentes sur le Boat Club à Blanes",
     faq: [
       {
         q: "Qu'est-ce qu'un boat club ?",
@@ -5277,14 +5312,14 @@ export const fr: Translations = {
       },
       {
         q: "Ai-je besoin d'un titre de navigation ?",
-        a: "Oui. On navigue sans skipper et il faut une Licencia de Navegación Básica (LNB) en cours de validité. Nous la vérifions avant chaque sortie.",
+        a: "Oui. On navigue sans skipper et il faut une [[Licencia de Navegación Básica (LNB)]] en cours de validité. Nous la vérifions avant chaque sortie.",
       },
       {
         q: "Combien de membres y aura-t-il par bateau ?",
         a: "Les places sont limitées par bateau. Le nombre exact sera fixé à l'ouverture, pour que réserver reste facile.",
       },
       {
-        q: "Combien ça coûte ?",
+        q: "Combien coûte le Boat Club à Blanes ?",
         a: "Les formules prévues vont de 200 à 540 euros par mois, TVA incluse, plus des frais d'inscription uniques de 500 euros. Le contrat prévoit un engagement de 12 mois. Tout est confirmé par écrit avant de payer.",
       },
       {
@@ -6578,6 +6613,31 @@ export const fr: Translations = {
     ctaPrimary: "Qu'est-ce que le titulín",
     captainedLine: "Vous préférez ne pas prendre la barre ?",
     captainedCta: "Partez avec un skipper professionnel",
+  },
+  businessLinesSection: {
+    title: "Choisissez comment naviguer",
+    subtitle:
+      "À l'heure, avec une cotisation mensuelle de membre ou en apprenant pour passer votre permis.",
+    tiles: [
+      {
+        name: "Location de bateaux",
+        status: "Avec permis ou avec skipper, à l'heure depuis le port de Blanes.",
+        cta: "Voir la flotte",
+        imageAlt: "Bateau de location naviguant le long de la côte de Blanes",
+      },
+      {
+        name: "Boat Club",
+        status: "Un bateau partagé avec une cotisation mensuelle à partir de 200 €. Liste d'attente ouverte, rien n'est facturé.",
+        cta: "Découvrir le Boat Club",
+        imageAlt: "Trois amis naviguant à bord d'un bateau dans une crique de la Costa Brava",
+      },
+      {
+        name: "École nautique",
+        status: "Elle ouvrira dans le port de Blanes. Il n'y a pas encore d'inscription ni de places ouvertes.",
+        cta: "Voir le titulín",
+        imageAlt: "Vue du port et de la côte de Blanes",
+      },
+    ],
   },
   extrasSection: {
     title: "Des extras pour votre journée en mer",

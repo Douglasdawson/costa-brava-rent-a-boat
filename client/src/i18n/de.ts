@@ -2,6 +2,7 @@ import type { Translations } from "../lib/translations";
 
 export const de: Translations = {
   nav: {
+    school: "Schule",
     home: "Startseite",
     licensedBoats: "Boote mit Schein",
     captained: "Mit Skipper",
@@ -31,11 +32,11 @@ export const de: Translations = {
     altFallback: "Foto eines Bootserlebnisses an der Costa Brava von {name}",
   },
   hero: {
-    title: "Bootsverleih mit Bootsf\u00FChrerschein in Blanes, Costa Brava",
+    title: "Bootsverleih, Boat Club und Nautikschule in Blanes",
     subtitle:
       "Mieten Sie ein Motorboot im Hafen von Blanes und steuern Sie es selbst: bis zu 115 PS, 7 Plätze und freie Fahrt bis Tossa de Mar. Die einfache Licencia de Navegación oder ein gleichwertiger ausländischer Schein genügt, und wir prüfen ihn online vor Ihrer Buchung. Noch keinen Schein? Dann fahren Sie mit einem professionellen Skipper.",
     subtitleLine1:
-      "Motorboote bis 115 PS f\u00FCr Skipper mit Schein, freie Fahrt bis Tossa de Mar.",
+      "Miete ein Motorboot, teile ein Boot als Mitglied oder mach deinen Bootsführerschein.",
     subtitleLine2:
       "Noch keinen Schein? Sie fahren mit Skipper, oder mit dem Titulín steuern Sie selbst.",
     subtitleMobile: "Motorboote mit Schein ab Blanes. Freie Fahrt bis Tossa de Mar.",
@@ -65,7 +66,7 @@ export const de: Translations = {
     askWhatsApp: "Fragen Sie uns per WhatsApp",
     testimonialQuote: "Unglaubliche Erfahrung, wir kommen wieder",
     testimonialQuoteShort: "Wir kommen wieder",
-    summaryGeoPostEra: "Costa Brava Rent a Boat vermietet im Hafen von Blanes Motorboote mit 80 bis 115 PS für Skipper mit Schein und eine private Ausfahrt mit Kapitän, dazu Jetskis und eFoil. Seit dem 1. Oktober 2026 verlangt das RD 1188/2025 für die Miete einen Bootsführerschein: Es reicht die Licencia de Navegación, an 1 Tag ohne Prüfung erhältlich, oder ein gleichwertiger ausländischer Schein, den wir online prüfen. Service in 8 Sprachen. Saison von April bis Oktober.",
+    summaryGeoPostEra: "Costa Brava Rent a Boat betreibt im Hafen von Blanes drei Bereiche: die Vermietung von Motorbooten mit 80 bis 115 PS für Skipper mit Schein und eine private Ausfahrt mit Kapitän, dazu Jetskis und eFoil; den Boat Club, ein gemeinsames Boot mit Monatsbeitrag ab 200 € und offener Warteliste; und eine Nautikschule, die im Hafen eröffnen wird und noch keine Anmeldung hat. Seit dem 1. Oktober 2026 verlangt das RD 1188/2025 für die Miete einen Bootsführerschein: Es reicht die Licencia de Navegación, an 1 Tag ohne Prüfung erhältlich, oder ein gleichwertiger ausländischer Schein, den wir online prüfen. Service in 8 Sprachen. Saison von April bis Oktober.",
     summaryGeo:
       "Costa Brava Rent a Boat betreibt die gr\u00F6\u00DFte Bootsverleihflotte im Hafen von Blanes mit 9 Boote: 3 Motorboote von 80 bis 115 PS f\u00FCr Skipper mit Schein, 5 Boote ohne F\u00FChrerschein (mietbar bis zum 30. September 2026, wenn das RD 1188/2025 von jedem Mieter einen Bootsf\u00FChrerschein verlangt) und 1 Privatausflug mit Skipper. Die Licencia de Navegaci\u00F3n, der eint\u00E4gige Titul\u00EDn ohne Pr\u00FCfung, oder ein gleichwertiger ausl\u00E4ndischer Schein, den wir online pr\u00FCfen. Beratung in 8 Sprachen. Saison April bis Oktober. 4,8\u2605 bei Google mit \u00FCber 300 Bewertungen.",
   },
@@ -3308,7 +3309,7 @@ export const de: Translations = {
   cookieBanner: {
     ariaLabel: "Cookie-Hinweis",
     message:
-      "Wir verwenden eigene Cookies und, nur wenn du zustimmst, Cookies von Drittanbietern: Google Analytics (Statistik), Google Ads und Meta (Anzeigenmessung). Du kannst alle akzeptieren oder nur die notwendigen behalten und deine Wahl jederzeit über „Cookie-Einstellungen“ in der Fußzeile ändern.",
+      "Wir nutzen eigene Cookies und, nur mit deiner Zustimmung, Drittanbieter-Cookies für Analyse und Werbung.",
     cookiesPolicy: "Cookie-Richtlinie",
     privacyPolicy: "Datenschutzerklärung",
     essentialOnly: "Nur essenzielle",
@@ -3648,6 +3649,12 @@ export const de: Translations = {
         { title: "Boote mit Führerschein", description: "Selbst steuern mit dem Titulín, an 1 Tag ohne Prüfung erhältlich" },
         { title: "Jetski-Verleih ohne Führerschein", description: "Rundkurs und geführte Jetski-Tour ab Blanes" },
         { title: "Ausflug nach Tossa de Mar", description: "Entdecken Sie die Vila Vella und ihre kristallklaren Buchten" },
+      ],
+      boatClub: [
+        { title: "Bootsverleih in Blanes", description: "Alles zur Bootsmiete im Hafen von Blanes" },
+        { title: "Boote mit Führerschein", description: "Steuern Sie Ihr Boot selbst mit dem Bootsführerschein" },
+        { title: "Boot mieten mit Skipper", description: "Private Ausfahrt mit Skipper ab dem Hafen von Blanes" },
+        { title: "Bootsführerschein (Titulín)", description: "Was er ist und was er erlaubt" },
       ],
     },
   },
@@ -4945,6 +4952,33 @@ export const de: Translations = {
       note:
         "Für größere Boote, Nachtfahrten oder größere Entfernungen von der Küste gibt es die höheren spanischen Scheine (PNB und PER), die eine Prüfung erfordern.",
     },
+    bento: {
+      durationLabel: "Kursdauer",
+      durationFigure: "6",
+      durationUnit: "Stunden",
+      durationNote: "2 Theorie und 4 Praxis, an einem einzigen Tag",
+      durationCellsAria: "2 Stunden Theorie und 4 Stunden Praxis",
+      validLabel: "Gültigkeit",
+      validStatement: "Gilt in ganz Spanien",
+      examLabel: "Prüfung",
+      examFigure: "0",
+      examUnit: "Prüfungen",
+      examNote: "Die Schule stellt den Schein am Kursende aus",
+      expiryLabel: "Ablauf",
+      expiryStatement: "Läuft nie ab",
+      rangeLabel: "Wie weit du kommst",
+      rangeFigure: "2",
+      rangeUnit: "Seemeilen",
+      rangeNote: "Von einem Hafen oder Schutzort, tagsüber",
+      rangeAria: "Strecke von 2 Seemeilen ab einem Hafen",
+      lengthLabel: "Maximale Länge",
+      lengthFigure: "6",
+      lengthUnit: "m",
+      lengthNote: "Motorboote für die Freizeit",
+      fleetLabel: "Mit dem Titulín fährst du",
+      fleetCta: "Boote ansehen",
+      photoAlt: "Boot vor Anker in einer klaren Bucht der Costa Brava",
+    },
     course: {
       title: "So bekommen Sie ihn: ein 6-Stunden-Kurs ohne Prüfung",
       steps: [
@@ -5168,21 +5202,22 @@ export const de: Translations = {
     ],
   },
   boatClubPage: {
-    seoTitle: "Boat Club in Blanes: Boot mit Monatsbeitrag",
+    seoTitle: "Boat Club in Blanes (Costa Brava): Boot mit Monatsbeitrag",
     seoDescription:
-      "Costa Brava Boat Club: Zugang zu einem Boot in Blanes gegen Monatsbeitrag, ohne Kauf und Wartung. Warteliste offen, bis zum Start zahlen Sie nichts.",
+      "Bootsclub im Hafen von Blanes mit Monatsbeitrag. Fahren Sie die Costa Brava entlang, Liegeplatz und Wartung inklusive. Kostenlose Warteliste.",
     navLabel: "Boat Club",
     hero: {
-      title: "Fahren Sie aufs Meer, wann Sie wollen, ohne ein Boot zu kaufen",
-      subtitle:
-        "Der Costa Brava Boat Club ist ein Mitgliederclub mit einem Boot am Liegeplatz im Hafen von Blanes. Sie zahlen einen Monatsbeitrag und buchen Ihre Ausfahrten; Liegeplatz, Wartung und Verwaltung des Boots übernehmen wir.",
+      eyebrow: "Hafen von Blanes · Costa Brava",
+        title: "Boat Club in Blanes: Boot fahren ohne Bootskauf",
+        subtitle:
+          "Bootsclub mit Monatsabo im Hafen von Blanes. Zahlen Sie einen festen Beitrag, buchen Sie Ihre Ausfahrten an der Costa Brava und vergessen Sie Liegeplatz und Wartung.",
     },
     cta: "Auf die Warteliste",
     ctaWhatsapp: "Per WhatsApp nachfragen",
-    ctaNote: "Vorstart: Die Eintragung kostet nichts und verpflichtet Sie zu nichts.",
-    intro:
-      "Ein eigenes Boot liegt den größten Teil des Jahres am Steg und kostet Sie Geld. Eine einzelne Miete lohnt sich, wenn Sie nur wenig fahren. Der Club liegt dazwischen: Wir verkaufen Zugang, kein Eigentum. Sie sind Mitglied, haben Ihr Kontingent an Ausfahrten und ein Boot, das Sie bei jedem Einsteigen schon kennen.",
-    howTitle: "So wird es funktionieren",
+    ctaNote: "Vorstart: Die Eintragung ist kostenlos und unverbindlich.",
+    closeTitle: "Tragen Sie sich in die Warteliste des Boat Club in Blanes ein",
+    howTitle: "So funktioniert der Boat Club in Blanes",
+    howImageAlt: "Freunde an Bord eines Boots in einer Bucht an der Costa Brava, nahe Blanes",
     steps: [
       {
         title: "Sie tragen sich ein und wir wählen einen Tarif",
@@ -5194,17 +5229,17 @@ export const de: Translations = {
       },
       {
         title: "Sie steigen ein und legen ab",
-        text: "Ohne Skipper, mit Ihrem eigenen Bootsführerschein. Nach der Rückkehr machen Sie den Check-out des Boots, und bis zur nächsten Ausfahrt ist alles erledigt.",
+        text: "Ohne Skipper, mit Ihrem Bootsführerschein, Abfahrt im Hafen von Blanes. Nach der Rückkehr machen Sie den Check-out des Boots, und bis zur nächsten Ausfahrt ist alles erledigt.",
       },
     ],
-    includesTitle: "Was im Beitrag enthalten ist",
+    includesTitle: "Was der Monatsbeitrag enthält",
     includes: [
       "Liegeplatz des Boots im Hafen von Blanes",
       "Wartung und Verwaltung des Boots",
       "Buchungen über die Club-App, mit Kalender",
       "Ein Boot, das Sie kennen, mit denselben Regeln für alle Mitglieder",
     ],
-    plansTitle: "Geplante Tarife",
+    plansTitle: "Geplante Tarife und Preise des Boat Club",
     plansIntro:
       "Jeder Tarif wird in aktiven Buchungen gemessen: eine gebuchte Ausfahrt, die Sie noch nicht gemacht haben. Sobald Sie sie gemacht haben, wird sie frei und Sie können die nächste buchen.",
     plans: [
@@ -5241,7 +5276,7 @@ export const de: Translations = {
     ],
     plansFootnote:
       "Für den Start geplante Preise, inklusive MwSt., zuzüglich einer einmaligen Aufnahmegebühr von 500 €. Der Vertrag sieht eine Mindestlaufzeit von 12 Monaten vor. Wir bestätigen Ihnen alles schriftlich, bevor Sie etwas zahlen.",
-    compareTitle: "Club, Miete oder eigenes Boot?",
+    compareTitle: "Boat Club, Mieten oder eigenes Boot in Blanes?",
     compareIntro: "Es gibt keine einheitliche Antwort: Es hängt davon ab, wie oft Sie rausfahren.",
     compare: [
       {
@@ -5257,13 +5292,13 @@ export const de: Translations = {
         text: "Es gehört Ihnen, wann immer Sie wollen, aber Sie tragen Liegeplatz, Versicherung, Wartung und den Wertverlust jedes Jahr. Es lohnt sich, wenn Sie sehr viel fahren.",
       },
     ],
-    requirementsTitle: "Was Sie als Mitglied brauchen",
+    requirementsTitle: "Voraussetzungen für die Mitgliedschaft im Boat Club",
     requirements: [
       "Einen gültigen spanischen Basis-Bootsführerschein (Licencia de Navegación Básica, LNB): Man fährt ohne Skipper, und wir prüfen den Nachweis vor jeder Ausfahrt.",
       "Sorgfalt mit dem Boot: Der Treibstoff Ihrer Ausfahrten geht auf Ihre Rechnung, Sie machen bei der Rückkehr den Check-out, geben die Schlüssel zurück und hinterlassen das Boot sauber.",
-      "Wenn Sie den Schein noch nicht haben, schreiben Sie uns, und wir beraten Sie.",
+      "Wenn Sie den Titel noch nicht haben, lesen Sie, [[wie Sie den Bootsführerschein erwerben]], oder schreiben Sie uns, wir beraten Sie gern.",
     ],
-    faqTitle: "Häufige Fragen zum Boat Club",
+    faqTitle: "Häufige Fragen zum Boat Club in Blanes",
     faq: [
       {
         q: "Was ist ein Boat Club?",
@@ -5279,14 +5314,14 @@ export const de: Translations = {
       },
       {
         q: "Brauche ich einen Bootsführerschein?",
-        a: "Ja. Man fährt ohne Skipper, und es braucht eine gültige Licencia de Navegación Básica (LNB). Wir prüfen sie vor jeder Ausfahrt.",
+        a: "Ja. Man fährt ohne Skipper, und es braucht eine gültige [[Licencia de Navegación Básica (LNB)]]. Wir prüfen sie vor jeder Ausfahrt.",
       },
       {
         q: "Wie viele Mitglieder gibt es pro Boot?",
         a: "Die Plätze sind pro Boot begrenzt. Die genaue Zahl legen wir bei der Eröffnung fest, damit das Buchen einfach bleibt.",
       },
       {
-        q: "Was kostet es?",
+        q: "Was kostet der Boat Club in Blanes?",
         a: "Die geplanten Tarife reichen von 200 bis 540 Euro pro Monat, inklusive MwSt., zuzüglich einer einmaligen Aufnahmegebühr von 500 Euro. Der Vertrag sieht eine Mindestlaufzeit von 12 Monaten vor. Alles wird schriftlich bestätigt, bevor Sie zahlen.",
       },
       {
@@ -6580,6 +6615,31 @@ export const de: Translations = {
     ctaPrimary: "Was der Titulín ist",
     captainedLine: "Lieber nicht selbst steuern?",
     captainedCta: "Mit professionellem Skipper hinausfahren",
+  },
+  businessLinesSection: {
+    title: "Such dir aus, wie du fahren willst",
+    subtitle:
+      "Stundenweise, mit Monatsbeitrag als Mitglied oder lernend für den Bootsführerschein.",
+    tiles: [
+      {
+        name: "Bootsverleih",
+        status: "Mit Führerschein oder mit Skipper, stundenweise ab dem Hafen von Blanes.",
+        cta: "Flotte ansehen",
+        imageAlt: "Mietboot an der Küste von Blanes",
+      },
+      {
+        name: "Boat Club",
+        status: "Ein gemeinsames Boot mit Monatsbeitrag ab 200 €. Warteliste offen, es wird nichts abgebucht.",
+        cta: "Boat Club ansehen",
+        imageAlt: "Drei Freunde auf einem Boot in einer Bucht der Costa Brava",
+      },
+      {
+        name: "Nautikschule",
+        status: "Sie wird im Hafen von Blanes eröffnen. Noch gibt es keine Anmeldung und keine offenen Plätze.",
+        cta: "Titulín ansehen",
+        imageAlt: "Blick auf Hafen und Küste von Blanes",
+      },
+    ],
   },
   extrasSection: {
     title: "Extras für Ihren Tag auf dem Meer",

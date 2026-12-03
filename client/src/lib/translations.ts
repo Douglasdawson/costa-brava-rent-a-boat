@@ -83,10 +83,12 @@ export interface Translations {
   // Home sections (2026-09-24 redesign)
   activitiesSection: { title: string; subtitle: string; newBadge: string };
   titulinSection: { title: string; subtitle: string; ctaPrimary: string; captainedLine: string; captainedCta: string };
+  businessLinesSection: { title: string; subtitle: string; tiles: Array<{ name: string; status: string; cta: string; imageAlt: string }> };
   extrasSection: { title: string; subtitle: string; packsTitle: string; packSaving: string };
 
   // Navigation
   nav: {
+    school: string;
     home: string;
     licensedBoats?: string;
     captained?: string;
@@ -3218,6 +3220,33 @@ export interface Translations {
     newRule: { title: string; body: string; note: string };
     whatIs: { title: string; body: string };
     allows: { title: string; items: string[]; note: string };
+    bento: {
+      durationLabel: string;
+      durationFigure: string;
+      durationUnit: string;
+      durationNote: string;
+      durationCellsAria: string;
+      validLabel: string;
+      validStatement: string;
+      examLabel: string;
+      examFigure: string;
+      examUnit: string;
+      examNote: string;
+      expiryLabel: string;
+      expiryStatement: string;
+      rangeLabel: string;
+      rangeFigure: string;
+      rangeUnit: string;
+      rangeNote: string;
+      rangeAria: string;
+      lengthLabel: string;
+      lengthFigure: string;
+      lengthUnit: string;
+      lengthNote: string;
+      fleetLabel: string;
+      fleetCta: string;
+      photoAlt: string;
+    };
     course: { title: string; steps: { title: string; description: string }[]; note: string };
     fleet: { title: string; body: string; cta: string };
     faqTitle: string;
@@ -3263,12 +3292,13 @@ export interface Translations {
     seoTitle: string;
     seoDescription: string;
     navLabel: string;
-    hero: { title: string; subtitle: string };
+    hero: { eyebrow: string; title: string; subtitle: string };
     cta: string;
     ctaWhatsapp: string;
     ctaNote: string;
-    intro: string;
+    closeTitle: string;
     howTitle: string;
+    howImageAlt: string;
     steps: { title: string; text: string }[];
     includesTitle: string;
     includes: string[];

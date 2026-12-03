@@ -1,13 +1,14 @@
 import { useState, useEffect, type ReactNode } from "react";
 import { Link } from "wouter";
 import { motion, useReducedMotion } from "motion/react";
-import { ArrowRight, Check, ExternalLink, GraduationCap, Plus } from "lucide-react";
+import { ArrowRight, ExternalLink, GraduationCap, Plus } from "lucide-react";
 import { SiWhatsapp } from "@/components/icons/BrandIcons";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import { SEO } from "@/components/SEO";
 import { InteractiveHoverButton } from "@/components/ui/interactive-hover-button";
 import { CourseRail } from "@/components/TitulinSection";
+import TitulinFactsBento from "@/components/TitulinFactsBento";
 import { useLanguage } from "@/hooks/use-language";
 import { useTranslations } from "@/lib/translations";
 import { cn } from "@/lib/utils";
@@ -291,56 +292,35 @@ export default function NavigationLicensePage() {
         </div>
       </section>
 
-      {/* WHAT IT IS + WHAT IT ALLOWS */}
+      {/* WHAT IT IS + WHAT IT ALLOWS: one bento group (facts at a glance), definition in the heading band */}
       <div className={NAVY_BG}>
-        <section className={`${SHEET} bg-background py-16 sm:py-24`}>
-          <div className="container mx-auto grid max-w-6xl gap-12 px-4 lg:grid-cols-2 lg:items-start lg:gap-20">
+        <section
+          className={`${SHEET} bg-muted py-16 sm:py-24`}
+          aria-labelledby="titulin-what-title"
+        >
+          <div className="container mx-auto max-w-6xl px-4">
             <Rise>
-              <h2 className={H2}>{p?.whatIs?.title}</h2>
-              {/* El cuerpo es un solo parrafo de 3 frases: la primera es la definicion
-                  (destacada) y cada una de las demas es un dato suelto, con su filete. */}
-              <p className="mt-5 max-w-xl text-lg font-medium leading-snug text-foreground text-pretty sm:text-xl">
+              <h2 id="titulin-what-title" className={H2}>
+                {p?.whatIs?.title}
+              </h2>
+              <p className="mt-4 max-w-[44ch] text-lg leading-relaxed text-muted-foreground text-pretty">
                 {whatIsLead}
               </p>
-              <ul className="mt-6 max-w-xl border-t border-border">
-                {whatIsFacts.map(fact => (
-                  <li
-                    key={fact}
-                    className="border-b border-border py-4 text-base leading-relaxed text-muted-foreground text-pretty"
-                  >
-                    {fact}
-                  </li>
-                ))}
-              </ul>
             </Rise>
-            <Rise delay={0.1}>
-              <h2 className={H2}>{p?.allows?.title}</h2>
-              <motion.ul
-                variants={listVariants}
-                initial="hidden"
-                whileInView="show"
-                viewport={{ once: true, margin: "0px 0px -8% 0px" }}
-                className="mt-6 overflow-hidden rounded-2xl border border-border bg-card"
-              >
-                {(p?.allows?.items || []).map(item => (
-                  <motion.li
-                    key={item}
-                    variants={itemVariants}
-                    className="flex items-center gap-4 border-b border-border px-5 py-3.5 last:border-b-0 sm:px-6"
-                  >
-                    <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-success/10 text-success">
-                      <Check className="h-4 w-4" aria-hidden="true" />
-                    </span>
-                    <span className="text-base leading-snug text-foreground text-pretty">
-                      {item}
-                    </span>
-                  </motion.li>
-                ))}
-              </motion.ul>
-              <p className="mt-4 text-sm leading-relaxed text-muted-foreground text-pretty">
-                {p?.allows?.note}
-              </p>
-            </Rise>
+          </div>
+          <TitulinFactsBento fleetHref={licensedFleetPath} />
+          <div className="container mx-auto mt-8 max-w-6xl px-4">
+            <h3 className="font-heading text-xl font-semibold tracking-tight">{p?.allows?.title}</h3>
+            <ul className="mt-3 grid max-w-4xl gap-x-10 gap-y-2 text-base text-foreground sm:grid-cols-2">
+              {(p?.allows?.items || []).map(item => (
+                <li key={item} className="border-b border-border py-2 text-pretty">
+                  {item}
+                </li>
+              ))}
+            </ul>
+            <p className="mt-4 max-w-3xl text-sm leading-relaxed text-muted-foreground text-pretty">
+              {whatIsFacts.join(" ")} {p?.allows?.note}
+            </p>
           </div>
         </section>
       </div>

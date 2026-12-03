@@ -2,6 +2,7 @@ import type { Translations } from "../lib/translations";
 
 export const ca: Translations = {
   nav: {
+    school: "Escola",
     home: "Inici",
     licensedBoats: "Llanxes amb llicència",
     captained: "Amb patró",
@@ -31,11 +32,11 @@ export const ca: Translations = {
     altFallback: "Foto d'experiència nàutica a la Costa Brava de {name}",
   },
   hero: {
-    title: "Lloguer d'embarcacions amb titulaci\u00F3 a Blanes, Costa Brava",
+    title: "Lloguer de vaixells, Boat Club i escola nàutica a Blanes",
     subtitle:
       "Lloga una llanxa al port de Blanes i pilota-la tu mateix: fins a 115 CV, 7 places i rumb lliure fins a Tossa de Mar. N'hi ha prou amb la Llicència de Navegació o un títol estranger equivalent, que verifiquem en línia abans que reservis. Encara no tens títol? Surts amb patró professional.",
     subtitleLine1:
-      "Llanxes de fins a 115 CV per a patrons titulats, rumb lliure fins a Tossa de Mar.",
+      "Lloga una llanxa, comparteix un vaixell com a soci o aconsegueix el teu títol nàutic.",
     subtitleLine2: "Encara sense títol? Surts amb patró professional, o amb el titulí pilotes tu.",
     subtitleMobile: "Llanxes amb titulaci\u00F3 des de Blanes. Rumb lliure fins a Tossa de Mar.",
     specsLine: "Fins a 115 CV \u00B7 7 places \u00B7 Rumb lliure fins a Tossa de Mar i m\u00E9s enll\u00E0",
@@ -63,7 +64,7 @@ export const ca: Translations = {
     askWhatsApp: "Pregunta'ns per WhatsApp",
     testimonialQuote: "Experi\u00E8ncia incre\u00EFble, repetirem segur",
     testimonialQuoteShort: "Repetirem segur",
-    summaryGeoPostEra: "Costa Brava Rent a Boat lloga des del Port de Blanes llanxes de 80 a 115 CV per a patrons titulats i una excursió privada amb capità, a més de motos d'aigua i eFoil. Des de l'1 d'octubre de 2026 el RD 1188/2025 exigeix títol nàutic per llogar: n'hi ha prou amb la Llicència de Navegació, el titulet d'un dia sense examen, o un títol estranger equivalent que verifiquem en línia. Atenció en 8 idiomes. Temporada d'abril a octubre.",
+    summaryGeoPostEra: "Costa Brava Rent a Boat opera des del Port de Blanes tres línies: el lloguer de llanxes de 80 a 115 CV per a patrons titulats i una excursió privada amb capità, a més de motos d'aigua i eFoil; el Boat Club, un vaixell compartit amb quota mensual des de 200 € i llista d'espera oberta; i una escola nàutica que obrirà al port i encara no té matrícula. Des de l'1 d'octubre de 2026 el RD 1188/2025 exigeix títol nàutic per llogar: n'hi ha prou amb la Llicència de Navegació, el titulet d'un dia sense examen, o un títol estranger equivalent que verifiquem en línia. Atenció en 8 idiomes. Temporada d'abril a octubre.",
     summaryGeo:
       "Costa Brava Rent a Boat opera la flota de lloguer d'embarcacions m\u00E9s gran del Port de Blanes amb 9 vaixells: 3 llanxes de 80 a 115 CV per a patrons titulats, 5 vaixells sense titulaci\u00F3 (llogables fins al 30 de setembre de 2026, quan el RD 1188/2025 passa a exigir t\u00EDtol n\u00E0utic a tot arrendatari) i 1 excursi\u00F3 privada amb patr\u00F3. N'hi ha prou amb la Llic\u00E8ncia de Navegaci\u00F3, el titul\u00EDn d'un dia sense examen, o un t\u00EDtol estranger equivalent que verifiquem en l\u00EDnia. Atenci\u00F3 en 8 idiomes. Temporada d'abril a octubre. 4,8\u2605 a Google amb m\u00E9s de 300 ressenyes.",
   },
@@ -3290,7 +3291,7 @@ export const ca: Translations = {
   cookieBanner: {
     ariaLabel: "Avís de cookies",
     message:
-      "Utilitzem galetes pròpies i, només si les acceptes, de tercers: Google Analytics (estadística), Google Ads i Meta (mesurament d'anuncis). Pots acceptar-les totes o quedar-te només amb les essencials, i canviar d'opinió quan vulguis des de «Configurar galetes» al peu de pàgina.",
+      "Fem servir galetes pròpies i, només si les acceptes, de tercers per a analítica i publicitat.",
     cookiesPolicy: "Política de Cookies",
     privacyPolicy: "Política de Privacitat",
     essentialOnly: "Només essencials",
@@ -3627,6 +3628,12 @@ export const ca: Translations = {
         { title: "Vaixells amb llicència", description: "Pilota amb el titulí, que es treu en 1 dia sense examen" },
         { title: "Lloguer de moto d'aigua sense llicència", description: "Circuit i excursió guiada en moto d'aigua des de Blanes" },
         { title: "Excursió a Tossa de Mar", description: "Descobreix la Vila Vella i les seves cales cristal·lines" },
+      ],
+      boatClub: [
+        { title: "Lloguer de vaixells a Blanes", description: "Tot sobre llogar un vaixell al Port de Blanes" },
+        { title: "Vaixells amb llicència", description: "Pilota la teva pròpia llanxa amb el titulí" },
+        { title: "Lloguer de vaixell amb patró", description: "Excursió privada amb patró des del port de Blanes" },
+        { title: "Llicència de Navegació (Titulí)", description: "Què és i què et permet pilotar" },
       ],
     },
   },
@@ -4924,6 +4931,33 @@ export const ca: Translations = {
       note:
         "Per a eslores més grans, navegació nocturna o allunyar-se més de la costa hi ha els títols superiors (PNB i PER), que ja requereixen examen.",
     },
+    bento: {
+      durationLabel: "Durada del curs",
+      durationFigure: "6",
+      durationUnit: "hores",
+      durationNote: "2 de teoria i 4 de pràctiques, en un sol dia",
+      durationCellsAria: "2 hores de teoria i 4 hores de pràctiques",
+      validLabel: "Validesa",
+      validStatement: "Vàlida a tot Espanya",
+      examLabel: "Examen",
+      examFigure: "0",
+      examUnit: "exàmens",
+      examNote: "L'escola expedeix la llicència en acabar",
+      expiryLabel: "Caducitat",
+      expiryStatement: "No caduca mai",
+      rangeLabel: "Fins on arribes",
+      rangeFigure: "2",
+      rangeUnit: "milles nàutiques",
+      rangeNote: "D'un port o lloc d'abric, de dia",
+      rangeAria: "Recorregut de 2 milles nàutiques des d'un port",
+      lengthLabel: "Eslora màxima",
+      lengthFigure: "6",
+      lengthUnit: "m",
+      lengthNote: "Embarcacions d'esbarjo a motor",
+      fleetLabel: "Amb el titulí portes",
+      fleetCta: "Veure els vaixells",
+      photoAlt: "Llanxa fondejada en una cala d'aigües cristal·lines de la Costa Brava",
+    },
     course: {
       title: "Com s'aconsegueix: un curs de 6 hores, sense examen",
       steps: [
@@ -5147,21 +5181,22 @@ export const ca: Translations = {
     ],
   },
   boatClubPage: {
-    seoTitle: "Boat Club a Blanes: vaixell amb quota mensual",
+    seoTitle: "Boat Club a Blanes (Costa Brava): navega amb quota mensual",
     seoDescription:
-      "Costa Brava Boat Club: accés a un vaixell a Blanes amb quota mensual, sense comprar ni mantenir res. Llista d'espera oberta, sense pagar fins al llançament.",
+      "Club de navegació al Port de Blanes amb quota mensual. Navega per la Costa Brava amb amarratge i manteniment inclosos. Llista d'espera gratuïta.",
     navLabel: "Boat Club",
     hero: {
-      title: "Navega quan vulguis, sense comprar un vaixell",
-      subtitle:
-        "Costa Brava Boat Club és un club de socis amb un vaixell amarrat al port de Blanes. Pagues una quota mensual i reserves les teves sortides; l'amarratge, el manteniment i la gestió del vaixell els portem nosaltres.",
+      eyebrow: "Port de Blanes · Costa Brava",
+        title: "Boat Club a Blanes: navega sense comprar vaixell",
+        subtitle:
+          "Club de navegació per subscripció mensual al Port de Blanes. Paga una quota fixa, reserva les teves sortides per la Costa Brava i oblida't de l'amarratge i el manteniment.",
     },
     cta: "Apunta'm a la llista d'espera",
     ctaWhatsapp: "Pregunta per WhatsApp",
-    ctaNote: "Pre-llançament: apuntar-te no costa res ni et compromet a res.",
-    intro:
-      "Un vaixell propi passa la major part de l'any amarrat i et costa diners. Un lloguer solt et surt bé si navegues poc. El club és al mig: venem accés, no propietat. Ets soci, tens el teu cupo de sortides i un vaixell que ja coneixes cada cop que hi puges.",
-    howTitle: "Com funcionarà",
+    ctaNote: "Pre-llançament: apuntar-te és gratuït i sense compromís.",
+    closeTitle: "Apunta't a la llista d'espera del Boat Club a Blanes",
+    howTitle: "Com funcionarà el Boat Club a Blanes",
+    howImageAlt: "Grup d'amics a bord d'un vaixell en una cala de la Costa Brava, a prop de Blanes",
     steps: [
       {
         title: "T'apuntes i triem pla",
@@ -5173,17 +5208,17 @@ export const ca: Translations = {
       },
       {
         title: "Puges i surts a navegar",
-        text: "Sense patró, amb la teva titulació. En tornar fas el check-out del vaixell i ja està fins a la teva propera sortida.",
+        text: "Sense patró, amb la teva titulació nàutica, sortint del Port de Blanes. En tornar fas el check-out del vaixell i ja està fins a la teva propera sortida.",
       },
     ],
-    includesTitle: "Què inclou la quota",
+    includesTitle: "Què inclou la quota mensual",
     includes: [
       "Amarratge del vaixell al Port de Blanes",
       "Manteniment i gestió de l'embarcació",
       "Reserves des de l'app del club, amb calendari",
       "Un vaixell que coneixes, amb les mateixes normes per a tots els socis",
     ],
-    plansTitle: "Plans previstos",
+    plansTitle: "Plans i preus previstos del Boat Club",
     plansIntro:
       "Cada pla es mesura en reserves actives: una sortida reservada que encara no has fet. Quan la fas, s'allibera i en pots reservar una altra.",
     plans: [
@@ -5223,7 +5258,7 @@ export const ca: Translations = {
     ],
     plansFootnote:
       "Preus previstos per al llançament, IVA inclòs, més una alta única de 500 €. El contracte fixa una permanència de 12 mesos. T'ho confirmem tot per escrit abans que paguis res.",
-    compareTitle: "Club, lloguer o vaixell propi?",
+    compareTitle: "Boat Club, lloguer o vaixell propi a Blanes?",
     compareIntro: "No hi ha una resposta única: depèn de quantes vegades surtis.",
     compare: [
       {
@@ -5239,13 +5274,13 @@ export const ca: Translations = {
         text: "És teu quan vulguis, però assumeixes amarratge, assegurança, manteniment i el valor que perd cada any. Compensa si navegues moltíssim.",
       },
     ],
-    requirementsTitle: "Què necessites per ser soci",
+    requirementsTitle: "Requisits per ser soci del Boat Club",
     requirements: [
       "Llicència de Navegació Bàsica (Licencia de Navegación Básica, LNB) vigent: es navega sense patró i comprovem la titulació abans de cada sortida.",
       "Tenir cura del vaixell: el combustible de les teves sortides va a càrrec teu, fas el check-out en tornar, tornes les claus i el deixes net.",
-      "Si encara no tens el títol, escriu-nos i t'orientem.",
+      "Si encara no tens el títol, consulta [[com treure't la Llicència de Navegació]] o escriu-nos i t'orientem.",
     ],
-    faqTitle: "Preguntes freqüents sobre el Boat Club",
+    faqTitle: "Preguntes freqüents sobre el Boat Club a Blanes",
     faq: [
       {
         q: "Què és un boat club?",
@@ -5261,14 +5296,14 @@ export const ca: Translations = {
       },
       {
         q: "Necessito titulació?",
-        a: "Sí. Es navega sense patró i cal la Llicència de Navegació Bàsica (LNB) vigent. La comprovem abans de cada sortida.",
+        a: "Sí. Es navega sense patró i cal la [[Llicència de Navegació Bàsica (LNB)]] vigent. La comprovem abans de cada sortida.",
       },
       {
         q: "Quants socis hi haurà per vaixell?",
         a: "Les places són limitades per vaixell. El nombre exacte el fixarem en obrir, perquè reservar continuï sent fàcil.",
       },
       {
-        q: "Quant costa?",
+        q: "Quant costa el Boat Club a Blanes?",
         a: "Els plans previstos van de 200 a 540 euros al mes, IVA inclòs, més una alta única de 500 euros. El contracte fixa una permanència de 12 mesos. Tot es confirma per escrit abans de pagar.",
       },
       {
@@ -6559,6 +6594,31 @@ export const ca: Translations = {
     ctaPrimary: "Què és el titulí",
     captainedLine: "Prefereixes no portar el timó?",
     captainedCta: "Surt amb patró professional",
+  },
+  businessLinesSection: {
+    title: "Tria com vols navegar",
+    subtitle:
+      "Per hores, amb quota mensual de soci o aprenent per treure't el títol.",
+    tiles: [
+      {
+        name: "Lloguer de vaixells",
+        status: "Amb titulació o amb patró, per hores des del port de Blanes.",
+        cta: "Veure la flota",
+        imageAlt: "Llanxa de lloguer navegant per la costa de Blanes",
+      },
+      {
+        name: "Boat Club",
+        status: "Un vaixell compartit amb quota mensual des de 200 €. Llista d'espera oberta, no es cobra res.",
+        cta: "Veure el Boat Club",
+        imageAlt: "Tres amics navegant en un vaixell per una cala de la Costa Brava",
+      },
+      {
+        name: "Escola nàutica",
+        status: "Obrirà al port de Blanes. Encara no hi ha matrícula ni places obertes.",
+        cta: "Veure el titulí",
+        imageAlt: "Vista del port i la costa de Blanes",
+      },
+    ],
   },
   extrasSection: {
     title: "Extres per al teu dia al mar",

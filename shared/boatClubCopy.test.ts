@@ -24,6 +24,20 @@ const FORBIDDEN: Array<[string, RegExp]> = [
   ["competidor", /blanes boats|skipperi|click\s?&\s?boat/i],
 ];
 
+describe("navigationLicensePage.bento", () => {
+  const base = es.navigationLicensePage!.bento;
+  for (const [lang, locale] of Object.entries(LOCALES)) {
+    it(`${lang}: misma forma que es.ts, cifras iguales y sin guiones largos`, () => {
+      const b = locale.navigationLicensePage!.bento;
+      expect(Object.keys(b).sort()).toEqual(Object.keys(base).sort());
+      for (const k of ["durationFigure", "examFigure", "rangeFigure", "lengthFigure"] as const) {
+        expect(b[k], `${lang}.${k}`).toBe(base[k]);
+      }
+      expect(/[\u2013\u2014]/.test(JSON.stringify(b)), `${lang}: em/en dash`).toBe(false);
+    });
+  }
+});
+
 describe("boatClubPage", () => {
   const base = es.boatClubPage;
 
@@ -42,9 +56,43 @@ describe("boatClubPage", () => {
         expect(Object.keys(page.waitlist).sort()).toEqual(Object.keys(base.waitlist).sort());
       });
 
+      it("el bento de la home tiene la misma forma que es.ts", () => {
+        const sec = locale.businessLinesSection;
+        expect(sec, "bloque ausente").toBeDefined();
+        expect(sec.tiles).toHaveLength(3);
+        for (const tile of sec.tiles) {
+          expect(Object.keys(tile).sort()).toEqual(Object.keys(es.businessLinesSection.tiles[0]).sort());
+        }
+      });
+
+      it("la baldosa de la escuela no da fecha, precio ni matricula", () => {
+        const school = locale.businessLinesSection.tiles[2];
+        expect(school.status).not.toMatch(/\d|[€$£]/);
+        expect(school.status).not.toMatch(
+          /enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre|january|february|april|june|july|august|september|october|november|december|janvier|f[eé]vrier|mars|avril|juin|juillet|ao[uû]t|septembre|octobre|novembre|d[eé]cembre|januar|februar|m[aä]rz|juni|juli|dezember|gener|febrer|maig|juliol|setembre|desembre|gennaio|febbraio|aprile|maggio|giugno|luglio|agosto|settembre|ottobre|dicembre|januari|februari|maart|augustus|янв|февр|март|апрел|ма[йя]|июн|июл|авг|сент|октяб|нояб|декаб/i
+        );
+      });
+
+      it("el ultimo requisito lleva su enlace a la licencia", () => {
+        expect(page.requirements.at(-1)!.match(/\[\[[^\]]+\]\]/g)).toHaveLength(1);
+      });
+
+      it("la respuesta sobre titulacion lleva su enlace", () => {
+        expect(page.faq[3].a.match(/\[\[[^\]]+\]\]/g)).toHaveLength(1);
+      });
+
+      it("RelatedContent trae sus 4 enlaces traducidos", () => {
+        const rel = locale.relatedContent!.items.boatClub;
+        expect(rel).toHaveLength(4);
+        expect(JSON.stringify(rel)).not.toMatch(/[–—]/);
+        expect(page.closeTitle).toMatch(/Blanes|Бланес/);
+      });
+
       it("respeta los limites de SEO", () => {
         expect(page.seoTitle.length).toBeLessThanOrEqual(65);
         expect(page.seoDescription.length).toBeLessThanOrEqual(160);
+        expect(page.hero.eyebrow).toMatch(/Blanes|Бланес/);
+        expect(page.seoTitle + page.hero.title).toMatch(/Blanes|Бланес/);
       });
 
       it("mantiene los precios y las condiciones", () => {
@@ -57,7 +105,8 @@ describe("boatClubPage", () => {
       });
 
       it("no promete lo que no puede cumplir", () => {
-        const text = JSON.stringify(page);
+        // La seccion de la home (boatClubSection) dice lo mismo que la landing: misma vigilancia.
+        const text = JSON.stringify(page) + JSON.stringify(locale.businessLinesSection) + JSON.stringify([locale.hero.title, locale.hero.subtitleLine1, locale.hero.summaryGeoPostEra]);
         for (const [what, re] of FORBIDDEN) {
           expect(re.test(text), `${lang}: ${what}`).toBe(false);
         }

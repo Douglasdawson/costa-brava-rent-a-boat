@@ -123,43 +123,34 @@ export default function CookieBanner() {
     <div
       role="region"
       aria-label={cb?.ariaLabel ?? "Aviso de cookies"}
-      className={`fixed left-0 right-0 z-[300] bg-background shadow-lg transition-transform duration-200 ease-out ${
-        dockTop ? "top-0 border-b border-border pt-safe" : "bottom-0 border-t border-border pb-safe"
-      } ${animateIn ? "translate-y-0" : dockTop ? "-translate-y-full" : "translate-y-full"}`}
+      className={`fixed left-3 right-3 z-[300] rounded-2xl border border-border bg-background shadow-xl transition-[transform,opacity] duration-200 ease-out md:left-4 md:right-4 md:mx-auto md:max-w-5xl ${
+        dockTop ? "top-3 md:top-4" : "bottom-3 md:bottom-4"
+      } ${animateIn ? "translate-y-0 opacity-100" : dockTop ? "-translate-y-4 opacity-0" : "translate-y-4 opacity-0"}`}
     >
-      <div className="container mx-auto px-4 py-4 max-w-6xl">
-        <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4">
+      <div className="flex flex-col gap-3 p-4 md:flex-row md:items-center md:gap-5 md:px-5 md:py-3">
+        <div className="flex flex-1 items-center gap-3">
           <Cookie
-            className="w-6 h-6 text-primary dark:text-chart-1 flex-shrink-0 mt-0.5 sm:mt-0"
+            className="h-5 w-5 flex-shrink-0 text-primary dark:text-chart-1"
             aria-hidden="true"
           />
-          <div className="flex-1 text-sm text-foreground">
-            <p>
-              {cb?.message ??
-                "Utilizamos cookies propias y de terceros (Google Analytics) para mejorar tu experiencia y analizar el tráfico web."}{" "}
-              <a
-                href={localizedPath("cookiesPolicy")}
-                className="text-primary dark:text-chart-1 underline hover:text-primary dark:hover:text-chart-1/80 transition-colors"
-              >
-                {cb?.cookiesPolicy ?? "Política de Cookies"}
-              </a>
-              {" · "}
-              <a
-                href={localizedPath("privacyPolicy")}
-                className="text-primary dark:text-chart-1 underline hover:text-primary dark:hover:text-chart-1/80 transition-colors"
-              >
-                {cb?.privacyPolicy ?? "Política de Privacidad"}
-              </a>
-            </p>
-          </div>
-          <div className="flex flex-row gap-2 flex-shrink-0 w-full sm:w-auto">
-            <Button size="sm" onClick={handleEssentialOnly} className="flex-1 sm:flex-none text-xs">
-              {cb?.essentialOnly ?? "Solo esenciales"}
-            </Button>
-            <Button size="sm" onClick={handleAcceptAll} className="flex-1 sm:flex-none text-xs">
-              {cb?.acceptAll ?? "Aceptar todas"}
-            </Button>
-          </div>
+          <p className="text-sm text-foreground">
+            {cb?.message ??
+              "Usamos cookies propias y, solo si las aceptas, de terceros para analítica y publicidad."}{" "}
+            <a
+              href={localizedPath("cookiesPolicy")}
+              className="whitespace-nowrap text-primary dark:text-chart-1 underline hover:text-primary dark:hover:text-chart-1/80 transition-colors"
+            >
+              {cb?.cookiesPolicy ?? "Política de Cookies"}
+            </a>
+          </p>
+        </div>
+        <div className="flex flex-row gap-2">
+          <Button size="sm" onClick={handleEssentialOnly} className="min-h-11 flex-1 text-xs md:flex-none md:px-5">
+            {cb?.essentialOnly ?? "Solo esenciales"}
+          </Button>
+          <Button size="sm" onClick={handleAcceptAll} className="min-h-11 flex-1 text-xs md:flex-none md:px-5">
+            {cb?.acceptAll ?? "Aceptar todas"}
+          </Button>
         </div>
       </div>
     </div>

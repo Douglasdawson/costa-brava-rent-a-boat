@@ -1,5 +1,5 @@
-import { useState, useEffect } from "react";
-import { ArrowRight, Check, ChevronDown, MessageCircle } from "lucide-react";
+import { useCallback, useState, type ImgHTMLAttributes } from "react";
+import { ArrowRight, ChevronDown, MessageCircle } from "lucide-react";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import { SEO } from "@/components/SEO";
@@ -7,6 +7,7 @@ import RelatedContent from "@/components/RelatedContent";
 import BoatClubWaitlistModal from "@/components/BoatClubWaitlistModal";
 import { MobileStickyBar } from "@/components/MobileStickyBar";
 import { useLanguage } from "@/hooks/use-language";
+import { useThrottledScroll } from "@/hooks/useThrottledScroll";
 import { useTranslations } from "@/lib/translations";
 import { openWhatsApp } from "@/utils/whatsapp";
 import { trackWhatsAppClick } from "@/utils/analytics";
@@ -17,12 +18,22 @@ import {
 } from "@/utils/seo-config";
 import { generateBreadcrumbSchema, generateFAQSchema } from "@/utils/seo-schemas";
 
-const NAVY_CTA =
+/** Navy ground shared with the home and the titulin page (a shade lighter than the page in dark mode). */
+const NAVY = "bg-primary text-primary-foreground dark:bg-[hsl(215_45%_16%)] dark:text-foreground";
+const ON_NAVY_SOFT = "text-primary-foreground/80 dark:text-foreground/80";
+
+const PRIMARY_CTA =
   "inline-flex items-center justify-center gap-2 rounded-full bg-cta text-cta-foreground hover:bg-cta/90 font-semibold btn-elevated transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cta focus-visible:ring-offset-2";
 const LIGHT_CTA =
-  "inline-flex items-center justify-center gap-2 rounded-full bg-white text-cta hover:bg-white/90 font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-cta";
-const GHOST_CTA =
-  "inline-flex items-center justify-center gap-2 rounded-full border border-white/60 text-white hover:bg-white/10 font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2";
+  "inline-flex items-center justify-center gap-2 rounded-full bg-white text-primary hover:bg-white/90 font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-primary";
+const TEXT_LINK =
+  "inline-flex min-h-11 items-center gap-2 rounded-full px-1 font-semibold underline decoration-current/40 underline-offset-4 transition-colors hover:decoration-current focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-primary";
+
+const SECTION = "px-4 py-10 sm:px-6 sm:py-12 lg:py-16";
+// Past the hero, whose own CTA would otherwise be duplicated by the mobile bar.
+const STICKY_AFTER_PX = 600;
+const H2 =
+  "text-center font-heading text-h2 font-semibold tracking-tight text-foreground text-balance";
 
 // The WhatsApp message goes to the owner: Spanish for Spanish visitors, English for the rest.
 const WA_MESSAGE = {
@@ -30,24 +41,52 @@ const WA_MESSAGE = {
   en: "Hi! I'd like some information about the Costa Brava Rent a Boat Boat Club.",
 } as const;
 
-const HERO = "/images/boat-club/boat-club-blanes-hero.webp";
-const HERO_MOBILE = "/images/boat-club/boat-club-blanes-hero-mobile.webp";
+// Hero background: a vertical photo (sky on top for the headline on phones, the boat in the lower half).
+const FONDO = "/images/boat-club/boat-club-blanes-fondo.webp";
+const FONDO_MOBILE = "/images/boat-club/boat-club-blanes-fondo-mobile.webp";
+// Landscape photo for og:image and the Service schema (mirrored in server/seoInjector.ts).
+const OG_IMAGE = "/images/boat-club/boat-club-blanes-hero.webp";
 const MEMBERS = "/images/boat-club/boat-club-blanes-socios.webp";
+
+// react-dom 18.3 drops camelCase `fetchPriority`: the lowercase attribute is the one that reaches the DOM.
+const HIGH_PRIORITY = { fetchpriority: "high" } as unknown as ImgHTMLAttributes<HTMLImageElement>;
+
+/** In every locale compare[1] is the club column (same order as es.ts, length guarded by the copy test). */
+/** A requirement or FAQ answer may carry one "[[link text]]" marker that points to the licence page (stripped from the JSON-LD). */
+function withLink(text: string, href: string) {
+  const m = /\[\[(.+?)\]\]/.exec(text);
+  if (!m) return text;
+  return (
+    <>
+      {text.slice(0, m.index)}
+      <a href={href} className="font-medium underline underline-offset-4 hover:decoration-2 focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+        {m[1]}
+      </a>
+      {text.slice(m.index + m[0].length)}
+    </>
+  );
+}
+
+const CLUB_COLUMN = 1;
 
 /**
  * Landing of the Costa Brava Boat Club (subscription boat club, pre-launch). Nothing is sold
  * here: the page captures a waitlist through BoatClubWaitlistModal and a WhatsApp tap-out.
  * Copy lives in i18n `boatClubPage`; its forbidden wording (all-risk insurance, ownership,
  * unlimited, member counts) is guarded by shared/boatClubCopy.test.ts.
+ *
+ * Reading order: hero (what it is) > how it works + what the fee covers > plans (the decision)
+ * > is it for me (club vs rental vs owning, requirements) > questions > close. One waitlist
+ * action, repeated only at the decision points (hero, plans, close).
  */
 export default function BoatClubPage() {
-  const { language } = useLanguage();
+  const { language, localizedPath } = useLanguage();
   const t = useTranslations();
   const s = t.boatClubPage;
 
-  const [mounted, setMounted] = useState(false);
   const [waitlistOpen, setWaitlistOpen] = useState(false);
-  useEffect(() => setMounted(true), []);
+  const [pastHero, setPastHero] = useState(false);
+  useThrottledScroll(useCallback((y: number) => setPastHero(y > STICKY_AFTER_PX), []));
 
   const hreflangLinks = generateHreflangLinks("boatClub");
   const canonical = generateCanonicalUrl("boatClub", language);
@@ -71,11 +110,11 @@ export default function BoatClubPage() {
       serviceType: s.navLabel,
       description: s.seoDescription,
       url: canonical,
-      image: `${BASE_DOMAIN}${HERO}`,
+      image: `${BASE_DOMAIN}${OG_IMAGE}`,
       provider: { "@type": "LocalBusiness", "@id": `${BASE_DOMAIN}/#organization` },
       areaServed: { "@type": "Place", name: "Blanes, Costa Brava" },
     },
-    generateFAQSchema(s.faq.map(f => ({ question: f.q, answer: f.a }))),
+    generateFAQSchema(s.faq.map(f => ({ question: f.q, answer: f.a.replace(/\[\[(.+?)\]\]/g, "$1") }))),
   ];
 
   return (
@@ -85,106 +124,192 @@ export default function BoatClubPage() {
         description={s.seoDescription}
         keywords={s.navLabel}
         canonical={canonical}
-        ogImage={`${BASE_DOMAIN}${HERO}`}
+        ogImage={`${BASE_DOMAIN}${OG_IMAGE}`}
         hreflang={hreflangLinks}
         jsonLd={jsonLd}
       />
       <Navigation />
 
-      {/* HERO */}
-      <section className="relative isolate flex min-h-[78svh] items-center overflow-hidden pb-16 pt-28">
-        <picture>
-          <source media="(max-width: 640px)" srcSet={HERO_MOBILE} />
+      {/* HERO: the photo is the background. Full-bleed on phones (headline over the sky, boat below);
+          on desktop it fills the right half edge to edge, because the boat spans most of the width
+          and any text over it would cover the people. */}
+      <section className={`${NAVY} relative isolate overflow-hidden`}>
+        <picture className="absolute inset-0 -z-10 lg:left-1/2">
+          <source media="(max-width: 639px)" srcSet={FONDO_MOBILE} />
           <img
-            src={HERO}
-            alt={s.hero.title}
-            width={1920}
-            height={1071}
+            src={FONDO}
+            alt=""
+            width={1536}
+            height={2752}
             decoding="async"
             draggable={false}
-            className={`absolute inset-0 -z-10 h-full w-full object-cover will-change-transform transition-transform duration-[1200ms] ease-out motion-reduce:transition-none ${mounted ? "scale-100" : "scale-[1.06]"}`}
+            {...HIGH_PRIORITY}
+            className="h-full w-full object-cover object-bottom lg:object-[50%_96%]"
           />
         </picture>
-        <div className="absolute inset-0 -z-10 bg-gradient-to-b from-black/65 via-black/40 to-black/70" />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 -z-10 bg-gradient-to-b from-black/65 via-black/45 via-55% to-transparent to-80% lg:hidden"
+        />
 
-        <div className="mx-auto w-full max-w-3xl px-4 text-center text-white sm:px-6">
-          <h1 className="font-heading text-display font-bold leading-[1.05] tracking-tight text-balance [text-shadow:0_2px_18px_hsl(215_45%_12%/0.5)]">
-            {s.hero.title}
-          </h1>
-          <p className="mx-auto mt-5 max-w-xl text-lg text-white/90 text-pretty [text-shadow:0_1px_10px_hsl(215_45%_12%/0.45)]">
-            {s.hero.subtitle}
-          </p>
-          <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
-            <button type="button" onClick={openWaitlist} className={`${LIGHT_CTA} min-h-12 px-8 text-base`}>
-              {s.cta}
-              <ArrowRight className="h-5 w-5" />
-            </button>
-            <button
-              type="button"
-              onClick={() => askWhatsApp("boat_club_hero")}
-              className={`${GHOST_CTA} min-h-12 px-8 text-base`}
-            >
-              <MessageCircle className="h-5 w-5" />
-              {s.ctaWhatsapp}
-            </button>
+        <div className="mx-auto flex min-h-[100svh] w-full max-w-6xl flex-col px-4 pb-10 pt-24 sm:px-6 lg:min-h-[640px] lg:justify-center lg:pb-16 lg:pt-32">
+          <div className="lg:max-w-[calc(50vw-max(1.5rem,(100vw-72rem)/2)-2.5rem)]">
+            <p className="mb-3 text-sm font-semibold tracking-wide text-primary-foreground/90 dark:text-foreground/90">{s.hero.eyebrow}</p>
+            <h1 className="font-heading text-display font-semibold text-balance">{s.hero.title}</h1>
+            <p className={`mt-4 max-w-[46ch] text-base text-pretty sm:mt-5 sm:text-lg text-primary-foreground/90 dark:text-foreground/90 lg:text-primary-foreground/80 lg:dark:text-foreground/80`}>
+              {s.hero.subtitle}
+            </p>
+            <div className="mt-6 flex flex-col items-start gap-3 sm:mt-8 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-6 sm:gap-y-2">
+              <button type="button" onClick={openWaitlist} className={`${LIGHT_CTA} min-h-12 whitespace-nowrap px-7 text-base`}>
+                {s.cta}
+                <ArrowRight className="h-5 w-5" aria-hidden="true" />
+              </button>
+              {/* Phones already have the floating WhatsApp button */}
+              <button type="button" onClick={() => askWhatsApp("boat_club_hero")} className={`${TEXT_LINK} hidden whitespace-nowrap sm:inline-flex`}>
+                <MessageCircle className="h-5 w-5" aria-hidden="true" />
+                {s.ctaWhatsapp}
+              </button>
+            </div>
+            <p className="mt-3 max-w-[46ch] text-sm text-pretty sm:mt-4 text-primary-foreground/90 dark:text-foreground/90 lg:text-primary-foreground/80 lg:dark:text-foreground/80">
+              {s.ctaNote}
+            </p>
           </div>
-          <p className="mt-4 text-sm text-white/80">{s.ctaNote}</p>
         </div>
       </section>
 
-      {/* INTRO */}
-      <section className="px-4 py-14 sm:px-6 lg:py-20">
-        <p className="mx-auto max-w-2xl text-center font-heading text-xl font-medium leading-snug text-foreground text-pretty sm:text-2xl">
-          {s.intro}
-        </p>
-      </section>
-
-      {/* HOW IT WORKS: a real 3-step sequence */}
-      <section className="border-y border-border bg-muted/40 px-4 py-14 sm:px-6 lg:py-20">
-        <div className="mx-auto max-w-5xl">
-          <h2 className="text-center font-heading text-h2 font-bold text-foreground text-balance">
+      {/* HOW IT WORKS + WHAT THE FEE COVERS: one block, steps on one side, photo on the other */}
+      <section className={SECTION} aria-labelledby="bc-how-title">
+        <div className="mx-auto max-w-6xl">
+          <h2 id="bc-how-title" className={H2}>
             {s.howTitle}
           </h2>
-          <ol className="mt-10 grid gap-10 md:grid-cols-3 md:gap-0 md:divide-x md:divide-border">
-            {s.steps.map((step, i) => (
-              <li key={step.title} className="md:px-8 md:first:pl-0 md:last:pr-0">
-                <span
-                  aria-hidden="true"
-                  className="font-heading text-6xl font-bold leading-none text-cta/15"
-                >
-                  {i + 1}
-                </span>
-                <h3 className="mt-3 font-heading text-lg font-semibold text-foreground">
-                  {step.title}
+          <div className="mt-8 grid items-stretch gap-8 sm:mt-10 lg:grid-cols-2 lg:gap-14">
+            <div className="relative aspect-[16/10] overflow-hidden rounded-2xl sm:aspect-[4/3] lg:aspect-auto">
+              <img
+                src={MEMBERS}
+                alt={s.howImageAlt}
+                width={1200}
+                height={896}
+                loading="lazy"
+                decoding="async"
+                className="absolute inset-0 h-full w-full object-cover"
+              />
+            </div>
+            <div>
+              <ol>
+                {s.steps.map((step, i) => (
+                  <li key={step.title} className="relative flex gap-4 pb-7 last:pb-0">
+                    {i < s.steps.length - 1 && (
+                      <span
+                        aria-hidden="true"
+                        className="absolute bottom-1 left-4 top-9 w-px -translate-x-1/2 bg-border"
+                      />
+                    )}
+                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary text-sm font-semibold text-primary-foreground dark:bg-[hsl(215_45%_22%)]">
+                      {i + 1}
+                    </span>
+                    <div>
+                      <h3 className="font-heading text-lg font-semibold text-foreground">
+                        {step.title}
+                      </h3>
+                      <p className="mt-1 leading-relaxed text-muted-foreground text-pretty">
+                        {step.text}
+                      </p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+              <div className="mt-8 border-t border-border pt-6">
+                <h3 className="font-heading text-lg font-semibold text-foreground">
+                  {s.includesTitle}
                 </h3>
-                <p className="mt-2 leading-relaxed text-muted-foreground">{step.text}</p>
-              </li>
-            ))}
-          </ol>
+                <ul className="mt-2 divide-y divide-border">
+                  {s.includes.map(item => (
+                    <li key={item} className="py-2.5 leading-snug text-foreground text-pretty">
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
-      {/* WHAT THE FEE INCLUDES */}
-      <section className="px-4 py-14 sm:px-6 lg:py-20">
-        <div className="mx-auto grid max-w-5xl items-center gap-10 md:grid-cols-2 md:gap-14">
-          <img
-            src={MEMBERS}
-            alt={s.includesTitle}
-            width={1200}
-            height={896}
-            loading="lazy"
-            decoding="async"
-            className="aspect-[4/3] w-full rounded-2xl object-cover"
-          />
-          <div>
-            <h2 className="font-heading text-h2 font-bold text-foreground text-balance">
-              {s.includesTitle}
-            </h2>
-            <ul className="mt-6 space-y-4">
-              {s.includes.map(item => (
-                <li key={item} className="flex items-start gap-3">
-                  <Check className="mt-1 h-5 w-5 flex-shrink-0 text-success" aria-hidden="true" />
-                  <span className="leading-relaxed text-foreground">{item}</span>
+      {/* PLANS: the decision. The only tinted band on the page, one panel split in three. */}
+      <section className={`${SECTION} bg-muted/50`} aria-labelledby="bc-plans-title">
+        <div className="mx-auto max-w-5xl">
+          <h2 id="bc-plans-title" className={H2}>
+            {s.plansTitle}
+          </h2>
+          <p className="mx-auto mt-3 max-w-2xl text-center text-muted-foreground text-pretty">
+            {s.plansIntro}
+          </p>
+          <div className="mt-8 grid divide-y divide-border overflow-hidden rounded-2xl border border-border bg-card md:grid-cols-3 md:divide-x md:divide-y-0">
+            {s.plans.map(plan => (
+              <div
+                key={plan.name}
+                className="flex flex-col p-5 md:row-span-4 md:grid md:grid-rows-subgrid md:p-6 lg:p-8"
+              >
+                <h3 className="font-heading text-lg font-semibold text-foreground">{plan.name}</h3>
+                <p className="mt-1 text-sm text-muted-foreground text-pretty">{plan.summary}</p>
+                <p className="mt-4 flex items-baseline gap-2 sm:mt-5">
+                  <span className="font-heading text-4xl font-semibold tabular-nums tracking-tight text-foreground sm:text-5xl">
+                    {plan.price}
+                  </span>
+                  <span className="text-sm text-muted-foreground">{plan.per}</span>
+                </p>
+                <ul className="mt-4 divide-y divide-border/70 text-sm text-foreground sm:mt-5">
+                  {plan.features.map(f => (
+                    <li key={f} className="py-2 text-pretty sm:py-2.5">
+                      {f}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+          <p className="mx-auto mt-5 max-w-2xl text-center text-sm text-muted-foreground text-pretty">
+            {s.plansFootnote}
+          </p>
+          <div className="mt-6 text-center">
+            <button type="button" onClick={openWaitlist} className={`${PRIMARY_CTA} min-h-12 px-8 text-base`}>
+              {s.cta}
+              <ArrowRight className="h-5 w-5" aria-hidden="true" />
+            </button>
+          </div>
+        </div>
+      </section>
+
+      {/* IS IT FOR ME: club vs renting vs owning (the club column is the one that matters), then the requirements */}
+      <section className={SECTION} aria-labelledby="bc-compare-title">
+        <div className="mx-auto max-w-5xl">
+          <h2 id="bc-compare-title" className={H2}>
+            {s.compareTitle}
+          </h2>
+          <p className="mx-auto mt-3 max-w-2xl text-center text-muted-foreground text-pretty">
+            {s.compareIntro}
+          </p>
+          <div className="mt-6 grid gap-1 sm:mt-8 md:grid-cols-3 md:gap-4">
+            {s.compare.map((c, i) => (
+              <div
+                key={c.title}
+                className={`rounded-2xl p-5 md:p-6 ${i === CLUB_COLUMN ? "bg-primary/[0.06] dark:bg-primary/20" : ""}`}
+              >
+                <h3 className="font-heading text-lg font-semibold text-foreground">{c.title}</h3>
+                <p className="mt-2 leading-relaxed text-muted-foreground text-pretty">{c.text}</p>
+              </div>
+            ))}
+          </div>
+
+          <div className="mt-6 grid gap-3 rounded-2xl border border-border p-5 sm:mt-8 sm:p-6 lg:grid-cols-[16rem_1fr] lg:gap-10 lg:p-8">
+            <h3 className="font-heading text-xl font-semibold text-foreground text-balance">
+              {s.requirementsTitle}
+            </h3>
+            <ul className="divide-y divide-border">
+              {s.requirements.map(r => (
+                <li key={r} className="py-2.5 leading-relaxed text-foreground first:pt-0 last:pb-0 text-pretty sm:py-3">
+                  {withLink(r, localizedPath("navigationLicense"))}
                 </li>
               ))}
             </ul>
@@ -192,142 +317,61 @@ export default function BoatClubPage() {
         </div>
       </section>
 
-      {/* PLANS */}
-      <section className="bg-muted/40 px-4 py-14 sm:px-6 lg:py-20">
-        <div className="mx-auto max-w-5xl">
-          <h2 className="text-center font-heading text-h2 font-bold text-foreground text-balance">
-            {s.plansTitle}
-          </h2>
-          <p className="mx-auto mt-4 max-w-2xl text-center text-muted-foreground text-pretty">
-            {s.plansIntro}
-          </p>
-          <div className="mt-10 grid gap-5 md:grid-cols-3">
-            {s.plans.map(plan => (
-              <div
-                key={plan.name}
-                className="flex flex-col rounded-2xl border border-border bg-card p-6"
-              >
-                <h3 className="font-heading text-lg font-semibold text-foreground">{plan.name}</h3>
-                <p className="mt-1 text-sm text-muted-foreground md:min-h-10">{plan.summary}</p>
-                <p className="mt-5 flex items-baseline gap-1.5">
-                  <span className="font-heading text-4xl font-bold text-foreground">{plan.price}</span>
-                  <span className="text-sm text-muted-foreground">{plan.per}</span>
-                </p>
-                <ul className="mt-5 space-y-2.5 border-t border-border pt-5">
-                  {plan.features.map(f => (
-                    <li key={f} className="flex items-start gap-2.5 text-sm text-foreground">
-                      <Check className="mt-0.5 h-4 w-4 flex-shrink-0 text-success" aria-hidden="true" />
-                      <span>{f}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
-          <p className="mx-auto mt-6 max-w-2xl text-center text-sm text-muted-foreground text-pretty">
-            {s.plansFootnote}
-          </p>
-          <div className="mt-8 text-center">
-            <button type="button" onClick={openWaitlist} className={`${NAVY_CTA} min-h-12 px-8 text-base`}>
-              {s.cta}
-              <ArrowRight className="h-5 w-5" />
-            </button>
-          </div>
-        </div>
-      </section>
-
-      {/* CLUB vs RENTAL vs OWNING: honest, no invented numbers */}
-      <section className="px-4 py-14 sm:px-6 lg:py-20">
-        <div className="mx-auto max-w-5xl">
-          <h2 className="text-center font-heading text-h2 font-bold text-foreground text-balance">
-            {s.compareTitle}
-          </h2>
-          <p className="mx-auto mt-4 max-w-2xl text-center text-muted-foreground text-pretty">
-            {s.compareIntro}
-          </p>
-          <div className="mt-10 grid gap-8 md:grid-cols-3 md:gap-0 md:divide-x md:divide-border">
-            {s.compare.map(c => (
-              <div key={c.title} className="md:px-8 md:first:pl-0 md:last:pr-0">
-                <h3 className="font-heading text-lg font-semibold text-foreground">{c.title}</h3>
-                <p className="mt-2 leading-relaxed text-muted-foreground">{c.text}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* REQUIREMENTS */}
-      <section className="border-y border-border bg-muted/40 px-4 py-14 sm:px-6 lg:py-20">
-        <div className="mx-auto max-w-2xl">
-          <h2 className="text-center font-heading text-h2 font-bold text-foreground text-balance">
-            {s.requirementsTitle}
-          </h2>
-          <ul className="mt-8 space-y-4">
-            {s.requirements.map(r => (
-              <li key={r} className="flex items-start gap-3">
-                <Check className="mt-1 h-5 w-5 flex-shrink-0 text-success" aria-hidden="true" />
-                <span className="leading-relaxed text-foreground">{r}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
       {/* FAQ: native <details>, born folded; answers stay in the DOM for SEO/JSON-LD */}
-      <section className="px-4 py-14 sm:px-6 lg:py-20">
-        <div className="mx-auto max-w-2xl">
-          <h2 className="text-center font-heading text-h2 font-bold text-foreground text-balance">
+      <section className={`${SECTION} border-t border-border`} aria-labelledby="bc-faq-title">
+        <div className="mx-auto max-w-5xl">
+          <h2 id="bc-faq-title" className={H2}>
             {s.faqTitle}
           </h2>
-          <div className="mt-8 divide-y divide-border border-y border-border">
+          <div className="mt-6 grid items-start gap-x-12 border-t border-border sm:mt-8 lg:grid-cols-2">
             {s.faq.map(f => (
-              <details key={f.q} className="group py-1">
-                <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-4 py-3 font-heading font-semibold text-foreground [&::-webkit-details-marker]:hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cta focus-visible:ring-offset-2 rounded">
+              <details key={f.q} className="group border-b border-border">
+                <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 py-3 font-heading font-semibold text-foreground [&::-webkit-details-marker]:hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cta focus-visible:ring-offset-2 rounded">
                   {f.q}
                   <ChevronDown
                     className="h-5 w-5 flex-shrink-0 text-muted-foreground transition-transform group-open:rotate-180 motion-reduce:transition-none"
                     aria-hidden="true"
                   />
                 </summary>
-                <p className="pb-4 leading-relaxed text-muted-foreground">{f.a}</p>
+                <p className="pb-4 leading-relaxed text-muted-foreground text-pretty">{withLink(f.a, localizedPath("navigationLicense"))}</p>
               </details>
             ))}
           </div>
         </div>
       </section>
 
-      {/* CLOSING CTA */}
-      <section className="bg-cta px-4 py-16 text-cta-foreground sm:px-6 lg:py-20">
+      {/* CLOSE */}
+      <section className={`${NAVY} px-4 py-12 sm:px-6 lg:py-14`} aria-labelledby="bc-close-title">
         <div className="mx-auto max-w-2xl text-center">
-          <h2 className="font-heading text-h2 font-bold text-balance">{s.waitlist.title}</h2>
-          <p className="mt-4 text-white/80 text-pretty">{s.waitlist.intro}</p>
-          <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
-            <button type="button" onClick={openWaitlist} className={`${LIGHT_CTA} min-h-12 px-8 text-base`}>
+          <h2 id="bc-close-title" className="font-heading text-h2 font-semibold tracking-tight text-balance">
+            {s.closeTitle}
+          </h2>
+          <p className={`mt-3 text-pretty ${ON_NAVY_SOFT}`}>{s.waitlist.intro}</p>
+          <div className="mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-6">
+            <button type="button" onClick={openWaitlist} className={`${LIGHT_CTA} min-h-12 px-7 text-base`}>
               {s.cta}
-              <ArrowRight className="h-5 w-5" />
+              <ArrowRight className="h-5 w-5" aria-hidden="true" />
             </button>
-            <button
-              type="button"
-              onClick={() => askWhatsApp("boat_club_footer")}
-              className={`${GHOST_CTA} min-h-12 px-8 text-base`}
-            >
-              <MessageCircle className="h-5 w-5" />
+            <button type="button" onClick={() => askWhatsApp("boat_club_footer")} className={TEXT_LINK}>
+              <MessageCircle className="h-5 w-5" aria-hidden="true" />
               {s.ctaWhatsapp}
             </button>
           </div>
         </div>
       </section>
 
-      <MobileStickyBar>
-        <div className="flex items-center justify-between gap-3">
-          <p className="text-sm font-bold leading-tight text-foreground">{s.navLabel}</p>
-          <button type="button" onClick={openWaitlist} className={`${NAVY_CTA} min-h-11 flex-shrink-0 px-6 text-sm`}>
-            {s.waitlist.submit}
-          </button>
-        </div>
-      </MobileStickyBar>
+      <RelatedContent currentPage="boatClub" variant="links" />
 
-      <RelatedContent currentPage="boatClub" />
+      {pastHero && (
+        <MobileStickyBar>
+          <div className="flex items-center justify-between gap-3">
+            <p className="text-sm font-bold leading-tight text-foreground">{s.navLabel}</p>
+            <button type="button" onClick={openWaitlist} className={`${PRIMARY_CTA} min-h-11 flex-shrink-0 px-6 text-sm`}>
+              {s.waitlist.submit}
+            </button>
+          </div>
+        </MobileStickyBar>
+      )}
       <Footer />
 
       <BoatClubWaitlistModal open={waitlistOpen} onClose={() => setWaitlistOpen(false)} />

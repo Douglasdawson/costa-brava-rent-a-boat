@@ -119,21 +119,7 @@ export default function GarantiasPage() {
               className="object-[center_55%]"
             />
           }
-        >
-          {/* Both prices as one ruled strip, not loose pills. */}
-          <dl className="mx-auto mt-8 grid max-w-xl overflow-hidden rounded-2xl border border-white/25 bg-black/25 text-left text-sm text-white sm:grid-cols-2">
-            <div className="flex items-baseline justify-between gap-3 px-4 py-3.5">
-              <dt className="font-medium">{t.booking.coverages.weatherName}</dt>
-              <dd className="font-heading font-semibold tabular-nums">{prices.weatherPrice}€</dd>
-            </div>
-            <div className="flex items-baseline justify-between gap-3 border-t border-white/25 px-4 py-3.5 sm:border-l sm:border-t-0">
-              <dt className="font-medium">{t.booking.coverages.depositName}</dt>
-              <dd className="font-heading font-semibold tabular-nums">
-                {prices.depositPriceSL}-{prices.depositPriceCL}€
-              </dd>
-            </div>
-          </dl>
-        </PageHero>
+        />
 
         {/* RECORD 1 — Garantía de mal tiempo. */}
         <Sheet tone="background" next="muted" aria-label={t.booking.coverages.weatherName}>
@@ -254,8 +240,7 @@ export default function GarantiasPage() {
           </Rise>
         </Sheet>
 
-        {/* Page-level footnote: the disclaimer covers BOTH guarantees, so it sits
-          outside either record rather than at the tail of the second one. */}
+        {/* Page-level legal band: the disclaimer covers BOTH guarantees, so it sits outside either record. */}
         <Sheet
           pad="none"
           tone="background"
@@ -270,34 +255,9 @@ export default function GarantiasPage() {
             <div className="mt-5">
               <LastUpdated date="2026-07-25" />
             </div>
-          </div>
-        </Sheet>
-
-        {/* CLOSE: the decision belongs in the booking flow, so send them there. */}
-        <Sheet tone="navy" next="background" aria-labelledby="garantias-cta-title">
-          <Rise className="container mx-auto max-w-3xl px-4 text-center">
-            <h2 id="garantias-cta-title" className={H2}>
-              {g.ctaTitle}
-            </h2>
-            <InteractiveHoverButton
-              tone="light"
-              onClick={() => openBookingModal()}
-              className="mt-8 min-h-12 px-8 text-base"
-            >
-              {g.ctaLabel}
-            </InteractiveHoverButton>
-          </Rise>
-        </Sheet>
-
-        <Sheet
-          pad="none"
-          tone="background"
-          next="footer"
-          className="py-10 sm:py-12"
-          aria-label={g.conditionsLink}
-        >
-          <div className="container mx-auto max-w-3xl px-4">
-            <TrustBadges t={t} />
+            <div className="mt-8">
+              <TrustBadges t={t} />
+            </div>
             {/* Una garantia comercial que se vende debe poder leerse: el texto que
               la define vive en las condiciones generales, no en esta pagina. */}
             <p className="mt-8 text-center text-sm text-muted-foreground">
@@ -310,6 +270,22 @@ export default function GarantiasPage() {
               </a>
             </p>
           </div>
+        </Sheet>
+
+        {/* CLOSE: the decision belongs in the booking flow, so send them there. */}
+        <Sheet tone="navy" next="footer" aria-labelledby="garantias-cta-title">
+          <Rise className="container mx-auto max-w-3xl px-4 text-center">
+            <h2 id="garantias-cta-title" className={H2}>
+              {g.ctaTitle}
+            </h2>
+            <InteractiveHoverButton
+              tone="light"
+              onClick={() => openBookingModal()}
+              className="mt-8 min-h-12 px-8 text-base"
+            >
+              {g.ctaLabel}
+            </InteractiveHoverButton>
+          </Rise>
         </Sheet>
 
         <div className={TONE_BG.footer}>

@@ -27,6 +27,7 @@ import { BOAT_DATA, isCaptainedBoat, type BoatData } from "@shared/boatData";
 import { minPriceAcrossBoats } from "@shared/pricing";
 import { translateBoatText } from "@shared/boatTextTranslations";
 import CategoryHero from "@/components/CategoryHero";
+import { FoldSheet } from "@/components/FoldStack";
 
 // The server injects the canonical JSON-LD graph for this route (Service +
 // ItemList + FAQPage + HowTo + Breadcrumb, built from the same i18n keys the
@@ -217,84 +218,167 @@ export default function CategoryLicensedPage() {
         </div>
       </Sheet>
 
-      {/* WHAT IS A LICENSED POWERBOAT */}
-      <Sheet tone="muted" next="background" aria-labelledby="licensed-what-title">
-        <div className="container mx-auto grid max-w-6xl items-start gap-10 px-4 lg:grid-cols-[7fr_5fr] lg:gap-16">
-          <Rise>
-            <h2 id="licensed-what-title" className={H2}>
-              {cl.whatAreTitle}
-            </h2>
-            <DefList
-              className="mt-8"
-              items={[
-                { title: cl.advancedNavigation, desc: cl.advancedNavigationDesc },
-                { title: cl.greaterFreedom, desc: cl.greaterFreedomDesc },
-                { title: cl.professionalEquipment, desc: cl.professionalEquipmentDesc },
-                { title: cl.superiorPerformance, desc: cl.superiorPerformanceDesc },
-              ]}
-            />
-            <div className="mt-6 rounded-2xl border border-border bg-background p-5">
-              <h3 className="font-heading text-base font-semibold text-foreground">
-                {cl.synonymsTitle}
-              </h3>
-              <p className="mt-1 text-base leading-relaxed text-muted-foreground text-pretty">
-                {cl.synonymsBody}
-              </p>
-            </div>
-          </Rise>
-          <Rise delay={0.1} className="lg:sticky lg:top-28">
-            <img
-              src="/images/boats/pacific-craft/alquiler-barco-pacific-craft-625-rent-a-boat-costa-brava-blanes-cala-agua-cristalina.webp"
-              alt="Licensed powerboat in the crystal-clear waters of a Costa Brava cove"
-              className="aspect-[4/5] w-full rounded-2xl object-cover"
-              loading="lazy"
-              width={640}
-              height={800}
-            />
-          </Rise>
-        </div>
-      </Sheet>
-
-      {/* ROUTE: BLANES TO TOSSA */}
-      <Sheet tone="background" next="muted" aria-labelledby="licensed-route-title">
-        <div className="container mx-auto grid max-w-6xl items-start gap-10 px-4 lg:grid-cols-[5fr_7fr] lg:gap-16">
-          <Rise>
-            <div className="overflow-hidden rounded-2xl">
-              <img
-                src="/images/boats/pacific-craft/alquiler-barco-pacific-craft-625-rent-a-boat-costa-brava-blanes-cala-costa-brava.webp"
-                alt="Licensed powerboat navigating along the Costa Brava coastline"
-                className="aspect-[4/3] w-full object-cover lg:aspect-[4/5]"
-                loading="lazy"
-                width={1920}
-                height={600}
-              />
-            </div>
-          </Rise>
-          <Rise delay={0.1}>
-            <h2 id="licensed-route-title" className={H2}>
-              {cl.routeTitle}
-            </h2>
-            <LeadFacts text={cl.routeIntro} className="mt-5" />
-            <StepList className="mt-8" steps={routeStops.map(stop => ({ text: stop }))} />
-            <div className="mt-6 flex flex-wrap gap-3">
-              <a href={localizedPath("locationTossa")} className={PILL_LINK}>
-                {cl.linksTossa}
-                <ChevronRight className="h-4 w-4" aria-hidden="true" />
-              </a>
-              <a
-                href={localizedPath("blogDetail", "alquiler-barco-tossa-de-mar-desde-blanes")}
-                className={PILL_LINK}
-              >
-                {cl.linksBlogTossa}
-                <ChevronRight className="h-4 w-4" aria-hidden="true" />
-              </a>
-            </div>
-          </Rise>
-        </div>
-      </Sheet>
+      {/* FOLDED BODY: what it is, regulation, route, comparison and links; born folded, text stays in the DOM */}
+      <FoldSheet
+        idPrefix="licensed-fold"
+        label={cl.whatAreTitle}
+        tone="muted"
+        next="background"
+        items={[
+          {
+            id: "what",
+            title: cl.whatAreTitle,
+            content: (
+              <>
+                <DefList
+                  items={[
+                    { title: cl.advancedNavigation, desc: cl.advancedNavigationDesc },
+                    { title: cl.greaterFreedom, desc: cl.greaterFreedomDesc },
+                    { title: cl.professionalEquipment, desc: cl.professionalEquipmentDesc },
+                    { title: cl.superiorPerformance, desc: cl.superiorPerformanceDesc },
+                  ]}
+                />
+                <div className="mt-6 rounded-2xl border border-border bg-background p-5">
+                  <h3 className="font-heading text-base font-semibold text-foreground">
+                    {cl.synonymsTitle}
+                  </h3>
+                  <p className="mt-1 text-base leading-relaxed text-muted-foreground text-pretty">
+                    {cl.synonymsBody}
+                  </p>
+                </div>
+              </>
+            ),
+          },
+          {
+            id: "regulation",
+            title: cl.regulationTitle,
+            content: (
+              <>
+                <LeadFacts text={cl.regulationIntro} />
+                <p className="mt-5 rounded-2xl border border-border bg-background p-5 text-base leading-relaxed text-muted-foreground text-pretty sm:p-6">
+                  {cl.regulationForeign}
+                </p>
+                <Callout className="mt-4">{cl.regulationFuelDeposit}</Callout>
+              </>
+            ),
+          },
+          {
+            id: "route",
+            title: cl.routeTitle,
+            content: (
+              <>
+                <LeadFacts text={cl.routeIntro} />
+                <StepList className="mt-6" steps={routeStops.map(stop => ({ text: stop }))} />
+                <div className="mt-6 flex flex-wrap gap-3">
+                  <a href={localizedPath("locationTossa")} className={PILL_LINK}>
+                    {cl.linksTossa}
+                    <ChevronRight className="h-4 w-4" aria-hidden="true" />
+                  </a>
+                  <a
+                    href={localizedPath("blogDetail", "alquiler-barco-tossa-de-mar-desde-blanes")}
+                    className={PILL_LINK}
+                  >
+                    {cl.linksBlogTossa}
+                    <ChevronRight className="h-4 w-4" aria-hidden="true" />
+                  </a>
+                </div>
+              </>
+            ),
+          },
+          {
+            id: "comparison",
+            title: cl.comparisonTitle,
+            content: (
+              <>
+                <LeadFacts text={cl.comparisonIntro} />
+                <div className="mt-6 overflow-hidden rounded-2xl border border-border bg-card">
+                  <div className="overflow-x-auto">
+                    <table className="w-full text-sm">
+                      <thead>
+                        <tr className="border-b border-border">
+                          <th className="p-4 text-left font-medium text-muted-foreground">
+                            {cl.comparisonBoatName}
+                          </th>
+                          <th className="p-4 text-left font-medium text-muted-foreground">
+                            {cl.comparisonCapacity}
+                          </th>
+                          <th className="p-4 text-left font-medium text-muted-foreground">
+                            {cl.comparisonEngine}
+                          </th>
+                          <th className="p-4 text-left font-medium text-muted-foreground">
+                            {cl.comparisonBestFor}
+                          </th>
+                          <th className="p-4 text-right font-medium text-muted-foreground">
+                            {cl.comparisonPriceLow}
+                          </th>
+                          <th className="p-4 text-right font-medium text-muted-foreground">
+                            {cl.comparisonPriceHigh}
+                          </th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {comparisonBoats.map(boat => (
+                          <tr key={boat.id} className="border-b border-border last:border-b-0">
+                            <td className="p-4 font-medium">
+                              <a
+                                href={localizedPath("boatDetail", boat.id)}
+                                className="text-foreground underline decoration-border underline-offset-4 [@media(hover:hover)]:hover:decoration-foreground"
+                              >
+                                {boat.data.name}
+                              </a>
+                            </td>
+                            <td className="p-4 text-muted-foreground">
+                              {boat.data.specifications.capacity}
+                            </td>
+                            <td className="p-4 text-muted-foreground">
+                              {boat.data.specifications.engine}
+                            </td>
+                            <td className="p-4 text-muted-foreground">{bestForMap[boat.id]}</td>
+                            <td className="p-4 text-right font-heading font-semibold tabular-nums text-foreground">
+                              {boat.data.pricing.BAJA.prices["2h"]}
+                              {"€"}
+                            </td>
+                            <td className="p-4 text-right font-heading font-semibold tabular-nums text-foreground">
+                              {boat.data.pricing.ALTA.prices["2h"]}
+                              {"€"}
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </>
+            ),
+          },
+          {
+            id: "links",
+            title: cl.linksTitle,
+            content: (
+              <div className="flex flex-wrap gap-3">
+                <a href={localizedPath("locationBlanes")} className={PILL_LINK}>
+                  {cl.linksBlanes}
+                </a>
+                <a href={localizedPath("locationTossa")} className={PILL_LINK}>
+                  {cl.linksTossa}
+                </a>
+                <a href={localizedPath("pricing")} className={PILL_LINK}>
+                  {cl.linksPricing}
+                </a>
+                <a href={localizedPath("categoryCaptained")} className={PILL_LINK}>
+                  {cl.linksNoLicense}
+                </a>
+                <a href={localizedPath("categoryCaptained")} className={PILL_LINK}>
+                  {cl.linksSkipper}
+                </a>
+              </div>
+            ),
+          },
+        ]}
+      />
 
       {/* REQUIREMENTS + LICENSE VERIFIER */}
-      <Sheet tone="muted" next="background" aria-labelledby="licensed-req-title">
+      <Sheet tone="background" next="muted" aria-labelledby="licensed-req-title">
         <div className="container mx-auto max-w-6xl px-4">
           <Rise>
             <h2 id="licensed-req-title" className={H2}>
@@ -333,98 +417,8 @@ export default function CategoryLicensedPage() {
         </div>
       </Sheet>
 
-      {/* COMPARISON TABLE */}
-      <Sheet tone="background" next="muted" aria-labelledby="licensed-compare-title">
-        <div className="container mx-auto max-w-6xl px-4">
-          <Rise className="grid gap-6 lg:grid-cols-[5fr_7fr] lg:gap-16">
-            <h2 id="licensed-compare-title" className={H2}>
-              {cl.comparisonTitle}
-            </h2>
-            <LeadFacts text={cl.comparisonIntro} />
-          </Rise>
-          <Rise
-            delay={0.1}
-            className="mt-10 overflow-hidden rounded-2xl border border-border bg-card"
-          >
-            <div className="overflow-x-auto">
-              <table className="w-full text-sm">
-                <thead>
-                  <tr className="border-b border-border">
-                    <th className="p-4 text-left font-medium text-muted-foreground">
-                      {cl.comparisonBoatName}
-                    </th>
-                    <th className="p-4 text-left font-medium text-muted-foreground">
-                      {cl.comparisonCapacity}
-                    </th>
-                    <th className="p-4 text-left font-medium text-muted-foreground">
-                      {cl.comparisonEngine}
-                    </th>
-                    <th className="p-4 text-left font-medium text-muted-foreground">
-                      {cl.comparisonBestFor}
-                    </th>
-                    <th className="p-4 text-right font-medium text-muted-foreground">
-                      {cl.comparisonPriceLow}
-                    </th>
-                    <th className="p-4 text-right font-medium text-muted-foreground">
-                      {cl.comparisonPriceHigh}
-                    </th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {comparisonBoats.map(boat => (
-                    <tr key={boat.id} className="border-b border-border last:border-b-0">
-                      <td className="p-4 font-medium">
-                        <a
-                          href={localizedPath("boatDetail", boat.id)}
-                          className="text-foreground underline decoration-border underline-offset-4 [@media(hover:hover)]:hover:decoration-foreground"
-                        >
-                          {boat.data.name}
-                        </a>
-                      </td>
-                      <td className="p-4 text-muted-foreground">
-                        {boat.data.specifications.capacity}
-                      </td>
-                      <td className="p-4 text-muted-foreground">
-                        {boat.data.specifications.engine}
-                      </td>
-                      <td className="p-4 text-muted-foreground">{bestForMap[boat.id]}</td>
-                      <td className="p-4 text-right font-heading font-semibold tabular-nums text-foreground">
-                        {boat.data.pricing.BAJA.prices["2h"]}
-                        {"€"}
-                      </td>
-                      <td className="p-4 text-right font-heading font-semibold tabular-nums text-foreground">
-                        {boat.data.pricing.ALTA.prices["2h"]}
-                        {"€"}
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </Rise>
-        </div>
-      </Sheet>
-
-      {/* REGULATION */}
-      <Sheet tone="muted" next="background" aria-labelledby="licensed-reg-title">
-        <div className="container mx-auto grid max-w-6xl items-start gap-10 px-4 lg:grid-cols-[5fr_7fr] lg:gap-16">
-          <Rise>
-            <h2 id="licensed-reg-title" className={H2}>
-              {cl.regulationTitle}
-            </h2>
-            <LeadFacts text={cl.regulationIntro} className="mt-5" />
-          </Rise>
-          <Rise delay={0.1}>
-            <p className="rounded-2xl border border-border bg-background p-5 text-base leading-relaxed text-muted-foreground text-pretty sm:p-6">
-              {cl.regulationForeign}
-            </p>
-            <Callout className="mt-4">{cl.regulationFuelDeposit}</Callout>
-          </Rise>
-        </div>
-      </Sheet>
-
       {/* HOW TO: 5 STEPS */}
-      <Sheet tone="background" next="muted" aria-labelledby="licensed-howto-title">
+      <Sheet tone="muted" next="background" aria-labelledby="licensed-howto-title">
         <div className="container mx-auto grid max-w-6xl items-start gap-10 px-4 lg:grid-cols-[5fr_7fr] lg:gap-16">
           <Rise>
             <h2 id="licensed-howto-title" className={H2}>
@@ -439,7 +433,7 @@ export default function CategoryLicensedPage() {
       </Sheet>
 
       {/* DIRECT VS MARKETPLACES */}
-      <Sheet tone="muted" next="background" aria-labelledby="licensed-vs-title">
+      <Sheet tone="background" next="muted" aria-labelledby="licensed-vs-title">
         <div className="container mx-auto max-w-6xl px-4">
           <Rise className="grid gap-6 lg:grid-cols-[5fr_7fr] lg:gap-16">
             <h2 id="licensed-vs-title" className={H2}>
@@ -504,42 +498,7 @@ export default function CategoryLicensedPage() {
       </Sheet>
 
       {/* FAQ: mirrored 1:1 by the server-side FAQPage schema; cards born folded, answers stay in the DOM */}
-      <FaqSheet items={faqItems} idPrefix="licensed-faq" tone="background" next="muted" />
-
-      {/* INTERNAL LINKS */}
-      <Sheet
-        pad="none"
-        tone="muted"
-        next="navy"
-        className="py-12 sm:py-14"
-        aria-labelledby="licensed-links-title"
-      >
-        <div className="container mx-auto max-w-6xl px-4">
-          <h2
-            id="licensed-links-title"
-            className="font-heading text-xl font-semibold tracking-tight text-foreground"
-          >
-            {cl.linksTitle}
-          </h2>
-          <div className="mt-5 flex flex-wrap gap-3">
-            <a href={localizedPath("locationBlanes")} className={PILL_LINK}>
-              {cl.linksBlanes}
-            </a>
-            <a href={localizedPath("locationTossa")} className={PILL_LINK}>
-              {cl.linksTossa}
-            </a>
-            <a href={localizedPath("pricing")} className={PILL_LINK}>
-              {cl.linksPricing}
-            </a>
-            <a href={localizedPath("categoryCaptained")} className={PILL_LINK}>
-              {cl.linksNoLicense}
-            </a>
-            <a href={localizedPath("categoryCaptained")} className={PILL_LINK}>
-              {cl.linksSkipper}
-            </a>
-          </div>
-        </div>
-      </Sheet>
+      <FaqSheet items={faqItems} idPrefix="licensed-faq" tone="muted" next="navy" />
 
       {/* CTA: navy band, closes over the related-content band */}
       <Sheet tone="navy" next="muted" aria-labelledby="licensed-cta-title">

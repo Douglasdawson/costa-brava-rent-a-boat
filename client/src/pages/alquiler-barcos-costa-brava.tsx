@@ -15,6 +15,7 @@ import {
   PageShell,
 } from "@/components/page";
 import FleetSection from "@/components/FleetSection";
+import { FoldSheet } from "@/components/FoldStack";
 import RelatedLocationsSection from "@/components/RelatedLocationsSection";
 import RelatedContent from "@/components/RelatedContent";
 import { SEO } from "@/components/SEO";
@@ -336,172 +337,14 @@ export default function LocationCostaBravaPage() {
           cb?.hero.subtitle ||
           "Descubre las mejores calas y playas de la Costa Brava a bordo de nuestros barcos. Salidas desde el Puerto de Blanes, en el corazón de la costa catalana. Desde el 1 de octubre de 2026 alquilas con la Licencia de Navegación (curso de 1 día, sin examen) o sales con patrón."
         }
-        facts={[
-          cb?.hero.badgePort || "Puerto de Blanes",
-          cb?.hero.badgeCapacity || "Hasta 7 personas",
-          cb?.hero.badgeLicense || "Con titulín o con patrón",
-        ]}
         next="muted"
       />
 
       {/* INTRODUCTION */}
       <Sheet tone="muted" next="background" aria-label={s?.whyChooseTitle}>
-        <div className="container mx-auto grid max-w-6xl items-center gap-10 px-4 lg:grid-cols-[7fr_5fr] lg:gap-16">
+        <div className="container mx-auto max-w-3xl px-4">
           <Rise>
             <LeadFacts text={introText} />
-          </Rise>
-          <Rise delay={0.1}>
-            <img
-              src="/images/alquiler-barco-trimarchi-57s-rent-a-boat-costa-brava-blanes-amigos-snorkel.webp"
-              alt="Friends enjoying a boat day on the Costa Brava"
-              className="aspect-[4/3] w-full rounded-2xl object-cover"
-              loading="lazy"
-              width={640}
-              height={800}
-            />
-          </Rise>
-        </div>
-      </Sheet>
-
-      {/* WHY CHOOSE COSTA BRAVA */}
-      <Sheet tone="background" next="muted" aria-labelledby="cb-why-title">
-        <div className="container mx-auto grid max-w-6xl items-start gap-10 px-4 lg:grid-cols-[5fr_7fr] lg:gap-16">
-          <Rise>
-            <h2 id="cb-why-title" className={H2}>
-              {s?.whyChooseTitle || "Por que elegir la Costa Brava para alquilar un barco"}
-            </h2>
-          </Rise>
-          <Rise delay={0.1}>
-            <DefList
-              items={[
-                {
-                  title: s?.covesTitle || "Calas y playas inaccesibles por tierra",
-                  desc: s?.covesDesc || "",
-                },
-                {
-                  title: s?.calmWatersTitle || "Aguas tranquilas y protegidas",
-                  desc: s?.calmWatersDesc || "",
-                },
-                {
-                  title: s?.accessibleTitle || "Accesible desde Barcelona y Girona",
-                  desc: s?.accessibleDesc || "",
-                },
-                {
-                  title: s?.allLevelsTitle || "Para todos los niveles",
-                  desc: s?.allLevelsDesc || "",
-                },
-              ]}
-            />
-          </Rise>
-        </div>
-      </Sheet>
-
-      {/* NAVIGATION GUIDE */}
-      <Sheet tone="muted" next="background" aria-labelledby="cb-routes-title">
-        <div className="container mx-auto grid max-w-6xl items-start gap-10 px-4 lg:grid-cols-[5fr_7fr] lg:gap-16">
-          <Rise>
-            <h2 id="cb-routes-title" className={H2}>
-              {s?.navigationGuideTitle || "Guia de Navegacion por la Costa Brava"}
-            </h2>
-          </Rise>
-          <Rise delay={0.1}>
-            <ul className="overflow-hidden rounded-2xl border border-border bg-card">
-              {routes.map((route, index) => (
-                <li
-                  key={index}
-                  className="border-b border-border px-5 py-4 last:border-b-0 sm:px-6"
-                >
-                  <div className="flex items-start justify-between gap-4">
-                    <h3 className="font-heading text-base font-semibold leading-snug text-foreground text-balance">
-                      {route.title}
-                    </h3>
-                    <span className="shrink-0 text-sm text-muted-foreground">
-                      {route.difficulty === "easy"
-                        ? "Facil"
-                        : route.difficulty === "medium"
-                          ? "Media"
-                          : "Avanzada"}
-                    </span>
-                  </div>
-                  {route.description && (
-                    <p className="mt-1 text-base leading-relaxed text-muted-foreground text-pretty">
-                      {route.description}
-                    </p>
-                  )}
-                </li>
-              ))}
-            </ul>
-          </Rise>
-        </div>
-      </Sheet>
-
-      {/* BOAT TYPES COMPARISON */}
-      <Sheet tone="background" next="muted" aria-labelledby="cb-types-title">
-        <div className="container mx-auto max-w-6xl px-4">
-          <Rise>
-            <h2 id="cb-types-title" className={H2}>
-              {s?.boatTypesTitle || "Tipos de Barcos para la Costa Brava"}
-            </h2>
-          </Rise>
-          <Rise delay={0.1} className="mt-10 grid gap-6 md:grid-cols-2">
-            <div className="rounded-2xl border-2 border-primary bg-card p-6 sm:p-8">
-              <h3 className="font-heading text-xl font-semibold tracking-tight text-foreground">
-                {s?.noLicenseTitle || "Excursión con Patrón"}
-              </h3>
-              <CheckPanel
-                className="mt-5"
-                items={[
-                  s?.noLicensePower || "Patrón profesional a bordo",
-                  s?.noLicenseCapacity || "Hasta 6 personas a bordo",
-                  s?.noLicenseNavigation || "No necesitas titulación",
-                  s?.noLicenseFuel || "Combustible no incluido en ningún barco",
-                  s?.noLicensePrice || "Salidas de 2 a 4 horas",
-                ]}
-              />
-              <p className="mt-4 text-sm leading-relaxed text-muted-foreground text-pretty">
-                {s?.noLicenseDesc || ""}
-              </p>
-            </div>
-            <div className="rounded-2xl border border-border bg-card p-6 sm:p-8">
-              <h3 className="font-heading text-xl font-semibold tracking-tight text-foreground">
-                {s?.licensedTitle || "Barcos Con Licencia"}
-              </h3>
-              <CheckPanel
-                className="mt-5"
-                items={[
-                  s?.licensedPower || "De 80 CV a 115 CV",
-                  s?.licensedCapacity || "Hasta 7 personas a bordo",
-                  s?.licensedNavigation || "Navegacion en mar abierto sin limites",
-                  s?.licensedFuel || "Combustible NO incluido (deposito aparte)",
-                  s?.licensedPrice || "Packs de 2, 4 y 8 horas",
-                ]}
-              />
-              <p className="mt-4 text-sm leading-relaxed text-muted-foreground text-pretty">
-                {s?.licensedDesc || ""}
-              </p>
-            </div>
-          </Rise>
-        </div>
-      </Sheet>
-
-      {/* BEST COVES */}
-      <Sheet tone="muted" next="background" aria-labelledby="cb-coves-title">
-        <div className="container mx-auto grid max-w-6xl items-start gap-10 px-4 lg:grid-cols-[5fr_7fr] lg:gap-16">
-          <Rise>
-            <h2 id="cb-coves-title" className={H2}>
-              {s?.bestCovesTitle || "Las Mejores Calas de la Costa Brava en Barco"}
-            </h2>
-            <img
-              src="/images/mejores-calas-costa-brava-mingolla-brava-rent-a-boat.webp"
-              alt="Boat anchored in a crystal-clear cove along the Costa Brava coast"
-              className="mt-8 aspect-[4/3] w-full rounded-2xl object-cover"
-              loading="lazy"
-              width={1920}
-              height={600}
-            />
-          </Rise>
-          <Rise delay={0.1}>
-            <StepList steps={coves.map(cove => ({ title: cove.name, text: cove.description }))} />
           </Rise>
         </div>
       </Sheet>
@@ -526,74 +369,182 @@ export default function LocationCostaBravaPage() {
         <FleetSection />
       </Sheet>
 
-      {/* DEPARTURE PORTS */}
-      <Sheet tone="muted" next="background" aria-labelledby="cb-ports-title">
-        <div className="container mx-auto grid max-w-6xl items-start gap-10 px-4 lg:grid-cols-[5fr_7fr] lg:gap-16">
-          <Rise>
-            <h2 id="cb-ports-title" className={H2}>
-              Puertos de Salida y Destinos
-            </h2>
-          </Rise>
-          <Rise delay={0.1}>
-            <ul className="overflow-hidden rounded-2xl border border-border bg-card">
-              {departurePorts.map(port => (
-                <li key={port.name} className="border-b border-border last:border-b-0">
-                  <Link
-                    href={port.href}
-                    className="group block px-5 py-4 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-cta sm:px-6 [@media(hover:hover)]:hover:bg-muted/50"
+      {/* FOLDED BODY: why, routes, boat types, coves, ports and links; born folded, text stays in the DOM */}
+      <FoldSheet
+        idPrefix="cb-fold"
+        label={s?.whyChooseTitle}
+        tone="muted"
+        next="background"
+        items={[
+          {
+            id: "why",
+            title: s?.whyChooseTitle || "Por que elegir la Costa Brava para alquilar un barco",
+            content: (
+              <DefList
+                items={[
+                  {
+                    title: s?.covesTitle || "Calas y playas inaccesibles por tierra",
+                    desc: s?.covesDesc || "",
+                  },
+                  {
+                    title: s?.calmWatersTitle || "Aguas tranquilas y protegidas",
+                    desc: s?.calmWatersDesc || "",
+                  },
+                  {
+                    title: s?.accessibleTitle || "Accesible desde Barcelona y Girona",
+                    desc: s?.accessibleDesc || "",
+                  },
+                  {
+                    title: s?.allLevelsTitle || "Para todos los niveles",
+                    desc: s?.allLevelsDesc || "",
+                  },
+                ]}
+              />
+            ),
+          },
+          {
+            id: "routes",
+            title: s?.navigationGuideTitle || "Guia de Navegacion por la Costa Brava",
+            content: (
+              <ul className="overflow-hidden rounded-2xl border border-border bg-card">
+                {routes.map((route, index) => (
+                  <li
+                    key={index}
+                    className="border-b border-border px-5 py-4 last:border-b-0 sm:px-6"
                   >
-                    <div className="flex items-center justify-between gap-4">
-                      <h3 className="font-heading text-base font-semibold text-foreground">
-                        {port.name}
+                    <div className="flex items-start justify-between gap-4">
+                      <h3 className="font-heading text-base font-semibold leading-snug text-foreground text-balance">
+                        {route.title}
                       </h3>
-                      <ChevronRight
-                        className="h-4 w-4 shrink-0 text-muted-foreground transition-transform duration-200 motion-reduce:transition-none [@media(hover:hover)]:group-hover:translate-x-0.5"
-                        aria-hidden="true"
-                      />
+                      <span className="shrink-0 text-sm text-muted-foreground">
+                        {route.difficulty === "easy"
+                          ? "Facil"
+                          : route.difficulty === "medium"
+                            ? "Media"
+                            : "Avanzada"}
+                      </span>
                     </div>
-                    <p className="mt-1 text-base leading-relaxed text-muted-foreground text-pretty">
-                      {port.description}
-                    </p>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </Rise>
-        </div>
-      </Sheet>
+                    {route.description && (
+                      <p className="mt-1 text-base leading-relaxed text-muted-foreground text-pretty">
+                        {route.description}
+                      </p>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            ),
+          },
+          {
+            id: "types",
+            title: s?.boatTypesTitle || "Tipos de Barcos para la Costa Brava",
+            content: (
+              <div className="grid gap-4">
+                <div className="rounded-2xl border-2 border-primary bg-card p-6 sm:p-8">
+                  <h3 className="font-heading text-xl font-semibold tracking-tight text-foreground">
+                    {s?.noLicenseTitle || "Excursión con Patrón"}
+                  </h3>
+                  <CheckPanel
+                    className="mt-5"
+                    items={[
+                      s?.noLicensePower || "Patrón profesional a bordo",
+                      s?.noLicenseCapacity || "Hasta 6 personas a bordo",
+                      s?.noLicenseNavigation || "No necesitas titulación",
+                      s?.noLicenseFuel || "Combustible no incluido en ningún barco",
+                      s?.noLicensePrice || "Salidas de 2 a 4 horas",
+                    ]}
+                  />
+                  <p className="mt-4 text-sm leading-relaxed text-muted-foreground text-pretty">
+                    {s?.noLicenseDesc || ""}
+                  </p>
+                </div>
+                <div className="rounded-2xl border border-border bg-card p-6 sm:p-8">
+                  <h3 className="font-heading text-xl font-semibold tracking-tight text-foreground">
+                    {s?.licensedTitle || "Barcos Con Licencia"}
+                  </h3>
+                  <CheckPanel
+                    className="mt-5"
+                    items={[
+                      s?.licensedPower || "De 80 CV a 115 CV",
+                      s?.licensedCapacity || "Hasta 7 personas a bordo",
+                      s?.licensedNavigation || "Navegacion en mar abierto sin limites",
+                      s?.licensedFuel || "Combustible NO incluido (deposito aparte)",
+                      s?.licensedPrice || "Packs de 2, 4 y 8 horas",
+                    ]}
+                  />
+                  <p className="mt-4 text-sm leading-relaxed text-muted-foreground text-pretty">
+                    {s?.licensedDesc || ""}
+                  </p>
+                </div>
+              </div>
+            ),
+          },
+          {
+            id: "coves",
+            title: s?.bestCovesTitle || "Las Mejores Calas de la Costa Brava en Barco",
+            content: (
+              <StepList steps={coves.map(cove => ({ title: cove.name, text: cove.description }))} />
+            ),
+          },
+          {
+            id: "ports",
+            title: "Puertos de Salida y Destinos",
+            content: (
+              <ul className="overflow-hidden rounded-2xl border border-border bg-card">
+                {departurePorts.map(port => (
+                  <li key={port.name} className="border-b border-border last:border-b-0">
+                    <Link
+                      href={port.href}
+                      className="group block px-5 py-4 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-cta sm:px-6 [@media(hover:hover)]:hover:bg-muted/50"
+                    >
+                      <div className="flex items-center justify-between gap-4">
+                        <h3 className="font-heading text-base font-semibold text-foreground">
+                          {port.name}
+                        </h3>
+                        <ChevronRight
+                          className="h-4 w-4 shrink-0 text-muted-foreground transition-transform duration-200 motion-reduce:transition-none [@media(hover:hover)]:group-hover:translate-x-0.5"
+                          aria-hidden="true"
+                        />
+                      </div>
+                      <p className="mt-1 text-base leading-relaxed text-muted-foreground text-pretty">
+                        {port.description}
+                      </p>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            ),
+          },
+          {
+            id: "links",
+            title: "Enlaces relacionados",
+            content: (
+              <div className="flex flex-wrap gap-3">
+                <Link href={localizedPath("locationCostaBrava")} className={PILL_LINK}>
+                  {s?.crossLinkEnglish || "This page in English: Boat Rental Costa Brava"}
+                </Link>
+                <Link href={localizedPath("categoryLicenseFree")} className={PILL_LINK}>
+                  {t.locationPages.blanes.sections?.crossLinkLicenseFree}
+                </Link>
+                <Link href={localizedPath("categoryLicensed")} className={PILL_LINK}>
+                  Barcos con licencia
+                </Link>
+                <Link href={localizedPath("pricing")} className={PILL_LINK}>
+                  Precios y tarifas
+                </Link>
+              </div>
+            ),
+          },
+        ]}
+      />
 
       {/* FAQ: cards born folded, answers stay in the DOM */}
       <FaqSheet
         items={faqDisplayItems}
         idPrefix="cb-faq"
         tone="background"
-        next="muted"
+        next="navy"
         title="Preguntas Frecuentes sobre Alquiler de Barcos en la Costa Brava"
       />
-
-      {/* CROSS-LINKS */}
-      <Sheet
-        pad="none"
-        tone="muted"
-        next="navy"
-        className="py-10 sm:py-12"
-        aria-label="Enlaces relacionados"
-      >
-        <div className="container mx-auto flex max-w-6xl flex-wrap gap-3 px-4">
-          <Link href={localizedPath("locationCostaBrava")} className={PILL_LINK}>
-            {s?.crossLinkEnglish || "This page in English: Boat Rental Costa Brava"}
-          </Link>
-          <Link href={localizedPath("categoryLicenseFree")} className={PILL_LINK}>
-            {t.locationPages.blanes.sections?.crossLinkLicenseFree}
-          </Link>
-          <Link href={localizedPath("categoryLicensed")} className={PILL_LINK}>
-            Barcos con licencia
-          </Link>
-          <Link href={localizedPath("pricing")} className={PILL_LINK}>
-            Precios y tarifas
-          </Link>
-        </div>
-      </Sheet>
 
       {/* CTA */}
       <Sheet tone="navy" next="muted" aria-labelledby="cb-cta-title">

@@ -84,7 +84,6 @@ import BoatGuarantees from "./BoatGuarantees";
 import { useBoatLowestPriceForDate } from "@/hooks/useBoatLowestPriceForDate";
 import AvailabilityUrgency from "./AvailabilityUrgency";
 import { LiveInterestIndicator } from "./LiveInterestIndicator";
-import { TrustBadges } from "./TrustBadges";
 import { BoatHeroChips } from "./BoatHeroChips";
 import { boatIncludesFuel, isCaptainedBoat, isPubliclyListed } from "@shared/boatData";
 import { Dialog, DialogContent } from "@/components/ui/dialog";
@@ -578,7 +577,6 @@ export default function BoatDetailPage({ boatId = "solar-450", onBack }: BoatDet
           <LiveInterestIndicator boatId={boatId} />
         </div>
 
-        {/* TrustBadges moved inside description card below */}
 
         <div className={relatedBoats.length > 0 ? TONE_BG.muted : TONE_BG.background}>
           <div className={`${SHEET} bg-background`}>
@@ -735,10 +733,6 @@ export default function BoatDetailPage({ boatId = "solar-450", onBack }: BoatDet
                       {t.boatDetail.fuelIncluded}
                     </p>
                   )}
-                  {/* Trust badges: authority signals */}
-                  <div className="mt-5">
-                    <TrustBadges t={t} />
-                  </div>
                 </div>
               </div>
 

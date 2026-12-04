@@ -50,7 +50,7 @@ export function NavyButton(props: React.ComponentProps<typeof InteractiveHoverBu
 /* ------------------------------------------------------------------ panels */
 
 /**
- * Ruled panel of rows (one per item) with a small success check. `align` is the cross-axis of
+ * Ruled panel of rows (one per item) with a small success check (a bare icon, no disc). `align` is the cross-axis of
  * each row: "start" (multi-line rows, check pinned to the first line) or "center".
  */
 export function CheckPanel({
@@ -74,18 +74,14 @@ export function CheckPanel({
         <li
           key={i}
           className={cn(
-            "flex gap-4 border-b border-border px-5 py-3.5 last:border-b-0 sm:px-6",
+            "flex gap-3 border-b border-border px-5 py-3.5 last:border-b-0 sm:px-6",
             start ? "items-start" : "items-center"
           )}
         >
-          <span
-            className={cn(
-              "flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-success/10 text-success",
-              start && "mt-0.5"
-            )}
-          >
-            <Check className="h-4 w-4" aria-hidden="true" />
-          </span>
+          <Check
+            className={cn("h-4 w-4 shrink-0 text-success", start && "mt-[3px]")}
+            aria-hidden="true"
+          />
           <span
             className={cn(
               "text-base leading-snug text-foreground text-pretty",
@@ -198,6 +194,44 @@ export function Callout({ children, className }: { children: ReactNode; classNam
   );
 }
 
+/**
+ * Section headline in the home v2 pattern: one h2 and, optionally, one line under it. Centred by
+ * default; `onNavy` for text on a navy band.
+ */
+export function SectionHead({
+  id,
+  title,
+  subtitle,
+  align = "center",
+  onNavy = false,
+  className,
+}: {
+  id?: string;
+  title: ReactNode;
+  subtitle?: ReactNode;
+  align?: "center" | "left";
+  onNavy?: boolean;
+  className?: string;
+}) {
+  return (
+    <div className={cn("max-w-3xl", align === "center" && "mx-auto text-center", className)}>
+      <h2 id={id} className={cn(H2, !onNavy && "text-foreground")}>
+        {title}
+      </h2>
+      {subtitle && (
+        <p
+          className={cn(
+            "mt-3 text-base text-pretty sm:text-lg",
+            onNavy ? ON_NAVY_SOFT : "text-muted-foreground"
+          )}
+        >
+          {subtitle}
+        </p>
+      )}
+    </div>
+  );
+}
+
 /* ------------------------------------------------------------------ lead text / facts */
 
 /** First sentence as a highlighted lead, the rest as loose facts with rules (less wall of text). */
@@ -295,26 +329,29 @@ export function Feature({
 }
 
 /**
- * One ruled strip of facts (not loose pills). Variants:
- * - photo: on a photo, dividers via `divide-*` (activity pages)
- * - rule: on a photo, per-cell borders and wider cells (town landings)
- * - navy: grid on a navy band
- * - plain: grid on the light page
+ * One strip of facts (not loose pills). Variants:
+ * - photo / rule: on a photo, a single row of text separated by hairlines (no box, no fill: the
+ *   hero scrim carries the contrast). `rule` is kept as an alias for the town landings.
+ * - navy: ruled grid on a navy band
+ * - plain: ruled grid on the light page
  */
 export type FactStripVariant = "photo" | "rule" | "navy" | "plain";
 
+const PHOTO_UL =
+  "mx-auto mt-10 flex max-w-2xl flex-col divide-y divide-white/30 text-sm text-white [text-shadow:0_1px_10px_rgba(0,0,0,0.45)] sm:flex-row sm:divide-x sm:divide-y-0";
+const PHOTO_LI =
+  "flex flex-1 items-center justify-center px-4 py-3 text-center leading-snug text-balance";
+
 const STRIP_UL: Record<FactStripVariant, string> = {
-  photo:
-    "mx-auto mt-10 flex max-w-2xl flex-col divide-y divide-white/25 overflow-hidden rounded-2xl border border-white/25 bg-black/25 text-sm text-white sm:flex-row sm:divide-x sm:divide-y-0",
-  rule: "mx-auto mt-10 flex max-w-2xl flex-col overflow-hidden rounded-2xl border border-white/25 bg-black/25 text-sm text-white sm:flex-row",
+  photo: PHOTO_UL,
+  rule: PHOTO_UL,
   navy: "mx-auto mt-9 grid max-w-2xl overflow-hidden rounded-2xl border border-primary-foreground/25 text-sm sm:grid-flow-col sm:auto-cols-fr dark:border-foreground/20",
   plain:
     "mx-auto mt-9 grid max-w-2xl overflow-hidden rounded-2xl border border-border text-sm sm:grid-flow-col sm:auto-cols-fr",
 };
 const STRIP_LI: Record<FactStripVariant, string> = {
-  photo:
-    "flex flex-1 items-center justify-center px-3 py-3.5 text-center leading-snug text-balance",
-  rule: "flex flex-1 items-center justify-center border-white/25 px-4 py-3.5 text-center leading-snug text-balance [&:not(:first-child)]:border-t sm:[&:not(:first-child)]:border-l sm:[&:not(:first-child)]:border-t-0",
+  photo: PHOTO_LI,
+  rule: PHOTO_LI,
   navy: "flex items-center justify-center border-primary-foreground/25 px-4 py-3.5 text-center leading-snug text-balance dark:border-foreground/20 [&:not(:first-child)]:border-t sm:[&:not(:first-child)]:border-l sm:[&:not(:first-child)]:border-t-0",
   plain:
     "flex items-center justify-center border-border px-4 py-3.5 text-center leading-snug text-balance [&:not(:first-child)]:border-t sm:[&:not(:first-child)]:border-l sm:[&:not(:first-child)]:border-t-0",

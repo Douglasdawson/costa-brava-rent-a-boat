@@ -18,25 +18,6 @@ interface RelatedContentProps {
   variant?: "cards" | "links";
 }
 
-const TYPE_STYLES: Record<ContentType, { label: string; labelEn: string; className: string }> = {
-  blog: {
-    label: "Blog",
-    labelEn: "Blog",
-    className: "bg-primary/10 text-primary dark:text-chart-1",
-  },
-  actividad: {
-    label: "Actividad",
-    labelEn: "Activity",
-    className: "bg-primary/15 text-primary dark:text-chart-1",
-  },
-  ubicacion: { label: "Ubicacion", labelEn: "Location", className: "bg-muted text-foreground" },
-  guia: {
-    label: "Guia",
-    labelEn: "Guide",
-    className: "bg-primary/5 text-primary dark:text-chart-1",
-  },
-};
-
 const RELATED_CONTENT: Record<string, RelatedItemDef[]> = {
   locationBlanes: [
     {
@@ -580,7 +561,6 @@ export default function RelatedContent({ currentPage, variant = "cards" }: Relat
   const isEnglish = language === "en";
   const sectionTitle =
     rc?.sectionTitle ?? (isEnglish ? "You might also like" : "Tambien te puede interesar");
-  const linkText = rc?.learnMore ?? (isEnglish ? "Learn more" : "Ver mas");
 
   if (variant === "links") {
     return (
@@ -595,7 +575,10 @@ export default function RelatedContent({ currentPage, variant = "cards" }: Relat
                   className="group inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-foreground transition-colors hover:text-primary dark:hover:text-chart-1"
                 >
                   {rcItems?.[index]?.title ?? item.title}
-                  <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 motion-reduce:transition-none" aria-hidden="true" />
+                  <ArrowRight
+                    className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 motion-reduce:transition-none"
+                    aria-hidden="true"
+                  />
                 </a>
               </li>
             ))}
@@ -605,49 +588,45 @@ export default function RelatedContent({ currentPage, variant = "cards" }: Relat
     );
   }
 
+  // Cards variant: one quiet band, a hairline list of links (title always visible, the description
+  // from tablet up). Every link of the old card grid is still here.
   return (
-    <section className="py-12 bg-muted/30">
-      <div className="container mx-auto px-4">
-        <h2 className="font-heading text-h2 font-semibold tracking-tight text-foreground text-center mb-8">
+    <section aria-label={sectionTitle} className="bg-muted/30 py-10 sm:py-14">
+      <div className="container mx-auto max-w-5xl px-4">
+        <h2 className="text-center font-heading text-2xl font-semibold tracking-tight text-foreground text-balance sm:text-3xl">
           {sectionTitle}
         </h2>
-        <div
-          className={`grid grid-cols-1 md:grid-cols-2 ${itemDefs.length >= 4 ? "lg:grid-cols-4" : "lg:grid-cols-3"} gap-6 max-w-5xl mx-auto`}
-        >
+        <ul className="mt-6 grid divide-y divide-border border-y border-border sm:mt-8 md:grid-cols-2 md:gap-x-12 md:divide-y-0">
           {itemDefs.map((item, index) => {
-            const typeStyle = TYPE_STYLES[item.type];
-            const typeLabel =
-              rc?.types?.[item.type] ?? (isEnglish ? typeStyle.labelEn : typeStyle.label);
             const copy = rcItems?.[index];
             const title = copy?.title ?? item.title;
             const description = copy?.description ?? item.description;
-            const href = localizedPath(item.pageKey, item.param);
-
             return (
-              <a
+              <li
                 key={index}
-                href={href}
-                className="group bg-background border rounded-lg p-5 flex flex-col gap-3 transition-all duration-200 [@media(hover:hover)]:hover:-translate-y-1 [@media(hover:hover)]:hover:shadow-lg"
+                className="md:border-b md:border-border md:[&:nth-last-child(-n+2)]:border-b-0"
               >
-                <span
-                  className={`inline-block w-fit text-xs font-medium px-2.5 py-0.5 rounded-full ${typeStyle.className}`}
+                <a
+                  href={localizedPath(item.pageKey, item.param)}
+                  className="group flex min-h-11 items-center justify-between gap-4 py-3.5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cta focus-visible:ring-offset-2 motion-reduce:transition-none"
                 >
-                  {typeLabel}
-                </span>
-                <h3 className="font-heading font-semibold text-foreground group-hover:text-primary transition-colors leading-snug">
-                  {title}
-                </h3>
-                <p className="text-sm text-muted-foreground leading-relaxed flex-1">
-                  {description}
-                </p>
-                <span className="inline-flex items-center gap-1 text-sm font-medium text-primary dark:text-chart-1 mt-auto">
-                  {linkText}
-                  <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
-                </span>
-              </a>
+                  <span className="min-w-0">
+                    <span className="block font-semibold leading-snug text-foreground text-pretty [@media(hover:hover)]:group-hover:text-primary dark:[@media(hover:hover)]:group-hover:text-chart-1">
+                      {title}
+                    </span>
+                    <span className="mt-0.5 hidden text-sm leading-snug text-muted-foreground text-pretty sm:block">
+                      {description}
+                    </span>
+                  </span>
+                  <ArrowRight
+                    className="h-4 w-4 shrink-0 text-muted-foreground transition-transform duration-200 motion-reduce:transition-none [@media(hover:hover)]:group-hover:translate-x-0.5"
+                    aria-hidden="true"
+                  />
+                </a>
+              </li>
             );
           })}
-        </div>
+        </ul>
       </div>
     </section>
   );

@@ -29,6 +29,7 @@ const EXPECTED = [
   "PageHero",
   // blocks
   "CheckPanel",
+  "SectionHead",
   "RuledPanel",
   "LeadFacts",
   "LeadText",

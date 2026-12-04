@@ -14,11 +14,23 @@ import { NAVY, ON_NAVY_SOFT, SHEET, Sheet, TONE_BG, type Tone } from "./primitiv
  * - photo `mediaMode`: "layer" (wrapped in an absolute -z-10 layer with a mount zoom, for <img>/<picture>)
  *   vs "bare" (the media paints itself, e.g. <HeroImage>, no mount animation)
  * - photo `minHeight`: desktop min height (80svh activity pages, 72svh town landings, 36rem categories)
+ * - scrim: `center` keeps the strong scrim (70/45/65) because its copy sits in the middle of the photo; the home's
+ *   light scrim (50/5/55) only works there because the copy is split top/bottom. Measured (95th percentile luminance
+ *   under the text, 8 photo heroes, 390 and 1440): the light scrim drops the h1 to 1.7-2.5:1. `bottom` has its copy at the
+ *   foot and measured 4.7:1 or more with 65/15/40, so it gets the lighter one.
  * - navy/plain `size`: "display" (text-display h1, pt-32/sm:pt-40, max-w-3xl) vs "h1" (text-h1 tracking-tight,
  *   pt-28/sm:pt-36, max-w-4xl, optional left alignment)
  */
 
 const TEXT_SHADOW_H1 = "[text-shadow:0_1px_2px_rgba(0,0,0,0.35),0_4px_24px_rgba(0,0,0,0.4)]";
+
+/**
+ * Photo-hero headline: same size as `text-display` up to ~540px (32px, so no title gets a new line break
+ * on phones), growing to 68px on desktop. `break-words` keeps a long German or Russian word inside the box.
+ * Measured on every photo hero in es/de/ru/nl/fr: no mid-word breaks at 390 or 1440.
+ */
+const HERO_H1 =
+  "font-heading text-[length:clamp(2rem,5.2vw_+_0.5rem,4.25rem)] font-semibold leading-[1.05] tracking-[-0.025em] text-balance break-words";
 
 export type PageHeroProps = {
   variant?: "photo" | "navy" | "plain";
@@ -101,7 +113,7 @@ function PhotoView({
               "absolute inset-0",
               layer && "-z-10",
               bottom
-                ? "bg-gradient-to-t from-black/85 via-black/55 via-[80%] to-black/40"
+                ? "bg-gradient-to-t from-black/65 via-black/15 via-[80%] to-black/40"
                 : "bg-gradient-to-b from-black/70 via-black/45 to-black/65"
             )}
           />
@@ -126,11 +138,7 @@ function PhotoView({
           {extra}
           <h1
             id={titleId}
-            className={cn(
-              "font-heading text-display font-semibold text-balance",
-              bottom ? "max-w-3xl text-white" : "",
-              TEXT_SHADOW_H1
-            )}
+            className={cn(HERO_H1, bottom ? "max-w-3xl text-white" : "", TEXT_SHADOW_H1)}
           >
             {title}
           </h1>

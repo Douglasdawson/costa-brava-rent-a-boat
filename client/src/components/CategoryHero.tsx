@@ -62,7 +62,7 @@ export default function CategoryHero({
           </InteractiveHoverButton>
           <a
             href={secondaryCta.href}
-            className="inline-flex min-h-12 w-full items-center justify-center rounded-full border-2 border-white/70 bg-white/10 px-6 text-base font-medium text-white transition-colors hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black/50 motion-reduce:transition-none sm:w-auto"
+            className="inline-flex min-h-11 items-center text-sm font-medium text-white underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black/50 sm:ml-2"
             data-testid={`link-${testId}-hero-sister`}
           >
             {secondaryCta.label}
@@ -71,7 +71,7 @@ export default function CategoryHero({
             href={GBP_PROFILE_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-white hover:underline underline-offset-2 sm:ml-2"
+            className="inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-white underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black/50 sm:ml-2"
             data-testid={`link-${testId}-hero-rating`}
           >
             <Star className="h-4 w-4 fill-amber-400 text-amber-400" aria-hidden="true" />

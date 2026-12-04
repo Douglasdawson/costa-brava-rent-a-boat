@@ -1,6 +1,4 @@
-import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
-import { MapPin, Clock, ExternalLink, Waves, Star, Anchor, Car, ChevronRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { Link } from "wouter";
 import { useLanguage } from "@/hooks/use-language";
 import { useTranslations } from "@/lib/translations";
@@ -51,12 +49,38 @@ const LOCATION_ALIASES: { [key: string]: string } = {
 };
 
 /**
- * Cross-links between location pages. Layout decision (impeccable sweep
- * P1.17): only the sailing destinations render as cards; the six car-access
- * towns collapse into a compact link list so the section stops being three
- * consecutive grids of identical icon cards (~6 mobile screens). All copy
- * lives in t.relatedLocations (was hardcoded Spanish before).
+ * Cross-links between location pages, as ONE muted band of hairline link lists (sailing
+ * destinations, towns reached by car, boat categories; three columns on desktop). v1 was three
+ * stacked card grids (about 2.100 px on a phone); every link is still here and the descriptions
+ * show from tablet up. All copy lives in t.relatedLocations.
  */
+const ROW =
+  "group flex min-h-11 items-center justify-between gap-4 py-3 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cta focus-visible:ring-offset-2 motion-reduce:transition-none";
+const NAME =
+  "block font-semibold leading-snug text-foreground [@media(hover:hover)]:group-hover:text-primary dark:[@media(hover:hover)]:group-hover:text-chart-1";
+const ARROW =
+  "h-4 w-4 shrink-0 text-muted-foreground transition-transform duration-200 motion-reduce:transition-none [@media(hover:hover)]:group-hover:translate-x-0.5";
+
+function Column({
+  title,
+  intro,
+  children,
+}: {
+  title: string;
+  intro?: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <div>
+      <h2 className="font-heading text-xl font-semibold tracking-tight text-foreground text-balance">
+        {title}
+      </h2>
+      {intro && <p className="mt-2 text-sm text-muted-foreground text-pretty">{intro}</p>}
+      <ul className="mt-4 divide-y divide-border border-y border-border">{children}</ul>
+    </div>
+  );
+}
+
 export default function RelatedLocationsSection({ currentLocation }: RelatedLocationsSectionProps) {
   const { localizedPath } = useLanguage();
   const t = useTranslations();
@@ -66,71 +90,53 @@ export default function RelatedLocationsSection({ currentLocation }: RelatedLoca
   const current = LOCATION_ALIASES[currentLocation];
   const boatDestinations = BOAT_DESTINATIONS.filter(l => l.id !== current);
   const carTowns = CAR_TOWNS.filter(l => l.id !== current);
+  const categories = (
+    [
+      { id: "licenseFree", route: "categoryLicenseFree" },
+      { id: "licensed", route: "categoryLicensed" },
+    ] as const
+  ).filter(c => rl.categories[c.id]);
+  const columns = [boatDestinations.length, carTowns.length, categories.length].filter(
+    n => n > 0
+  ).length;
 
   return (
-    <section className="py-12 bg-muted">
-      <div className="container mx-auto px-4">
-        {/* Sailing destinations: real content, card treatment */}
-        {boatDestinations.length > 0 && (
-          <div className="mb-12">
-            <div className="text-center mb-8">
-              <div className="flex items-center justify-center gap-2 mb-3">
-                <Anchor className="w-6 h-6 text-primary dark:text-chart-1" aria-hidden="true" />
-                <h2 className="font-heading text-h2 font-semibold tracking-tight text-foreground">
-                  {rl.boatTitle}
-                </h2>
-              </div>
-              <p className="text-lg text-muted-foreground max-w-2xl mx-auto">{rl.boatIntro}</p>
-            </div>
-            <div
-              className={`grid gap-6 ${
-                boatDestinations.length <= 2 ? "md:grid-cols-2 max-w-3xl mx-auto" : "md:grid-cols-3"
-              }`}
-            >
+    <section className="bg-muted py-12 sm:py-16">
+      <div className="container mx-auto max-w-6xl px-4">
+        <div
+          className={`grid gap-10 lg:gap-12 ${columns === 3 ? "lg:grid-cols-3" : "lg:grid-cols-2"}`}
+        >
+          {boatDestinations.length > 0 && (
+            <Column title={rl.boatTitle} intro={rl.boatIntro}>
               {boatDestinations.map(location => {
                 const info = rl.locations[location.id];
                 if (!info) return null;
                 return (
-                  <Link key={location.id} href={localizedPath(location.route)} asChild>
-                    <div className="bg-background border border-border rounded-2xl p-6 cursor-pointer group">
-                      <Badge variant="outline" className="mb-3">
-                        <Clock className="w-3 h-3 mr-1" aria-hidden="true" />
+                  <li key={location.id}>
+                    <Link
+                      href={localizedPath(location.route)}
+                      className={ROW}
+                      data-testid={`link-related-${location.id}`}
+                    >
+                      <span className="min-w-0">
+                        <span className={NAME}>{info.name}</span>
+                        <span className="mt-0.5 hidden text-sm leading-snug text-muted-foreground text-pretty sm:block">
+                          {info.description}
+                        </span>
+                      </span>
+                      <span className="flex shrink-0 items-center gap-2 text-sm text-muted-foreground">
                         {info.duration}
-                      </Badge>
-                      <h3 className="font-heading font-semibold text-lg mb-2">{info.name}</h3>
-                      <p className="text-muted-foreground mb-4 text-sm leading-relaxed">
-                        {info.description}
-                      </p>
-                      <Button
-                        variant="outline"
-                        size="sm"
-                        className="[@media(hover:hover)]:group-hover:bg-primary [@media(hover:hover)]:group-hover:text-primary-foreground transition-colors"
-                        data-testid={`link-related-${location.id}`}
-                      >
-                        {rl.viewDetails}
-                        <ExternalLink className="w-3 h-3 ml-1" aria-hidden="true" />
-                      </Button>
-                    </div>
-                  </Link>
+                        <ArrowRight className={ARROW} aria-hidden="true" />
+                      </span>
+                    </Link>
+                  </li>
                 );
               })}
-            </div>
-          </div>
-        )}
+            </Column>
+          )}
 
-        {/* Car-access towns: compact link list, not another card grid */}
-        {carTowns.length > 0 && (
-          <div className="mb-12 max-w-3xl mx-auto">
-            <div className="text-center mb-6">
-              <div className="flex items-center justify-center gap-2 mb-3">
-                <Car className="w-5 h-5 text-primary dark:text-chart-1" aria-hidden="true" />
-                <h2 className="font-heading text-xl lg:text-2xl font-semibold tracking-tight text-foreground">
-                  {rl.carTitle}
-                </h2>
-              </div>
-              <p className="text-muted-foreground">{rl.carIntro}</p>
-            </div>
-            <ul className="bg-background border border-border rounded-2xl divide-y divide-border overflow-hidden">
+          {carTowns.length > 0 && (
+            <Column title={rl.carTitle} intro={rl.carIntro}>
               {carTowns.map(town => {
                 const info = rl.locations[town.id];
                 if (!info) return null;
@@ -138,81 +144,50 @@ export default function RelatedLocationsSection({ currentLocation }: RelatedLoca
                   <li key={town.id}>
                     <Link
                       href={localizedPath(town.route)}
-                      className="flex items-center justify-between gap-3 px-5 py-3.5 min-h-11 hover:bg-muted/60 transition-colors"
+                      className={ROW}
                       data-testid={`link-related-${town.id}`}
                     >
-                      <span className="flex items-center gap-2 font-medium text-foreground">
-                        <MapPin
-                          className="w-4 h-4 text-primary dark:text-chart-1 shrink-0"
-                          aria-hidden="true"
-                        />
-                        {info.name}
-                      </span>
-                      <span className="flex items-center gap-2 text-sm text-muted-foreground shrink-0">
+                      <span className={NAME}>{info.name}</span>
+                      <span className="flex shrink-0 items-center gap-2 text-sm text-muted-foreground">
                         {info.duration}
-                        <ChevronRight className="w-4 h-4" aria-hidden="true" />
+                        <ArrowRight className={ARROW} aria-hidden="true" />
                       </span>
                     </Link>
                   </li>
                 );
               })}
-            </ul>
-          </div>
-        )}
+            </Column>
+          )}
 
-        {/* Boat categories */}
-        <div>
-          <div className="text-center mb-8">
-            <h2 className="font-heading text-h2 font-semibold tracking-tight text-foreground mb-3">
-              {rl.categoriesTitle}
-            </h2>
-            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">{rl.categoriesIntro}</p>
-          </div>
-
-          <div className="grid md:grid-cols-2 gap-6 max-w-3xl mx-auto">
-            {(
-              [
-                { id: "licenseFree", route: "categoryLicenseFree", Icon: Waves },
-                { id: "licensed", route: "categoryLicensed", Icon: Star },
-              ] as const
-            ).map(({ id, route, Icon }) => {
-              const info = rl.categories[id];
-              if (!info) return null;
-              return (
-                <Link key={id} href={localizedPath(route)} asChild>
-                  <div className="bg-background border border-border rounded-2xl p-6 cursor-pointer group text-center">
-                    <Icon
-                      className="w-6 h-6 text-primary dark:text-chart-1 mx-auto mb-3"
-                      aria-hidden="true"
-                    />
-                    <h3 className="font-heading font-semibold text-lg mb-2">{info.name}</h3>
-                    <p className="text-muted-foreground mb-3 text-sm leading-relaxed">
-                      {info.description}
-                    </p>
-                    <div className="flex flex-wrap gap-1 justify-center mb-4">
-                      {info.features.map((feature, idx) => (
-                        <span
-                          key={idx}
-                          className="text-xs bg-muted text-foreground px-2 py-1 rounded"
-                        >
-                          {feature}
-                        </span>
-                      ))}
-                    </div>
-                    <Button
-                      variant="outline"
-                      size="sm"
-                      className="[@media(hover:hover)]:group-hover:bg-primary [@media(hover:hover)]:group-hover:text-primary-foreground transition-colors"
+          {categories.length > 0 && (
+            <Column title={rl.categoriesTitle} intro={rl.categoriesIntro}>
+              {categories.map(({ id, route }) => {
+                const info = rl.categories[id];
+                return (
+                  <li key={id}>
+                    <Link
+                      href={localizedPath(route)}
+                      className={ROW}
                       data-testid={`link-related-category-${id}`}
                     >
-                      {rl.viewBoats}
-                      <Waves className="w-3 h-3 ml-1" aria-hidden="true" />
-                    </Button>
-                  </div>
-                </Link>
-              );
-            })}
-          </div>
+                      <span className="min-w-0">
+                        <span className={NAME}>{info.name}</span>
+                        <span className="mt-0.5 hidden text-sm leading-snug text-muted-foreground text-pretty sm:block">
+                          {info.description}
+                        </span>
+                        {info.features?.length > 0 && (
+                          <span className="mt-0.5 hidden text-sm leading-snug text-muted-foreground sm:block">
+                            {info.features.join(" · ")}
+                          </span>
+                        )}
+                      </span>
+                      <ArrowRight className={ARROW} aria-hidden="true" />
+                    </Link>
+                  </li>
+                );
+              })}
+            </Column>
+          )}
         </div>
       </div>
     </section>

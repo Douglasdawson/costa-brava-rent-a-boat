@@ -2,7 +2,7 @@ import { Suspense, lazy, useMemo } from "react";
 import Navigation from "@/components/Navigation";
 import { SEO } from "@/components/SEO";
 import { LastUpdated } from "@/components/LastUpdated";
-import { Anchor, MapPin, Ship, Clock, Waves, Info } from "lucide-react";
+import { FaqList } from "@/components/page";
 import { useLanguage } from "@/hooks/use-language";
 import { useTranslations } from "@/lib/translations";
 import { generateBreadcrumbSchema, BASE_DOMAIN } from "@/utils/seo-config";
@@ -83,9 +83,6 @@ export default function OccasionMatrixPage({ combo }: OccasionMatrixPageProps) {
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* Header */}
           <div className="mb-10">
-            <div className="inline-flex items-center justify-center w-14 h-14 bg-primary/10 rounded-full mb-4">
-              <Waves className="w-7 h-7 text-primary" />
-            </div>
             <h1 className="font-heading text-h1 font-semibold text-foreground tracking-tight mb-4">
               {copy.h1}
             </h1>
@@ -97,8 +94,8 @@ export default function OccasionMatrixPage({ combo }: OccasionMatrixPageProps) {
 
           {/* Spots */}
           <section className="mb-12">
-            <h2 className="font-heading text-h2 font-semibold text-foreground mb-5 flex items-center gap-2">
-              <MapPin className="w-6 h-6 text-primary" /> {copy.spotsTitle}
+            <h2 className="font-heading text-h2 font-semibold text-foreground mb-5 ">
+              {copy.spotsTitle}
             </h2>
             <dl className="space-y-5">
               {copy.spots.map(s => (
@@ -114,14 +111,13 @@ export default function OccasionMatrixPage({ combo }: OccasionMatrixPageProps) {
 
           {/* Boats */}
           <section className="mb-12">
-            <h2 className="font-heading text-h2 font-semibold text-foreground mb-3 flex items-center gap-2">
-              <Ship className="w-6 h-6 text-primary" /> {copy.boatsTitle}
+            <h2 className="font-heading text-h2 font-semibold text-foreground mb-3 ">
+              {copy.boatsTitle}
             </h2>
             <p className="text-muted-foreground leading-relaxed mb-5">{copy.boatsIntro}</p>
             <ul className="grid sm:grid-cols-2 gap-3">
               {data.boats.map(b => (
                 <li key={b.id} className="flex items-center gap-3 p-4 rounded-xl bg-muted/40">
-                  <Anchor className="w-5 h-5 text-primary flex-shrink-0" />
                   <div>
                     <p className="font-medium text-foreground">
                       {translateBoatText(b.name, language)}
@@ -135,37 +131,32 @@ export default function OccasionMatrixPage({ combo }: OccasionMatrixPageProps) {
 
           {/* Practical */}
           <section className="mb-12">
-            <h2 className="font-heading text-h2 font-semibold text-foreground mb-3 flex items-center gap-2">
-              <Info className="w-6 h-6 text-primary" /> {copy.practicalTitle}
+            <h2 className="font-heading text-h2 font-semibold text-foreground mb-3 ">
+              {copy.practicalTitle}
             </h2>
             <p className="text-muted-foreground leading-relaxed">{copy.practicalBody}</p>
           </section>
 
           {/* FAQ */}
           <section className="mb-12">
-            <h2 className="font-heading text-h2 font-semibold text-foreground mb-5 flex items-center gap-2">
-              <Clock className="w-6 h-6 text-primary" /> {copy.faqTitle}
+            <h2 className="font-heading text-h2 font-semibold text-foreground mb-5">
+              {copy.faqTitle}
             </h2>
-            <dl className="space-y-5">
-              {copy.faq.map(f => (
-                <div key={f.q}>
-                  <dt className="font-heading font-semibold text-foreground mb-1">{f.q}</dt>
-                  <dd className="text-muted-foreground leading-relaxed">{f.a}</dd>
-                </div>
-              ))}
-            </dl>
+            <FaqList
+              idPrefix="matrix-faq"
+              items={copy.faq.map(f => ({ question: f.q, answer: f.a }))}
+            />
           </section>
 
           {/* CTA */}
           <div className="text-center bg-muted/30 rounded-2xl p-8 sm:p-12">
-            <Anchor className="w-10 h-10 text-primary mx-auto mb-4" />
             <h2 className="font-heading text-h2 font-semibold text-foreground mb-3">
               {copy.ctaTitle}
             </h2>
             <p className="text-muted-foreground mb-6 max-w-md mx-auto">{copy.ctaText}</p>
             <a
               href={localizedPath("booking")}
-              className="bg-cta hover:bg-cta/90 text-white px-8 py-3 rounded-full font-medium inline-block"
+              className="bg-cta hover:bg-cta/90 text-cta-foreground px-8 py-3 rounded-full font-medium inline-block"
             >
               {t.routes?.bookBoat ?? "Reservar barco"}
             </a>

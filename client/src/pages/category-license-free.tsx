@@ -7,12 +7,12 @@ import {
   FaqSheet,
   H2,
   LeadFacts,
-  NavyHero,
   PILL_LINK,
+  PageHero,
   Rise,
   Sheet,
   StepList,
-} from "@/components/page-kit";
+} from "@/components/page";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import RelatedContent from "@/components/RelatedContent";
@@ -334,7 +334,9 @@ export default function CategoryLicenseFreePage() {
       <ReadingProgressBar />
 
       {/* HERO: navy sheet, facts as one ruled strip (no loose pills) */}
-      <NavyHero
+      <PageHero
+        variant="navy"
+        size="display"
         title={heroTitle}
         subtitle={heroDescription}
         facts={[badgeLicense, ...(postEra ? [] : [clf.badgePower, clf.badgeCapacity])]}
@@ -343,6 +345,7 @@ export default function CategoryLicenseFreePage() {
 
       {postEra && (
         <Sheet
+          pad="none"
           tone="muted"
           next="background"
           className="py-12 sm:py-16"
@@ -798,11 +801,18 @@ export default function CategoryLicenseFreePage() {
       )}
 
       {/* FAQ: cards born folded, answers stay in the DOM */}
-      <FaqSheet items={faqItems} idPrefix="license-free-faq" tone="background" next="muted" />
+      <FaqSheet
+       
+        items={faqItems}
+        idPrefix="license-free-faq"
+        tone="background"
+        next="muted"
+      />
 
       {/* EXPLORE DESTINATIONS: internal linking */}
       {!postEra && (
         <Sheet
+          pad="none"
           tone="muted"
           next="navy"
           className="py-12 sm:py-14"

@@ -31,6 +31,7 @@ export type PageHeroProps = {
   next?: Tone;
   /** Rendered after the subtitle (navy/plain) or before the h1 (photo). */
   extra?: ReactNode;
+  /** Rendered after the subtitle (navy/plain) or after the fact strip (photo). */
   children?: ReactNode;
 
   /* photo */
@@ -62,6 +63,7 @@ function PhotoView({
   layout = "center",
   minHeight,
   factsVariant = "photo",
+  children,
 }: PageHeroProps) {
   const layer = mediaMode === "layer";
   const bottom = layout === "bottom";
@@ -155,6 +157,7 @@ function PhotoView({
             </div>
           )}
           {facts && <FactStrip items={facts} variant={factsVariant} />}
+          {children}
         </div>
       </section>
     </div>

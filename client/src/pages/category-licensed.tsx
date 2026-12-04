@@ -16,7 +16,7 @@ import {
   Rise,
   Sheet,
   StepList,
-} from "@/components/page-kit";
+} from "@/components/page";
 import { SEO } from "@/components/SEO";
 import { useLanguage } from "@/hooks/use-language";
 import { ReducedDepositLink } from "@/components/ReducedDepositLink";
@@ -510,6 +510,7 @@ export default function CategoryLicensedPage() {
 
       {/* INTERNAL LINKS */}
       <Sheet
+        pad="none"
         tone="muted"
         next="navy"
         className="py-12 sm:py-14"

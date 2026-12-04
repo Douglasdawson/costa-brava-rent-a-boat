@@ -77,7 +77,7 @@ import { boatFaqPricing, boatIncludedItems } from "@shared/boatPageMeta";
 import { buildBoatFaqItems, buildBoatFaqTitle, type BoatFaqText } from "@shared/boatFaqBuilder";
 import { Breadcrumbs } from "./Breadcrumbs";
 import { InteractiveHoverButton } from "@/components/ui/interactive-hover-button";
-import { FaqSheet, H2, LeadFacts, MUTED_BG, SHEET, TONE_BG } from "@/components/page-kit";
+import { FaqSheet, H2, LeadFacts, MUTED_BG, SHEET, TONE_BG } from "@/components/page";
 import { useTranslations } from "@/lib/translations";
 import BoatPricingSection from "./BoatPricingSection";
 import BoatGuarantees from "./BoatGuarantees";
@@ -1158,10 +1158,11 @@ export default function BoatDetailPage({ boatId = "solar-450", onBack }: BoatDet
       {/* FAQ Section: items come from shared/boatFaqBuilder, derived from admin data.
           Born folded; answers stay in the DOM. */}
       <FaqSheet
+        pad="md"
         idPrefix="boat-faq"
         tone="background"
         next="footer"
-        title={boatFaqTitle}
+        title={boatFaqTitle || undefined}
         items={boatFaqItems}
       />
 

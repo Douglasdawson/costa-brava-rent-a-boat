@@ -1,7 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
 import { InteractiveHoverButton } from "@/components/ui/interactive-hover-button";
-import { CheckPanel, FaqSheet, H2, NavyHero, PILL_LINK, Rise, Sheet } from "@/components/page-kit";
+import { CheckPanel, FaqSheet, H2, PILL_LINK, PageHero, Rise, Sheet } from "@/components/page";
 import {
   Table,
   TableBody,
@@ -215,7 +215,9 @@ export default function PricingPage() {
       <ReadingProgressBar />
 
       {/* HERO */}
-      <NavyHero
+      <PageHero
+        variant="navy"
+        size="display"
         title={pp.heroTitle}
         subtitle={pp.heroSubtitle}
         facts={[pp.fuelBadge, `${activeBoats.length} ${pp.fleetCountSuffix}`]}
@@ -249,7 +251,7 @@ export default function PricingPage() {
           date="2026-09-03"
           className="mt-3 text-center text-primary-foreground/70 dark:text-foreground/70"
         />
-      </NavyHero>
+      </PageHero>
 
       {/* WHAT THE PRICE INCLUDES */}
       <Sheet tone="background" next="muted" aria-labelledby="pricing-includes-title">
@@ -545,6 +547,7 @@ export default function PricingPage() {
 
       {/* FAQ: cards born folded, answers stay in the DOM */}
       <FaqSheet
+       
         idPrefix="pricing-faq"
         tone="muted"
         next="background"
@@ -558,7 +561,13 @@ export default function PricingPage() {
       />
 
       {/* CATEGORY LINKS: price pages should route authority to both categories */}
-      <Sheet tone="background" next="navy" className="py-10 sm:py-12" aria-label={pp.heroTitle}>
+      <Sheet
+        pad="none"
+        tone="background"
+        next="navy"
+        className="py-10 sm:py-12"
+        aria-label={pp.heroTitle}
+      >
         <div className="container mx-auto flex max-w-6xl flex-wrap justify-center gap-3 px-4">
           {/* Licence-free rental ends 2026-10-01 (RD 1188/2025): no link after that. */}
           {isLicenseFreeEraActive() && (

@@ -9,7 +9,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { ArrowLeft } from "lucide-react";
 import { InteractiveHoverButton } from "@/components/ui/interactive-hover-button";
-import { H2, Rise, Sheet } from "@/components/page-kit";
+import { H2, Rise, Sheet } from "@/components/page";
 import { useLanguage } from "@/hooks/use-language";
 import {
   generateHreflangLinks,
@@ -141,6 +141,7 @@ export default function DestinationDetailPage({ slug: slugProp }: { slug?: strin
         <article>
           {/* Header + featured image + content */}
           <Sheet
+           
             tone="background"
             next="muted"
             className="pt-28 sm:pt-32"

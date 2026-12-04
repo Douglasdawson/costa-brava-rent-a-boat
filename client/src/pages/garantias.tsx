@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode } from "react";
+import { type ReactNode } from "react";
 import { ArrowRight } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
 import Navigation from "@/components/Navigation";
@@ -14,7 +14,7 @@ import { generateBreadcrumbSchema } from "@/utils/seo-schemas";
 import { COVERAGE_PRICES_FALLBACK, type CoveragePrices } from "@shared/pricing";
 import { MobileStickyBar } from "@/components/MobileStickyBar";
 import { InteractiveHoverButton } from "@/components/ui/interactive-hover-button";
-import { H2, Rise, SHEET, Sheet, TONE_BG } from "@/components/page-kit";
+import { H2, PageHero, Rise, Sheet, TONE_BG } from "@/components/page";
 
 const NAVY_CTA =
   "inline-flex items-center justify-center gap-2 rounded-full bg-cta text-cta-foreground hover:bg-cta/90 font-semibold btn-elevated transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cta focus-visible:ring-offset-2";
@@ -66,9 +66,6 @@ export default function GarantiasPage() {
     queryKey: ["/api/coverage-prices"],
   });
 
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => setMounted(true), []);
-
   const canonical = generateCanonicalUrl("garantias", language);
   const hreflangLinks = generateHreflangLinks("garantias");
   const seo = getSEOConfig("garantias", language);
@@ -107,49 +104,36 @@ export default function GarantiasPage() {
       <Navigation />
 
       {/* HERO: photo sheet; the sea makes the argument and the page only publishes the rule. */}
-      <div className={TONE_BG.background}>
-        <section
-          className={`relative isolate flex min-h-[100svh] items-center sm:min-h-[85svh] overflow-hidden ${SHEET} pb-16 pt-28`}
-        >
+      <PageHero
+        variant="photo"
+        title={g.heroTitle}
+        subtitle={g.heroSubtitle}
+        next="background"
+        media={
           <img
             src={HERO_IMAGE}
             alt=""
             aria-hidden="true"
             decoding="async"
             draggable={false}
-            className={`absolute inset-0 -z-10 h-full w-full object-cover object-[center_55%] will-change-transform transition-transform duration-[1200ms] ease-out motion-reduce:transition-none ${
-              mounted ? "scale-100" : "scale-[1.06]"
-            }`}
+            className="object-[center_55%]"
           />
-          <div className="absolute inset-0 -z-10 bg-gradient-to-b from-black/70 via-black/40 to-black/75" />
-
-          <div
-            className={`mx-auto w-full max-w-3xl px-4 text-white transition-transform duration-700 ease-out motion-reduce:transition-none sm:px-6 ${
-              mounted ? "translate-y-0" : "translate-y-4"
-            }`}
-          >
-            <h1 className="font-heading text-display font-semibold text-balance [text-shadow:0_1px_2px_rgba(0,0,0,0.35),0_4px_24px_rgba(0,0,0,0.4)]">
-              {g.heroTitle}
-            </h1>
-            <p className="mt-5 max-w-xl text-lg text-white/90 text-pretty [text-shadow:0_1px_10px_hsl(215_45%_12%/0.45)]">
-              {g.heroSubtitle}
-            </p>
-            {/* Both prices as one ruled strip, not loose pills. */}
-            <dl className="mt-8 grid max-w-xl overflow-hidden rounded-2xl border border-white/25 bg-black/25 text-sm text-white sm:grid-cols-2">
-              <div className="flex items-baseline justify-between gap-3 px-4 py-3.5">
-                <dt className="font-medium">{t.booking.coverages.weatherName}</dt>
-                <dd className="font-heading font-semibold tabular-nums">{prices.weatherPrice}€</dd>
-              </div>
-              <div className="flex items-baseline justify-between gap-3 border-t border-white/25 px-4 py-3.5 sm:border-l sm:border-t-0">
-                <dt className="font-medium">{t.booking.coverages.depositName}</dt>
-                <dd className="font-heading font-semibold tabular-nums">
-                  {prices.depositPriceSL}-{prices.depositPriceCL}€
-                </dd>
-              </div>
-            </dl>
+        }
+      >
+        {/* Both prices as one ruled strip, not loose pills. */}
+        <dl className="mx-auto mt-8 grid max-w-xl overflow-hidden rounded-2xl border border-white/25 bg-black/25 text-left text-sm text-white sm:grid-cols-2">
+          <div className="flex items-baseline justify-between gap-3 px-4 py-3.5">
+            <dt className="font-medium">{t.booking.coverages.weatherName}</dt>
+            <dd className="font-heading font-semibold tabular-nums">{prices.weatherPrice}€</dd>
           </div>
-        </section>
-      </div>
+          <div className="flex items-baseline justify-between gap-3 border-t border-white/25 px-4 py-3.5 sm:border-l sm:border-t-0">
+            <dt className="font-medium">{t.booking.coverages.depositName}</dt>
+            <dd className="font-heading font-semibold tabular-nums">
+              {prices.depositPriceSL}-{prices.depositPriceCL}€
+            </dd>
+          </div>
+        </dl>
+      </PageHero>
 
       {/* RECORD 1 — Garantía de mal tiempo. */}
       <Sheet tone="background" next="muted" aria-label={t.booking.coverages.weatherName}>
@@ -269,7 +253,13 @@ export default function GarantiasPage() {
 
       {/* Page-level footnote: the disclaimer covers BOTH guarantees, so it sits
           outside either record rather than at the tail of the second one. */}
-      <Sheet tone="background" next="navy" className="py-10 sm:py-12" aria-label={g.navLabel}>
+      <Sheet
+        pad="none"
+        tone="background"
+        next="navy"
+        className="py-10 sm:py-12"
+        aria-label={g.navLabel}
+      >
         <div className="container mx-auto max-w-3xl px-4">
           <p className="text-sm leading-relaxed text-muted-foreground text-pretty">
             {g.notInsurance}
@@ -297,6 +287,7 @@ export default function GarantiasPage() {
       </Sheet>
 
       <Sheet
+        pad="none"
         tone="background"
         next="footer"
         className="py-10 sm:py-12"
@@ -318,7 +309,7 @@ export default function GarantiasPage() {
         </div>
       </Sheet>
 
-      <div className="bg-foreground dark:bg-[hsl(215_45%_16%)]">
+      <div className={TONE_BG.footer}>
         {/* Sticky CTA on phones: the page is long enough that the close scrolls away. */}
         <MobileStickyBar>
           <button

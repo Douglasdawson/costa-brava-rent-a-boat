@@ -7,12 +7,12 @@ import {
   FaqSheet,
   H2,
   LeadFacts,
-  NavyHero,
   PILL_LINK,
+  PageHero,
   Rise,
   Sheet,
   StepList,
-} from "@/components/page-kit";
+} from "@/components/page";
 import Navigation from "@/components/Navigation";
 import { ReadingProgressBar } from "@/components/ReadingProgressBar";
 import Footer from "@/components/Footer";
@@ -330,7 +330,9 @@ export default function LocationCostaBravaPage() {
       <ReadingProgressBar />
 
       {/* HERO */}
-      <NavyHero
+      <PageHero
+        variant="navy"
+        size="display"
         title={cb?.hero.title || "Alquiler de Barcos en la Costa Brava"}
         subtitle={
           cb?.hero.subtitle ||
@@ -508,6 +510,7 @@ export default function LocationCostaBravaPage() {
 
       {/* FLEET / PRICING: FleetSection paints its own background-coloured band */}
       <Sheet
+       
         tone="background"
         next="muted"
         className="pb-0 sm:pb-0"
@@ -564,6 +567,7 @@ export default function LocationCostaBravaPage() {
 
       {/* FAQ: cards born folded, answers stay in the DOM */}
       <FaqSheet
+       
         items={faqDisplayItems}
         idPrefix="cb-faq"
         tone="background"
@@ -572,7 +576,13 @@ export default function LocationCostaBravaPage() {
       />
 
       {/* CROSS-LINKS */}
-      <Sheet tone="muted" next="navy" className="py-10 sm:py-12" aria-label="Enlaces relacionados">
+      <Sheet
+        pad="none"
+        tone="muted"
+        next="navy"
+        className="py-10 sm:py-12"
+        aria-label="Enlaces relacionados"
+      >
         <div className="container mx-auto flex max-w-6xl flex-wrap gap-3 px-4">
           <Link href={localizedPath("locationCostaBrava")} className={PILL_LINK}>
             {s?.crossLinkEnglish || "This page in English: Boat Rental Costa Brava"}

@@ -285,21 +285,6 @@ const BlogPostCard = React.memo(function BlogPostCard({
             <ArrowRight className="w-3 h-3 transition-transform duration-200 group-hover:translate-x-0.5" />
           </span>
         </div>
-
-        {/* Tags */}
-        {post.tags && post.tags.length > 0 && (
-          <div className="flex items-center gap-2 mt-3 flex-wrap">
-            {post.tags.slice(0, 3).map(tag => (
-              <span
-                key={tag}
-                className="text-xs text-muted-foreground/60"
-                data-testid={`text-tag-${tag}-${post.slug}`}
-              >
-                #{tag}
-              </span>
-            ))}
-          </div>
-        )}
       </article>
     </Link>
   );

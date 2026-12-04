@@ -124,6 +124,7 @@ export default function FuegosBlanesPage() {
     >
       <PageHero
         variant="photo"
+        minHeight="sm:min-h-[100svh]"
         mediaClassName="[&_img]:object-[center_62%]"
         media={
           <img
@@ -154,21 +155,17 @@ export default function FuegosBlanesPage() {
         facts={[s?.hero?.eyebrow, ...(s?.chips || [])]}
       />
 
-      {/* Intro: one sentence as the point, the rest as detail */}
-      {s?.intro && (
-        <Sheet contained next="muted" className="py-12 sm:py-16">
+      {/* Intro + price + includes */}
+      <Sheet contained tone="muted" next="background">
+        {s?.intro && (
           <Rise>
             <LeadText
               text={s.intro}
               className="mx-auto max-w-3xl text-center text-lg sm:text-xl [&>span:first-child]:text-xl sm:[&>span:first-child]:text-2xl"
             />
           </Rise>
-        </Sheet>
-      )}
-
-      {/* Price + includes */}
-      <Sheet contained tone="muted" next="background">
-        <div className="grid gap-10 lg:grid-cols-[5fr_7fr] lg:items-center lg:gap-16">
+        )}
+        <div className="mt-12 grid gap-10 sm:mt-16 lg:grid-cols-[5fr_7fr] lg:items-center lg:gap-16">
           <Rise>
             <p className="font-heading text-6xl font-semibold tracking-tight text-foreground">
               {s?.priceLabel}

@@ -20,7 +20,6 @@ import { generateHreflangLinks, generateCanonicalUrl, BASE_DOMAIN } from "@/util
 import { generateBreadcrumbSchema, generateFAQSchema } from "@/utils/seo-schemas";
 import { MobileStickyBar } from "@/components/MobileStickyBar";
 import {
-  ACTIVITATUM_DOMAIN,
   ACTIVITATUM_PICKS,
   activitatumPicksBySlot,
   activitatumTopicUrl,
@@ -125,21 +124,17 @@ export default function ActivitiesPage() {
           facts={s?.chips}
         />
 
-        {/* Intro: one sentence as the point, the rest as detail */}
-        {s?.intro && (
-          <Sheet contained next="muted" className="py-12 sm:py-16">
+        {/* Intro + after the boat: many, cheap, short, so a rate list */}
+        <Sheet contained next="muted">
+          {s?.intro && (
             <Rise>
               <LeadText
                 text={s.intro}
                 className="mx-auto max-w-3xl text-center text-lg sm:text-xl [&>span:first-child]:text-xl sm:[&>span:first-child]:text-2xl"
               />
             </Rise>
-          </Sheet>
-        )}
-
-        {/* After the boat: many, cheap, short, so a rate list */}
-        <Sheet contained tone="muted" next="background">
-          <div className="grid gap-10 lg:grid-cols-[5fr_7fr] lg:gap-16">
+          )}
+          <div className="mt-12 grid gap-10 sm:mt-16 lg:grid-cols-[5fr_7fr] lg:gap-16">
             <Rise>
               <h2 className={H2}>{s?.afterBoatTitle}</h2>
               <p className="mt-5 max-w-md text-base leading-relaxed text-muted-foreground text-pretty">
@@ -179,8 +174,8 @@ export default function ActivitiesPage() {
           </div>
         </Sheet>
 
-        {/* Half-day plans: few and pricier, so they get the room */}
-        <Sheet contained next="muted">
+        {/* Half-day plans: few and pricier, so they get the room. Who operates them closes it. */}
+        <Sheet contained tone="muted" next="background">
           <Rise>
             <h2 className={H2}>{s?.landDayTitle}</h2>
             <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted-foreground text-pretty">
@@ -193,7 +188,7 @@ export default function ActivitiesPage() {
               if (!copy) return null;
               return (
                 <Rise key={key} className="flex">
-                  <article className="flex w-full flex-col justify-between gap-6 rounded-2xl border border-border bg-card p-6 sm:p-8">
+                  <article className="flex w-full flex-col justify-between gap-5 rounded-2xl border border-border bg-card p-5 sm:gap-6 sm:p-8">
                     <div>
                       <h3 className="font-heading text-xl font-semibold tracking-tight text-balance sm:text-2xl">
                         {copy.name}
@@ -232,11 +227,7 @@ export default function ActivitiesPage() {
               </p>
             </Rise>
           )}
-        </Sheet>
-
-        {/* Who operates this */}
-        <Sheet contained tone="muted" next="background">
-          <Rise className="mx-auto max-w-3xl rounded-2xl border border-border bg-card p-6 sm:p-8">
+          <Rise className="mx-auto mt-12 max-w-3xl rounded-2xl border border-border bg-card p-6 sm:p-8">
             <h2 className={`${H3} text-xl sm:text-2xl`}>{s?.operatedByTitle}</h2>
             <p className="mt-3 text-base leading-relaxed text-muted-foreground text-pretty">
               {s?.operatedByText}

@@ -4,9 +4,6 @@ import type { Boat } from "@shared/schema";
 import { postEraMeta } from "@shared/postEraMeta";
 import { computeFaqVars, substituteFaqVars } from "@/utils/faqVars";
 import { Mountain, Train, TreePine, Waves } from "lucide-react";
-import Navigation from "@/components/Navigation";
-import { ReadingProgressBar } from "@/components/ReadingProgressBar";
-import Footer from "@/components/Footer";
 import { SEO } from "@/components/SEO";
 import { useLanguage } from "@/hooks/use-language";
 import { generateBreadcrumbSchema } from "@/utils/seo-config";
@@ -14,8 +11,8 @@ import { openWhatsApp, createBookingMessage } from "@/utils/whatsapp";
 import { useTranslations } from "@/lib/translations";
 import { getCanonicalUrl } from "@/lib/domain";
 import { trackLocationPageView } from "@/utils/analytics";
-import { BookingStickyBar } from "@/components/MobileStickyBar";
 import TownLanding from "@/components/location/TownLanding";
+import { PageShell } from "@/components/page";
 
 export default function LocationTorderaPage() {
   const { language } = useLanguage();
@@ -100,27 +97,28 @@ export default function LocationTorderaPage() {
   };
 
   return (
-    <div className="min-h-screen">
-      <SEO
-        {...postEraMeta("/alquiler-barcos-tordera", language, {
-          title:
-            page?.seo?.title ??
-            "Alquiler Barco Tordera | Puerto Blanes a 15 min | Titulín o Patrón",
-          description:
-            page?.seo?.description ??
-            "¿Alojado en Tordera? El Puerto de Blanes está a 15 min. Desde el 1 de octubre de 2026 alquilas con la Licencia de Navegación (curso de 1 día, sin examen) o sales con patrón.",
-        })}
-        ogTitle={page?.seo?.ogTitle ?? "Alquiler Barco Tordera | Delta del Tordera en Barco"}
-        ogDescription={
-          page?.seo?.ogDescription ??
-          "Desde Tordera al Puerto Blanes en 15 min. Con titulín o con patrón."
-        }
-        canonical={getCanonicalUrl("/alquiler-barcos-tordera")}
-        jsonLd={combinedJsonLd}
-      />
-      <Navigation />
-      <ReadingProgressBar />
-
+    <PageShell
+      seo={
+        <SEO
+          {...postEraMeta("/alquiler-barcos-tordera", language, {
+            title:
+              page?.seo?.title ??
+              "Alquiler Barco Tordera | Puerto Blanes a 15 min | Titulín o Patrón",
+            description:
+              page?.seo?.description ??
+              "¿Alojado en Tordera? El Puerto de Blanes está a 15 min. Desde el 1 de octubre de 2026 alquilas con la Licencia de Navegación (curso de 1 día, sin examen) o sales con patrón.",
+          })}
+          ogTitle={page?.seo?.ogTitle ?? "Alquiler Barco Tordera | Delta del Tordera en Barco"}
+          ogDescription={
+            page?.seo?.ogDescription ??
+            "Desde Tordera al Puerto Blanes en 15 min. Con titulín o con patrón."
+          }
+          canonical={getCanonicalUrl("/alquiler-barcos-tordera")}
+          jsonLd={combinedJsonLd}
+        />
+      }
+      sticky="booking"
+    >
       <TownLanding
         slug="tordera"
         s={s}
@@ -134,9 +132,6 @@ export default function LocationTorderaPage() {
         ctaTestId="button-whatsapp-tordera"
         showActivitatum
       />
-
-      <BookingStickyBar />
-      <Footer />
-    </div>
+    </PageShell>
   );
 }

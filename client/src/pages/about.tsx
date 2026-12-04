@@ -1,8 +1,5 @@
 import { Clock, Globe, Mail, MapPin, Phone, Star } from "lucide-react";
-import Navigation from "@/components/Navigation";
-import Footer from "@/components/Footer";
 import CoastrentOfficeNote from "@/components/CoastrentOfficeNote";
-import { ReadingProgressBar } from "@/components/ReadingProgressBar";
 import { SEO } from "@/components/SEO";
 import { InteractiveHoverButton } from "@/components/ui/interactive-hover-button";
 import {
@@ -14,6 +11,7 @@ import {
   Rise,
   Sheet,
   splitSentences,
+  PageShell,
 } from "@/components/page";
 import { generateBreadcrumbSchema, generateCanonicalUrl } from "@/utils/seo-config";
 import { useLanguage, type Language } from "@/hooks/use-language";
@@ -1087,16 +1085,16 @@ export default function AboutPage() {
     "inline-flex min-h-11 items-center justify-center gap-2 rounded-full border px-5 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cta focus-visible:ring-offset-2 motion-reduce:transition-none";
 
   return (
-    <div className="min-h-screen bg-background">
-      <SEO
-        title={txt.metaTitle}
-        description={txt.metaDescription}
-        canonical={generateCanonicalUrl("about", language)}
-        jsonLd={jsonLd}
-      />
-      <Navigation />
-      <ReadingProgressBar />
-
+    <PageShell
+      seo={
+        <SEO
+          title={txt.metaTitle}
+          description={txt.metaDescription}
+          canonical={generateCanonicalUrl("about", language)}
+          jsonLd={jsonLd}
+        />
+      }
+    >
       <PageHero
         variant="navy"
         size="h1"
@@ -1348,8 +1346,6 @@ export default function AboutPage() {
           </div>
         </Rise>
       </Sheet>
-
-      <Footer />
-    </div>
+    </PageShell>
   );
 }

@@ -1,9 +1,7 @@
 import { useState } from "react";
 import { CheckCircle2 } from "lucide-react";
 import { InteractiveHoverButton } from "@/components/ui/interactive-hover-button";
-import { H2, Sheet, Rise, PageHero, FaqSheet } from "@/components/page";
-import Navigation from "@/components/Navigation";
-import Footer from "@/components/Footer";
+import { H2, Sheet, Rise, PageHero, FaqSheet, PageShell } from "@/components/page";
 import { SEO } from "@/components/SEO";
 import { useLanguage } from "@/hooks/use-language";
 import { useTranslations } from "@/lib/translations";
@@ -148,17 +146,34 @@ export default function SharedSailingPage() {
     "w-full rounded-lg border border-border bg-background px-3 py-3 text-foreground placeholder:text-muted-foreground focus:border-ring focus:outline-none focus:ring-2 focus:ring-ring";
 
   return (
-    <div className="min-h-screen bg-background">
-      <SEO
-        title={seoConfig.title}
-        description={seoConfig.description}
-        keywords={seoConfig.keywords}
-        canonical={canonical}
-        hreflang={hreflangLinks}
-        jsonLd={jsonLd}
-      />
-      <Navigation />
-
+    <PageShell
+      seo={
+        <SEO
+          title={seoConfig.title}
+          description={seoConfig.description}
+          keywords={seoConfig.keywords}
+          canonical={canonical}
+          hreflang={hreflangLinks}
+          jsonLd={jsonLd}
+        />
+      }
+      progress={false}
+      sticky={
+        status !== "success" && (
+          <MobileStickyBar>
+            <div className="flex items-center justify-between gap-3">
+              <div className="leading-tight">
+                <p className="text-sm font-bold text-foreground">{s.hero.priceHook}</p>
+                <p className="text-xs text-muted-foreground">{s.hero.priceNote}</p>
+              </div>
+              <a href="#interes" className={`${CTA_CLASS} min-h-11 flex-shrink-0 px-6 text-sm`}>
+                {s.hero.cta}
+              </a>
+            </div>
+          </MobileStickyBar>
+        )
+      }
+    >
       <PageHero
         variant="photo"
         media={
@@ -411,23 +426,6 @@ export default function SharedSailingPage() {
 
       {/* ═══ FAQ (contenido citable para buscadores de IA) ═══ */}
       <FaqSheet idPrefix="shared-faq" title={s.faqTitle} items={faqItems} next="footer" />
-
-      {/* ═══ Barra CTA fija (solo móvil) ═══ */}
-      {status !== "success" && (
-        <MobileStickyBar>
-          <div className="flex items-center justify-between gap-3">
-            <div className="leading-tight">
-              <p className="text-sm font-bold text-foreground">{s.hero.priceHook}</p>
-              <p className="text-xs text-muted-foreground">{s.hero.priceNote}</p>
-            </div>
-            <a href="#interes" className={`${CTA_CLASS} min-h-11 flex-shrink-0 px-6 text-sm`}>
-              {s.hero.cta}
-            </a>
-          </div>
-        </MobileStickyBar>
-      )}
-
-      <Footer />
-    </div>
+    </PageShell>
   );
 }

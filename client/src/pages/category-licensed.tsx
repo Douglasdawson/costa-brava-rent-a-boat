@@ -1,9 +1,6 @@
 import { InteractiveHoverButton } from "@/components/ui/interactive-hover-button";
 import { Users, Gauge, ChevronRight } from "lucide-react";
-import Navigation from "@/components/Navigation";
 import LicenseVerifierInline from "@/components/booking/LicenseVerifierInline";
-import { ReadingProgressBar } from "@/components/ReadingProgressBar";
-import Footer from "@/components/Footer";
 import RelatedContent from "@/components/RelatedContent";
 import {
   Callout,
@@ -16,6 +13,7 @@ import {
   Rise,
   Sheet,
   StepList,
+  PageShell,
 } from "@/components/page";
 import { SEO } from "@/components/SEO";
 import { useLanguage } from "@/hooks/use-language";
@@ -28,7 +26,6 @@ import type { Boat } from "@shared/schema";
 import { BOAT_DATA, isCaptainedBoat, type BoatData } from "@shared/boatData";
 import { minPriceAcrossBoats } from "@shared/pricing";
 import { translateBoatText } from "@shared/boatTextTranslations";
-import { BookingStickyBar } from "@/components/MobileStickyBar";
 import CategoryHero from "@/components/CategoryHero";
 
 // The server injects the canonical JSON-LD graph for this route (Service +
@@ -140,19 +137,20 @@ export default function CategoryLicensedPage() {
   ];
 
   return (
-    <div className="min-h-screen bg-background">
-      <SEO
-        title={seoConfig.title}
-        description={seoConfig.description}
-        ogTitle={seoConfig.ogTitle}
-        ogDescription={seoConfig.ogDescription}
-        ogImage={seoConfig.image}
-        canonical={canonical}
-        hreflang={hreflangLinks}
-      />
-      <Navigation />
-      <ReadingProgressBar />
-
+    <PageShell
+      seo={
+        <SEO
+          title={seoConfig.title}
+          description={seoConfig.description}
+          ogTitle={seoConfig.ogTitle}
+          ogDescription={seoConfig.ogDescription}
+          ogImage={seoConfig.image}
+          canonical={canonical}
+          hreflang={hreflangLinks}
+        />
+      }
+      sticky="booking"
+    >
       {/* HERO */}
       <CategoryHero
         imageBasePath="/images/locations/hero-tossa-de-mar"
@@ -564,8 +562,6 @@ export default function CategoryLicensedPage() {
       </Sheet>
 
       <RelatedContent currentPage="categoryLicensed" />
-      <BookingStickyBar />
-      <Footer />
-    </div>
+    </PageShell>
   );
 }

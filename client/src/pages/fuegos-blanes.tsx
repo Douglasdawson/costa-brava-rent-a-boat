@@ -9,10 +9,9 @@ import {
   CheckPanel,
   PageHero,
   FaqSheet,
+  PageShell,
 } from "@/components/page";
 import { SiWhatsapp } from "@/components/icons/BrandIcons";
-import Navigation from "@/components/Navigation";
-import Footer from "@/components/Footer";
 import { SEO } from "@/components/SEO";
 import { useLanguage } from "@/hooks/use-language";
 import { useTranslations } from "@/lib/translations";
@@ -88,18 +87,41 @@ export default function FuegosBlanesPage() {
   ];
 
   return (
-    <div className="min-h-screen bg-background">
-      <SEO
-        title={s?.seoTitle || s?.hero?.title || "Fuegos de Blanes desde el barco"}
-        description={s?.seoDescription || s?.hero?.subtitle || ""}
-        keywords={s?.navLabel}
-        canonical={canonical}
-        ogImage={`${BASE_DOMAIN}${heroImage}`}
-        hreflang={hreflangLinks}
-        jsonLd={jsonLd}
-      />
-      <Navigation />
-
+    <PageShell
+      seo={
+        <SEO
+          title={s?.seoTitle || s?.hero?.title || "Fuegos de Blanes desde el barco"}
+          description={s?.seoDescription || s?.hero?.subtitle || ""}
+          keywords={s?.navLabel}
+          canonical={canonical}
+          ogImage={`${BASE_DOMAIN}${heroImage}`}
+          hreflang={hreflangLinks}
+          jsonLd={jsonLd}
+        />
+      }
+      sticky={
+        <MobileStickyBar>
+          <div className="flex items-center justify-between gap-3">
+            <div className="flex items-center gap-2 leading-tight">
+              <CalendarCheck className="h-4 w-4 flex-shrink-0 text-success" />
+              <p className="text-sm font-bold text-foreground">
+                {s?.priceLabel} {s?.priceMeta}
+              </p>
+            </div>
+            <a
+              href={whatsappUrl}
+              target="_blank"
+              rel="noopener"
+              className={`${NAVY_CTA} min-h-11 flex-shrink-0 px-6 text-sm`}
+            >
+              {s?.cta}
+              <SiWhatsapp className="h-4 w-4" />
+            </a>
+          </div>
+        </MobileStickyBar>
+      }
+      progress={false}
+    >
       <PageHero
         variant="photo"
         mediaClassName="[&_img]:object-[center_62%]"
@@ -210,27 +232,6 @@ export default function FuegosBlanesPage() {
       <FaqSheet idPrefix="fuegos-faq" title={s?.faqTitle} items={faqItems} next="footer" />
 
       {/* Sticky mobile CTA */}
-      <MobileStickyBar>
-        <div className="flex items-center justify-between gap-3">
-          <div className="flex items-center gap-2 leading-tight">
-            <CalendarCheck className="h-4 w-4 flex-shrink-0 text-success" />
-            <p className="text-sm font-bold text-foreground">
-              {s?.priceLabel} {s?.priceMeta}
-            </p>
-          </div>
-          <a
-            href={whatsappUrl}
-            target="_blank"
-            rel="noopener"
-            className={`${NAVY_CTA} min-h-11 flex-shrink-0 px-6 text-sm`}
-          >
-            {s?.cta}
-            <SiWhatsapp className="h-4 w-4" />
-          </a>
-        </div>
-      </MobileStickyBar>
-
-      <Footer />
-    </div>
+    </PageShell>
   );
 }

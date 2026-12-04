@@ -296,3 +296,16 @@ Full-viewport immersive entry. The hero is where The Salt Memory begins.
 - **Don't** animate CSS layout properties (width, height, margin, padding). Transform and opacity only.
 - **Don't** use `#000` or `#fff` anywhere. Every neutral is tinted toward the coastal navy hue.
 - **Don't** use em dashes in copy. Commas, colons, semicolons, periods, or parentheses.
+
+## 7. Estructura de página (rutas públicas de contenido)
+
+Fuente única en código: `client/src/components/page/` (`import { ... } from "@/components/page"`). Está prohibido redefinir `Rise`, `Sheet`, `H2`, `FaqSheet` o un hero dentro de una página: se extiende el kit. Fuera de alcance, con diseño propio: home, ficha de barco, tienda, booking, cuenta, `boat-club` y la campaña `adios-pedro`.
+
+- **Marco:** `PageShell` (SEO, `Navigation`, barra de progreso, cuerpo, barra sticky opcional, `Footer`). El `<SEO>` y el JSON-LD los pone la página.
+- **Hojas apiladas:** cada sección es un `Sheet` con esquinas inferiores redondeadas, envuelto en el color de la banda siguiente (`next`). Tonos: `background`, `muted`, `navy`, `footer`. Ritmo vertical único `py-16 sm:py-24` (`pad="lg"`); `pad="md"` solo en la ficha de barco; `pad="none"` si el bloque fija su propio padding.
+- **Contenedor:** `container mx-auto max-w-6xl px-4` (`contained`); lectura larga `max-w-3xl`/`max-w-4xl`.
+- **Hero:** un único `PageHero` con tres variantes. `photo` (foto a sangre, h1 `text-display`, `min-h-[100svh]` en móvil y `sm:min-h-[80svh]` en escritorio; layout `bottom` para categorías), `navy` (solo texto, h1 `text-display`) y `plain`/`navy size="h1"` (cabecera editorial, h1 `text-h1`). Nada de chips, píldoras ni kickers sobre el h1.
+- **Titulares:** `h2` siempre con la constante `H2` (`font-semibold`, nunca `font-bold`); `h3` con `H3`.
+- **Esqueleto:** hero, lead y datos, cuerpo en hojas, relacionados, FAQ plegada (`FaqSheet`, respuestas en el DOM para SEO), cierre con `CtaSheet` navy. Una página puede omitir bloques, no reordenarlos sin motivo.
+- **Botones sobre foto, navy y página clara:** `HERO_SECONDARY`, `PILL_ON_NAVY`, `PILL_SECONDARY`, `NavyButton` (de `blocks`), no clases a mano.
+- Esta sección manda sobre `design_guidelines.md` (abril 2026, obsoleto).

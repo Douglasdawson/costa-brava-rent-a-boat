@@ -1,11 +1,9 @@
 import { useMemo, useState } from "react";
 import { Link } from "wouter";
-import Navigation from "@/components/Navigation";
-import Footer from "@/components/Footer";
 import { SEO } from "@/components/SEO";
 import { ChevronRight } from "lucide-react";
 import { InteractiveHoverButton } from "@/components/ui/interactive-hover-button";
-import { H2, ON_NAVY_SOFT, PageHero, Rise, Sheet } from "@/components/page";
+import { H2, ON_NAVY_SOFT, PageHero, Rise, Sheet, PageShell } from "@/components/page";
 import { cn } from "@/lib/utils";
 import { useLanguage } from "@/hooks/use-language";
 import { useTranslations } from "@/lib/translations";
@@ -125,25 +123,27 @@ export default function GlosarioPage() {
   );
 
   return (
-    <div className="min-h-screen bg-background">
-      <SEO
-        title={
-          g?.seo?.title ??
-          "Glosario Náutico — Alquiler Barcos Costa Brava | Costa Brava Rent a Boat"
-        }
-        description={
-          g?.seo?.description ??
-          "Glosario de términos náuticos esenciales: LNB, PER, PNB, nudos, millas náuticas, eslora, fondear, calas y partes del barco. Diccionario práctico para alquilar un barco en Blanes."
-        }
-        keywords={
-          g?.seo?.keywords ??
-          "glosario nautico, que es LNB, que es PER, que es PNB, millas nauticas, nudos, eslora, fondear, glosario barcos"
-        }
-        canonical={generateCanonicalUrl("glossary", language)}
-        jsonLd={schema}
-      />
-      <Navigation />
-
+    <PageShell
+      seo={
+        <SEO
+          title={
+            g?.seo?.title ??
+            "Glosario Náutico — Alquiler Barcos Costa Brava | Costa Brava Rent a Boat"
+          }
+          description={
+            g?.seo?.description ??
+            "Glosario de términos náuticos esenciales: LNB, PER, PNB, nudos, millas náuticas, eslora, fondear, calas y partes del barco. Diccionario práctico para alquilar un barco en Blanes."
+          }
+          keywords={
+            g?.seo?.keywords ??
+            "glosario nautico, que es LNB, que es PER, que es PNB, millas nauticas, nudos, eslora, fondear, glosario barcos"
+          }
+          canonical={generateCanonicalUrl("glossary", language)}
+          jsonLd={schema}
+        />
+      }
+      progress={false}
+    >
       <main>
         <PageHero
           variant="navy"
@@ -243,8 +243,6 @@ export default function GlosarioPage() {
           </Rise>
         </Sheet>
       </main>
-
-      <Footer />
-    </div>
+    </PageShell>
   );
 }

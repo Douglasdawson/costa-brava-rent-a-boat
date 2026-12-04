@@ -1,8 +1,5 @@
 import { ChevronRight } from "lucide-react";
 import { InteractiveHoverButton } from "@/components/ui/interactive-hover-button";
-import Navigation from "@/components/Navigation";
-import { ReadingProgressBar } from "@/components/ReadingProgressBar";
-import Footer from "@/components/Footer";
 import RelatedContent from "@/components/RelatedContent";
 import {
   Callout,
@@ -16,6 +13,7 @@ import {
   RuledPanel,
   Sheet,
   StepList,
+  PageShell,
 } from "@/components/page";
 import { SEO } from "@/components/SEO";
 import { useLanguage } from "@/hooks/use-language";
@@ -25,7 +23,6 @@ import { useTranslations } from "@/lib/translations";
 import { BOAT_DATA } from "@shared/boatData";
 import { BUSINESS_RATING_STR } from "@shared/businessProfile";
 import { translateBoatText } from "@shared/boatTextTranslations";
-import { BookingStickyBar } from "@/components/MobileStickyBar";
 import CategoryHero from "@/components/CategoryHero";
 
 // The server injects the canonical JSON-LD graph for this route (Service +
@@ -74,16 +71,17 @@ export default function CategoryCaptainedPage() {
   ];
 
   return (
-    <div className="min-h-screen bg-background">
-      <SEO
-        title={cp.seoTitle}
-        description={cp.seoDescription.replace("{rating}", BUSINESS_RATING_STR)}
-        canonical={canonical}
-        hreflang={hreflangLinks}
-      />
-      <Navigation />
-      <ReadingProgressBar />
-
+    <PageShell
+      seo={
+        <SEO
+          title={cp.seoTitle}
+          description={cp.seoDescription.replace("{rating}", BUSINESS_RATING_STR)}
+          canonical={canonical}
+          hreflang={hreflangLinks}
+        />
+      }
+      sticky="booking"
+    >
       {/* HERO */}
       <CategoryHero
         imageBasePath="/images/locations/hero-blanes"
@@ -397,8 +395,6 @@ export default function CategoryCaptainedPage() {
       </Sheet>
 
       <RelatedContent currentPage="categoryCaptained" />
-      <BookingStickyBar />
-      <Footer />
-    </div>
+    </PageShell>
   );
 }

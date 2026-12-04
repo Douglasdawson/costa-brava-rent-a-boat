@@ -1,15 +1,13 @@
 import React, { useState, useEffect, useCallback } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "wouter";
-import Navigation from "@/components/Navigation";
-import Footer from "@/components/Footer";
 import { SEO } from "@/components/SEO";
 import { InteractiveHoverButton } from "@/components/ui/interactive-hover-button";
 import { Button } from "@/components/ui/button";
 import { Calendar, User, ChevronLeft, ChevronRight, ArrowRight } from "lucide-react";
 import { useLanguage } from "@/hooks/use-language";
 import { useBookingModal } from "@/hooks/bookingModalContext";
-import { PageHero, Sheet } from "@/components/page";
+import { PageHero, Sheet, PageShell } from "@/components/page";
 import { useTranslations } from "@/lib/translations";
 import {
   getSEOConfig,
@@ -474,66 +472,108 @@ function BlogPage() {
   // --- Loading ---
   if (isLoading) {
     return (
-      <main id="main-content" className="min-h-screen bg-muted/30">
-        <SEO
-          title={seoConfig.title}
-          description={seoConfig.description}
-          ogImage={seoConfig.image}
-          canonical={canonical}
-          hreflang={hreflangLinks}
-          jsonLd={combinedJsonLd}
-          robots={["ca", "it", "ru"].includes(language) ? "noindex, follow" : undefined}
-        />
-        <Navigation />
-        {/* Skeleton header */}
-        <div className="container mx-auto px-4 pt-20 sm:pt-24 pb-8 md:pb-12">
-          <div className="max-w-3xl space-y-4">
-            <div className="h-10 md:h-14 bg-muted animate-pulse rounded-lg w-2/3" />
-            <div className="h-5 bg-muted animate-pulse rounded w-full max-w-2xl" />
-          </div>
-        </div>
-        {/* Skeleton category pills */}
-        <div className="bg-background">
-          <div className="container mx-auto px-4 py-6">
-            <div className="flex gap-2">
-              {[80, 100, 90, 110, 70].map((w, i) => (
-                <div
-                  key={i}
-                  className="h-9 bg-muted animate-pulse rounded-full shrink-0"
-                  style={{ width: w }}
-                />
-              ))}
+      <PageShell
+        seo={
+          <SEO
+            title={seoConfig.title}
+            description={seoConfig.description}
+            ogImage={seoConfig.image}
+            canonical={canonical}
+            hreflang={hreflangLinks}
+            jsonLd={combinedJsonLd}
+            robots={["ca", "it", "ru"].includes(language) ? "noindex, follow" : undefined}
+          />
+        }
+        progress={false}
+        className="bg-muted/30"
+      >
+        <main id="main-content">
+          {/* Skeleton header */}
+          <div className="container mx-auto px-4 pt-20 sm:pt-24 pb-8 md:pb-12">
+            <div className="max-w-3xl space-y-4">
+              <div className="h-10 md:h-14 bg-muted animate-pulse rounded-lg w-2/3" />
+              <div className="h-5 bg-muted animate-pulse rounded w-full max-w-2xl" />
             </div>
           </div>
-        </div>
-        {/* Skeleton grid */}
-        <div className="bg-background py-8">
-          <div className="container mx-auto px-4">
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-7">
-              {Array.from({ length: 6 }).map((_, i) => (
-                <div key={i} className="space-y-3">
-                  <div className="aspect-[16/9] animate-pulse rounded-2xl bg-muted motion-reduce:animate-none" />
-                  <div className="flex gap-2">
-                    <div className="h-5 w-16 bg-muted animate-pulse rounded" />
-                    <div className="h-5 w-20 bg-muted animate-pulse rounded" />
+          {/* Skeleton category pills */}
+          <div className="bg-background">
+            <div className="container mx-auto px-4 py-6">
+              <div className="flex gap-2">
+                {[80, 100, 90, 110, 70].map((w, i) => (
+                  <div
+                    key={i}
+                    className="h-9 bg-muted animate-pulse rounded-full shrink-0"
+                    style={{ width: w }}
+                  />
+                ))}
+              </div>
+            </div>
+          </div>
+          {/* Skeleton grid */}
+          <div className="bg-background py-8">
+            <div className="container mx-auto px-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-7">
+                {Array.from({ length: 6 }).map((_, i) => (
+                  <div key={i} className="space-y-3">
+                    <div className="aspect-[16/9] animate-pulse rounded-2xl bg-muted motion-reduce:animate-none" />
+                    <div className="flex gap-2">
+                      <div className="h-5 w-16 bg-muted animate-pulse rounded" />
+                      <div className="h-5 w-20 bg-muted animate-pulse rounded" />
+                    </div>
+                    <div className="h-6 bg-muted animate-pulse rounded w-5/6" />
+                    <div className="h-4 bg-muted animate-pulse rounded w-full" />
+                    <div className="h-4 bg-muted animate-pulse rounded w-2/3" />
                   </div>
-                  <div className="h-6 bg-muted animate-pulse rounded w-5/6" />
-                  <div className="h-4 bg-muted animate-pulse rounded w-full" />
-                  <div className="h-4 bg-muted animate-pulse rounded w-2/3" />
-                </div>
-              ))}
+                ))}
+              </div>
             </div>
           </div>
-        </div>
-        <Footer />
-      </main>
+        </main>
+      </PageShell>
     );
   }
 
   // --- Error ---
   if (isError) {
     return (
-      <main id="main-content" className="min-h-screen bg-background">
+      <PageShell
+        seo={
+          <SEO
+            title={seoConfig.title}
+            description={seoConfig.description}
+            ogImage={seoConfig.image}
+            canonical={canonical}
+            hreflang={hreflangLinks}
+            jsonLd={combinedJsonLd}
+            robots={["ca", "it", "ru"].includes(language) ? "noindex, follow" : undefined}
+          />
+        }
+        progress={false}
+      >
+        <main id="main-content">
+          <div className="flex flex-col items-center justify-center min-h-[60vh] px-4">
+            <div className="text-center max-w-md">
+              <h2 className="text-h2 font-semibold tracking-tight text-foreground mb-4">
+                {bp.errorTitle}
+              </h2>
+              <p className="text-muted-foreground mb-6">{bp.errorDescription}</p>
+              <Button
+                onClick={() => window.location.reload()}
+                size="lg"
+                data-testid="button-reload"
+              >
+                {bp.retry}
+              </Button>
+            </div>
+          </div>
+        </main>
+      </PageShell>
+    );
+  }
+
+  return (
+    <PageShell
+      seo={
         <SEO
           title={seoConfig.title}
           description={seoConfig.description}
@@ -543,269 +583,245 @@ function BlogPage() {
           jsonLd={combinedJsonLd}
           robots={["ca", "it", "ru"].includes(language) ? "noindex, follow" : undefined}
         />
-        <Navigation />
-        <div className="flex flex-col items-center justify-center min-h-[60vh] px-4">
-          <div className="text-center max-w-md">
-            <h2 className="text-h2 font-semibold tracking-tight text-foreground mb-4">
-              {bp.errorTitle}
-            </h2>
-            <p className="text-muted-foreground mb-6">{bp.errorDescription}</p>
-            <Button onClick={() => window.location.reload()} size="lg" data-testid="button-reload">
-              {bp.retry}
-            </Button>
-          </div>
-        </div>
-        <Footer />
-      </main>
-    );
-  }
+      }
+      progress={false}
+    >
+      <main id="main-content">
+        <PageHero
+          variant="navy"
+          size="h1"
+          as="header"
+          title={bp.title}
+          subtitle={bp.subtitle}
+          next="background"
+        />
 
-  return (
-    <main id="main-content" className="min-h-screen bg-background">
-      <SEO
-        title={seoConfig.title}
-        description={seoConfig.description}
-        ogImage={seoConfig.image}
-        canonical={canonical}
-        hreflang={hreflangLinks}
-        jsonLd={combinedJsonLd}
-        robots={["ca", "it", "ru"].includes(language) ? "noindex, follow" : undefined}
-      />
-      <Navigation />
-
-      <PageHero
-        variant="navy"
-        size="h1"
-        as="header"
-        title={bp.title}
-        subtitle={bp.subtitle}
-        next="background"
-      />
-
-      <Sheet tone="background" next="footer" className="py-10 sm:py-16">
-        {/* Category pills */}
-        <div>
-          <div className="container mx-auto px-4 pb-6">
-            <div
-              className="flex gap-2 overflow-x-auto pb-2 scrollbar-hide -mx-4 px-4 md:mx-0 md:px-0 md:flex-wrap"
-              data-testid="select-category-filter"
-            >
-              <CategoryButton
-                category="all"
-                isSelected={selectedCategory === "all"}
-                label={bp.allCategories}
-                onSelect={handleCategorySelect}
-              />
-              {categories.map(cat => (
+        <Sheet tone="background" next="footer" className="py-10 sm:py-16">
+          {/* Category pills */}
+          <div>
+            <div className="container mx-auto px-4 pb-6">
+              <div
+                className="flex gap-2 overflow-x-auto pb-2 scrollbar-hide -mx-4 px-4 md:mx-0 md:px-0 md:flex-wrap"
+                data-testid="select-category-filter"
+              >
                 <CategoryButton
-                  key={cat}
-                  category={cat}
-                  isSelected={selectedCategory === cat}
-                  label={localizeCategory(cat, language)}
+                  category="all"
+                  isSelected={selectedCategory === "all"}
+                  label={bp.allCategories}
                   onSelect={handleCategorySelect}
                 />
-              ))}
+                {categories.map(cat => (
+                  <CategoryButton
+                    key={cat}
+                    category={cat}
+                    isSelected={selectedCategory === cat}
+                    label={localizeCategory(cat, language)}
+                    onSelect={handleCategorySelect}
+                  />
+                ))}
+              </div>
+
+              {/* Post count */}
+              <p className="mt-4 text-sm text-muted-foreground" data-testid="text-posts-count">
+                {filteredPosts.length} {filteredPosts.length === 1 ? bp.article : bp.articles}
+                {selectedCategory !== "all" &&
+                  ` ${bp.inCategory} ${localizeCategory(selectedCategory, language)}`}
+              </p>
             </div>
-
-            {/* Post count */}
-            <p className="mt-4 text-sm text-muted-foreground" data-testid="text-posts-count">
-              {filteredPosts.length} {filteredPosts.length === 1 ? bp.article : bp.articles}
-              {selectedCategory !== "all" &&
-                ` ${bp.inCategory} ${localizeCategory(selectedCategory, language)}`}
-            </p>
           </div>
-        </div>
 
-        {/* Featured Post — large cinematic card, only on first page + "all" category */}
-        {featuredPost && (
-          <section className="pb-8 md:pb-12">
-            <div className="container mx-auto px-4">
-              <Link href={localizedPath("blogDetail", featuredPost.slug)}>
-                <article
-                  className="group relative bg-foreground rounded-2xl overflow-hidden cursor-pointer"
-                  data-testid={`link-blog-card-${featuredPost.slug}`}
-                >
-                  <div className="grid md:grid-cols-2 min-h-[320px] md:min-h-[420px]">
-                    {/* Image side */}
-                    <div className="relative overflow-hidden">
-                      {featuredPost.featuredImage ? (
-                        <img
-                          src={featuredPost.featuredImage}
-                          alt={
-                            localized(
-                              featuredPost.featuredImageAltByLang as Record<string, string> | null,
-                              null,
-                              language
-                            ) ||
-                            localized(
-                              featuredPost.titleByLang as Record<string, string> | null,
-                              featuredPost.title,
-                              language
-                            )
-                          }
-                          className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 motion-reduce:transition-none [@media(hover:hover)]:group-hover:scale-105"
-                          loading="eager"
-                          {...({
-                            fetchpriority: "high",
-                          } as unknown as React.ImgHTMLAttributes<HTMLImageElement>)}
-                          width={1200}
-                          height={630}
-                          data-testid={`img-blog-${featuredPost.slug}`}
-                        />
-                      ) : (
-                        <div className="absolute inset-0 bg-gradient-to-br from-primary/80 to-primary/40" />
-                      )}
-                      {/* Gradient fade into text side on mobile */}
-                      <div className="absolute inset-0 bg-gradient-to-b md:bg-gradient-to-r from-transparent via-transparent to-foreground/90 md:to-foreground" />
-                    </div>
-
-                    {/* Text side */}
-                    <div className="relative flex flex-col justify-center p-6 md:p-10 lg:p-14 text-primary-foreground">
-                      <p
-                        className="mb-4 text-sm text-white/70"
-                        data-testid={`badge-category-${featuredPost.slug}`}
-                      >
-                        {localizeCategory(featuredPost.category, language)}
-                      </p>
-
-                      <h2
-                        className="mb-4 font-display text-h2 font-semibold leading-tight tracking-tight text-balance"
-                        data-testid={`text-title-${featuredPost.slug}`}
-                      >
-                        {localized(
-                          featuredPost.titleByLang as Record<string, string> | null,
-                          featuredPost.title,
-                          language
+          {/* Featured Post — large cinematic card, only on first page + "all" category */}
+          {featuredPost && (
+            <section className="pb-8 md:pb-12">
+              <div className="container mx-auto px-4">
+                <Link href={localizedPath("blogDetail", featuredPost.slug)}>
+                  <article
+                    className="group relative bg-foreground rounded-2xl overflow-hidden cursor-pointer"
+                    data-testid={`link-blog-card-${featuredPost.slug}`}
+                  >
+                    <div className="grid md:grid-cols-2 min-h-[320px] md:min-h-[420px]">
+                      {/* Image side */}
+                      <div className="relative overflow-hidden">
+                        {featuredPost.featuredImage ? (
+                          <img
+                            src={featuredPost.featuredImage}
+                            alt={
+                              localized(
+                                featuredPost.featuredImageAltByLang as Record<
+                                  string,
+                                  string
+                                > | null,
+                                null,
+                                language
+                              ) ||
+                              localized(
+                                featuredPost.titleByLang as Record<string, string> | null,
+                                featuredPost.title,
+                                language
+                              )
+                            }
+                            className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 motion-reduce:transition-none [@media(hover:hover)]:group-hover:scale-105"
+                            loading="eager"
+                            {...({
+                              fetchpriority: "high",
+                            } as unknown as React.ImgHTMLAttributes<HTMLImageElement>)}
+                            width={1200}
+                            height={630}
+                            data-testid={`img-blog-${featuredPost.slug}`}
+                          />
+                        ) : (
+                          <div className="absolute inset-0 bg-gradient-to-br from-primary/80 to-primary/40" />
                         )}
-                      </h2>
+                        {/* Gradient fade into text side on mobile */}
+                        <div className="absolute inset-0 bg-gradient-to-b md:bg-gradient-to-r from-transparent via-transparent to-foreground/90 md:to-foreground" />
+                      </div>
 
-                      {(featuredPost.excerpt || featuredPost.excerptByLang) && (
+                      {/* Text side */}
+                      <div className="relative flex flex-col justify-center p-6 md:p-10 lg:p-14 text-primary-foreground">
                         <p
-                          className="text-white/70 text-base md:text-lg leading-relaxed line-clamp-3 mb-6"
-                          data-testid={`text-excerpt-${featuredPost.slug}`}
+                          className="mb-4 text-sm text-white/70"
+                          data-testid={`badge-category-${featuredPost.slug}`}
+                        >
+                          {localizeCategory(featuredPost.category, language)}
+                        </p>
+
+                        <h2
+                          className="mb-4 font-display text-h2 font-semibold leading-tight tracking-tight text-balance"
+                          data-testid={`text-title-${featuredPost.slug}`}
                         >
                           {localized(
-                            featuredPost.excerptByLang as Record<string, string> | null,
-                            featuredPost.excerpt,
+                            featuredPost.titleByLang as Record<string, string> | null,
+                            featuredPost.title,
                             language
                           )}
-                        </p>
-                      )}
+                        </h2>
 
-                      <div className="flex items-center gap-4 text-sm text-white/50 mt-auto">
-                        <span
-                          className="flex items-center gap-1.5"
-                          data-testid={`text-author-${featuredPost.slug}`}
-                        >
-                          <User className="w-3.5 h-3.5" />
-                          {featuredPost.author}
-                        </span>
-                        {featuredPost.publishedAt && (
+                        {(featuredPost.excerpt || featuredPost.excerptByLang) && (
+                          <p
+                            className="text-white/70 text-base md:text-lg leading-relaxed line-clamp-3 mb-6"
+                            data-testid={`text-excerpt-${featuredPost.slug}`}
+                          >
+                            {localized(
+                              featuredPost.excerptByLang as Record<string, string> | null,
+                              featuredPost.excerpt,
+                              language
+                            )}
+                          </p>
+                        )}
+
+                        <div className="flex items-center gap-4 text-sm text-white/50 mt-auto">
                           <span
                             className="flex items-center gap-1.5"
-                            data-testid={`text-date-${featuredPost.slug}`}
+                            data-testid={`text-author-${featuredPost.slug}`}
                           >
-                            <Calendar className="w-3.5 h-3.5" />
-                            {new Date(featuredPost.publishedAt).toLocaleDateString(
-                              LOCALE_MAP[language] || "es-ES"
-                            )}
+                            <User className="w-3.5 h-3.5" />
+                            {featuredPost.author}
                           </span>
-                        )}
-                        <span>
-                          {estimateReadingTime(featuredPost.content)} {bp.minRead}
-                        </span>
-                      </div>
+                          {featuredPost.publishedAt && (
+                            <span
+                              className="flex items-center gap-1.5"
+                              data-testid={`text-date-${featuredPost.slug}`}
+                            >
+                              <Calendar className="w-3.5 h-3.5" />
+                              {new Date(featuredPost.publishedAt).toLocaleDateString(
+                                LOCALE_MAP[language] || "es-ES"
+                              )}
+                            </span>
+                          )}
+                          <span>
+                            {estimateReadingTime(featuredPost.content)} {bp.minRead}
+                          </span>
+                        </div>
 
-                      {/* Arrow indicator */}
-                      <div className="absolute bottom-6 right-6 md:bottom-10 md:right-10 w-10 h-10 rounded-full bg-white/10 backdrop-blur-sm flex items-center justify-center transition-transform duration-300 motion-reduce:transition-none [@media(hover:hover)]:group-hover:translate-x-1">
-                        <ArrowRight className="w-5 h-5 text-white" />
+                        {/* Arrow indicator */}
+                        <div className="absolute bottom-6 right-6 md:bottom-10 md:right-10 w-10 h-10 rounded-full bg-white/10 backdrop-blur-sm flex items-center justify-center transition-transform duration-300 motion-reduce:transition-none [@media(hover:hover)]:group-hover:translate-x-1">
+                          <ArrowRight className="w-5 h-5 text-white" />
+                        </div>
                       </div>
                     </div>
+                  </article>
+                </Link>
+              </div>
+            </section>
+          )}
+
+          {/* Post Grid — mixed layout */}
+          <section className="py-4 md:py-8">
+            <div className="container mx-auto px-4">
+              {paginatedPosts.length === 0 && !featuredPost ? (
+                <div className="text-center py-16 space-y-4">
+                  <p className="text-muted-foreground text-lg">{bp.noArticles}</p>
+                  {selectedCategory !== "all" && (
+                    <Button
+                      variant="outline"
+                      onClick={() => setSelectedCategory("all")}
+                      className="rounded-full"
+                    >
+                      {bp.allCategories}
+                    </Button>
+                  )}
+                </div>
+              ) : (
+                <>
+                  <div key={currentPage} className="animate-in fade-in duration-200">
+                    <BlogPostGrid posts={paginatedPosts} language={language} bp={bp} />
                   </div>
-                </article>
-              </Link>
+
+                  {/* Pagination */}
+                  {totalPages > 1 && (
+                    <div className="flex flex-wrap justify-center items-center gap-2 mt-12 pt-8 border-t border-border/50">
+                      <Button
+                        variant="outline"
+                        size="icon"
+                        onClick={goToPrevious}
+                        disabled={currentPage === 1}
+                        data-testid="button-pagination-prev"
+                        aria-label={bp.prevPage}
+                        className="rounded-full"
+                      >
+                        <ChevronLeft className="w-4 h-4" />
+                      </Button>
+
+                      {getPageNumbers().map((page, index) =>
+                        page === "..." ? (
+                          <span key={`ellipsis-${index}`} className="px-2 text-muted-foreground">
+                            ...
+                          </span>
+                        ) : (
+                          <Button
+                            key={page}
+                            variant={currentPage === page ? "default" : "ghost"}
+                            onClick={() => goToPage(page as number)}
+                            data-testid={`button-pagination-${page}`}
+                            aria-label={`${bp.goToPage} ${page}`}
+                            aria-current={currentPage === page ? "page" : undefined}
+                            className={`rounded-full w-10 h-10 pointer-coarse:w-11 pointer-coarse:h-11 ${currentPage === page ? "" : "text-muted-foreground"}`}
+                          >
+                            {page}
+                          </Button>
+                        )
+                      )}
+
+                      <Button
+                        variant="outline"
+                        size="icon"
+                        onClick={goToNext}
+                        disabled={currentPage === totalPages}
+                        data-testid="button-pagination-next"
+                        aria-label={bp.nextPage}
+                        className="rounded-full"
+                      >
+                        <ChevronRight className="w-4 h-4" />
+                      </Button>
+                    </div>
+                  )}
+                </>
+              )}
             </div>
           </section>
-        )}
-
-        {/* Post Grid — mixed layout */}
-        <section className="py-4 md:py-8">
-          <div className="container mx-auto px-4">
-            {paginatedPosts.length === 0 && !featuredPost ? (
-              <div className="text-center py-16 space-y-4">
-                <p className="text-muted-foreground text-lg">{bp.noArticles}</p>
-                {selectedCategory !== "all" && (
-                  <Button
-                    variant="outline"
-                    onClick={() => setSelectedCategory("all")}
-                    className="rounded-full"
-                  >
-                    {bp.allCategories}
-                  </Button>
-                )}
-              </div>
-            ) : (
-              <>
-                <div key={currentPage} className="animate-in fade-in duration-200">
-                  <BlogPostGrid posts={paginatedPosts} language={language} bp={bp} />
-                </div>
-
-                {/* Pagination */}
-                {totalPages > 1 && (
-                  <div className="flex flex-wrap justify-center items-center gap-2 mt-12 pt-8 border-t border-border/50">
-                    <Button
-                      variant="outline"
-                      size="icon"
-                      onClick={goToPrevious}
-                      disabled={currentPage === 1}
-                      data-testid="button-pagination-prev"
-                      aria-label={bp.prevPage}
-                      className="rounded-full"
-                    >
-                      <ChevronLeft className="w-4 h-4" />
-                    </Button>
-
-                    {getPageNumbers().map((page, index) =>
-                      page === "..." ? (
-                        <span key={`ellipsis-${index}`} className="px-2 text-muted-foreground">
-                          ...
-                        </span>
-                      ) : (
-                        <Button
-                          key={page}
-                          variant={currentPage === page ? "default" : "ghost"}
-                          onClick={() => goToPage(page as number)}
-                          data-testid={`button-pagination-${page}`}
-                          aria-label={`${bp.goToPage} ${page}`}
-                          aria-current={currentPage === page ? "page" : undefined}
-                          className={`rounded-full w-10 h-10 pointer-coarse:w-11 pointer-coarse:h-11 ${currentPage === page ? "" : "text-muted-foreground"}`}
-                        >
-                          {page}
-                        </Button>
-                      )
-                    )}
-
-                    <Button
-                      variant="outline"
-                      size="icon"
-                      onClick={goToNext}
-                      disabled={currentPage === totalPages}
-                      data-testid="button-pagination-next"
-                      aria-label={bp.nextPage}
-                      className="rounded-full"
-                    >
-                      <ChevronRight className="w-4 h-4" />
-                    </Button>
-                  </div>
-                )}
-              </>
-            )}
-          </div>
-        </section>
-      </Sheet>
-
-      <Footer />
-    </main>
+        </Sheet>
+      </main>
+    </PageShell>
   );
 }
 

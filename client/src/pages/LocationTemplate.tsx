@@ -5,10 +5,7 @@ import type { Boat } from "@shared/schema";
 import { computeFaqVars, substituteFaqVars } from "@/utils/faqVars";
 import { useBookingModal } from "@/hooks/bookingModalContext";
 import { Users, Car, Train, ParkingCircle, type LucideIcon } from "lucide-react";
-import Navigation from "@/components/Navigation";
-import { ReadingProgressBar } from "@/components/ReadingProgressBar";
 import PopularBoatsSection from "@/components/PopularBoatsSection";
-import Footer from "@/components/Footer";
 import RelatedLocationsSection from "@/components/RelatedLocationsSection";
 import RelatedContent from "@/components/RelatedContent";
 import { SEO } from "@/components/SEO";
@@ -34,9 +31,9 @@ import {
   Sheet,
   SheetWrap,
   TONE_BG,
+  PageShell,
 } from "@/components/page";
 import { LocationCta, LocationHero } from "@/components/location/LocationSections";
-import { BookingStickyBar } from "@/components/MobileStickyBar";
 
 // ---------------------------------------------------------------------------
 // Sub-components
@@ -258,20 +255,21 @@ export default function LocationTemplate({ config, extraCards, afterFaq }: Locat
   ] as const;
 
   return (
-    <div className="min-h-screen">
-      <SEO
-        title={seoConfig.title}
-        description={seoConfig.description}
-        ogTitle={seoConfig.ogTitle}
-        ogDescription={seoConfig.ogDescription}
-        ogImage={seoConfig.image}
-        canonical={canonical}
-        hreflang={hreflangLinks}
-        jsonLd={combinedJsonLd}
-      />
-      <Navigation />
-      <ReadingProgressBar />
-
+    <PageShell
+      seo={
+        <SEO
+          title={seoConfig.title}
+          description={seoConfig.description}
+          ogTitle={seoConfig.ogTitle}
+          ogDescription={seoConfig.ogDescription}
+          ogImage={seoConfig.image}
+          canonical={canonical}
+          hreflang={hreflangLinks}
+          jsonLd={combinedJsonLd}
+        />
+      }
+      sticky="booking"
+    >
       <LocationHero
         basePath={config.heroImage?.basePath}
         imageAlt={hero?.imageAlt ?? config.heroImage?.alt}
@@ -414,8 +412,6 @@ export default function LocationTemplate({ config, extraCards, afterFaq }: Locat
         surface="city-landing"
       />
       {config.relatedContentPage && <RelatedContent currentPage={config.relatedContentPage} />}
-      <BookingStickyBar />
-      <Footer />
-    </div>
+    </PageShell>
   );
 }

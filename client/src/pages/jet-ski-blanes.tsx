@@ -1,8 +1,6 @@
 import { ArrowRight, ShieldCheck, Fuel, Clock, Users } from "lucide-react";
 import { InteractiveHoverButton } from "@/components/ui/interactive-hover-button";
-import { H2, Sheet, Rise, LeadText, PageHero, FaqSheet } from "@/components/page";
-import Navigation from "@/components/Navigation";
-import Footer from "@/components/Footer";
+import { H2, Sheet, Rise, LeadText, PageHero, FaqSheet, PageShell } from "@/components/page";
 import { SEO } from "@/components/SEO";
 import ReviewsSection from "@/components/ReviewsSection";
 import RelatedContent from "@/components/RelatedContent";
@@ -97,18 +95,20 @@ export default function JetSkiBlanesHub() {
   ];
 
   return (
-    <div className="min-h-screen bg-background">
-      <SEO
-        title={h?.seoTitle || h?.hero?.title || "Alquiler de moto de agua en Blanes"}
-        description={h?.hero?.subtitle || ""}
-        keywords={h?.navLabel}
-        canonical={canonical}
-        ogImage={`${BASE_DOMAIN}${heroImage}`}
-        hreflang={hreflangLinks}
-        jsonLd={jsonLd}
-      />
-      <Navigation />
-
+    <PageShell
+      seo={
+        <SEO
+          title={h?.seoTitle || h?.hero?.title || "Alquiler de moto de agua en Blanes"}
+          description={h?.hero?.subtitle || ""}
+          keywords={h?.navLabel}
+          canonical={canonical}
+          ogImage={`${BASE_DOMAIN}${heroImage}`}
+          hreflang={hreflangLinks}
+          jsonLd={jsonLd}
+        />
+      }
+      progress={false}
+    >
       {/* HERO: full-bleed coastal photography. Full viewport: `svh` (not `vh`) so the mobile
           browser chrome doesn't push the bottom of the gradient off screen. */}
       <PageHero
@@ -315,7 +315,6 @@ export default function JetSkiBlanesHub() {
 
       <ReviewsSection />
       <RelatedContent currentPage="jetskiHub" />
-      <Footer />
-    </div>
+    </PageShell>
   );
 }

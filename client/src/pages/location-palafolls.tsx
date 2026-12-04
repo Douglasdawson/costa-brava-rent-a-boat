@@ -4,9 +4,6 @@ import type { Boat } from "@shared/schema";
 import { postEraMeta } from "@shared/postEraMeta";
 import { computeFaqVars, substituteFaqVars } from "@/utils/faqVars";
 import { Bus, Tent, TreePine, Waves } from "lucide-react";
-import Navigation from "@/components/Navigation";
-import { ReadingProgressBar } from "@/components/ReadingProgressBar";
-import Footer from "@/components/Footer";
 import { SEO } from "@/components/SEO";
 import { useLanguage } from "@/hooks/use-language";
 import { generateBreadcrumbSchema } from "@/utils/seo-config";
@@ -14,8 +11,8 @@ import { openWhatsApp, createBookingMessage } from "@/utils/whatsapp";
 import { useTranslations } from "@/lib/translations";
 import { getCanonicalUrl } from "@/lib/domain";
 import { trackLocationPageView } from "@/utils/analytics";
-import { BookingStickyBar } from "@/components/MobileStickyBar";
 import TownLanding from "@/components/location/TownLanding";
+import { PageShell } from "@/components/page";
 
 export default function LocationPalafollsPage() {
   const { data: boatsData } = useQuery<Boat[]>({ queryKey: ["/api/boats"] });
@@ -102,27 +99,28 @@ export default function LocationPalafollsPage() {
   };
 
   return (
-    <div className="min-h-screen">
-      <SEO
-        {...postEraMeta("/alquiler-barcos-palafolls", language, {
-          title:
-            page?.seo?.title ??
-            "Alquiler Barco Palafolls | Puerto Blanes a 12 min | Titulín o Patrón",
-          description:
-            page?.seo?.description ??
-            "¿Alojado en Palafolls? El Puerto de Blanes está a 12 min. Desde el 1 de octubre de 2026 alquilas con la Licencia de Navegación (curso de 1 día, sin examen) o sales con patrón.",
-        })}
-        ogTitle={page?.seo?.ogTitle ?? "Alquiler Barco Palafolls | 12 min al Puerto Blanes"}
-        ogDescription={
-          page?.seo?.ogDescription ??
-          "Desde Palafolls al Puerto Blanes en 12 min. Con titulín o con patrón."
-        }
-        canonical={getCanonicalUrl("/alquiler-barcos-palafolls")}
-        jsonLd={combinedJsonLd}
-      />
-      <Navigation />
-      <ReadingProgressBar />
-
+    <PageShell
+      seo={
+        <SEO
+          {...postEraMeta("/alquiler-barcos-palafolls", language, {
+            title:
+              page?.seo?.title ??
+              "Alquiler Barco Palafolls | Puerto Blanes a 12 min | Titulín o Patrón",
+            description:
+              page?.seo?.description ??
+              "¿Alojado en Palafolls? El Puerto de Blanes está a 12 min. Desde el 1 de octubre de 2026 alquilas con la Licencia de Navegación (curso de 1 día, sin examen) o sales con patrón.",
+          })}
+          ogTitle={page?.seo?.ogTitle ?? "Alquiler Barco Palafolls | 12 min al Puerto Blanes"}
+          ogDescription={
+            page?.seo?.ogDescription ??
+            "Desde Palafolls al Puerto Blanes en 12 min. Con titulín o con patrón."
+          }
+          canonical={getCanonicalUrl("/alquiler-barcos-palafolls")}
+          jsonLd={combinedJsonLd}
+        />
+      }
+      sticky="booking"
+    >
       <TownLanding
         slug="palafolls"
         s={s}
@@ -136,9 +134,6 @@ export default function LocationPalafollsPage() {
         ctaTestId="button-whatsapp-palafolls"
         showActivitatum
       />
-
-      <BookingStickyBar />
-      <Footer />
-    </div>
+    </PageShell>
   );
 }

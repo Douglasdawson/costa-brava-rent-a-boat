@@ -1,8 +1,6 @@
 import { Anchor } from "lucide-react";
 import { InteractiveHoverButton } from "@/components/ui/interactive-hover-button";
 import { SiWhatsapp } from "@/components/icons/BrandIcons";
-import Navigation from "@/components/Navigation";
-import Footer from "@/components/Footer";
 import RelatedContent from "@/components/RelatedContent";
 import { SEO } from "@/components/SEO";
 import { useLanguage } from "@/hooks/use-language";
@@ -14,7 +12,6 @@ import {
 } from "@/utils/seo-config";
 import { openWhatsApp, createBookingMessage } from "@/utils/whatsapp";
 import { useTranslations } from "@/lib/translations";
-import { ReadingProgressBar } from "@/components/ReadingProgressBar";
 import {
   H2,
   H3,
@@ -30,8 +27,8 @@ import {
   FaqSheet,
   HERO_SECONDARY,
   PILL_ON_NAVY,
+  PageShell,
 } from "@/components/page";
-import { BookingStickyBar } from "@/components/MobileStickyBar";
 
 const faqsFallback: Array<{ question: string; answer: string }> = [];
 
@@ -91,20 +88,21 @@ export default function ActivityFamiliesPage() {
   };
 
   return (
-    <div className="min-h-screen bg-background">
-      <SEO
-        title={seoConfig.title}
-        description={seoConfig.description}
-        ogTitle={seoConfig.ogTitle}
-        ogDescription={seoConfig.ogDescription}
-        keywords={seoConfig.keywords}
-        canonical={canonical}
-        hreflang={hreflangLinks}
-        jsonLd={jsonLd}
-      />
-      <Navigation />
-      <ReadingProgressBar />
-
+    <PageShell
+      seo={
+        <SEO
+          title={seoConfig.title}
+          description={seoConfig.description}
+          ogTitle={seoConfig.ogTitle}
+          ogDescription={seoConfig.ogDescription}
+          keywords={seoConfig.keywords}
+          canonical={canonical}
+          hreflang={hreflangLinks}
+          jsonLd={jsonLd}
+        />
+      }
+      sticky="booking"
+    >
       <PageHero
         variant="photo"
         media={
@@ -262,8 +260,6 @@ export default function ActivityFamiliesPage() {
       <FaqSheet idPrefix="families-faq" title={f?.faqTitle} items={faqs} next="muted" />
 
       <RelatedContent currentPage="activityFamilies" />
-      <BookingStickyBar />
-      <Footer />
-    </div>
+    </PageShell>
   );
 }

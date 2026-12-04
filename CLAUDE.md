@@ -88,6 +88,7 @@ Este es un proyecto de alquiler de barcos en Blanes, Costa Brava. Lee `PROJECT_C
 |--------------|------------|
 | Nueva ruta frontend | `client/src/App.tsx` + `shared/i18n-routes.ts` |
 | Nuevo componente | `client/src/components/` |
+| Estructura y diseño de páginas públicas de contenido | `client/src/components/page/` (`PageShell`, `PageHero`, `Sheet`, `FaqSheet`, `CtaSheet`): una sola familia, NUNCA redefinir `Rise`/`Sheet`/`H2` ni un hero en la página. Reglas en `DESIGN.md` §7; lo vigila `client/src/pages/page-structure.test.ts` (allowlist de páginas con diseño propio: tienda, boat-club, adios-pedro, blog-detail, destination-detail, flujos de cuenta) |
 | Nuevo endpoint API | `server/routes/<modulo>.ts` + registrar en `server/routes/index.ts` |
 | Nuevo campo DB | `shared/schema.ts` + `npm run db:push` |
 | Precios/temporadas | `shared/pricing.ts` |

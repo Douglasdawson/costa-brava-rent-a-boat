@@ -1,13 +1,19 @@
 import React, { useState, useCallback, lazy, Suspense } from "react";
 import { Badge } from "@/components/ui/badge";
 import { MapPin, Clock, Ruler, ArrowRight } from "lucide-react";
-import Navigation from "@/components/Navigation";
-import { ReadingProgressBar } from "@/components/ReadingProgressBar";
-import Footer from "@/components/Footer";
 import { SEO } from "@/components/SEO";
 import { LastUpdated } from "@/components/LastUpdated";
 import { InteractiveHoverButton } from "@/components/ui/interactive-hover-button";
-import { Fold, H2, PageHero, PhotoBand, Rise, Sheet, splitSentences } from "@/components/page";
+import {
+  Fold,
+  H2,
+  PageHero,
+  PhotoBand,
+  Rise,
+  Sheet,
+  splitSentences,
+  PageShell,
+} from "@/components/page";
 const RouteMap = lazy(() => import("@/components/RouteMap"));
 import { boatRoutes } from "@shared/routesData";
 import { trackRouteSelected } from "@/utils/analytics";
@@ -192,165 +198,165 @@ function RoutesPage() {
   ];
 
   return (
-    <main id="main-content" className="min-h-screen">
-      <SEO
-        title={seoConfig.title}
-        description={seoConfig.description}
-        keywords={seoConfig.keywords}
-        ogImage={seoConfig.image}
-        canonical={canonical}
-        hreflang={hreflangLinks}
-        jsonLd={combinedJsonLd}
-      />
-      <Navigation />
-      <ReadingProgressBar />
+    <PageShell
+      seo={
+        <SEO
+          title={seoConfig.title}
+          description={seoConfig.description}
+          keywords={seoConfig.keywords}
+          ogImage={seoConfig.image}
+          canonical={canonical}
+          hreflang={hreflangLinks}
+          jsonLd={combinedJsonLd}
+        />
+      }
+    >
+      <main id="main-content">
+        <PageHero
+          variant="navy"
+          size="h1"
+          as="header"
+          title={t.routes?.title || "Rutas Sugeridas"}
+          subtitle={
+            t.routes?.subtitle || "Descubre las mejores rutas en barco desde el Puerto de Blanes"
+          }
+          next="background"
+        >
+          <div className="mt-4 [&_p]:!text-primary-foreground/70 dark:[&_p]:!text-foreground/70">
+            <LastUpdated date="2026-05-31" />
+          </div>
+        </PageHero>
 
-      <PageHero
-        variant="navy"
-        size="h1"
-        as="header"
-        title={t.routes?.title || "Rutas Sugeridas"}
-        subtitle={
-          t.routes?.subtitle || "Descubre las mejores rutas en barco desde el Puerto de Blanes"
-        }
-        next="background"
-      >
-        <div className="mt-4 [&_p]:!text-primary-foreground/70 dark:[&_p]:!text-foreground/70">
-          <LastUpdated date="2026-05-31" />
-        </div>
-      </PageHero>
-
-      {/* INTRO: first sentence is the lead, the rest are loose facts with rules */}
-      <Sheet tone="background" next="muted">
-        <div className="container mx-auto grid max-w-6xl items-center gap-12 px-4 lg:grid-cols-5 lg:gap-16">
-          <Rise className="lg:col-span-3">
-            <p className="max-w-xl text-lg font-medium leading-snug text-foreground text-pretty sm:text-xl">
-              {introLead}
-            </p>
-            <ul className="mt-6 max-w-xl border-t border-border">
-              <li className="border-b border-border py-4 text-base leading-relaxed text-muted-foreground text-pretty">
-                {introRest.join(" ")}{" "}
-                <a
-                  href={localizedPath("home") + "#fleet"}
-                  className="text-primary dark:text-chart-1 underline-offset-2 hover:underline"
-                >
-                  {t.routes?.introFleetLink}
-                </a>{" "}
-                {t.routes?.introSuffix}
-              </li>
-            </ul>
-          </Rise>
-          <Rise className="lg:col-span-2" delay={0.1}>
-            <img
-              src="/images/boats/pacific-craft/alquiler-barco-pacific-craft-625-rent-a-boat-costa-brava-blanes-consola-timon-cala.webp"
-              alt="Boat console navigating a Costa Brava cove"
-              className="aspect-[4/5] w-full rounded-2xl object-cover"
-              loading="lazy"
-              width={640}
-              height={800}
-            />
-          </Rise>
-        </div>
-      </Sheet>
-
-      {/* MAP */}
-      <Sheet tone="muted" next="background" className="py-10 sm:py-16">
-        <div className="container mx-auto max-w-6xl px-4">
-          <Suspense
-            fallback={
-              <div className="min-h-[400px] animate-pulse rounded-2xl bg-muted motion-reduce:animate-none" />
-            }
-          >
-            <RouteMap
-              routes={boatRoutes}
-              selectedRouteId={selectedRouteId}
-              onRouteSelect={handleRouteSelect}
-            />
-          </Suspense>
-        </div>
-      </Sheet>
-
-      {/* ROUTE CARDS */}
-      <Sheet tone="background" next="muted">
-        <div className="container mx-auto max-w-6xl px-4">
-          <Rise className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3 lg:gap-6">
-            {boatRoutes.map(route => (
-              <RouteCard
-                key={route.id}
-                route={route}
-                isSelected={route.id === selectedRouteId}
-                language={language}
-                bookBoatLabel={t.routes?.bookBoat || "Reservar barco"}
-                onSelect={handleRouteSelect}
-              />
-            ))}
-          </Rise>
-        </div>
-      </Sheet>
-
-      <PhotoBand
-        tone="muted"
-        next={guide ? "background" : "muted"}
-        webp="/images/blog/ruta-costera.webp"
-        src="/images/blog/ruta-costera.jpg"
-        alt="Coastal route along the Costa Brava by boat"
-      />
-
-      {/* NAVIGATION GUIDE (GEO prose): folded, answers stay in the DOM */}
-      {guide && (
+        {/* INTRO: first sentence is the lead, the rest are loose facts with rules */}
         <Sheet tone="background" next="muted">
-          <div className="container mx-auto grid max-w-6xl gap-10 px-4 lg:grid-cols-[5fr_6fr] lg:gap-16">
-            <Rise className="lg:sticky lg:top-[calc(var(--nav-height,5rem)+1rem)] lg:self-start">
-              <h2 className={H2}>{guide.heading}</h2>
+          <div className="container mx-auto grid max-w-6xl items-center gap-12 px-4 lg:grid-cols-5 lg:gap-16">
+            <Rise className="lg:col-span-3">
+              <p className="max-w-xl text-lg font-medium leading-snug text-foreground text-pretty sm:text-xl">
+                {introLead}
+              </p>
+              <ul className="mt-6 max-w-xl border-t border-border">
+                <li className="border-b border-border py-4 text-base leading-relaxed text-muted-foreground text-pretty">
+                  {introRest.join(" ")}{" "}
+                  <a
+                    href={localizedPath("home") + "#fleet"}
+                    className="text-primary dark:text-chart-1 underline-offset-2 hover:underline"
+                  >
+                    {t.routes?.introFleetLink}
+                  </a>{" "}
+                  {t.routes?.introSuffix}
+                </li>
+              </ul>
             </Rise>
-            <Rise delay={0.1} className="flex flex-col gap-3 sm:gap-4">
-              {guideItems.map(item => (
-                <Fold
-                  key={item.id}
-                  id={`routes-guide-${item.id}`}
-                  title={item.title}
-                  open={openGuide === item.id}
-                  onToggle={() => setOpenGuide(openGuide === item.id ? null : item.id)}
-                >
-                  {item.body}
-                </Fold>
+            <Rise className="lg:col-span-2" delay={0.1}>
+              <img
+                src="/images/boats/pacific-craft/alquiler-barco-pacific-craft-625-rent-a-boat-costa-brava-blanes-consola-timon-cala.webp"
+                alt="Boat console navigating a Costa Brava cove"
+                className="aspect-[4/5] w-full rounded-2xl object-cover"
+                loading="lazy"
+                width={640}
+                height={800}
+              />
+            </Rise>
+          </div>
+        </Sheet>
+
+        {/* MAP */}
+        <Sheet tone="muted" next="background" className="py-10 sm:py-16">
+          <div className="container mx-auto max-w-6xl px-4">
+            <Suspense
+              fallback={
+                <div className="min-h-[400px] animate-pulse rounded-2xl bg-muted motion-reduce:animate-none" />
+              }
+            >
+              <RouteMap
+                routes={boatRoutes}
+                selectedRouteId={selectedRouteId}
+                onRouteSelect={handleRouteSelect}
+              />
+            </Suspense>
+          </div>
+        </Sheet>
+
+        {/* ROUTE CARDS */}
+        <Sheet tone="background" next="muted">
+          <div className="container mx-auto max-w-6xl px-4">
+            <Rise className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3 lg:gap-6">
+              {boatRoutes.map(route => (
+                <RouteCard
+                  key={route.id}
+                  route={route}
+                  isSelected={route.id === selectedRouteId}
+                  language={language}
+                  bookBoatLabel={t.routes?.bookBoat || "Reservar barco"}
+                  onSelect={handleRouteSelect}
+                />
               ))}
             </Rise>
           </div>
         </Sheet>
-      )}
 
-      {/* RELATED: one ruled panel of links, not three identical cards */}
-      <Sheet tone="muted" next="footer">
-        <Rise className="container mx-auto max-w-4xl px-4">
-          <ul className="overflow-hidden rounded-2xl border border-border bg-background">
-            {related.map(item => (
-              <li key={item.href} className="border-b border-border last:border-b-0">
-                <a
-                  href={item.href}
-                  className="group flex items-center justify-between gap-6 px-5 py-5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-cta motion-reduce:transition-none sm:px-6 [@media(hover:hover)]:hover:bg-muted/50"
-                >
-                  <span>
-                    <span className="block font-heading text-lg font-semibold tracking-tight">
-                      {item.title}
-                    </span>
-                    <span className="mt-1 block text-sm leading-relaxed text-muted-foreground text-pretty">
-                      {item.desc}
-                    </span>
-                  </span>
-                  <ArrowRight
-                    className="h-4 w-4 shrink-0 text-muted-foreground transition-transform duration-200 motion-reduce:transition-none [@media(hover:hover)]:group-hover:translate-x-0.5"
-                    aria-hidden="true"
-                  />
-                </a>
-              </li>
-            ))}
-          </ul>
-        </Rise>
-      </Sheet>
+        <PhotoBand
+          tone="muted"
+          next={guide ? "background" : "muted"}
+          webp="/images/blog/ruta-costera.webp"
+          src="/images/blog/ruta-costera.jpg"
+          alt="Coastal route along the Costa Brava by boat"
+        />
 
-      <Footer />
-    </main>
+        {/* NAVIGATION GUIDE (GEO prose): folded, answers stay in the DOM */}
+        {guide && (
+          <Sheet tone="background" next="muted">
+            <div className="container mx-auto grid max-w-6xl gap-10 px-4 lg:grid-cols-[5fr_6fr] lg:gap-16">
+              <Rise className="lg:sticky lg:top-[calc(var(--nav-height,5rem)+1rem)] lg:self-start">
+                <h2 className={H2}>{guide.heading}</h2>
+              </Rise>
+              <Rise delay={0.1} className="flex flex-col gap-3 sm:gap-4">
+                {guideItems.map(item => (
+                  <Fold
+                    key={item.id}
+                    id={`routes-guide-${item.id}`}
+                    title={item.title}
+                    open={openGuide === item.id}
+                    onToggle={() => setOpenGuide(openGuide === item.id ? null : item.id)}
+                  >
+                    {item.body}
+                  </Fold>
+                ))}
+              </Rise>
+            </div>
+          </Sheet>
+        )}
+
+        {/* RELATED: one ruled panel of links, not three identical cards */}
+        <Sheet tone="muted" next="footer">
+          <Rise className="container mx-auto max-w-4xl px-4">
+            <ul className="overflow-hidden rounded-2xl border border-border bg-background">
+              {related.map(item => (
+                <li key={item.href} className="border-b border-border last:border-b-0">
+                  <a
+                    href={item.href}
+                    className="group flex items-center justify-between gap-6 px-5 py-5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-cta motion-reduce:transition-none sm:px-6 [@media(hover:hover)]:hover:bg-muted/50"
+                  >
+                    <span>
+                      <span className="block font-heading text-lg font-semibold tracking-tight">
+                        {item.title}
+                      </span>
+                      <span className="mt-1 block text-sm leading-relaxed text-muted-foreground text-pretty">
+                        {item.desc}
+                      </span>
+                    </span>
+                    <ArrowRight
+                      className="h-4 w-4 shrink-0 text-muted-foreground transition-transform duration-200 motion-reduce:transition-none [@media(hover:hover)]:group-hover:translate-x-0.5"
+                      aria-hidden="true"
+                    />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </Rise>
+        </Sheet>
+      </main>
+    </PageShell>
   );
 }
 

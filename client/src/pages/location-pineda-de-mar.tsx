@@ -4,9 +4,6 @@ import type { Boat } from "@shared/schema";
 import { postEraMeta } from "@shared/postEraMeta";
 import { computeFaqVars, substituteFaqVars } from "@/utils/faqVars";
 import { Hotel, Sun, Train, Users } from "lucide-react";
-import Navigation from "@/components/Navigation";
-import { ReadingProgressBar } from "@/components/ReadingProgressBar";
-import Footer from "@/components/Footer";
 import { SEO } from "@/components/SEO";
 import { useLanguage } from "@/hooks/use-language";
 import { generateBreadcrumbSchema } from "@/utils/seo-config";
@@ -14,8 +11,8 @@ import { openWhatsApp, createBookingMessage } from "@/utils/whatsapp";
 import { useTranslations } from "@/lib/translations";
 import { getCanonicalUrl } from "@/lib/domain";
 import { trackLocationPageView } from "@/utils/analytics";
-import { BookingStickyBar } from "@/components/MobileStickyBar";
 import TownLanding from "@/components/location/TownLanding";
+import { PageShell } from "@/components/page";
 
 export default function LocationPinedaDeMarPage() {
   const { data: boatsData } = useQuery<Boat[]>({ queryKey: ["/api/boats"] });
@@ -102,27 +99,28 @@ export default function LocationPinedaDeMarPage() {
   };
 
   return (
-    <div className="min-h-screen">
-      <SEO
-        {...postEraMeta("/alquiler-barcos-pineda-de-mar", language, {
-          title:
-            page?.seo?.title ??
-            "Alquiler Barco Pineda de Mar | Puerto Blanes a 18 min | Titulín o Patrón",
-          description:
-            page?.seo?.description ??
-            "¿Alojado en Pineda de Mar? El Puerto de Blanes está a 18 min. Desde el 1 de octubre de 2026 alquilas con la Licencia de Navegación (curso de 1 día, sin examen) o sales con patrón.",
-        })}
-        ogTitle={page?.seo?.ogTitle ?? "Alquiler Barco Pineda de Mar | 18 min al Puerto Blanes"}
-        ogDescription={
-          page?.seo?.ogDescription ??
-          "Desde Pineda de Mar al Puerto Blanes en 18 min. Con titulín o con patrón."
-        }
-        canonical={getCanonicalUrl("/alquiler-barcos-pineda-de-mar")}
-        jsonLd={combinedJsonLd}
-      />
-      <Navigation />
-      <ReadingProgressBar />
-
+    <PageShell
+      seo={
+        <SEO
+          {...postEraMeta("/alquiler-barcos-pineda-de-mar", language, {
+            title:
+              page?.seo?.title ??
+              "Alquiler Barco Pineda de Mar | Puerto Blanes a 18 min | Titulín o Patrón",
+            description:
+              page?.seo?.description ??
+              "¿Alojado en Pineda de Mar? El Puerto de Blanes está a 18 min. Desde el 1 de octubre de 2026 alquilas con la Licencia de Navegación (curso de 1 día, sin examen) o sales con patrón.",
+          })}
+          ogTitle={page?.seo?.ogTitle ?? "Alquiler Barco Pineda de Mar | 18 min al Puerto Blanes"}
+          ogDescription={
+            page?.seo?.ogDescription ??
+            "Desde Pineda de Mar al Puerto Blanes en 18 min. Con titulín o con patrón."
+          }
+          canonical={getCanonicalUrl("/alquiler-barcos-pineda-de-mar")}
+          jsonLd={combinedJsonLd}
+        />
+      }
+      sticky="booking"
+    >
       <TownLanding
         slug="pineda"
         s={s}
@@ -139,9 +137,6 @@ export default function LocationPinedaDeMarPage() {
         faqItems={processedFaqItems}
         ctaTestId="button-whatsapp-pineda"
       />
-
-      <BookingStickyBar />
-      <Footer />
-    </div>
+    </PageShell>
   );
 }

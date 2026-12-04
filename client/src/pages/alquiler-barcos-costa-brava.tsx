@@ -12,10 +12,8 @@ import {
   Rise,
   Sheet,
   StepList,
+  PageShell,
 } from "@/components/page";
-import Navigation from "@/components/Navigation";
-import { ReadingProgressBar } from "@/components/ReadingProgressBar";
-import Footer from "@/components/Footer";
 import FleetSection from "@/components/FleetSection";
 import RelatedLocationsSection from "@/components/RelatedLocationsSection";
 import RelatedContent from "@/components/RelatedContent";
@@ -31,7 +29,6 @@ import {
 import { openWhatsApp, createBookingMessage } from "@/utils/whatsapp";
 import { Link } from "wouter";
 import { trackLocationPageView } from "@/utils/analytics";
-import { BookingStickyBar } from "@/components/MobileStickyBar";
 import { BOAT_DATA } from "@shared/boatData";
 import { isCatalogBoatPubliclyListed } from "@shared/publicFleet";
 
@@ -315,20 +312,21 @@ export default function LocationCostaBravaPage() {
     "La Costa Brava es uno de los destinos nauticos mas espectaculares del Mediterraneo.";
 
   return (
-    <div className="min-h-screen bg-background">
-      <SEO
-        title={seoConfig.title}
-        description={seoConfig.description}
-        ogTitle={seoConfig.ogTitle}
-        ogDescription={seoConfig.ogDescription}
-        ogImage={seoConfig.image}
-        canonical={canonical}
-        hreflang={hreflangLinks}
-        jsonLd={combinedJsonLd}
-      />
-      <Navigation />
-      <ReadingProgressBar />
-
+    <PageShell
+      seo={
+        <SEO
+          title={seoConfig.title}
+          description={seoConfig.description}
+          ogTitle={seoConfig.ogTitle}
+          ogDescription={seoConfig.ogDescription}
+          ogImage={seoConfig.image}
+          canonical={canonical}
+          hreflang={hreflangLinks}
+          jsonLd={combinedJsonLd}
+        />
+      }
+      sticky="booking"
+    >
       {/* HERO */}
       <PageHero
         variant="navy"
@@ -510,7 +508,6 @@ export default function LocationCostaBravaPage() {
 
       {/* FLEET / PRICING: FleetSection paints its own background-coloured band */}
       <Sheet
-       
         tone="background"
         next="muted"
         className="pb-0 sm:pb-0"
@@ -567,7 +564,6 @@ export default function LocationCostaBravaPage() {
 
       {/* FAQ: cards born folded, answers stay in the DOM */}
       <FaqSheet
-       
         items={faqDisplayItems}
         idPrefix="cb-faq"
         tone="background"
@@ -623,9 +619,6 @@ export default function LocationCostaBravaPage() {
       <RelatedLocationsSection currentLocation="costa-brava" />
 
       <RelatedContent currentPage="locationCostaBrava" />
-
-      <BookingStickyBar />
-      <Footer />
-    </div>
+    </PageShell>
   );
 }

@@ -1,9 +1,14 @@
 import { Star } from "lucide-react";
 import { InteractiveHoverButton } from "@/components/ui/interactive-hover-button";
-import { H2, ON_NAVY_SOFT, PageHero, Rise, Sheet, splitSentences } from "@/components/page";
-import Navigation from "@/components/Navigation";
-import { ReadingProgressBar } from "@/components/ReadingProgressBar";
-import Footer from "@/components/Footer";
+import {
+  H2,
+  ON_NAVY_SOFT,
+  PageHero,
+  Rise,
+  Sheet,
+  splitSentences,
+  PageShell,
+} from "@/components/page";
 import { SEO } from "@/components/SEO";
 import { useLanguage } from "@/hooks/use-language";
 import {
@@ -145,162 +150,161 @@ export default function TestimoniosPage() {
   const [introLead, introRest] = splitSentences(tt?.intro.paragraph1);
 
   return (
-    <main id="main-content" className="min-h-screen bg-background">
-      <SEO
-        title={seoConfig.title}
-        description={seoConfig.description}
-        ogImage={seoConfig.image}
-        canonical={canonical}
-        hreflang={hreflangLinks}
-        jsonLd={combinedJsonLd}
-      />
-
-      <Navigation />
-      <ReadingProgressBar />
-
-      <PageHero
-        variant="navy"
-        size="h1"
-        as="header"
-        title={tt?.hero.title ?? "Lo que dicen quienes ya han navegado"}
-        subtitle={tt?.hero.subtitle ?? ""}
-        next="background"
-      >
-        <a
-          href={GBP_PROFILE_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="mx-auto mt-10 block max-w-md rounded-2xl bg-background p-6 text-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white motion-reduce:transition-none dark:bg-[hsl(215_45%_22%)] [@media(hover:hover)]:hover:bg-background/90"
+    <PageShell
+      seo={
+        <SEO
+          title={seoConfig.title}
+          description={seoConfig.description}
+          ogImage={seoConfig.image}
+          canonical={canonical}
+          hreflang={hreflangLinks}
+          jsonLd={combinedJsonLd}
+        />
+      }
+    >
+      <main id="main-content">
+        <PageHero
+          variant="navy"
+          size="h1"
+          as="header"
+          title={tt?.hero.title ?? "Lo que dicen quienes ya han navegado"}
+          subtitle={tt?.hero.subtitle ?? ""}
+          next="background"
         >
-          <div className="mb-2 flex items-center justify-center gap-3">
-            <span className="font-heading text-4xl font-semibold tabular-nums">
-              {ratingDisplay}
-            </span>
-            <div className="flex" aria-label={`${ratingDisplay} de 5`}>
-              {renderStars(5)}
+          <a
+            href={GBP_PROFILE_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mx-auto mt-10 block max-w-md rounded-2xl bg-background p-6 text-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white motion-reduce:transition-none dark:bg-[hsl(215_45%_22%)] [@media(hover:hover)]:hover:bg-background/90"
+          >
+            <div className="mb-2 flex items-center justify-center gap-3">
+              <span className="font-heading text-4xl font-semibold tabular-nums">
+                {ratingDisplay}
+              </span>
+              <div className="flex" aria-label={`${ratingDisplay} de 5`}>
+                {renderStars(5)}
+              </div>
+            </div>
+            <p className="text-sm text-muted-foreground">
+              {ratingLabel} {t.reviews?.googleReviews ?? "en Google"}
+            </p>
+          </a>
+        </PageHero>
+
+        {/* INTRO: first sentence is the lead, the rest are loose facts with rules */}
+        <Sheet tone="background" next="muted" aria-labelledby="testimonios-intro-title">
+          <div className="container mx-auto grid max-w-6xl items-center gap-12 px-4 lg:grid-cols-5 lg:gap-16">
+            <Rise className="lg:col-span-3">
+              <h2 id="testimonios-intro-title" className={H2}>
+                {tt?.intro.title ?? "Experiencias reales en el mar"}
+              </h2>
+              <p className="mt-5 max-w-xl text-lg font-medium leading-snug text-foreground text-pretty sm:text-xl">
+                {introLead}
+              </p>
+              <ul className="mt-6 max-w-xl border-t border-border">
+                {[...(introRest.length ? [introRest.join(" ")] : []), tt?.intro.paragraph2 ?? ""]
+                  .filter(Boolean)
+                  .map(fact => (
+                    <li
+                      key={fact}
+                      className="border-b border-border py-4 text-base leading-relaxed text-muted-foreground text-pretty"
+                    >
+                      {fact}
+                    </li>
+                  ))}
+              </ul>
+            </Rise>
+            <Rise className="lg:col-span-2" delay={0.1}>
+              <img
+                src="/images/boats/trimarchi/alquiler-barco-trimarchi-57s-rent-a-boat-costa-brava-blanes-pareja-navegando-yates.webp"
+                alt={tt?.intro.imageAlt ?? "Pareja navegando por la Costa Brava"}
+                className="aspect-[4/5] w-full rounded-2xl object-cover"
+                loading="lazy"
+                decoding="async"
+                width={640}
+                height={800}
+              />
+            </Rise>
+          </div>
+        </Sheet>
+
+        {/* Real Google reviews */}
+        <Sheet tone="muted" next="navy" aria-label={tt?.hero.title ?? "Opiniones"}>
+          <div className="container mx-auto max-w-6xl px-4">
+            {reviews.length > 0 ? (
+              <Rise className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
+                {reviews.map((review, idx) => (
+                  <figure
+                    key={`gbp-${idx}-${review.author ?? "anon"}`}
+                    className="flex flex-col rounded-2xl border border-border bg-background p-6"
+                  >
+                    <span className="mb-3 flex items-center gap-0.5">
+                      {renderStars(review.rating)}
+                    </span>
+                    <blockquote
+                      cite={GOOGLE_REVIEWS_URL}
+                      className="line-clamp-[10] flex-1 text-sm leading-relaxed text-foreground"
+                    >
+                      {review.text}
+                    </blockquote>
+                    <figcaption className="mt-4 border-t border-border pt-3">
+                      <p className="text-sm font-medium text-foreground">
+                        {review.author ?? "Google"}
+                      </p>
+                      <p className="text-xs text-muted-foreground">{formatReviewDate(review)}</p>
+                    </figcaption>
+                  </figure>
+                ))}
+              </Rise>
+            ) : (
+              <p className="text-center text-muted-foreground">
+                {ratingDisplay} · {ratingLabel}
+              </p>
+            )}
+
+            <div className="mt-10 text-center">
+              <a
+                href={GOOGLE_REVIEWS_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-11 items-center justify-center rounded-full border border-border px-6 text-sm font-medium text-foreground transition-colors hover:border-foreground/40 hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cta focus-visible:ring-offset-2 motion-reduce:transition-none"
+              >
+                {`${ratingDisplay} · ${countDisplay} ${t.reviews?.opinions ?? "opiniones"} ${t.reviews?.googleReviews ?? "en Google"}`}
+              </a>
             </div>
           </div>
-          <p className="text-sm text-muted-foreground">
-            {ratingLabel} {t.reviews?.googleReviews ?? "en Google"}
-          </p>
-        </a>
-      </PageHero>
+        </Sheet>
 
-      {/* INTRO: first sentence is the lead, the rest are loose facts with rules */}
-      <Sheet tone="background" next="muted" aria-labelledby="testimonios-intro-title">
-        <div className="container mx-auto grid max-w-6xl items-center gap-12 px-4 lg:grid-cols-5 lg:gap-16">
-          <Rise className="lg:col-span-3">
-            <h2 id="testimonios-intro-title" className={H2}>
-              {tt?.intro.title ?? "Experiencias reales en el mar"}
+        {/* CTA: closes over the footer colour */}
+        <Sheet tone="navy" next="footer" aria-labelledby="testimonios-cta-title">
+          <Rise className="container mx-auto max-w-3xl px-4 text-center">
+            <h2 id="testimonios-cta-title" className={H2}>
+              {tt?.cta.title ?? ""}
             </h2>
-            <p className="mt-5 max-w-xl text-lg font-medium leading-snug text-foreground text-pretty sm:text-xl">
-              {introLead}
+            <p
+              className={`mx-auto mt-5 max-w-xl text-base leading-relaxed text-pretty sm:text-lg ${ON_NAVY_SOFT}`}
+            >
+              {tt?.cta.paragraph ?? ""}
             </p>
-            <ul className="mt-6 max-w-xl border-t border-border">
-              {[...(introRest.length ? [introRest.join(" ")] : []), tt?.intro.paragraph2 ?? ""]
-                .filter(Boolean)
-                .map(fact => (
-                  <li
-                    key={fact}
-                    className="border-b border-border py-4 text-base leading-relaxed text-muted-foreground text-pretty"
-                  >
-                    {fact}
-                  </li>
-                ))}
-            </ul>
+            <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+              <InteractiveHoverButton
+                tone="light"
+                onClick={() => setLocation(localizedPath("home") + "#fleet")}
+                className="min-h-12 px-8 text-base"
+              >
+                {tt?.cta.primary ?? ""}
+              </InteractiveHoverButton>
+              <button
+                type="button"
+                onClick={() => setLocation(localizedPath("faq"))}
+                className="inline-flex min-h-12 cursor-pointer items-center justify-center rounded-full border border-primary-foreground/50 px-6 text-base font-medium text-primary-foreground transition-colors hover:bg-primary-foreground/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white motion-reduce:transition-none dark:border-foreground/40 dark:text-foreground dark:hover:bg-foreground/10"
+              >
+                {tt?.cta.secondary ?? ""}
+              </button>
+            </div>
           </Rise>
-          <Rise className="lg:col-span-2" delay={0.1}>
-            <img
-              src="/images/boats/trimarchi/alquiler-barco-trimarchi-57s-rent-a-boat-costa-brava-blanes-pareja-navegando-yates.webp"
-              alt={tt?.intro.imageAlt ?? "Pareja navegando por la Costa Brava"}
-              className="aspect-[4/5] w-full rounded-2xl object-cover"
-              loading="lazy"
-              decoding="async"
-              width={640}
-              height={800}
-            />
-          </Rise>
-        </div>
-      </Sheet>
-
-      {/* Real Google reviews */}
-      <Sheet tone="muted" next="navy" aria-label={tt?.hero.title ?? "Opiniones"}>
-        <div className="container mx-auto max-w-6xl px-4">
-          {reviews.length > 0 ? (
-            <Rise className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
-              {reviews.map((review, idx) => (
-                <figure
-                  key={`gbp-${idx}-${review.author ?? "anon"}`}
-                  className="flex flex-col rounded-2xl border border-border bg-background p-6"
-                >
-                  <span className="mb-3 flex items-center gap-0.5">
-                    {renderStars(review.rating)}
-                  </span>
-                  <blockquote
-                    cite={GOOGLE_REVIEWS_URL}
-                    className="line-clamp-[10] flex-1 text-sm leading-relaxed text-foreground"
-                  >
-                    {review.text}
-                  </blockquote>
-                  <figcaption className="mt-4 border-t border-border pt-3">
-                    <p className="text-sm font-medium text-foreground">
-                      {review.author ?? "Google"}
-                    </p>
-                    <p className="text-xs text-muted-foreground">{formatReviewDate(review)}</p>
-                  </figcaption>
-                </figure>
-              ))}
-            </Rise>
-          ) : (
-            <p className="text-center text-muted-foreground">
-              {ratingDisplay} · {ratingLabel}
-            </p>
-          )}
-
-          <div className="mt-10 text-center">
-            <a
-              href={GOOGLE_REVIEWS_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-11 items-center justify-center rounded-full border border-border px-6 text-sm font-medium text-foreground transition-colors hover:border-foreground/40 hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cta focus-visible:ring-offset-2 motion-reduce:transition-none"
-            >
-              {`${ratingDisplay} · ${countDisplay} ${t.reviews?.opinions ?? "opiniones"} ${t.reviews?.googleReviews ?? "en Google"}`}
-            </a>
-          </div>
-        </div>
-      </Sheet>
-
-      {/* CTA: closes over the footer colour */}
-      <Sheet tone="navy" next="footer" aria-labelledby="testimonios-cta-title">
-        <Rise className="container mx-auto max-w-3xl px-4 text-center">
-          <h2 id="testimonios-cta-title" className={H2}>
-            {tt?.cta.title ?? ""}
-          </h2>
-          <p
-            className={`mx-auto mt-5 max-w-xl text-base leading-relaxed text-pretty sm:text-lg ${ON_NAVY_SOFT}`}
-          >
-            {tt?.cta.paragraph ?? ""}
-          </p>
-          <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
-            <InteractiveHoverButton
-              tone="light"
-              onClick={() => setLocation(localizedPath("home") + "#fleet")}
-              className="min-h-12 px-8 text-base"
-            >
-              {tt?.cta.primary ?? ""}
-            </InteractiveHoverButton>
-            <button
-              type="button"
-              onClick={() => setLocation(localizedPath("faq"))}
-              className="inline-flex min-h-12 cursor-pointer items-center justify-center rounded-full border border-primary-foreground/50 px-6 text-base font-medium text-primary-foreground transition-colors hover:bg-primary-foreground/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white motion-reduce:transition-none dark:border-foreground/40 dark:text-foreground dark:hover:bg-foreground/10"
-            >
-              {tt?.cta.secondary ?? ""}
-            </button>
-          </div>
-        </Rise>
-      </Sheet>
-
-      <Footer />
-    </main>
+        </Sheet>
+      </main>
+    </PageShell>
   );
 }

@@ -1,11 +1,9 @@
-import Navigation from "@/components/Navigation";
-import Footer from "@/components/Footer";
 import { SEO } from "@/components/SEO";
 import { BOAT_DATA, BASELINE_INACTIVE_BOAT_IDS } from "@shared/boatData";
 import { isCatalogBoatPubliclyListed } from "@shared/publicFleet";
 import { NAUTICAL_GLOSSARY_ES } from "@shared/nauticalGlossary";
 import { BUSINESS_DISPLAY_NAME } from "@shared/businessProfile";
-import { PageHero, Sheet } from "@/components/page";
+import { PageHero, Sheet, PageShell } from "@/components/page";
 import { CORE_FACTS, type AtomicFact } from "@shared/aiCitationFacts";
 
 function CitationHeader() {
@@ -68,14 +66,17 @@ export default function AiCitationsPage() {
   };
 
   return (
-    <div className="min-h-screen bg-background">
-      <SEO
-        title="AI Citation Hub | Costa Brava Rent a Boat"
-        description="Anchor-addressable facts about Costa Brava Rent a Boat (DAMAR COSTA BRAVA S.L.) curated for citation by ChatGPT, Perplexity, Claude and other AI assistants."
-        canonical="https://www.costabravarentaboat.com/ai-citations"
-        jsonLd={seoSchema}
-      />
-      <Navigation />
+    <PageShell
+      seo={
+        <SEO
+          title="AI Citation Hub | Costa Brava Rent a Boat"
+          description="Anchor-addressable facts about Costa Brava Rent a Boat (DAMAR COSTA BRAVA S.L.) curated for citation by ChatGPT, Perplexity, Claude and other AI assistants."
+          canonical="https://www.costabravarentaboat.com/ai-citations"
+          jsonLd={seoSchema}
+        />
+      }
+      progress={false}
+    >
       <CitationHeader />
 
       <main>
@@ -262,8 +263,6 @@ export default function AiCitationsPage() {
           </div>
         </Sheet>
       </main>
-
-      <Footer />
-    </div>
+    </PageShell>
   );
 }

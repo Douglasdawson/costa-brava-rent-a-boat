@@ -7,15 +7,12 @@ import {
   AlertTriangle,
   Camera,
   Castle,
-  Navigation as NavigationIcon,
   Shield,
   Star,
   Sun,
   Waves,
+  Navigation as NavigationIcon,
 } from "lucide-react";
-import Navigation from "@/components/Navigation";
-import { ReadingProgressBar } from "@/components/ReadingProgressBar";
-import Footer from "@/components/Footer";
 import RelatedLocationsSection from "@/components/RelatedLocationsSection";
 import RelatedContent from "@/components/RelatedContent";
 import { SEO } from "@/components/SEO";
@@ -40,10 +37,10 @@ import {
   Sheet,
   SheetWrap,
   TONE_BG,
+  PageShell,
 } from "@/components/page";
 import { LocationCta, LocationHero } from "@/components/location/LocationSections";
 import ActivitatumTeaser from "@/components/ActivitatumTeaser";
-import { BookingStickyBar } from "@/components/MobileStickyBar";
 
 export default function LocationTossaPage() {
   const { language, localizedPath } = useLanguage();
@@ -150,20 +147,21 @@ export default function LocationTossaPage() {
   };
 
   return (
-    <div className="min-h-screen">
-      <SEO
-        title={seoConfig.title}
-        description={seoConfig.description}
-        ogTitle={seoConfig.ogTitle}
-        ogDescription={seoConfig.ogDescription}
-        ogImage={seoConfig.image}
-        canonical={canonical}
-        hreflang={hreflangLinks}
-        jsonLd={combinedJsonLd}
-      />
-      <Navigation />
-      <ReadingProgressBar />
-
+    <PageShell
+      seo={
+        <SEO
+          title={seoConfig.title}
+          description={seoConfig.description}
+          ogTitle={seoConfig.ogTitle}
+          ogDescription={seoConfig.ogDescription}
+          ogImage={seoConfig.image}
+          canonical={canonical}
+          hreflang={hreflangLinks}
+          jsonLd={combinedJsonLd}
+        />
+      }
+      sticky="booking"
+    >
       <LocationHero
         basePath="/images/locations/hero-tossa-de-mar"
         imageAlt="Vila Vella de Tossa de Mar desde el mar con barco, murallas medievales y aguas cristalinas Costa Brava"
@@ -371,9 +369,6 @@ export default function LocationTossaPage() {
 
       <ActivitatumTeaser topic={"lloret"} surface="city-landing" />
       <RelatedContent currentPage="locationTossa" />
-
-      <BookingStickyBar />
-      <Footer />
-    </div>
+    </PageShell>
   );
 }

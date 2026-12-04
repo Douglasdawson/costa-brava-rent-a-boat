@@ -1,10 +1,7 @@
 import { ArrowRight } from "lucide-react";
-import Navigation from "@/components/Navigation";
-import { ReadingProgressBar } from "@/components/ReadingProgressBar";
-import Footer from "@/components/Footer";
 import { SEO } from "@/components/SEO";
 import { InteractiveHoverButton } from "@/components/ui/interactive-hover-button";
-import { Fold, H2, PageHero, PhotoBand, Rise, Sheet } from "@/components/page";
+import { Fold, H2, PageHero, PhotoBand, Rise, Sheet, PageShell } from "@/components/page";
 import { useLanguage } from "@/hooks/use-language";
 import {
   getSEOConfig,
@@ -198,164 +195,166 @@ export default function FAQPage() {
   ];
 
   return (
-    <main id="main-content" className="min-h-screen">
-      <SEO
-        title={seoConfig.title}
-        description={seoConfig.description}
-        ogTitle={seoConfig.ogTitle}
-        ogDescription={seoConfig.ogDescription}
-        ogImage={seoConfig.image}
-        canonical={canonical}
-        hreflang={hreflangLinks}
-        jsonLd={combinedJsonLd}
-      />
-      <Navigation />
-      <ReadingProgressBar />
+    <PageShell
+      seo={
+        <SEO
+          title={seoConfig.title}
+          description={seoConfig.description}
+          ogTitle={seoConfig.ogTitle}
+          ogDescription={seoConfig.ogDescription}
+          ogImage={seoConfig.image}
+          canonical={canonical}
+          hreflang={hreflangLinks}
+          jsonLd={combinedJsonLd}
+        />
+      }
+    >
+      <main id="main-content">
+        <PageHero
+          variant="navy"
+          size="h1"
+          as="header"
+          title={fp.heroTitle}
+          subtitle={fp.heroDescription}
+          next="background"
+        />
 
-      <PageHero
-        variant="navy"
-        size="h1"
-        as="header"
-        title={fp.heroTitle}
-        subtitle={fp.heroDescription}
-        next="background"
-      />
+        {/* FILTER + FAQ: one ruled panel per category, every question folded */}
+        <Sheet tone="background" next="muted">
+          <div className="container mx-auto max-w-4xl px-4">
+            <Rise>
+              <p className="text-sm font-medium text-muted-foreground">{fp.filterLabel}</p>
+              <div className="mt-3 flex flex-wrap gap-2">
+                {filterButtons.map(({ id, name }) => (
+                  <button
+                    key={id}
+                    type="button"
+                    onClick={() => setSelectedCategory(id)}
+                    aria-pressed={selectedCategory === id}
+                    data-testid={`filter-${id}`}
+                    className={cn(
+                      "min-h-11 cursor-pointer rounded-full border px-4 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cta focus-visible:ring-offset-2 motion-reduce:transition-none",
+                      selectedCategory === id
+                        ? "border-foreground bg-foreground text-background"
+                        : "border-border text-muted-foreground [@media(hover:hover)]:hover:border-foreground/40 [@media(hover:hover)]:hover:text-foreground"
+                    )}
+                  >
+                    {name}
+                  </button>
+                ))}
+              </div>
+            </Rise>
 
-      {/* FILTER + FAQ: one ruled panel per category, every question folded */}
-      <Sheet tone="background" next="muted">
-        <div className="container mx-auto max-w-4xl px-4">
-          <Rise>
-            <p className="text-sm font-medium text-muted-foreground">{fp.filterLabel}</p>
-            <div className="mt-3 flex flex-wrap gap-2">
-              {filterButtons.map(({ id, name }) => (
-                <button
-                  key={id}
-                  type="button"
-                  onClick={() => setSelectedCategory(id)}
-                  aria-pressed={selectedCategory === id}
-                  data-testid={`filter-${id}`}
-                  className={cn(
-                    "min-h-11 cursor-pointer rounded-full border px-4 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cta focus-visible:ring-offset-2 motion-reduce:transition-none",
-                    selectedCategory === id
-                      ? "border-foreground bg-foreground text-background"
-                      : "border-border text-muted-foreground [@media(hover:hover)]:hover:border-foreground/40 [@media(hover:hover)]:hover:text-foreground"
-                  )}
-                >
-                  {name}
-                </button>
+            <div className="mt-12 space-y-12">
+              {CATEGORIES.filter(cat => shouldShowCategory(cat.id)).map(cat => (
+                <Rise key={cat.id}>
+                  <h2 className="font-heading text-2xl font-semibold tracking-tight text-balance sm:text-3xl">
+                    {fp.categories[cat.id] ?? cat.id}
+                  </h2>
+                  <div className="mt-5 overflow-hidden rounded-2xl border border-border bg-card">
+                    {cat.items.map(({ value, fpKey }) => {
+                      const item = (
+                        fp.items as Record<string, { question: string; answer: string } | undefined>
+                      )[fpKey];
+                      if (!item) return null;
+                      return (
+                        <Fold
+                          key={value}
+                          id={`faq-${value}`}
+                          testId={`faq-${value}`}
+                          flat
+                          title={sub(item.question)}
+                          open={openItem === value}
+                          onToggle={() => setOpenItem(openItem === value ? null : value)}
+                        >
+                          <p className="max-w-prose whitespace-pre-line">{sub(item.answer)}</p>
+                          {GUARANTEE_FAQ_VALUES.has(value) && (
+                            <a
+                              href={localizedPath("garantias")}
+                              data-testid={`faq-garantias-link-${value}`}
+                              className={guaranteeLink}
+                            >
+                              {t.garantiasPage.navLabel}
+                              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                            </a>
+                          )}
+                          {LICENSED_FAQ_VALUES.has(value) && (
+                            <a
+                              href={localizedPath("categoryLicensed")}
+                              data-testid={`faq-licensed-link-${value}`}
+                              className={guaranteeLink}
+                            >
+                              {t.categoryLicensed!.faqCrossLinkLabel}
+                              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                            </a>
+                          )}
+                        </Fold>
+                      );
+                    })}
+                  </div>
+                </Rise>
               ))}
             </div>
-          </Rise>
-
-          <div className="mt-12 space-y-12">
-            {CATEGORIES.filter(cat => shouldShowCategory(cat.id)).map(cat => (
-              <Rise key={cat.id}>
-                <h2 className="font-heading text-2xl font-semibold tracking-tight text-balance sm:text-3xl">
-                  {fp.categories[cat.id] ?? cat.id}
-                </h2>
-                <div className="mt-5 overflow-hidden rounded-2xl border border-border bg-card">
-                  {cat.items.map(({ value, fpKey }) => {
-                    const item = (
-                      fp.items as Record<string, { question: string; answer: string } | undefined>
-                    )[fpKey];
-                    if (!item) return null;
-                    return (
-                      <Fold
-                        key={value}
-                        id={`faq-${value}`}
-                        testId={`faq-${value}`}
-                        flat
-                        title={sub(item.question)}
-                        open={openItem === value}
-                        onToggle={() => setOpenItem(openItem === value ? null : value)}
-                      >
-                        <p className="max-w-prose whitespace-pre-line">{sub(item.answer)}</p>
-                        {GUARANTEE_FAQ_VALUES.has(value) && (
-                          <a
-                            href={localizedPath("garantias")}
-                            data-testid={`faq-garantias-link-${value}`}
-                            className={guaranteeLink}
-                          >
-                            {t.garantiasPage.navLabel}
-                            <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                          </a>
-                        )}
-                        {LICENSED_FAQ_VALUES.has(value) && (
-                          <a
-                            href={localizedPath("categoryLicensed")}
-                            data-testid={`faq-licensed-link-${value}`}
-                            className={guaranteeLink}
-                          >
-                            {t.categoryLicensed!.faqCrossLinkLabel}
-                            <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                          </a>
-                        )}
-                      </Fold>
-                    );
-                  })}
-                </div>
-              </Rise>
-            ))}
           </div>
-        </div>
-      </Sheet>
+        </Sheet>
 
-      <PhotoBand
-        tone="muted"
-        next="background"
-        webp="/images/blog/familias-barco.webp"
-        src="/images/blog/familias-barco.jpg"
-        alt="Families enjoying a boat trip on the Costa Brava"
-      />
+        <PhotoBand
+          tone="muted"
+          next="background"
+          webp="/images/blog/familias-barco.webp"
+          src="/images/blog/familias-barco.jpg"
+          alt="Families enjoying a boat trip on the Costa Brava"
+        />
 
-      {/* CONTACT */}
-      <Sheet tone="background" next="muted">
-        <Rise className="container mx-auto max-w-4xl px-4">
-          <h2 className={H2}>{fp.contactTitle ?? "Mas Preguntas?"}</h2>
-          <p className="mt-5 max-w-xl text-base leading-relaxed text-muted-foreground text-pretty sm:text-lg">
-            {fp.contactDesc}
-          </p>
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <InteractiveHoverButton
-              tone="dark"
-              onClick={handleWhatsAppContact}
-              className="min-h-12 px-8 text-base"
-              data-testid="button-whatsapp-questions"
-            >
-              {fp.contactWhatsApp ?? "Preguntar por WhatsApp"}
-            </InteractiveHoverButton>
-            <button
-              type="button"
-              onClick={handleBookingWhatsApp}
-              data-testid="button-direct-booking"
-              className="inline-flex min-h-12 cursor-pointer items-center justify-center rounded-full border border-border px-6 text-base font-medium text-foreground transition-colors hover:border-foreground/40 hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cta focus-visible:ring-offset-2 motion-reduce:transition-none"
-            >
-              {fp.contactBooking ?? "Reservar Directamente"}
-            </button>
-          </div>
-        </Rise>
-      </Sheet>
-
-      {/* QUICK INFO: three facts as one ruled strip */}
-      <Sheet tone="muted" next="footer">
-        <Rise className="container mx-auto max-w-6xl px-4">
-          <dl className="grid overflow-hidden rounded-2xl border border-border bg-background md:grid-cols-3">
-            {infoItems.map(item => (
-              <div
-                key={item.title}
-                className="border-b border-border p-6 last:border-b-0 md:border-b-0 md:border-r md:last:border-r-0"
+        {/* CONTACT */}
+        <Sheet tone="background" next="muted">
+          <Rise className="container mx-auto max-w-4xl px-4">
+            <h2 className={H2}>{fp.contactTitle ?? "Mas Preguntas?"}</h2>
+            <p className="mt-5 max-w-xl text-base leading-relaxed text-muted-foreground text-pretty sm:text-lg">
+              {fp.contactDesc}
+            </p>
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+              <InteractiveHoverButton
+                tone="dark"
+                onClick={handleWhatsAppContact}
+                className="min-h-12 px-8 text-base"
+                data-testid="button-whatsapp-questions"
               >
-                <dt className="font-heading text-lg font-semibold tracking-tight">{item.title}</dt>
-                <dd className="mt-2 text-sm leading-relaxed text-muted-foreground text-pretty">
-                  {item.desc}
-                </dd>
-              </div>
-            ))}
-          </dl>
-        </Rise>
-      </Sheet>
+                {fp.contactWhatsApp ?? "Preguntar por WhatsApp"}
+              </InteractiveHoverButton>
+              <button
+                type="button"
+                onClick={handleBookingWhatsApp}
+                data-testid="button-direct-booking"
+                className="inline-flex min-h-12 cursor-pointer items-center justify-center rounded-full border border-border px-6 text-base font-medium text-foreground transition-colors hover:border-foreground/40 hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cta focus-visible:ring-offset-2 motion-reduce:transition-none"
+              >
+                {fp.contactBooking ?? "Reservar Directamente"}
+              </button>
+            </div>
+          </Rise>
+        </Sheet>
 
-      <Footer />
-    </main>
+        {/* QUICK INFO: three facts as one ruled strip */}
+        <Sheet tone="muted" next="footer">
+          <Rise className="container mx-auto max-w-6xl px-4">
+            <dl className="grid overflow-hidden rounded-2xl border border-border bg-background md:grid-cols-3">
+              {infoItems.map(item => (
+                <div
+                  key={item.title}
+                  className="border-b border-border p-6 last:border-b-0 md:border-b-0 md:border-r md:last:border-r-0"
+                >
+                  <dt className="font-heading text-lg font-semibold tracking-tight">
+                    {item.title}
+                  </dt>
+                  <dd className="mt-2 text-sm leading-relaxed text-muted-foreground text-pretty">
+                    {item.desc}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </Rise>
+        </Sheet>
+      </main>
+    </PageShell>
   );
 }

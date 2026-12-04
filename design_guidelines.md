@@ -1,3 +1,5 @@
+> OBSOLETO (dic 2026): la fuente vigente es `DESIGN.md`. Este documento (abril 2026) contradice el sistema actual en espaciado de seccion (`py-24 md:py-32`) y en gradientes; no se usa para decidir.
+
 Ultima actualizacion: Abril 2026
 
 # Costa Brava Rent a Boat - Design Guidelines

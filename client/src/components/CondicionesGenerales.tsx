@@ -1,5 +1,3 @@
-import Navigation from "./Navigation";
-import Footer from "./Footer";
 import { SEO } from "./SEO";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useLanguage } from "@/hooks/use-language";
@@ -18,6 +16,7 @@ import {
   INSURANCE_SCOPE_ES,
   INSURANCE_SEATS_LIMIT_ES,
 } from "@shared/businessProfile";
+import { PageShell } from "@/components/page";
 
 // Las cancelaciones son idénticas para barcos con y sin titulación, así que el
 // bloque se renderiza dos veces desde la misma fuente en vez de estar copiado.
@@ -56,15 +55,18 @@ export default function CondicionesGenerales() {
   const { depositStandardSL, depositStandardCL } = useCoveragePrices();
 
   return (
-    <div className="min-h-screen bg-muted">
-      <SEO
-        title={seoConfig.title}
-        description={seoConfig.description}
-        canonical={canonical}
-        hreflang={hreflangLinks}
-      />
-      <Navigation />
-
+    <PageShell
+      seo={
+        <SEO
+          title={seoConfig.title}
+          description={seoConfig.description}
+          canonical={canonical}
+          hreflang={hreflangLinks}
+        />
+      }
+      progress={false}
+      className="bg-muted"
+    >
       <div className="container mx-auto px-4 pt-24 pb-8">
         <div className="max-w-4xl mx-auto">
           <h1 className="text-h1 font-semibold tracking-tight text-foreground mb-2 text-center">
@@ -465,8 +467,6 @@ export default function CondicionesGenerales() {
           </p>
         </div>
       </div>
-
-      <Footer />
-    </div>
+    </PageShell>
   );
 }

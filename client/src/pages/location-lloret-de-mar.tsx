@@ -5,17 +5,14 @@ import { computeFaqVars, substituteFaqVars } from "@/utils/faqVars";
 import { useBookingModal } from "@/hooks/bookingModalContext";
 import {
   Star,
-  Navigation as NavigationIcon,
   Waves,
   Camera,
   Car,
   Ship,
   Music,
   Utensils,
+  Navigation as NavigationIcon,
 } from "lucide-react";
-import Navigation from "@/components/Navigation";
-import { ReadingProgressBar } from "@/components/ReadingProgressBar";
-import Footer from "@/components/Footer";
 import RelatedLocationsSection from "@/components/RelatedLocationsSection";
 import RelatedContent from "@/components/RelatedContent";
 import RangeFromBlanesSection from "@/components/RangeFromBlanesSection";
@@ -41,11 +38,11 @@ import {
   Sheet,
   SheetWrap,
   TONE_BG,
+  PageShell,
 } from "@/components/page";
 import { LocationCta, LocationHero } from "@/components/location/LocationSections";
 import ActivitatumTeaser from "@/components/ActivitatumTeaser";
 import CoastrentOfficeNote from "@/components/CoastrentOfficeNote";
-import { BookingStickyBar } from "@/components/MobileStickyBar";
 
 export default function LocationLloretPage() {
   const { language, localizedPath } = useLanguage();
@@ -139,20 +136,21 @@ export default function LocationLloretPage() {
   };
 
   return (
-    <div className="min-h-screen">
-      <SEO
-        title={seoConfig.title}
-        description={seoConfig.description}
-        ogTitle={seoConfig.ogTitle}
-        ogDescription={seoConfig.ogDescription}
-        ogImage={seoConfig.image}
-        canonical={canonical}
-        hreflang={hreflangLinks}
-        jsonLd={combinedJsonLd}
-      />
-      <Navigation />
-      <ReadingProgressBar />
-
+    <PageShell
+      seo={
+        <SEO
+          title={seoConfig.title}
+          description={seoConfig.description}
+          ogTitle={seoConfig.ogTitle}
+          ogDescription={seoConfig.ogDescription}
+          ogImage={seoConfig.image}
+          canonical={canonical}
+          hreflang={hreflangLinks}
+          jsonLd={combinedJsonLd}
+        />
+      }
+      sticky="booking"
+    >
       <LocationHero
         basePath="/images/locations/hero-lloret-de-mar"
         imageAlt="Cala cerca de Lloret de Mar vista desde un barco, aguas turquesa Costa Brava"
@@ -318,9 +316,6 @@ export default function LocationLloretPage() {
 
       <ActivitatumTeaser topic={"lloret"} surface="city-landing" />
       <RelatedContent currentPage="locationLloret" />
-
-      <BookingStickyBar />
-      <Footer />
-    </div>
+    </PageShell>
   );
 }

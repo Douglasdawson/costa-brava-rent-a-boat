@@ -2,14 +2,12 @@ import { useQuery } from "@tanstack/react-query";
 import { Link, useParams } from "wouter";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
-import Navigation from "@/components/Navigation";
-import Footer from "@/components/Footer";
 import { SEO } from "@/components/SEO";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { ArrowLeft } from "lucide-react";
 import { InteractiveHoverButton } from "@/components/ui/interactive-hover-button";
-import { H2, Rise, Sheet } from "@/components/page";
+import { H2, Rise, Sheet, PageShell } from "@/components/page";
 import { useLanguage } from "@/hooks/use-language";
 import {
   generateHreflangLinks,
@@ -81,8 +79,7 @@ export default function DestinationDetailPage({ slug: slugProp }: { slug?: strin
 
   if (isLoading) {
     return (
-      <div className="min-h-screen flex flex-col">
-        <Navigation />
+      <PageShell progress={false} className="flex flex-col">
         <main id="main-content" className="flex-1 container mx-auto px-4 py-8 max-w-6xl">
           <div className="animate-pulse space-y-4">
             <div className="h-8 bg-muted rounded w-3/4"></div>
@@ -91,15 +88,13 @@ export default function DestinationDetailPage({ slug: slugProp }: { slug?: strin
             <div className="h-4 bg-muted rounded w-5/6"></div>
           </div>
         </main>
-        <Footer />
-      </div>
+      </PageShell>
     );
   }
 
   if (isError || !destination) {
     return (
-      <div className="min-h-screen flex flex-col">
-        <Navigation />
+      <PageShell progress={false} className="flex flex-col">
         <main id="main-content" className="flex-1 container mx-auto px-4 py-8 max-w-6xl">
           <Card>
             <CardContent className="pt-6">
@@ -116,32 +111,32 @@ export default function DestinationDetailPage({ slug: slugProp }: { slug?: strin
             </CardContent>
           </Card>
         </main>
-        <Footer />
-      </div>
+      </PageShell>
     );
   }
 
   return (
-    <div className="min-h-screen flex flex-col">
-      <SEO
-        title={seoConfig.title}
-        description={seoConfig.description}
-        ogTitle={seoConfig.ogTitle}
-        ogDescription={seoConfig.ogDescription}
-        ogImage={destination?.featuredImage || undefined}
-        ogType="place"
-        canonical={canonical}
-        hreflang={hreflangLinks}
-        jsonLd={combinedJsonLd || undefined}
-      />
-
-      <Navigation />
-
+    <PageShell
+      seo={
+        <SEO
+          title={seoConfig.title}
+          description={seoConfig.description}
+          ogTitle={seoConfig.ogTitle}
+          ogDescription={seoConfig.ogDescription}
+          ogImage={destination?.featuredImage || undefined}
+          ogType="place"
+          canonical={canonical}
+          hreflang={hreflangLinks}
+          jsonLd={combinedJsonLd || undefined}
+        />
+      }
+      progress={false}
+      className="flex flex-col"
+    >
       <main id="main-content" className="flex-1 bg-background">
         <article>
           {/* Header + featured image + content */}
           <Sheet
-           
             tone="background"
             next="muted"
             className="pt-28 sm:pt-32"
@@ -300,8 +295,6 @@ export default function DestinationDetailPage({ slug: slugProp }: { slug?: strin
           </Sheet>
         </article>
       </main>
-
-      <Footer />
-    </div>
+    </PageShell>
   );
 }

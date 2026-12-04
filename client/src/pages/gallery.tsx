@@ -1,9 +1,6 @@
 import { useState } from "react";
-import { ReadingProgressBar } from "@/components/ReadingProgressBar";
 import { Plus } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
-import Navigation from "@/components/Navigation";
-import Footer from "@/components/Footer";
 import { SEO } from "@/components/SEO";
 import PhotoLightbox from "@/components/PhotoLightbox";
 import PhotoSubmissionForm from "@/components/PhotoSubmissionForm";
@@ -16,6 +13,7 @@ import {
   Rise,
   Sheet,
   splitSentences,
+  PageShell,
 } from "@/components/page";
 import { useLanguage, type Language } from "@/hooks/use-language";
 import { useTranslations } from "@/lib/translations";
@@ -278,182 +276,184 @@ export default function GalleryPage() {
   const [introLead, introRest] = splitSentences(gt.introP1);
 
   return (
-    <main id="main-content" className="min-h-screen bg-background">
-      <SEO
-        title={seoConfig.title}
-        description={seoConfig.description}
-        keywords={seoConfig.keywords}
-        ogImage={seoConfig.image}
-        canonical={canonical}
-        hreflang={hreflangLinks}
-        jsonLd={breadcrumbSchema}
-      />
-      <Navigation />
-      <ReadingProgressBar />
+    <PageShell
+      seo={
+        <SEO
+          title={seoConfig.title}
+          description={seoConfig.description}
+          keywords={seoConfig.keywords}
+          ogImage={seoConfig.image}
+          canonical={canonical}
+          hreflang={hreflangLinks}
+          jsonLd={breadcrumbSchema}
+        />
+      }
+    >
+      <main id="main-content">
+        <PageHero
+          variant="navy"
+          size="h1"
+          as="header"
+          title={t.gallery?.title || "Galeria de Fotos"}
+          subtitle={
+            t.gallery?.subtitle || "Fotos de nuestros clientes disfrutando de la Costa Brava"
+          }
+          next="background"
+        />
 
-      <PageHero
-        variant="navy"
-        size="h1"
-        as="header"
-        title={t.gallery?.title || "Galeria de Fotos"}
-        subtitle={t.gallery?.subtitle || "Fotos de nuestros clientes disfrutando de la Costa Brava"}
-        next="background"
-      />
-
-      {/* INTRO: first sentence is the lead, the rest are loose facts with rules */}
-      <Sheet tone="background" next="muted">
-        <div className="container mx-auto grid max-w-6xl items-center gap-12 px-4 lg:grid-cols-5 lg:gap-16">
-          <Rise className="lg:col-span-3">
-            <p className="max-w-xl text-lg font-medium leading-snug text-foreground text-pretty sm:text-xl">
-              {introLead}
-            </p>
-            <ul className="mt-6 max-w-xl border-t border-border">
-              {introRest.length > 0 && (
+        {/* INTRO: first sentence is the lead, the rest are loose facts with rules */}
+        <Sheet tone="background" next="muted">
+          <div className="container mx-auto grid max-w-6xl items-center gap-12 px-4 lg:grid-cols-5 lg:gap-16">
+            <Rise className="lg:col-span-3">
+              <p className="max-w-xl text-lg font-medium leading-snug text-foreground text-pretty sm:text-xl">
+                {introLead}
+              </p>
+              <ul className="mt-6 max-w-xl border-t border-border">
+                {introRest.length > 0 && (
+                  <li className="border-b border-border py-4 text-base leading-relaxed text-muted-foreground text-pretty">
+                    {introRest.join(" ")}
+                  </li>
+                )}
                 <li className="border-b border-border py-4 text-base leading-relaxed text-muted-foreground text-pretty">
-                  {introRest.join(" ")}
+                  {gt.introP2pre}{" "}
+                  <a
+                    href={localizedPath("home") + "#fleet"}
+                    className="text-primary dark:text-chart-1 underline-offset-2 hover:underline"
+                  >
+                    {gt.introP2licenseFree}
+                  </a>{" "}
+                  {gt.introP2mid}{" "}
+                  <a
+                    href={localizedPath(
+                      isLicenseFreeEraActive() ? "categoryLicensed" : "categoryCaptained"
+                    )}
+                    className="text-primary dark:text-chart-1 underline-offset-2 hover:underline"
+                  >
+                    {gt.introP2licensed}
+                  </a>{" "}
+                  {gt.introP2post}
                 </li>
-              )}
-              <li className="border-b border-border py-4 text-base leading-relaxed text-muted-foreground text-pretty">
-                {gt.introP2pre}{" "}
-                <a
-                  href={localizedPath("home") + "#fleet"}
-                  className="text-primary dark:text-chart-1 underline-offset-2 hover:underline"
-                >
-                  {gt.introP2licenseFree}
-                </a>{" "}
-                {gt.introP2mid}{" "}
-                <a
-                  href={localizedPath(
-                    isLicenseFreeEraActive() ? "categoryLicensed" : "categoryCaptained"
-                  )}
-                  className="text-primary dark:text-chart-1 underline-offset-2 hover:underline"
-                >
-                  {gt.introP2licensed}
-                </a>{" "}
-                {gt.introP2post}
-              </li>
-            </ul>
-            <button
-              type="button"
-              onClick={() => setShowSubmitForm(true)}
-              className="mt-6 inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-full border border-border px-5 text-sm font-medium text-foreground transition-colors hover:border-foreground/40 hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cta focus-visible:ring-offset-2 motion-reduce:transition-none"
-            >
-              <Plus className="h-4 w-4" aria-hidden="true" />
-              {t.gallery?.sharePhoto || "Comparte tu foto"}
-            </button>
-          </Rise>
-          <Rise className="lg:col-span-2" delay={0.1}>
-            <img
-              src="/images/boats/pacific-craft/alquiler-barco-pacific-craft-625-rent-a-boat-costa-brava-blanes-cala-agua-cristalina.webp"
-              alt="Pacific Craft 625 en cala de agua cristalina, Costa Brava"
-              className="aspect-[4/5] w-full rounded-2xl object-cover"
-              loading="lazy"
-              width={640}
-              height={800}
-            />
-          </Rise>
-        </div>
-      </Sheet>
-
-      {/* PHOTO GRID */}
-      <Sheet tone="muted" next="background">
-        <div className="container mx-auto max-w-6xl px-4">
-          <h2 className="sr-only">{t.gallery?.title || "Galeria"}</h2>
-
-          {isLoading ? (
-            <div className="flex justify-center py-12">
-              <div className="h-8 w-8 animate-spin rounded-full border-b-2 border-primary motion-reduce:animate-none" />
-            </div>
-          ) : photos.length === 0 ? (
-            <p className="py-12 text-center text-lg text-muted-foreground">
-              {t.gallery?.noPhotos || "Aun no hay fotos. Se el primero en compartir!"}
-            </p>
-          ) : (
-            /* Masonry grid with CSS columns */
-            <Rise className="columns-1 gap-4 space-y-4 sm:columns-2 lg:columns-3 xl:columns-4">
-              {photos.map((photo, index) => (
-                <button
-                  key={photo.id}
-                  type="button"
-                  className="group w-full cursor-pointer break-inside-avoid text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cta focus-visible:ring-offset-2 rounded-2xl"
-                  onClick={() => openLightbox(index)}
-                  aria-label={`Ver imagen ${index + 1} en pantalla completa`}
-                >
-                  <div className="overflow-hidden rounded-2xl border border-border bg-background">
-                    <img
-                      src={photo.imageUrl}
-                      alt={photo.caption || `Photo by ${photo.customerName}`}
-                      className="aspect-[4/3] w-full object-cover transition-transform duration-700 ease-out motion-reduce:transition-none [@media(hover:hover)]:group-hover:scale-[1.03]"
-                      loading="lazy"
-                      width={600}
-                      height={450}
-                    />
-                    <div className="p-3">
-                      {photo.caption && (
-                        <p className="mb-1 text-sm text-muted-foreground">{photo.caption}</p>
-                      )}
-                      <p className="text-xs text-muted-foreground">
-                        {photo.customerName}
-                        {photo.boatName && ` - ${photo.boatName}`}
-                      </p>
-                    </div>
-                  </div>
-                </button>
-              ))}
+              </ul>
+              <button
+                type="button"
+                onClick={() => setShowSubmitForm(true)}
+                className="mt-6 inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-full border border-border px-5 text-sm font-medium text-foreground transition-colors hover:border-foreground/40 hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cta focus-visible:ring-offset-2 motion-reduce:transition-none"
+              >
+                <Plus className="h-4 w-4" aria-hidden="true" />
+                {t.gallery?.sharePhoto || "Comparte tu foto"}
+              </button>
             </Rise>
-          )}
-        </div>
-      </Sheet>
-
-      <PhotoBand
-        tone="background"
-        next="navy"
-        webp="/images/blog/calas-costa-brava.webp"
-        src="/images/blog/calas-costa-brava.jpg"
-        alt="Calas de la Costa Brava desde el mar"
-      />
-
-      {/* CTA: closes over the footer colour */}
-      <Sheet tone="navy" next="footer">
-        <Rise className="container mx-auto max-w-4xl px-4 text-center">
-          <h2 className={H2}>{gt.ctaTitle}</h2>
-          <p
-            className={`mx-auto mt-5 max-w-2xl text-base leading-relaxed text-pretty sm:text-lg ${ON_NAVY_SOFT}`}
-          >
-            {gt.ctaSubtitle}
-          </p>
-          <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
-            <InteractiveHoverButton
-              tone="light"
-              href={localizedPath("home") + "#fleet"}
-              className="min-h-12 px-8 text-base"
-            >
-              {gt.ctaFleet}
-            </InteractiveHoverButton>
-            <a
-              href={localizedPath("routes")}
-              className="inline-flex min-h-12 items-center justify-center rounded-full border border-primary-foreground/50 px-6 text-base font-medium text-primary-foreground transition-colors hover:bg-primary-foreground/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white motion-reduce:transition-none dark:border-foreground/40 dark:text-foreground dark:hover:bg-foreground/10"
-            >
-              {gt.ctaRoutes}
-            </a>
+            <Rise className="lg:col-span-2" delay={0.1}>
+              <img
+                src="/images/boats/pacific-craft/alquiler-barco-pacific-craft-625-rent-a-boat-costa-brava-blanes-cala-agua-cristalina.webp"
+                alt="Pacific Craft 625 en cala de agua cristalina, Costa Brava"
+                className="aspect-[4/5] w-full rounded-2xl object-cover"
+                loading="lazy"
+                width={640}
+                height={800}
+              />
+            </Rise>
           </div>
-        </Rise>
-      </Sheet>
+        </Sheet>
 
-      <PhotoLightbox
-        photos={photos}
-        initialIndex={lightboxIndex}
-        open={lightboxOpen}
-        onOpenChange={setLightboxOpen}
-      />
+        {/* PHOTO GRID */}
+        <Sheet tone="muted" next="background">
+          <div className="container mx-auto max-w-6xl px-4">
+            <h2 className="sr-only">{t.gallery?.title || "Galeria"}</h2>
 
-      <PhotoSubmissionForm
-        open={showSubmitForm}
-        onOpenChange={setShowSubmitForm}
-        onSuccess={() => queryClient.invalidateQueries({ queryKey: ["/api/gallery"] })}
-      />
+            {isLoading ? (
+              <div className="flex justify-center py-12">
+                <div className="h-8 w-8 animate-spin rounded-full border-b-2 border-primary motion-reduce:animate-none" />
+              </div>
+            ) : photos.length === 0 ? (
+              <p className="py-12 text-center text-lg text-muted-foreground">
+                {t.gallery?.noPhotos || "Aun no hay fotos. Se el primero en compartir!"}
+              </p>
+            ) : (
+              /* Masonry grid with CSS columns */
+              <Rise className="columns-1 gap-4 space-y-4 sm:columns-2 lg:columns-3 xl:columns-4">
+                {photos.map((photo, index) => (
+                  <button
+                    key={photo.id}
+                    type="button"
+                    className="group w-full cursor-pointer break-inside-avoid text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cta focus-visible:ring-offset-2 rounded-2xl"
+                    onClick={() => openLightbox(index)}
+                    aria-label={`Ver imagen ${index + 1} en pantalla completa`}
+                  >
+                    <div className="overflow-hidden rounded-2xl border border-border bg-background">
+                      <img
+                        src={photo.imageUrl}
+                        alt={photo.caption || `Photo by ${photo.customerName}`}
+                        className="aspect-[4/3] w-full object-cover transition-transform duration-700 ease-out motion-reduce:transition-none [@media(hover:hover)]:group-hover:scale-[1.03]"
+                        loading="lazy"
+                        width={600}
+                        height={450}
+                      />
+                      <div className="p-3">
+                        {photo.caption && (
+                          <p className="mb-1 text-sm text-muted-foreground">{photo.caption}</p>
+                        )}
+                        <p className="text-xs text-muted-foreground">
+                          {photo.customerName}
+                          {photo.boatName && ` - ${photo.boatName}`}
+                        </p>
+                      </div>
+                    </div>
+                  </button>
+                ))}
+              </Rise>
+            )}
+          </div>
+        </Sheet>
 
-      <Footer />
-    </main>
+        <PhotoBand
+          tone="background"
+          next="navy"
+          webp="/images/blog/calas-costa-brava.webp"
+          src="/images/blog/calas-costa-brava.jpg"
+          alt="Calas de la Costa Brava desde el mar"
+        />
+
+        {/* CTA: closes over the footer colour */}
+        <Sheet tone="navy" next="footer">
+          <Rise className="container mx-auto max-w-4xl px-4 text-center">
+            <h2 className={H2}>{gt.ctaTitle}</h2>
+            <p
+              className={`mx-auto mt-5 max-w-2xl text-base leading-relaxed text-pretty sm:text-lg ${ON_NAVY_SOFT}`}
+            >
+              {gt.ctaSubtitle}
+            </p>
+            <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+              <InteractiveHoverButton
+                tone="light"
+                href={localizedPath("home") + "#fleet"}
+                className="min-h-12 px-8 text-base"
+              >
+                {gt.ctaFleet}
+              </InteractiveHoverButton>
+              <a
+                href={localizedPath("routes")}
+                className="inline-flex min-h-12 items-center justify-center rounded-full border border-primary-foreground/50 px-6 text-base font-medium text-primary-foreground transition-colors hover:bg-primary-foreground/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white motion-reduce:transition-none dark:border-foreground/40 dark:text-foreground dark:hover:bg-foreground/10"
+              >
+                {gt.ctaRoutes}
+              </a>
+            </div>
+          </Rise>
+        </Sheet>
+
+        <PhotoLightbox
+          photos={photos}
+          initialIndex={lightboxIndex}
+          open={lightboxOpen}
+          onOpenChange={setLightboxOpen}
+        />
+
+        <PhotoSubmissionForm
+          open={showSubmitForm}
+          onOpenChange={setShowSubmitForm}
+          onSuccess={() => queryClient.invalidateQueries({ queryKey: ["/api/gallery"] })}
+        />
+      </main>
+    </PageShell>
   );
 }

@@ -12,12 +12,10 @@ import {
   Rise,
   Sheet,
   StepList,
+  PageShell,
 } from "@/components/page";
-import Navigation from "@/components/Navigation";
-import Footer from "@/components/Footer";
 import RelatedContent from "@/components/RelatedContent";
 import { SEO } from "@/components/SEO";
-import { ReadingProgressBar } from "@/components/ReadingProgressBar";
 import { useLanguage } from "@/hooks/use-language";
 import { ReducedDepositLink } from "@/components/ReducedDepositLink";
 import {
@@ -319,20 +317,20 @@ export default function CategoryLicenseFreePage() {
   };
 
   return (
-    <div className="min-h-screen bg-background">
-      <SEO
-        title={seoConfig.title}
-        description={seoConfig.description}
-        ogTitle={seoConfig.ogTitle}
-        ogDescription={seoConfig.ogDescription}
-        ogImage={seoConfig.image}
-        canonical={canonical}
-        hreflang={hreflangLinks}
-        jsonLd={combinedJsonLd}
-      />
-      <Navigation />
-      <ReadingProgressBar />
-
+    <PageShell
+      seo={
+        <SEO
+          title={seoConfig.title}
+          description={seoConfig.description}
+          ogTitle={seoConfig.ogTitle}
+          ogDescription={seoConfig.ogDescription}
+          ogImage={seoConfig.image}
+          canonical={canonical}
+          hreflang={hreflangLinks}
+          jsonLd={combinedJsonLd}
+        />
+      }
+    >
       {/* HERO: navy sheet, facts as one ruled strip (no loose pills) */}
       <PageHero
         variant="navy"
@@ -801,13 +799,7 @@ export default function CategoryLicenseFreePage() {
       )}
 
       {/* FAQ: cards born folded, answers stay in the DOM */}
-      <FaqSheet
-       
-        items={faqItems}
-        idPrefix="license-free-faq"
-        tone="background"
-        next="muted"
-      />
+      <FaqSheet items={faqItems} idPrefix="license-free-faq" tone="background" next="muted" />
 
       {/* EXPLORE DESTINATIONS: internal linking */}
       {!postEra && (
@@ -873,8 +865,6 @@ export default function CategoryLicenseFreePage() {
       )}
 
       <RelatedContent currentPage="categoryLicenseFree" />
-
-      <Footer />
-    </div>
+    </PageShell>
   );
 }

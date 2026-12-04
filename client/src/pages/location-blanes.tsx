@@ -3,9 +3,6 @@ import { useBookingModal } from "@/hooks/bookingModalContext";
 import { Anchor, Users, Star, Sun, Waves, Camera, Car, Ship, Compass, Fish } from "lucide-react";
 import { Link } from "wouter";
 import { InteractiveHoverButton } from "@/components/ui/interactive-hover-button";
-import Navigation from "@/components/Navigation";
-import { ReadingProgressBar } from "@/components/ReadingProgressBar";
-import Footer from "@/components/Footer";
 import PopularBoatsSection from "@/components/PopularBoatsSection";
 import {
   FactPanel,
@@ -18,6 +15,7 @@ import {
   Sheet,
   SheetWrap,
   TONE_BG,
+  PageShell,
 } from "@/components/page";
 import { LocationCta, LocationHero } from "@/components/location/LocationSections";
 import RelatedLocationsSection from "@/components/RelatedLocationsSection";
@@ -37,7 +35,6 @@ import { isCatalogBoatPubliclyListed } from "@shared/publicFleet";
 import { trackLocationPageView } from "@/utils/analytics";
 import { translateBoatText } from "@shared/boatTextTranslations";
 import ActivitatumTeaser from "@/components/ActivitatumTeaser";
-import { BookingStickyBar } from "@/components/MobileStickyBar";
 
 export default function LocationBlanesPage() {
   const { language, localizedPath } = useLanguage();
@@ -118,20 +115,21 @@ export default function LocationBlanesPage() {
   };
 
   return (
-    <div className="min-h-screen">
-      <SEO
-        title={seoConfig.title}
-        description={seoConfig.description}
-        ogTitle={seoConfig.ogTitle}
-        ogDescription={seoConfig.ogDescription}
-        ogImage={seoConfig.image}
-        canonical={canonical}
-        hreflang={hreflangLinks}
-        jsonLd={combinedJsonLd}
-      />
-      <Navigation />
-      <ReadingProgressBar />
-
+    <PageShell
+      seo={
+        <SEO
+          title={seoConfig.title}
+          description={seoConfig.description}
+          ogTitle={seoConfig.ogTitle}
+          ogDescription={seoConfig.ogDescription}
+          ogImage={seoConfig.image}
+          canonical={canonical}
+          hreflang={hreflangLinks}
+          jsonLd={combinedJsonLd}
+        />
+      }
+      sticky="booking"
+    >
       <LocationHero
         basePath="/images/locations/hero-blanes"
         imageAlt={t.locationPages.blanes.hero.imageAlt ?? t.locationPages.blanes.hero.title}
@@ -488,9 +486,6 @@ export default function LocationBlanesPage() {
 
       <ActivitatumTeaser topic={"blanes"} surface="city-landing" />
       <RelatedContent currentPage="locationBlanes" />
-
-      <BookingStickyBar />
-      <Footer />
-    </div>
+    </PageShell>
   );
 }

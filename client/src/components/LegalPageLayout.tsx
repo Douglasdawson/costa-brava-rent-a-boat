@@ -1,8 +1,5 @@
-import Navigation from "@/components/Navigation";
-import { ReadingProgressBar } from "@/components/ReadingProgressBar";
-import Footer from "@/components/Footer";
 import { useTranslations } from "@/lib/translations";
-import { PageHero, Sheet } from "@/components/page";
+import { PageHero, Sheet, PageShell } from "@/components/page";
 
 // Shared layout for legal pages (privacy, terms, cookies, accessibility).
 // Content comes from t.legalPages.<page>.sections — each { title, body }.
@@ -24,45 +21,42 @@ export function LegalPageLayout({ heroTitle, lastUpdated, sections }: LegalPageL
   const disclaimer = t.legalPages?.legalDisclaimer;
 
   return (
-    <main id="main-content" className="min-h-screen">
-      <Navigation />
-      <ReadingProgressBar />
+    <PageShell>
+      <main id="main-content">
+        <PageHero
+          variant="navy"
+          size="h1"
+          as="header"
+          title={heroTitle}
+          subtitle={lastUpdated}
+          next="background"
+        />
 
-      <PageHero
-        variant="navy"
-        size="h1"
-        as="header"
-        title={heroTitle}
-        subtitle={lastUpdated}
-        next="background"
-      />
+        {/* Content: typography only, the legal text is untouched */}
+        <Sheet tone="background" next="footer" className="py-12 sm:py-16">
+          <div className="mx-auto max-w-3xl space-y-10 px-4 sm:px-6 lg:px-8">
+            {disclaimer && (
+              <div className="rounded-2xl bg-amber-50 p-4 text-sm text-amber-900 dark:bg-amber-950/30 dark:text-amber-200">
+                <p>{disclaimer}</p>
+              </div>
+            )}
 
-      {/* Content: typography only, the legal text is untouched */}
-      <Sheet tone="background" next="footer" className="py-12 sm:py-16">
-        <div className="mx-auto max-w-3xl space-y-10 px-4 sm:px-6 lg:px-8">
-          {disclaimer && (
-            <div className="rounded-2xl bg-amber-50 p-4 text-sm text-amber-900 dark:bg-amber-950/30 dark:text-amber-200">
-              <p>{disclaimer}</p>
-            </div>
-          )}
-
-          {sections.map((section, i) => (
-            <section key={i} aria-labelledby={`legal-section-${i}`}>
-              <h2
-                id={`legal-section-${i}`}
-                className="mb-4 border-t border-border pt-6 font-heading text-xl font-semibold tracking-tight text-foreground"
-              >
-                {section.title}
-              </h2>
-              <p className="whitespace-pre-line text-base leading-relaxed text-muted-foreground">
-                {section.body}
-              </p>
-            </section>
-          ))}
-        </div>
-      </Sheet>
-
-      <Footer />
-    </main>
+            {sections.map((section, i) => (
+              <section key={i} aria-labelledby={`legal-section-${i}`}>
+                <h2
+                  id={`legal-section-${i}`}
+                  className="mb-4 border-t border-border pt-6 font-heading text-xl font-semibold tracking-tight text-foreground"
+                >
+                  {section.title}
+                </h2>
+                <p className="whitespace-pre-line text-base leading-relaxed text-muted-foreground">
+                  {section.body}
+                </p>
+              </section>
+            ))}
+          </div>
+        </Sheet>
+      </main>
+    </PageShell>
   );
 }

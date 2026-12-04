@@ -4,11 +4,9 @@ import { Link, useParams, useLocation } from "wouter";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import rehypeRaw from "rehype-raw";
-import Navigation from "@/components/Navigation";
-import Footer from "@/components/Footer";
 import { SEO } from "@/components/SEO";
 import { InteractiveHoverButton } from "@/components/ui/interactive-hover-button";
-import { Sheet, PageHero, Rise, H2, ON_NAVY_SOFT } from "@/components/page";
+import { Sheet, PageHero, Rise, H2, ON_NAVY_SOFT, PageShell } from "@/components/page";
 import { cn } from "@/lib/utils";
 import {
   Calendar,
@@ -939,8 +937,7 @@ export default function BlogDetailPage({ slug: slugProp }: { slug?: string }) {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen flex flex-col">
-        <Navigation />
+      <PageShell progress={false} className="flex flex-col">
         <main id="main-content" className="flex-1 container mx-auto px-4 pb-8 pt-28 max-w-6xl">
           <div className="animate-pulse space-y-4">
             <div className="h-8 bg-muted rounded w-3/4"></div>
@@ -949,15 +946,13 @@ export default function BlogDetailPage({ slug: slugProp }: { slug?: string }) {
             <div className="h-4 bg-muted rounded w-5/6"></div>
           </div>
         </main>
-        <Footer />
-      </div>
+      </PageShell>
     );
   }
 
   if (isError || !post) {
     return (
-      <div className="min-h-screen flex flex-col bg-background">
-        <Navigation />
+      <PageShell progress={false} className="flex flex-col">
         <main id="main-content" className="flex-1">
           <PageHero
             variant="navy"
@@ -979,8 +974,7 @@ export default function BlogDetailPage({ slug: slugProp }: { slug?: string }) {
             </div>
           </PageHero>
         </main>
-        <Footer />
-      </div>
+      </PageShell>
     );
   }
 
@@ -992,42 +986,45 @@ export default function BlogDetailPage({ slug: slugProp }: { slug?: string }) {
   );
 
   return (
-    <div className="min-h-screen flex flex-col bg-background">
-      {/* U2: Reading progress bar */}
-      <ReadingProgressBar />
-
-      <SEO
-        title={seoConfig.title}
-        description={seoConfig.description}
-        ogTitle={seoConfig.ogTitle}
-        ogDescription={seoConfig.ogDescription}
-        ogImage={post?.featuredImage || undefined}
-        ogType="article"
-        canonical={canonical}
-        hreflang={hreflangLinks}
-        jsonLd={combinedJsonLd || undefined}
-        robots={(() => {
-          // Always noindex for our 3 thin-translation locales
-          if (["ca", "it", "ru"].includes(language)) return "noindex, follow";
-          // For any non-ES locale, noindex if THIS post has no native-language
-          // translation. Otherwise the page renders ES content under a non-ES
-          // URL — Google treats it as duplicate and penalizes the entire
-          // language cluster. Honest fix: tell crawlers to skip until a real
-          // translation exists; canonical hreflang from the ES version still
-          // gets the credit.
-          if (language !== "es") {
-            const titleByLang = post.titleByLang as Record<string, string> | null;
-            const contentByLang = post.contentByLang as Record<string, string> | null;
-            const hasNativeTitle = !!(titleByLang && titleByLang[language]?.trim());
-            const hasNativeContent = !!(contentByLang && contentByLang[language]?.trim());
-            if (!hasNativeTitle || !hasNativeContent) return "noindex, follow";
-          }
-          return undefined;
-        })()}
-      />
-
-      <Navigation />
-
+    <PageShell
+      seo={
+        <>
+          {/* U2: Reading progress bar */}
+          <ReadingProgressBar />
+          <SEO
+            title={seoConfig.title}
+            description={seoConfig.description}
+            ogTitle={seoConfig.ogTitle}
+            ogDescription={seoConfig.ogDescription}
+            ogImage={post?.featuredImage || undefined}
+            ogType="article"
+            canonical={canonical}
+            hreflang={hreflangLinks}
+            jsonLd={combinedJsonLd || undefined}
+            robots={(() => {
+              // Always noindex for our 3 thin-translation locales
+              if (["ca", "it", "ru"].includes(language)) return "noindex, follow";
+              // For any non-ES locale, noindex if THIS post has no native-language
+              // translation. Otherwise the page renders ES content under a non-ES
+              // URL — Google treats it as duplicate and penalizes the entire
+              // language cluster. Honest fix: tell crawlers to skip until a real
+              // translation exists; canonical hreflang from the ES version still
+              // gets the credit.
+              if (language !== "es") {
+                const titleByLang = post.titleByLang as Record<string, string> | null;
+                const contentByLang = post.contentByLang as Record<string, string> | null;
+                const hasNativeTitle = !!(titleByLang && titleByLang[language]?.trim());
+                const hasNativeContent = !!(contentByLang && contentByLang[language]?.trim());
+                if (!hasNativeTitle || !hasNativeContent) return "noindex, follow";
+              }
+              return undefined;
+            })()}
+          />
+        </>
+      }
+      progress={false}
+      className="flex flex-col"
+    >
       {/* E3: Sticky mobile CTA */}
       <StickyMobileCTA slug={post.slug} />
 
@@ -1342,8 +1339,6 @@ export default function BlogDetailPage({ slug: slugProp }: { slug?: string }) {
         {/* Conversion CTA: closes over the footer colour */}
         <BlogConversionBanner slug={post.slug} />
       </main>
-
-      <Footer />
-    </div>
+    </PageShell>
   );
 }

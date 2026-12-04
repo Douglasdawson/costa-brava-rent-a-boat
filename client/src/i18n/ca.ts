@@ -763,6 +763,23 @@ export const ca: Translations = {
     viewFleet: "Veure la flota",
     ctaTitle: "El mar sempre és el millor regal",
     faqTitle: "Preguntes freqüents sobre les targetes regal",
+    faqItems: [
+      {
+        question: "Quant de temps és vàlida la targeta regal?",
+        answer:
+          "La targeta regal té una validesa d'1 any des de la data de compra. Es pot utilitzar en qualsevol moment durant la temporada de navegació (abril a octubre).",
+      },
+      {
+        question: "El destinatari pot triar el vaixell?",
+        answer:
+          "Sí, el destinatari pot triar qualsevol vaixell de la nostra flota, subjecte a disponibilitat. Si el valor de la targeta no cobreix el total, pot pagar la diferència.",
+      },
+      {
+        question: "Com es bescanvia la targeta regal?",
+        answer:
+          "El destinatari rebrà un codi únic per correu electrònic. Per bescanviar-la, només ha de contactar-nos per WhatsApp al +34 611 500 372 o per correu electrònic indicant el codi i la data desitjada.",
+      },
+    ],
     ctaSubtitle:
       "Sorprèn algú especial amb una experiència inoblidable navegant per les cales de la Costa Brava.",
   },

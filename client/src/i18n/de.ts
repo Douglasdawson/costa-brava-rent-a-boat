@@ -765,6 +765,23 @@ export const de: Translations = {
     viewFleet: "Flotte ansehen",
     ctaTitle: "Das Meer ist immer das beste Geschenk",
     faqTitle: "Häufige Fragen zu Geschenkkarten",
+    faqItems: [
+      {
+        question: "Wie lange ist die Geschenkkarte gültig?",
+        answer:
+          "Die Geschenkkarte ist ab dem Kaufdatum 1 Jahr lang gültig. Sie kann jederzeit während der Schifffahrtssaison (April bis Oktober) eingelöst werden.",
+      },
+      {
+        question: "Kann der Beschenkte das Boot auswählen?",
+        answer:
+          "Ja, der Beschenkte kann jedes Boot unserer Flotte wählen, vorbehaltlich der Verfügbarkeit. Reicht der Wert der Karte nicht für den Gesamtpreis, kann er die Differenz bezahlen.",
+      },
+      {
+        question: "Wie wird die Geschenkkarte eingelöst?",
+        answer:
+          "Der Beschenkte erhält per E-Mail einen einmaligen Code. Zum Einlösen genügt es, uns per WhatsApp unter +34 611 500 372 oder per E-Mail zu kontaktieren und den Code sowie das gewünschte Datum anzugeben.",
+      },
+    ],
     ctaSubtitle:
       "Überrasche jemand Besonderen mit einem unvergesslichen Erlebnis in den Buchten der Costa Brava.",
   },

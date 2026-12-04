@@ -66,23 +66,7 @@ export default function GiftCardsPage() {
   ]);
 
   // Single source for the visible FAQ + the FAQPage JSON-LD (no drift).
-  const giftCardFaqs = [
-    {
-      question: "¿Cuánto tiempo es válida la tarjeta regalo?",
-      answer:
-        "La tarjeta regalo tiene una validez de 1 año desde la fecha de compra. Puede utilizarse en cualquier momento durante la temporada de navegación (abril a octubre).",
-    },
-    {
-      question: "¿El destinatario puede elegir el barco?",
-      answer:
-        "Sí, el destinatario puede elegir cualquier barco de nuestra flota, sujeto a disponibilidad. Si el valor de la tarjeta no cubre el total, puede pagar la diferencia.",
-    },
-    {
-      question: "¿Cómo se canjea la tarjeta regalo?",
-      answer:
-        "El destinatario recibirá un código único por email. Para canjearla, solo tiene que contactarnos por WhatsApp al +34 611 500 372 o por email indicando el código y la fecha deseada.",
-    },
-  ];
+  const giftCardFaqs = t.giftCards?.faqItems ?? [];
 
   // Product + AggregateOffer so the gift card is eligible for product/offer
   // rich results and is machine-readable by AI answer engines.

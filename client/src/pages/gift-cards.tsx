@@ -14,7 +14,6 @@ import {
   H2,
   ON_NAVY_SOFT,
   PageHero,
-  PhotoBand,
   Rise,
   Sheet,
   splitSentences,
@@ -303,7 +302,7 @@ export default function GiftCardsPage() {
                   )}{" "}
                   <a
                     href={localizedPath("home") + "#fleet"}
-                    className="text-primary dark:text-chart-1 underline-offset-2 hover:underline"
+                    className="text-primary dark:text-chart-1 underline underline-offset-2"
                   >
                     {t.giftCards?.viewFleet || "Ver la flota"}
                   </a>
@@ -315,7 +314,7 @@ export default function GiftCardsPage() {
                 )}
               </ul>
             </Rise>
-            <Rise className="lg:col-span-2" delay={0.1}>
+            <Rise className="hidden lg:col-span-2 lg:block" delay={0.1}>
               <img
                 src="/images/boats/trimarchi/alquiler-barco-trimarchi-57s-rent-a-boat-costa-brava-blanes-proa-aperitivo.webp"
                 alt="Aperitivo en la proa del Trimarchi 57S en la Costa Brava"
@@ -470,18 +469,13 @@ export default function GiftCardsPage() {
           </div>
         </Sheet>
 
-        <PhotoBand
-          tone="background"
-          next="muted"
-          src="/images/blog/grupos-barco.webp"
-          alt="Grupo de amigos disfrutando en barco por la Costa Brava"
-        />
-
         {/* FAQ: folded, answers stay in the DOM */}
-        <Sheet tone="muted" next="navy">
+        <Sheet tone="background" next="navy">
           <div className="container mx-auto max-w-2xl px-4">
             <Rise>
-              <h2 className={H2}>Preguntas frecuentes sobre tarjetas regalo</h2>
+              <h2 className={H2}>
+                {t.giftCards?.faqTitle || "Preguntas frecuentes sobre tarjetas regalo"}
+              </h2>
               <div className="mt-8 flex flex-col gap-3">
                 {giftCardFaqs.map((faq, i) => (
                   <Fold

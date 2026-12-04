@@ -9,10 +9,8 @@ import {
   H2,
   ON_NAVY_SOFT,
   PageHero,
-  PhotoBand,
   Rise,
   Sheet,
-  splitSentences,
   PageShell,
 } from "@/components/page";
 import { useLanguage, type Language } from "@/hooks/use-language";
@@ -273,8 +271,6 @@ export default function GalleryPage() {
     setLightboxOpen(true);
   };
 
-  const [introLead, introRest] = splitSentences(gt.introP1);
-
   return (
     <PageShell
       seo={
@@ -301,65 +297,17 @@ export default function GalleryPage() {
           next="background"
         />
 
-        {/* INTRO: first sentence is the lead, the rest are loose facts with rules */}
-        <Sheet tone="background" next="muted">
-          <div className="container mx-auto grid max-w-6xl items-center gap-12 px-4 lg:grid-cols-5 lg:gap-16">
-            <Rise className="lg:col-span-3">
-              <p className="max-w-xl text-lg font-medium leading-snug text-foreground text-pretty sm:text-xl">
-                {introLead}
-              </p>
-              <ul className="mt-6 max-w-xl border-t border-border">
-                {introRest.length > 0 && (
-                  <li className="border-b border-border py-4 text-base leading-relaxed text-muted-foreground text-pretty">
-                    {introRest.join(" ")}
-                  </li>
-                )}
-                <li className="border-b border-border py-4 text-base leading-relaxed text-muted-foreground text-pretty">
-                  {gt.introP2pre}{" "}
-                  <a
-                    href={localizedPath("home") + "#fleet"}
-                    className="text-primary dark:text-chart-1 underline-offset-2 hover:underline"
-                  >
-                    {gt.introP2licenseFree}
-                  </a>{" "}
-                  {gt.introP2mid}{" "}
-                  <a
-                    href={localizedPath(
-                      isLicenseFreeEraActive() ? "categoryLicensed" : "categoryCaptained"
-                    )}
-                    className="text-primary dark:text-chart-1 underline-offset-2 hover:underline"
-                  >
-                    {gt.introP2licensed}
-                  </a>{" "}
-                  {gt.introP2post}
-                </li>
-              </ul>
-              <button
-                type="button"
-                onClick={() => setShowSubmitForm(true)}
-                className="mt-6 inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-full border border-border px-5 text-sm font-medium text-foreground transition-colors hover:border-foreground/40 hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cta focus-visible:ring-offset-2 motion-reduce:transition-none"
-              >
-                <Plus className="h-4 w-4" aria-hidden="true" />
-                {t.gallery?.sharePhoto || "Comparte tu foto"}
-              </button>
-            </Rise>
-            <Rise className="lg:col-span-2" delay={0.1}>
-              <img
-                src="/images/boats/pacific-craft/alquiler-barco-pacific-craft-625-rent-a-boat-costa-brava-blanes-cala-agua-cristalina.webp"
-                alt="Pacific Craft 625 en cala de agua cristalina, Costa Brava"
-                className="aspect-[4/5] w-full rounded-2xl object-cover"
-                loading="lazy"
-                width={640}
-                height={800}
-              />
-            </Rise>
-          </div>
-        </Sheet>
-
         {/* PHOTO GRID */}
-        <Sheet tone="muted" next="background">
+        <Sheet tone="background" next="navy">
           <div className="container mx-auto max-w-6xl px-4">
-            <h2 className="sr-only">{t.gallery?.title || "Galeria"}</h2>
+            <button
+              type="button"
+              onClick={() => setShowSubmitForm(true)}
+              className="mb-8 inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-full border border-border px-5 text-sm font-medium text-foreground transition-colors hover:border-foreground/40 hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cta focus-visible:ring-offset-2 motion-reduce:transition-none"
+            >
+              <Plus className="h-4 w-4" aria-hidden="true" />
+              {t.gallery?.sharePhoto || "Comparte tu foto"}
+            </button>
 
             {isLoading ? (
               <div className="flex justify-center py-12">
@@ -405,14 +353,6 @@ export default function GalleryPage() {
             )}
           </div>
         </Sheet>
-
-        <PhotoBand
-          tone="background"
-          next="navy"
-          webp="/images/blog/calas-costa-brava.webp"
-          src="/images/blog/calas-costa-brava.jpg"
-          alt="Calas de la Costa Brava desde el mar"
-        />
 
         {/* CTA: closes over the footer colour */}
         <Sheet tone="navy" next="footer">

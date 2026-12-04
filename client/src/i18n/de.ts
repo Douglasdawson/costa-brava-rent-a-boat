@@ -764,6 +764,7 @@ export const de: Translations = {
       "Perfekt für Geburtstage, Jahrestage, Junggesellen- und Junggesellinnenabschiede oder einfach, um jemand Besonderen zu überraschen. Das Meer ist immer das beste Geschenk.",
     viewFleet: "Flotte ansehen",
     ctaTitle: "Das Meer ist immer das beste Geschenk",
+    faqTitle: "Häufige Fragen zu Geschenkkarten",
     ctaSubtitle:
       "Überrasche jemand Besonderen mit einem unvergesslichen Erlebnis in den Buchten der Costa Brava.",
   },

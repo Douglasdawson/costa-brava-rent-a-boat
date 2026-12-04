@@ -764,6 +764,7 @@ export const it: Translations = {
       "Perfetta per compleanni, anniversari, addii al celibato o al nubilato o semplicemente per sorprendere una persona speciale. Il mare è sempre il regalo migliore.",
     viewFleet: "Vedi la flotta",
     ctaTitle: "Il mare è sempre il regalo migliore",
+    faqTitle: "Domande frequenti sulle carte regalo",
     ctaSubtitle:
       "Sorprendi una persona speciale con un'esperienza indimenticabile navigando tra le calette della Costa Brava.",
   },

@@ -949,6 +949,7 @@ export interface Translations {
     whyP3?: string;
     viewFleet?: string;
     ctaTitle?: string;
+    faqTitle?: string;
     ctaSubtitle?: string;
   };
 

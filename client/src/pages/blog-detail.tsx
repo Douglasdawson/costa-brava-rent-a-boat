@@ -1,5 +1,4 @@
 import { useQuery } from "@tanstack/react-query";
-import { NewsletterLegalNote } from "@/components/NewsletterLegalNote";
 import { Link, useParams, useLocation } from "wouter";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
@@ -25,7 +24,6 @@ import { useState, useEffect, useRef, useCallback, useMemo } from "react";
 import { useLanguage } from "@/hooks/use-language";
 import { useTranslations } from "@/lib/translations";
 import { generateHreflangLinks, generateCanonicalUrl, BASE_DOMAIN } from "@/utils/seo-config";
-import BoatQuiz from "@/components/BoatQuiz";
 import {
   generateArticleSchema,
   generateBreadcrumbSchema,
@@ -381,82 +379,6 @@ function ReadingProgressBar() {
         className="h-full bg-cta origin-left will-change-transform"
         style={{ transform: `scaleX(${progress / 100})` }}
       />
-    </div>
-  );
-}
-
-// E1: Inline newsletter CTA
-function InlineNewsletterCTA({ bd, language }: { bd: Record<string, string>; language: string }) {
-  const [email, setEmail] = useState("");
-  const [state, setState] = useState<"idle" | "loading" | "success" | "error">("idle");
-  const [website, setWebsite] = useState("");
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!email.trim()) return;
-    setState("loading");
-    trackBlogCtaClick("newsletter", "inline_newsletter");
-    try {
-      const res = await fetch("/api/newsletter/subscribe", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ website, email: email.trim(), language, source: "blog_inline" }),
-      });
-      if (res.ok || res.status === 409) {
-        setState("success");
-      } else {
-        setState("error");
-      }
-    } catch {
-      setState("error");
-    }
-  };
-
-  if (state === "success") {
-    return (
-      <div className="my-8 p-6 rounded-2xl bg-green-50 dark:bg-green-950/30 border border-green-200 dark:border-green-800 text-center">
-        <p className="text-green-700 dark:text-green-400 font-medium">{bd.newsletterSuccess}</p>
-      </div>
-    );
-  }
-
-  return (
-    <div className="my-8 rounded-2xl border border-border bg-card p-6">
-      <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4">
-        <div className="flex-1">
-          <h3 className="font-heading font-semibold text-lg mb-1">{bd.newsletterTitle}</h3>
-          <p className="text-sm text-muted-foreground">{bd.newsletterSubtitle}</p>
-        </div>
-        <form onSubmit={handleSubmit} className="flex gap-2 w-full sm:w-auto">
-          <input
-            type="text"
-            name="website"
-            value={website}
-            onChange={e => setWebsite(e.target.value)}
-            style={{ position: "absolute", left: "-9999px", opacity: 0, height: 0, width: 0 }}
-            tabIndex={-1}
-            autoComplete="off"
-            aria-hidden="true"
-          />
-          <label htmlFor="blog-newsletter-email" className="sr-only">
-            {bd.newsletterPlaceholder}
-          </label>
-          <input
-            id="blog-newsletter-email"
-            type="email"
-            value={email}
-            onChange={e => setEmail(e.target.value)}
-            placeholder={bd.newsletterPlaceholder}
-            required
-            className="bg-background border border-border rounded-full px-4 py-2.5 text-sm flex-1 sm:w-56 focus-visible:ring-2 focus-visible:ring-cta focus-visible:outline-none"
-          />
-          <InteractiveHoverButton type="submit" disabled={state === "loading"}>
-            {state === "loading" ? "..." : bd.newsletterButton}
-          </InteractiveHoverButton>
-        </form>
-      </div>
-      {state === "error" && <p className="text-xs text-red-500 mt-2">{bd.newsletterError}</p>}
-      <NewsletterLegalNote className="text-xs text-muted-foreground mt-3" />
     </div>
   );
 }
@@ -1151,9 +1073,6 @@ export default function BlogDetailPage({ slug: slugProp }: { slug?: string }) {
                   </ReactMarkdown>
                 </div>
 
-                {/* E1: Inline Newsletter CTA (after content: the reader came for the article) */}
-                <InlineNewsletterCTA bd={bd} language={language} />
-
                 {/* Share Buttons */}
                 <ShareButtons
                   title={postTitle}
@@ -1233,7 +1152,8 @@ export default function BlogDetailPage({ slug: slugProp }: { slug?: string }) {
                           href={localizedPath("blogDetail", relatedPost.slug)}
                           className={cn(
                             "group grid items-center gap-4 py-5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cta",
-                            relatedPost.featuredImage && "sm:grid-cols-[10rem_1fr] sm:gap-6"
+                            relatedPost.featuredImage &&
+                              "grid-cols-[6.5rem_1fr] sm:grid-cols-[10rem_1fr] sm:gap-6"
                           )}
                           data-testid={`card-related-${relatedPost.slug}`}
                         >
@@ -1302,37 +1222,28 @@ export default function BlogDetailPage({ slug: slugProp }: { slug?: string }) {
           </Sheet>
         )}
 
-        {/* Quiz + related destinations */}
-        <Sheet tone="background" next="navy" className="py-12 sm:py-16">
+        {/* Related destinations: one row of links */}
+        <Sheet tone="background" next="navy" className="py-10 sm:py-14">
           <div className="container mx-auto max-w-4xl px-4">
-            {/* X2: Boat Quiz Widget */}
-            <section className="mx-auto max-w-md">
-              <BoatQuiz source={post.slug} />
-            </section>
-
-            <h2 className="mt-14 font-heading text-xl font-semibold tracking-tight text-foreground sm:mt-20">
+            <h2 className="font-heading text-xl font-semibold tracking-tight text-foreground">
               {t.blogDetail?.relatedDestinationsTitle ?? "Destinos relacionados"}
             </h2>
-            <div className="mt-4 grid grid-cols-1 divide-y divide-border overflow-hidden rounded-2xl border border-border sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+            <ul className="mt-4 flex flex-wrap gap-x-8 gap-y-1">
               {[
-                ["locationBlanes", "relatedBlanesName", "Blanes", "relatedBlanesDesc"],
-                ["locationLloret", "relatedLloretName", "Lloret de Mar", "relatedLloretDesc"],
-                ["locationTossa", "relatedTossaName", "Tossa de Mar", "relatedTossaDesc"],
-              ].map(([route, nameKey, fallback, descKey]) => (
-                <a
-                  key={route}
-                  href={localizedPath(route)}
-                  className="block bg-background p-5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-cta motion-reduce:transition-none [@media(hover:hover)]:hover:bg-muted"
-                >
-                  <h3 className="mb-1 font-semibold">
+                ["locationBlanes", "relatedBlanesName", "Blanes"],
+                ["locationLloret", "relatedLloretName", "Lloret de Mar"],
+                ["locationTossa", "relatedTossaName", "Tossa de Mar"],
+              ].map(([route, nameKey, fallback]) => (
+                <li key={route}>
+                  <a
+                    href={localizedPath(route)}
+                    className="inline-flex min-h-11 items-center font-semibold underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cta"
+                  >
                     {(t.blogDetail as Record<string, string> | undefined)?.[nameKey] ?? fallback}
-                  </h3>
-                  <p className="text-sm text-muted-foreground">
-                    {(t.blogDetail as Record<string, string> | undefined)?.[descKey]}
-                  </p>
-                </a>
+                  </a>
+                </li>
               ))}
-            </div>
+            </ul>
           </div>
         </Sheet>
 

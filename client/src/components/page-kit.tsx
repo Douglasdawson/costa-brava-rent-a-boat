@@ -1,5 +1,11 @@
 import { type ReactNode } from "react";
-import { FaqSheet as BaseFaqSheet, PageHero, type Tone as PageTone } from "@/components/page";
+import {
+  FaqSheet as BaseFaqSheet,
+  PageHero,
+  Sheet as BaseSheet,
+  type SheetProps,
+  type Tone as PageTone,
+} from "@/components/page";
 
 /**
  * Adapter over `@/components/page` for the stacked-sheet pages (categories, pricing, guarantees,
@@ -19,7 +25,6 @@ export {
   Rise,
   listVariants,
   itemVariants,
-  Sheet,
   CheckPanel,
   RuledPanel,
   PILL_LINK,
@@ -31,6 +36,11 @@ export {
   PhotoSheet,
 } from "@/components/page";
 export type { Tone } from "@/components/page";
+
+/** One stacked sheet, `py-14 sm:py-20` (the canonical default is `lg`, this kit keeps `md`). */
+export function Sheet(props: SheetProps) {
+  return <BaseSheet pad="md" {...props} />;
+}
 
 /** FAQ sheet: cta aside with the title + folded cards (nothing open by default). */
 export function FaqSheet({

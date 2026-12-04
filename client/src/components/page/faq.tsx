@@ -181,7 +181,7 @@ export function FaqSheet({
   title,
   tone = "background",
   next = "background",
-  pad = "md",
+  pad = "lg",
   stagger = true,
   track = true,
 }: {

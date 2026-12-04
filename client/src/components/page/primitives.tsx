@@ -115,7 +115,7 @@ export type SheetProps = {
 export function Sheet({
   tone = "background",
   next = "background",
-  pad = "md",
+  pad = "lg",
   as: Tag = "section",
   contained = false,
   containerClassName,

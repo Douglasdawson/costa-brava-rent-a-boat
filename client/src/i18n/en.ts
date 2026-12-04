@@ -756,6 +756,7 @@ export const en: Translations = {
       "Perfect for birthdays, anniversaries, stag and hen parties, or simply to surprise someone special. The sea is always the best gift.",
     viewFleet: "View the fleet",
     ctaTitle: "The sea is always the best gift",
+    faqTitle: "Frequently asked questions about gift cards",
     ctaSubtitle:
       "Surprise someone special with an unforgettable experience sailing the coves of the Costa Brava.",
   },

@@ -761,6 +761,7 @@ export const nl: Translations = {
       "Perfect voor verjaardagen, jubilea, vrijgezellenfeesten of gewoon om iemand bijzonders te verrassen. De zee is altijd het beste cadeau.",
     viewFleet: "Bekijk de vloot",
     ctaTitle: "De zee is altijd het beste cadeau",
+    faqTitle: "Veelgestelde vragen over cadeaukaarten",
     ctaSubtitle:
       "Verras iemand bijzonders met een onvergetelijke vaartocht langs de baaien van de Costa Brava.",
   },

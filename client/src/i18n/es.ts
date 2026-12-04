@@ -1440,6 +1440,7 @@ export const es: Translations = {
       "Perfecta para cumpleaños, aniversarios, despedidas de soltero/a o simplemente para sorprender a alguien especial. El mar siempre es el mejor regalo.",
     viewFleet: "Ver la flota",
     ctaTitle: "El mar siempre es el mejor regalo",
+    faqTitle: "Preguntas frecuentes sobre tarjetas regalo",
     ctaSubtitle:
       "Sorprende a alguien especial con una experiencia inolvidable navegando por las calas de la Costa Brava.",
   },

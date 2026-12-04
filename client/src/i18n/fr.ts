@@ -766,6 +766,7 @@ export const fr: Translations = {
       "Parfaite pour un anniversaire, un enterrement de vie de célibataire ou simplement pour surprendre quelqu'un de spécial. La mer est toujours le plus beau cadeau.",
     viewFleet: "Voir la flotte",
     ctaTitle: "La mer est toujours le plus beau cadeau",
+    faqTitle: "Questions fréquentes sur les cartes cadeaux",
     ctaSubtitle:
       "Surprenez quelqu'un de spécial avec une expérience inoubliable en naviguant dans les criques de la Costa Brava.",
   },

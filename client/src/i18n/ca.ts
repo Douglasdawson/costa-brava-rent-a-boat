@@ -762,6 +762,7 @@ export const ca: Translations = {
       "Perfecta per a aniversaris, celebracions, comiats de solter/a o simplement per sorprendre algú especial. El mar sempre és el millor regal.",
     viewFleet: "Veure la flota",
     ctaTitle: "El mar sempre és el millor regal",
+    faqTitle: "Preguntes freqüents sobre les targetes regal",
     ctaSubtitle:
       "Sorprèn algú especial amb una experiència inoblidable navegant per les cales de la Costa Brava.",
   },

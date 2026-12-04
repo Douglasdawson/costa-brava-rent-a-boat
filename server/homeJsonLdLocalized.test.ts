@@ -100,6 +100,8 @@ describe("home JSON-LD is localized", () => {
       expect(faq.mainEntity[0].name).toBe((i18nEn.faqPreview?.items[0].question ?? "").replace(/<[^>]+>/g, ""));
     }
     for (const q of faq.mainEntity) expect(String(q.acceptedAnswer.text)).not.toMatch(/\{[a-zA-Z0-9]+\}|<[a-z]/);
+    // Same 8 Q&A the visible FAQPreview renders (Google: FAQ markup must match visible content).
+    expect(faq.mainEntity).toHaveLength(8);
   });
 
   it.each(LANGS)("%s: sameAs lists only the business's own profiles", async (lang) => {

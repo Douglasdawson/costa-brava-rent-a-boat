@@ -2968,8 +2968,9 @@ ${internalLinksHtml(lang, ["licensed", "captained", "pricing", "blanes"])}
           },
         ]
       };
-      // Other languages: the same 8 Q&A the home body shows (t.faqPreview.slice(0, 8), {var} interpolation), in the page language.
-      const faqPreviewItems = lang === "es" ? [] : (homeLd.faqPreview?.items ?? []).slice(0, 8);
+      // Every language, Spanish included: the same 8 Q&A the home body shows (t.faqPreview.slice(0, 8), {var} interpolation), in the page language.
+      // faqEs below is only the fallback if the bundle has no faqPreview items.
+      const faqPreviewItems = (homeLd.faqPreview?.items ?? []).slice(0, 8);
       const faqLdVars = faqPreviewItems.length ? await loadFaqVars() : undefined;
       const faq = faqLdVars
         ? {

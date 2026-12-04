@@ -17,6 +17,7 @@ import {
 import RelatedContent from "@/components/RelatedContent";
 import { getJetSkiProduct, type JetSkiProduct } from "@shared/jetskiProducts";
 import type { PageKey } from "@shared/i18n-routes";
+import { BUSINESS_REVIEW_COUNT_STR, GBP_PROFILE_URL } from "@shared/businessProfile";
 import { MobileStickyBar } from "@/components/MobileStickyBar";
 
 const CTA_CLASS =
@@ -227,6 +228,14 @@ export default function JetSkiLanding({ productId, pageKey, copyKey }: JetSkiLan
                 {g?.ctaRequest || "Solicitar"}
               </InteractiveHoverButton>
               <p className="mt-2 text-xs text-muted-foreground">{g?.reassurance}</p>
+              <a
+                href={GBP_PROFILE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-2 inline-flex min-h-11 items-center text-sm text-muted-foreground underline underline-offset-4 transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cta motion-reduce:transition-none"
+              >
+                {BUSINESS_REVIEW_COUNT_STR}+ {t.reviews.opinions} {t.reviews.googleReviews}
+              </a>
             </div>
           </Rise>
           {detail.length > 0 && (

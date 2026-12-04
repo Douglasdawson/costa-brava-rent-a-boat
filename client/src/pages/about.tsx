@@ -19,7 +19,11 @@ import { useState } from "react";
 import { isLicenseFreeEraActive } from "@shared/constants";
 import { openWhatsApp, createBookingMessage } from "@/utils/whatsapp";
 import { trackPhoneClick } from "@/utils/analytics";
-import { BUSINESS_RATING_STR, BUSINESS_REVIEW_COUNT_STR } from "@shared/businessProfile";
+import {
+  BUSINESS_RATING_STR,
+  BUSINESS_REVIEW_COUNT_STR,
+  GBP_PROFILE_URL,
+} from "@shared/businessProfile";
 
 // ---------------------------------------------------------------------------
 // Inline translations (8 languages)
@@ -1240,6 +1244,14 @@ export default function AboutPage() {
                 </div>
               </div>
             </div>
+            <a
+              href={GBP_PROFILE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-4 inline-flex min-h-11 items-center text-sm text-muted-foreground underline underline-offset-4 transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cta motion-reduce:transition-none"
+            >
+              {txt.badgeReviews}
+            </a>
           </Rise>
         </div>
       </Sheet>

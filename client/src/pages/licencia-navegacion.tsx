@@ -7,11 +7,13 @@ import { SEO } from "@/components/SEO";
 import { InteractiveHoverButton } from "@/components/ui/interactive-hover-button";
 import { CourseRail } from "@/components/TitulinSection";
 import TitulinFactsBento from "@/components/TitulinFactsBento";
+import { FoldSheet } from "@/components/FoldStack";
 import {
   FaqSheet,
   H2,
   ON_NAVY_SOFT,
   PANEL_ON_NAVY,
+  PILL_LINK,
   PageHero,
   Rise,
   Sheet,
@@ -63,8 +65,6 @@ export default function NavigationLicensePage() {
 
   const heroImage =
     "/images/boats/trimarchi/alquiler-barco-trimarchi-57s-rent-a-boat-costa-brava-blanes-pareja-navegando.webp";
-  const fleetImage =
-    "/images/alquiler-barco-trimarchi-57s-rent-a-boat-costa-brava-blanes-amigos-snorkel.webp";
 
   const [whatIsLead = "", ...whatIsFacts] = (p?.whatIs?.body || "")
     .split(/(?<=[.!?])\s+/)
@@ -92,7 +92,7 @@ export default function NavigationLicensePage() {
       />
       <Navigation />
       <main id="main-content">
-        {/* HERO: photo sheet over the navy rule band */}
+        {/* HERO: photo sheet over the navy band; one primary action, the school/WhatsApp link is secondary */}
         <PageHero
           variant="photo"
           next="navy"
@@ -123,7 +123,7 @@ export default function NavigationLicensePage() {
                 href={secondaryHref}
                 target="_blank"
                 rel="noopener"
-                className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full border-2 border-white/70 bg-white/10 px-6 text-base font-medium text-white transition-colors hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black/50 motion-reduce:transition-none sm:w-auto"
+                className="inline-flex min-h-11 items-center justify-center gap-2 px-2 text-sm font-medium text-white underline decoration-white/50 underline-offset-4 transition-colors hover:decoration-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black/50 motion-reduce:transition-none"
                 data-testid="link-hero-titulin-secondary"
               >
                 {secondaryLabel}
@@ -131,13 +131,12 @@ export default function NavigationLicensePage() {
               </a>
             </>
           }
-          facts={p?.chips}
         />
 
-        {/* NEW RULE (RD 1188/2025): navy band, the note as its own light panel */}
+        {/* NEW RULE (RD 1188/2025) + COURSE: one navy band, the note as its own light panel, then the same scroll-driven rail as the home */}
         <Sheet
           tone="navy"
-          next="background"
+          next="muted"
           contained
           className="overflow-x-clip"
           aria-labelledby="titulin-rule-title"
@@ -161,41 +160,8 @@ export default function NavigationLicensePage() {
               </p>
             </Rise>
           </div>
-        </Sheet>
 
-        {/* WHAT IT IS + WHAT IT ALLOWS: one bento group (facts at a glance), definition in the heading band */}
-        <Sheet tone="muted" next="navy" className="bg-muted" aria-labelledby="titulin-what-title">
-          <div className="container mx-auto max-w-6xl px-4">
-            <Rise>
-              <h2 id="titulin-what-title" className={H2}>
-                {p?.whatIs?.title}
-              </h2>
-              <p className="mt-4 max-w-[44ch] text-lg leading-relaxed text-muted-foreground text-pretty">
-                {whatIsLead}
-              </p>
-            </Rise>
-          </div>
-          <TitulinFactsBento fleetHref={licensedFleetPath} />
-          <div className="container mx-auto mt-8 max-w-6xl px-4">
-            <h3 className="font-heading text-xl font-semibold tracking-tight">
-              {p?.allows?.title}
-            </h3>
-            <ul className="mt-3 grid max-w-4xl gap-x-10 gap-y-2 text-base text-foreground sm:grid-cols-2">
-              {(p?.allows?.items || []).map(item => (
-                <li key={item} className="border-b border-border py-2 text-pretty">
-                  {item}
-                </li>
-              ))}
-            </ul>
-            <p className="mt-4 max-w-3xl text-sm leading-relaxed text-muted-foreground text-pretty">
-              {whatIsFacts.join(" ")} {p?.allows?.note}
-            </p>
-          </div>
-        </Sheet>
-
-        {/* COURSE: the same scroll-driven rail as the home (a real sequence: theory, practice, licence) */}
-        <Sheet tone="navy" next="muted" contained aria-labelledby="titulin-course-title">
-          <div className="grid gap-12 lg:grid-cols-[6fr_5fr] lg:items-center lg:gap-20">
+          <div className="mt-16 grid gap-12 sm:mt-20 lg:grid-cols-[6fr_5fr] lg:items-center lg:gap-20">
             <Rise>
               <h2 id="titulin-course-title" className={H2}>
                 {p?.course?.title}
@@ -208,124 +174,136 @@ export default function NavigationLicensePage() {
             </Rise>
             {p?.course?.steps && <CourseRail steps={p.course.steps} />}
           </div>
-
-          {school && (
-            <Rise
-              className={`${PANEL_ON_NAVY} mt-14 grid gap-6 p-6 sm:mt-16 sm:p-8 md:grid-cols-[1fr_auto] md:items-center md:gap-10`}
-            >
-              {/* Aqui el WhatsApp, no la escuela: los CTA grandes ya llevan alli, y este
-                bloque es justo el que explica que hacer si necesitas el titulo antes de
-                que la escuela abra. Sin el, la pagina se queda sin via de contacto. */}
-              <div className="max-w-2xl">
-                <h3 className="font-heading text-xl font-semibold tracking-tight text-balance sm:text-2xl">
-                  {school.title}
-                </h3>
-                <p className="mt-2 text-base leading-relaxed text-muted-foreground text-pretty">
-                  {school.body}
-                </p>
-              </div>
-              <InteractiveHoverButton
-                tone="dark"
-                href={whatsappUrl}
-                target="_blank"
-                rel="noopener"
-                className="min-h-12 px-7 text-base"
-                data-testid="link-titulin-whatsapp"
-              >
-                {p?.ctaButton}
-              </InteractiveHoverButton>
-            </Rise>
-          )}
         </Sheet>
 
-        {/* FLEET BRIDGE */}
+        {/* WHAT IT IS: the definition and the facts at a glance; what it allows is folded below */}
         <Sheet
           tone="muted"
           next="background"
-          contained
-          className="overflow-x-clip"
-          aria-labelledby="titulin-fleet-title"
+          className="bg-muted"
+          aria-labelledby="titulin-what-title"
         >
-          <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
-            <Rise x={-24} y={0}>
-              <div className="group/photo overflow-hidden rounded-2xl">
-                <img
-                  src={fleetImage}
-                  alt={p?.fleet?.title || "Trimarchi 57S en la Costa Brava"}
-                  width={800}
-                  height={600}
-                  loading="lazy"
-                  decoding="async"
-                  className="aspect-[4/3] w-full object-cover transition-transform duration-700 ease-out motion-reduce:transition-none [@media(hover:hover)]:group-hover/photo:scale-[1.03]"
-                />
-              </div>
-            </Rise>
-            <Rise x={24} y={0} delay={0.1}>
-              <h2 id="titulin-fleet-title" className={H2}>
-                {p?.fleet?.title}
+          <div className="container mx-auto max-w-6xl px-4">
+            <Rise>
+              <h2 id="titulin-what-title" className={H2}>
+                {p?.whatIs?.title}
               </h2>
-              <p className="mt-5 max-w-xl text-base leading-relaxed text-muted-foreground text-pretty sm:text-lg">
-                {p?.fleet?.body}
+              <p className="mt-4 max-w-[44ch] text-lg leading-relaxed text-muted-foreground text-pretty">
+                {whatIsLead}
               </p>
-              <InteractiveHoverButton
-                tone="dark"
-                as={Link}
-                href={licensedFleetPath}
-                className="mt-8 min-h-12 px-7 text-base"
-              >
-                {p?.fleet?.cta}
-              </InteractiveHoverButton>
-              {p?.boatClub && (
-                <p className="mt-6 max-w-xl text-sm leading-relaxed text-muted-foreground text-pretty">
-                  {p.boatClub.text}{" "}
-                  <Link
-                    href={boatClubPath}
-                    className="font-medium text-foreground underline underline-offset-4"
-                    data-testid="link-titulin-boat-club"
-                  >
-                    {p.boatClub.cta}
-                  </Link>
-                </p>
-              )}
             </Rise>
           </div>
+          <TitulinFactsBento fleetHref={licensedFleetPath} />
         </Sheet>
+
+        {/* FOLDED BODY: what it allows, the fleet it covers and the no-licence alternative; born folded, text stays in the DOM */}
+        <FoldSheet
+          idPrefix="titulin-fold"
+          label={p?.allows?.title}
+          tone="background"
+          next="muted"
+          items={[
+            ...(school
+              ? [
+                  {
+                    id: "school",
+                    title: school.title,
+                    content: (
+                      <>
+                        {/* Aqui el WhatsApp, no la escuela: el cierre lleva alli y este
+                          bloque explica que hacer si necesitas el titulo antes de que la
+                          escuela abra. Sin el, la pagina se queda sin via de contacto. */}
+                        <p className="text-base leading-relaxed text-muted-foreground text-pretty">
+                          {school.body}
+                        </p>
+                        <InteractiveHoverButton
+                          tone="dark"
+                          href={whatsappUrl}
+                          target="_blank"
+                          rel="noopener"
+                          className="mt-5 min-h-12 px-7 text-base"
+                          data-testid="link-titulin-whatsapp"
+                        >
+                          {p?.ctaButton}
+                        </InteractiveHoverButton>
+                      </>
+                    ),
+                  },
+                ]
+              : []),
+            {
+              id: "allows",
+              title: p?.allows?.title,
+              content: (
+                <>
+                  <ul className="grid gap-x-10 gap-y-2 text-base text-foreground sm:grid-cols-2">
+                    {(p?.allows?.items || []).map(item => (
+                      <li key={item} className="border-b border-border py-2 text-pretty">
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+                  <p className="mt-4 text-sm leading-relaxed text-muted-foreground text-pretty">
+                    {whatIsFacts.join(" ")} {p?.allows?.note}
+                  </p>
+                </>
+              ),
+            },
+            {
+              id: "fleet",
+              title: p?.fleet?.title,
+              content: (
+                <>
+                  <p className="text-base leading-relaxed text-muted-foreground text-pretty">
+                    {p?.fleet?.body}
+                  </p>
+                  <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-3">
+                    <Link href={licensedFleetPath} className={PILL_LINK}>
+                      {p?.fleet?.cta}
+                    </Link>
+                    {p?.boatClub && (
+                      <p className="max-w-xl text-sm leading-relaxed text-muted-foreground text-pretty">
+                        {p.boatClub.text}{" "}
+                        <Link
+                          href={boatClubPath}
+                          className="font-medium text-foreground underline underline-offset-4"
+                          data-testid="link-titulin-boat-club"
+                        >
+                          {p.boatClub.cta}
+                        </Link>
+                      </p>
+                    )}
+                  </div>
+                </>
+              ),
+            },
+            {
+              id: "alternative",
+              title: p?.alternative?.title,
+              content: (
+                <>
+                  <p className="text-base leading-relaxed text-muted-foreground text-pretty">
+                    {p?.alternative?.body}
+                  </p>
+                  <Link href={captainedPath} className={`${PILL_LINK} mt-5`}>
+                    {p?.alternative?.cta}
+                  </Link>
+                </>
+              ),
+            },
+          ]}
+        />
 
         {/* FAQ: navy aside + folded cards, as the home (born folded, answers stay in the DOM) */}
         <FaqSheet
           items={faq.map(f => ({ question: f.q, answer: f.a }))}
           idPrefix="titulin"
           title={p?.faqTitle}
-          tone="background"
-          next="muted"
+          tone="muted"
+          next="background"
         />
 
-        {/* NO-LICENCE ALTERNATIVE (captained excursion) */}
-        <Sheet tone="muted" next="background" contained aria-labelledby="titulin-alt-title">
-          <Rise className="grid gap-6 rounded-2xl border border-border bg-card p-6 sm:p-8 md:grid-cols-[1fr_auto] md:items-center md:gap-10">
-            <div className="max-w-2xl">
-              <h2
-                id="titulin-alt-title"
-                className="font-heading text-2xl font-semibold tracking-tight text-balance sm:text-3xl"
-              >
-                {p?.alternative?.title}
-              </h2>
-              <p className="mt-3 text-base leading-relaxed text-muted-foreground text-pretty sm:text-lg">
-                {p?.alternative?.body}
-              </p>
-            </div>
-            <InteractiveHoverButton
-              tone="dark"
-              as={Link}
-              href={captainedPath}
-              className="min-h-12 px-7 text-base"
-            >
-              {p?.alternative?.cta}
-            </InteractiveHoverButton>
-          </Rise>
-        </Sheet>
-
-        {/* FINAL CTA: closes over the footer colour */}
+        {/* FINAL CTA: closes over the footer colour; the school is a text link, not a second button */}
         <Sheet tone="background" next="footer" contained aria-labelledby="titulin-final-title">
           <Rise className="text-center">
             <h2 id="titulin-final-title" className={`${H2} xl:whitespace-nowrap`}>
@@ -350,7 +328,7 @@ export default function NavigationLicensePage() {
                   href={school.url}
                   target="_blank"
                   rel="noopener"
-                  className="inline-flex min-h-12 items-center gap-2 rounded-full border border-border px-6 text-base font-medium text-foreground transition-colors hover:border-foreground/40 hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cta focus-visible:ring-offset-2 motion-reduce:transition-none"
+                  className="inline-flex min-h-11 items-center gap-2 px-2 text-sm font-medium text-foreground underline decoration-border underline-offset-4 transition-colors hover:decoration-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cta focus-visible:ring-offset-2 motion-reduce:transition-none"
                   data-testid="link-final-titulin-school"
                 >
                   {school.cta}

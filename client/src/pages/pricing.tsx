@@ -1,7 +1,8 @@
 import { useQuery } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
 import { InteractiveHoverButton } from "@/components/ui/interactive-hover-button";
-import { CheckPanel, FaqSheet, H2, PILL_LINK, PageHero, Rise, Sheet } from "@/components/page";
+import { FoldSheet } from "@/components/FoldStack";
+import { CheckPanel, FaqSheet, H2, PILL_ON_NAVY, PageHero, Rise, Sheet } from "@/components/page";
 import {
   Table,
   TableBody,
@@ -27,7 +28,7 @@ import {
   generateBreadcrumbSchema,
 } from "@/utils/seo-config";
 import type { Boat } from "@shared/schema";
-import { getMinActivePrice, minPriceAcrossBoats } from "@shared/pricing";
+import { getMinActivePrice } from "@shared/pricing";
 import { isJetSkiProduct } from "@shared/jetskiProducts";
 import { isLicenseFreeEraActive } from "@shared/constants";
 import { substituteFaqVars, computeFaqVars } from "@/utils/faqVars";
@@ -220,7 +221,6 @@ export default function PricingPage() {
         size="display"
         title={pp.heroTitle}
         subtitle={pp.heroSubtitle}
-        facts={[pp.fuelBadge, `${activeBoats.length} ${pp.fleetCountSuffix}`]}
         next="background"
       >
         <p className="mx-auto mt-6 max-w-xl text-sm leading-relaxed text-primary-foreground/80 dark:text-foreground/80">
@@ -253,38 +253,8 @@ export default function PricingPage() {
         />
       </PageHero>
 
-      {/* WHAT THE PRICE INCLUDES */}
-      <Sheet tone="background" next="muted" aria-labelledby="pricing-includes-title">
-        <div className="container mx-auto grid max-w-6xl items-center gap-10 px-4 lg:grid-cols-[7fr_5fr] lg:gap-16">
-          <Rise>
-            <h2 id="pricing-includes-title" className={H2}>
-              {pp.info.whatIncludesTitle}
-            </h2>
-            <CheckPanel
-              className="mt-8"
-              items={[
-                <span key="fuel" dangerouslySetInnerHTML={{ __html: pp.info.fuelIncludedItem }} />,
-                pp.info.insurance,
-                pp.info.briefing,
-                pp.info.equipment,
-              ]}
-            />
-          </Rise>
-          <Rise delay={0.1}>
-            <img
-              src="/images/boats/astec-480/alquiler-barco-astec-480-rent-a-boat-costa-brava-blanes-navegando-patron.webp"
-              alt="Boat rental pricing - navigating the Costa Brava coast"
-              className="aspect-[4/3] w-full rounded-2xl object-cover"
-              loading="lazy"
-              width={640}
-              height={800}
-            />
-          </Rise>
-        </div>
-      </Sheet>
-
       {/* PRICING TABLE (season legend above it) */}
-      <Sheet tone="muted" next="background" aria-label={pp.heroTitle}>
+      <Sheet tone="background" next="muted" aria-label={pp.heroTitle}>
         <div className="container mx-auto max-w-6xl px-4">
           <ul className="mb-8 flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm">
             {(["BAJA", "MEDIA", "ALTA"] as SeasonKey[]).map(season => (
@@ -415,10 +385,6 @@ export default function PricingPage() {
               {/* Mobile card view */}
               <div className="lg:hidden space-y-4">
                 {activeBoats.map(boat => {
-                  const minBaja = getMinPrice(boat, "BAJA");
-                  const minMedia = getMinPrice(boat, "MEDIA");
-                  const minAlta = getMinPrice(boat, "ALTA");
-
                   return (
                     <div key={boat.id} className="rounded-2xl border border-border bg-card p-5">
                       <div className="flex items-start gap-3 mb-3">
@@ -510,47 +476,58 @@ export default function PricingPage() {
         </div>
       </Sheet>
 
-      {/* IMPORTANT INFO */}
-      <Sheet tone="background" next="muted" aria-labelledby="pricing-important-title">
-        <div className="container mx-auto grid max-w-6xl items-start gap-10 px-4 lg:grid-cols-[5fr_7fr] lg:gap-16">
-          <Rise>
-            <h2 id="pricing-important-title" className={H2}>
-              {pp.info.importantTitle}
-            </h2>
-            <img
-              src="/images/blog/grupos-barco.webp"
-              alt="Group enjoying a boat day on the Costa Brava"
-              className="mt-8 aspect-[4/3] w-full rounded-2xl object-cover"
-              loading="lazy"
-              width={1920}
-              height={600}
-            />
-          </Rise>
-          <Rise delay={0.1}>
-            <ul className="overflow-hidden rounded-2xl border border-border bg-card">
-              {[
-                pp.info.minPerHour,
-                pp.info.deposit,
-                pp.info.freeCancellation,
-                pp.info.licenseRequired,
-              ].map((html, i) => (
-                <li
-                  key={i}
-                  className="border-b border-border px-5 py-4 text-base leading-relaxed text-muted-foreground last:border-b-0 sm:px-6 [&_strong]:font-semibold [&_strong]:text-foreground"
-                  dangerouslySetInnerHTML={{ __html: html }}
-                />
-              ))}
-            </ul>
-          </Rise>
-        </div>
-      </Sheet>
+      {/* WHAT THE PRICE INCLUDES + IMPORTANT INFO: folded, text stays in the DOM */}
+      <FoldSheet
+        idPrefix="pricing-fold"
+        label={pp.heroTitle}
+        tone="muted"
+        next="background"
+        items={[
+          {
+            id: "includes",
+            title: pp.info.whatIncludesTitle,
+            content: (
+              <CheckPanel
+                items={[
+                  <span
+                    key="fuel"
+                    dangerouslySetInnerHTML={{ __html: pp.info.fuelIncludedItem }}
+                  />,
+                  pp.info.insurance,
+                  pp.info.briefing,
+                  pp.info.equipment,
+                ]}
+              />
+            ),
+          },
+          {
+            id: "important",
+            title: pp.info.importantTitle,
+            content: (
+              <ul className="overflow-hidden rounded-2xl border border-border bg-card">
+                {[
+                  pp.info.minPerHour,
+                  pp.info.deposit,
+                  pp.info.freeCancellation,
+                  pp.info.licenseRequired,
+                ].map((html, i) => (
+                  <li
+                    key={i}
+                    className="border-b border-border px-5 py-4 text-base leading-relaxed text-muted-foreground last:border-b-0 sm:px-6 [&_strong]:font-semibold [&_strong]:text-foreground"
+                    dangerouslySetInnerHTML={{ __html: html }}
+                  />
+                ))}
+              </ul>
+            ),
+          },
+        ]}
+      />
 
       {/* FAQ: cards born folded, answers stay in the DOM */}
       <FaqSheet
-       
         idPrefix="pricing-faq"
-        tone="muted"
-        next="background"
+        tone="background"
+        next="navy"
         title={pp.faqTitle}
         items={[
           { question: pp.faq.q1, answer: noLicAnswer },
@@ -559,42 +536,6 @@ export default function PricingPage() {
           { question: pp.faq.q4, answer: licAnswer },
         ]}
       />
-
-      {/* CATEGORY LINKS: price pages should route authority to both categories */}
-      <Sheet
-        pad="none"
-        tone="background"
-        next="navy"
-        className="py-10 sm:py-12"
-        aria-label={pp.heroTitle}
-      >
-        <div className="container mx-auto flex max-w-6xl flex-wrap justify-center gap-3 px-4">
-          {/* Licence-free rental ends 2026-10-01 (RD 1188/2025): no link after that. */}
-          {isLicenseFreeEraActive() && (
-            <a
-              href={localizedPath("categoryLicenseFree")}
-              className={PILL_LINK}
-              data-testid="pricing-link-license-free"
-            >
-              {t.breadcrumbs.categoryLicenseFree}
-            </a>
-          )}
-          <a
-            href={localizedPath("categoryLicensed")}
-            className={PILL_LINK}
-            data-testid="pricing-link-licensed"
-          >
-            {t.categoryLicensed!.crossLinkFromFree}
-          </a>
-          <a
-            href={localizedPath("categoryCaptained")}
-            className={PILL_LINK}
-            data-testid="pricing-link-captained"
-          >
-            {t.captainedPage!.crossLinkLabel}
-          </a>
-        </div>
-      </Sheet>
 
       {/* CTA: closes over the footer colour */}
       <Sheet tone="navy" next="footer" aria-labelledby="pricing-cta-title">
@@ -612,6 +553,33 @@ export default function PricingPage() {
           >
             {pp.cta.button}
           </InteractiveHoverButton>
+          {/* Category links: price pages should route authority to both categories */}
+          <div className="mt-6 flex flex-wrap justify-center gap-3">
+            {/* Licence-free rental ends 2026-10-01 (RD 1188/2025): no link after that. */}
+            {isLicenseFreeEraActive() && (
+              <a
+                href={localizedPath("categoryLicenseFree")}
+                className={PILL_ON_NAVY}
+                data-testid="pricing-link-license-free"
+              >
+                {t.breadcrumbs.categoryLicenseFree}
+              </a>
+            )}
+            <a
+              href={localizedPath("categoryLicensed")}
+              className={PILL_ON_NAVY}
+              data-testid="pricing-link-licensed"
+            >
+              {t.categoryLicensed!.crossLinkFromFree}
+            </a>
+            <a
+              href={localizedPath("categoryCaptained")}
+              className={PILL_ON_NAVY}
+              data-testid="pricing-link-captained"
+            >
+              {t.captainedPage!.crossLinkLabel}
+            </a>
+          </div>
         </Rise>
       </Sheet>
       <div className="bg-foreground dark:bg-[hsl(215_45%_16%)]">

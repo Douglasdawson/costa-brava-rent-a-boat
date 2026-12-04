@@ -4,16 +4,7 @@ import { MapPin, Clock, Ruler, ArrowRight } from "lucide-react";
 import { SEO } from "@/components/SEO";
 import { LastUpdated } from "@/components/LastUpdated";
 import { InteractiveHoverButton } from "@/components/ui/interactive-hover-button";
-import {
-  Fold,
-  H2,
-  PageHero,
-  PhotoBand,
-  Rise,
-  Sheet,
-  splitSentences,
-  PageShell,
-} from "@/components/page";
+import { Fold, H2, PageHero, Rise, Sheet, splitSentences, PageShell } from "@/components/page";
 const RouteMap = lazy(() => import("@/components/RouteMap"));
 import { boatRoutes } from "@shared/routesData";
 import { trackRouteSelected } from "@/utils/analytics";
@@ -247,7 +238,7 @@ function RoutesPage() {
                 </li>
               </ul>
             </Rise>
-            <Rise className="lg:col-span-2" delay={0.1}>
+            <Rise className="hidden lg:col-span-2 lg:block" delay={0.1}>
               <img
                 src="/images/boats/pacific-craft/alquiler-barco-pacific-craft-625-rent-a-boat-costa-brava-blanes-consola-timon-cala.webp"
                 alt="Boat console navigating a Costa Brava cove"
@@ -295,18 +286,10 @@ function RoutesPage() {
           </div>
         </Sheet>
 
-        <PhotoBand
-          tone="muted"
-          next={guide ? "background" : "muted"}
-          webp="/images/blog/ruta-costera.webp"
-          src="/images/blog/ruta-costera.jpg"
-          alt="Coastal route along the Costa Brava by boat"
-        />
-
         {/* NAVIGATION GUIDE (GEO prose): folded, answers stay in the DOM */}
-        {guide && (
-          <Sheet tone="background" next="muted">
-            <div className="container mx-auto grid max-w-6xl gap-10 px-4 lg:grid-cols-[5fr_6fr] lg:gap-16">
+        <Sheet tone="muted" next="footer">
+          {guide && (
+            <div className="container mx-auto mb-12 grid max-w-6xl gap-10 px-4 sm:mb-16 lg:grid-cols-[5fr_6fr] lg:gap-16">
               <Rise className="lg:sticky lg:top-[calc(var(--nav-height,5rem)+1rem)] lg:self-start">
                 <h2 className={H2}>{guide.heading}</h2>
               </Rise>
@@ -324,11 +307,9 @@ function RoutesPage() {
                 ))}
               </Rise>
             </div>
-          </Sheet>
-        )}
+          )}
 
-        {/* RELATED: one ruled panel of links, not three identical cards */}
-        <Sheet tone="muted" next="footer">
+          {/* RELATED: one ruled panel of links, not three identical cards */}
           <Rise className="container mx-auto max-w-4xl px-4">
             <ul className="overflow-hidden rounded-2xl border border-border bg-background">
               {related.map(item => (

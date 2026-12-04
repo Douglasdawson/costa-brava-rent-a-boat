@@ -33,17 +33,16 @@ import { trackLocationPageView } from "@/utils/analytics";
 import PopularBoatsSection from "@/components/PopularBoatsSection";
 import {
   FactPanel,
-  LocationCta,
-  LocationFaq,
-  LocationHero,
+  FaqSheet,
+  H2,
   Photo,
   RelatedLinks,
   Rise,
-  SectionTitle,
   Sheet,
   SheetWrap,
   TONE_BG,
-} from "@/components/location/LocationKit";
+} from "@/components/page";
+import { LocationCta, LocationHero } from "@/components/location/LocationSections";
 import ActivitatumTeaser from "@/components/ActivitatumTeaser";
 import CoastrentOfficeNote from "@/components/CoastrentOfficeNote";
 import { BookingStickyBar } from "@/components/MobileStickyBar";
@@ -174,10 +173,12 @@ export default function LocationLloretPage() {
       <RangeFromBlanesSection variant="lloret" />
 
       {/* Why visit Lloret de Mar by boat */}
-      <Sheet tone="page" next="muted" labelledBy="lloret-why-title">
+      <Sheet tone="background" next="muted" aria-labelledby="lloret-why-title" contained>
         <div className="grid gap-10 lg:grid-cols-[7fr_5fr] lg:items-center lg:gap-16">
           <Rise>
-            <SectionTitle id="lloret-why-title">{s.whyLloretTitle}</SectionTitle>
+            <h2 id="lloret-why-title" className={H2}>
+              {s.whyLloretTitle}
+            </h2>
             <FactPanel
               className="mt-8"
               items={[
@@ -198,13 +199,15 @@ export default function LocationLloretPage() {
       </Sheet>
 
       {/* What to do in Lloret */}
-      <Sheet tone="muted" next="page" labelledBy="lloret-todo-title">
+      <Sheet tone="muted" next="background" aria-labelledby="lloret-todo-title" contained>
         <div className="grid gap-10 lg:grid-cols-[5fr_7fr] lg:items-center lg:gap-16">
           <Rise>
             <Photo src="/images/blog/calas-costa-brava.webp" alt="Calas de la Costa Brava" />
           </Rise>
           <Rise delay={0.1}>
-            <SectionTitle id="lloret-todo-title">{s.whatToDoTitle}</SectionTitle>
+            <h2 id="lloret-todo-title" className={H2}>
+              {s.whatToDoTitle}
+            </h2>
             <FactPanel
               className="mt-8"
               items={[
@@ -233,10 +236,12 @@ export default function LocationLloretPage() {
       </Sheet>
 
       {/* Navigation tips */}
-      <Sheet tone="page" next="muted" labelledBy="lloret-tips-title">
+      <Sheet tone="background" next="muted" aria-labelledby="lloret-tips-title" contained>
         <div className="grid gap-10 lg:grid-cols-[5fr_7fr] lg:gap-16">
           <Rise>
-            <SectionTitle id="lloret-tips-title">{s.navigationTipsTitle}</SectionTitle>
+            <h2 id="lloret-tips-title" className={H2}>
+              {s.navigationTipsTitle}
+            </h2>
           </Rise>
           <Rise delay={0.1}>
             <FactPanel
@@ -252,7 +257,7 @@ export default function LocationLloretPage() {
       </Sheet>
 
       {/* Cross-linking to southern towns + related services */}
-      <Sheet tone="muted" next="navy">
+      <Sheet tone="muted" next="navy" contained>
         <RelatedLinks
           id="lloret-related-title"
           title={s.relatedTitle}
@@ -278,7 +283,7 @@ export default function LocationLloretPage() {
         next="muted"
       />
 
-      <SheetWrap next="page">
+      <SheetWrap next="background">
         <PopularBoatsSection
           bgClass={TONE_BG.muted}
           title={
@@ -290,8 +295,8 @@ export default function LocationLloretPage() {
         />
       </SheetWrap>
 
-      <LocationFaq
-        id="lloret-faq"
+      <FaqSheet
+        idPrefix="lloret-faq"
         title="Preguntas frecuentes sobre Lloret de Mar en barco"
         items={processedFaqItems}
         next="muted"

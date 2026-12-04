@@ -9,18 +9,17 @@ import Footer from "@/components/Footer";
 import PopularBoatsSection from "@/components/PopularBoatsSection";
 import {
   FactPanel,
+  FaqSheet,
+  H2,
   Lead,
-  LocationCta,
-  LocationFaq,
-  LocationHero,
   Photo,
   RelatedLinks,
   Rise,
-  SectionTitle,
   Sheet,
   SheetWrap,
   TONE_BG,
-} from "@/components/location/LocationKit";
+} from "@/components/page";
+import { LocationCta, LocationHero } from "@/components/location/LocationSections";
 import RelatedLocationsSection from "@/components/RelatedLocationsSection";
 import RelatedContent from "@/components/RelatedContent";
 import { SEO } from "@/components/SEO";
@@ -148,10 +147,12 @@ export default function LocationBlanesPage() {
       />
 
       {/* Why choose Blanes */}
-      <Sheet tone="page" next="muted" labelledBy="blanes-why-title">
+      <Sheet tone="background" next="muted" aria-labelledby="blanes-why-title" contained>
         <div className="grid gap-10 lg:grid-cols-[7fr_5fr] lg:items-center lg:gap-16">
           <Rise>
-            <SectionTitle id="blanes-why-title">{s.whyBlanesTitle}</SectionTitle>
+            <h2 id="blanes-why-title" className={H2}>
+              {s.whyBlanesTitle}
+            </h2>
             <FactPanel
               className="mt-8"
               items={[
@@ -172,10 +173,12 @@ export default function LocationBlanesPage() {
       </Sheet>
 
       {/* Fleet: each boat is a link row */}
-      <Sheet tone="muted" next="page" labelledBy="blanes-fleet-title">
+      <Sheet tone="muted" next="background" aria-labelledby="blanes-fleet-title" contained>
         <div className="grid gap-10 lg:grid-cols-[5fr_7fr] lg:gap-16">
           <Rise>
-            <SectionTitle id="blanes-fleet-title">{s.fleetTitle}</SectionTitle>
+            <h2 id="blanes-fleet-title" className={H2}>
+              {s.fleetTitle}
+            </h2>
             <Lead text={s.fleetIntro} className="mt-5" />
           </Rise>
           <Rise delay={0.1}>
@@ -207,10 +210,12 @@ export default function LocationBlanesPage() {
       </Sheet>
 
       {/* Complete guide */}
-      <Sheet tone="page" next="muted" labelledBy="blanes-guide-title">
+      <Sheet tone="background" next="muted" aria-labelledby="blanes-guide-title" contained>
         <div className="grid gap-10 lg:grid-cols-[5fr_7fr] lg:gap-16">
           <Rise>
-            <SectionTitle id="blanes-guide-title">{s.guideTitle}</SectionTitle>
+            <h2 id="blanes-guide-title" className={H2}>
+              {s.guideTitle}
+            </h2>
           </Rise>
           <Rise delay={0.1}>
             <FactPanel
@@ -226,10 +231,12 @@ export default function LocationBlanesPage() {
       </Sheet>
 
       {/* Pricing table */}
-      <Sheet tone="muted" next="page" labelledBy="blanes-pricing-title">
+      <Sheet tone="muted" next="background" aria-labelledby="blanes-pricing-title" contained>
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-[5fr_7fr] lg:gap-16">
           <Rise>
-            <SectionTitle id="blanes-pricing-title">{s.pricingTitle}</SectionTitle>
+            <h2 id="blanes-pricing-title" className={H2}>
+              {s.pricingTitle}
+            </h2>
             <Lead text={s.pricingIntro} className="mt-5" />
             <p className="mt-6 max-w-xl text-sm leading-relaxed text-muted-foreground text-pretty">
               {s.pricingFuelNote}
@@ -291,10 +298,12 @@ export default function LocationBlanesPage() {
       </Sheet>
 
       {/* Popular experiences: link rows */}
-      <Sheet tone="page" next="muted" labelledBy="blanes-exp-title">
+      <Sheet tone="background" next="muted" aria-labelledby="blanes-exp-title" contained>
         <div className="grid gap-10 lg:grid-cols-[5fr_7fr] lg:gap-16">
           <Rise>
-            <SectionTitle id="blanes-exp-title">{s.experiencesTitle}</SectionTitle>
+            <h2 id="blanes-exp-title" className={H2}>
+              {s.experiencesTitle}
+            </h2>
           </Rise>
           <Rise delay={0.1}>
             <FactPanel
@@ -330,7 +339,7 @@ export default function LocationBlanesPage() {
       </Sheet>
 
       {/* Key destinations from Blanes */}
-      <Sheet tone="muted" next="page" labelledBy="blanes-dest-title">
+      <Sheet tone="muted" next="background" aria-labelledby="blanes-dest-title" contained>
         <div className="grid gap-10 lg:grid-cols-[5fr_7fr] lg:items-center lg:gap-16">
           <Rise>
             <Photo
@@ -339,7 +348,9 @@ export default function LocationBlanesPage() {
             />
           </Rise>
           <Rise delay={0.1}>
-            <SectionTitle id="blanes-dest-title">{s.destinationsTitle}</SectionTitle>
+            <h2 id="blanes-dest-title" className={H2}>
+              {s.destinationsTitle}
+            </h2>
             <FactPanel
               className="mt-8"
               items={[
@@ -358,10 +369,12 @@ export default function LocationBlanesPage() {
       </Sheet>
 
       {/* Local services */}
-      <Sheet tone="page" next="muted" labelledBy="blanes-services-title">
+      <Sheet tone="background" next="muted" aria-labelledby="blanes-services-title" contained>
         <div className="grid gap-10 lg:grid-cols-[5fr_7fr] lg:gap-16">
           <Rise>
-            <SectionTitle id="blanes-services-title">{s.servicesTitle}</SectionTitle>
+            <h2 id="blanes-services-title" className={H2}>
+              {s.servicesTitle}
+            </h2>
           </Rise>
           <Rise delay={0.1}>
             <FactPanel
@@ -391,7 +404,7 @@ export default function LocationBlanesPage() {
       </Sheet>
 
       {/* Nearby towns + related services (internal linking) */}
-      <Sheet tone="muted" next="page">
+      <Sheet tone="muted" next="background" contained>
         <RelatedLinks
           id="blanes-nearby-title"
           title={s.nearbyTownsTitle}
@@ -416,7 +429,7 @@ export default function LocationBlanesPage() {
 
       <SheetWrap next="muted">
         <PopularBoatsSection
-          bgClass={TONE_BG.page}
+          bgClass={TONE_BG.background}
           title={
             t.popularBoatsSection?.pages?.blanes?.title ?? "Barcos populares en el Puerto de Blanes"
           }
@@ -425,7 +438,7 @@ export default function LocationBlanesPage() {
         />
       </SheetWrap>
 
-      <LocationFaq id="blanes-faq" items={blanesFaqItems} next="navy" tone="muted" />
+      <FaqSheet idPrefix="blanes-faq" items={blanesFaqItems} next="navy" tone="muted" />
 
       <LocationCta
         title={s.ctaTitle}
@@ -433,13 +446,15 @@ export default function LocationBlanesPage() {
         buttonLabel={s.ctaButton}
         onClick={handleBookingWhatsApp}
         testId="button-book-blanes"
-        next="page"
+        next="background"
       />
 
       {/* Location map */}
-      <Sheet tone="page" next="muted" labelledBy="blanes-map-title">
+      <Sheet tone="background" next="muted" aria-labelledby="blanes-map-title" contained>
         <Rise>
-          <SectionTitle id="blanes-map-title">{s.mapTitle}</SectionTitle>
+          <h2 id="blanes-map-title" className={H2}>
+            {s.mapTitle}
+          </h2>
           <div className="mt-8 overflow-hidden rounded-2xl border border-border">
             <div className="h-64 w-full md:h-96">
               <iframe

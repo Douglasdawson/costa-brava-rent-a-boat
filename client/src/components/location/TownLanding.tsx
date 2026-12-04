@@ -7,17 +7,16 @@ import ActivitatumTeaser from "@/components/ActivitatumTeaser";
 import { InteractiveHoverButton } from "@/components/ui/interactive-hover-button";
 import {
   FactPanel,
+  FaqSheet,
+  H2,
   Lead,
-  LocationCta,
-  LocationFaq,
-  LocationHero,
   Photo,
   Rise,
-  SectionTitle,
   Sheet,
   SheetWrap,
   TONE_BG,
-} from "@/components/location/LocationKit";
+} from "@/components/page";
+import { LocationCta, LocationHero } from "@/components/location/LocationSections";
 import { useLanguage } from "@/hooks/use-language";
 import { useTranslations } from "@/lib/translations";
 
@@ -93,10 +92,12 @@ export default function TownLanding({
         onBook={onBook}
       />
 
-      <Sheet tone="page" next="muted" labelledBy={`${slug}-why-title`}>
+      <Sheet tone="background" next="muted" aria-labelledby={`${slug}-why-title`} contained>
         <div className="grid gap-10 lg:grid-cols-[7fr_5fr] lg:items-center lg:gap-16">
           <Rise>
-            <SectionTitle id={`${slug}-why-title`}>{s?.whyTitle}</SectionTitle>
+            <h2 id={`${slug}-why-title`} className={H2}>
+              {s?.whyTitle}
+            </h2>
             <FactPanel
               className="mt-8"
               items={[
@@ -113,13 +114,15 @@ export default function TownLanding({
         </div>
       </Sheet>
 
-      <Sheet tone="muted" next="page" labelledBy={`${slug}-town-title`}>
+      <Sheet tone="muted" next="background" aria-labelledby={`${slug}-town-title`} contained>
         <div className="grid gap-10 lg:grid-cols-[5fr_7fr] lg:items-center lg:gap-16">
           <Rise>
             <Photo src={COAST_IMG} alt={coastAlt} />
           </Rise>
           <Rise delay={0.1}>
-            <SectionTitle id={`${slug}-town-title`}>{s?.townTitle}</SectionTitle>
+            <h2 id={`${slug}-town-title`} className={H2}>
+              {s?.townTitle}
+            </h2>
             <Lead text={s?.townIntro} className="mt-5" />
             <FactPanel
               className="mt-8"
@@ -133,10 +136,12 @@ export default function TownLanding({
         </div>
       </Sheet>
 
-      <Sheet tone="page" next="muted" labelledBy={`${slug}-how-title`}>
+      <Sheet tone="background" next="muted" aria-labelledby={`${slug}-how-title`} contained>
         <div className="grid gap-10 lg:grid-cols-[5fr_7fr] lg:gap-16">
           <Rise>
-            <SectionTitle id={`${slug}-how-title`}>{s?.howTitle}</SectionTitle>
+            <h2 id={`${slug}-how-title`} className={H2}>
+              {s?.howTitle}
+            </h2>
           </Rise>
           <Rise delay={0.1}>
             <FactPanel
@@ -151,10 +156,12 @@ export default function TownLanding({
         </div>
       </Sheet>
 
-      <Sheet tone="muted" next="page" labelledBy={`${slug}-dests-title`}>
+      <Sheet tone="muted" next="background" aria-labelledby={`${slug}-dests-title`} contained>
         <div className="grid gap-10 lg:grid-cols-[5fr_7fr] lg:gap-16">
           <Rise>
-            <SectionTitle id={`${slug}-dests-title`}>{s?.destsTitle}</SectionTitle>
+            <h2 id={`${slug}-dests-title`} className={H2}>
+              {s?.destsTitle}
+            </h2>
             <Lead text={s?.destsIntro} className="mt-5" />
           </Rise>
           <Rise delay={0.1}>
@@ -169,10 +176,12 @@ export default function TownLanding({
         </div>
       </Sheet>
 
-      <Sheet tone="page" next="navy" labelledBy={`${slug}-pricing-title`}>
+      <Sheet tone="background" next="navy" aria-labelledby={`${slug}-pricing-title`} contained>
         <div className="grid gap-10 lg:grid-cols-[5fr_7fr] lg:gap-16">
           <Rise>
-            <SectionTitle id={`${slug}-pricing-title`}>{s?.pricingTitle}</SectionTitle>
+            <h2 id={`${slug}-pricing-title`} className={H2}>
+              {s?.pricingTitle}
+            </h2>
             <Lead text={s?.pricingIntro} className="mt-5" />
             <InteractiveHoverButton
               tone="dark"
@@ -213,7 +222,7 @@ export default function TownLanding({
         next="muted"
       />
 
-      <SheetWrap next="page">
+      <SheetWrap next="background">
         <PopularBoatsSection
           bgClass={TONE_BG.muted}
           title={pop?.[slug]?.title ?? "Barcos populares para alquilar desde el Puerto de Blanes"}
@@ -222,7 +231,7 @@ export default function TownLanding({
         />
       </SheetWrap>
 
-      <LocationFaq id={`${slug}-faq`} title={s?.faqTitle} items={faqItems} next="muted" />
+      <FaqSheet idPrefix={`${slug}-faq`} title={s?.faqTitle} items={faqItems} next="muted" />
 
       {showActivitatum && <ActivitatumTeaser topic="blanes" surface="city-landing" />}
       <RelatedLocationsSection currentLocation={slug} />

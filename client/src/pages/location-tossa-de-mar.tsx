@@ -32,17 +32,16 @@ import { trackLocationPageView } from "@/utils/analytics";
 import PopularBoatsSection from "@/components/PopularBoatsSection";
 import {
   FactPanel,
-  LocationCta,
-  LocationFaq,
-  LocationHero,
+  FaqSheet,
+  H2,
   Photo,
   RelatedLinks,
   Rise,
-  SectionTitle,
   Sheet,
   SheetWrap,
   TONE_BG,
-} from "@/components/location/LocationKit";
+} from "@/components/page";
+import { LocationCta, LocationHero } from "@/components/location/LocationSections";
 import ActivitatumTeaser from "@/components/ActivitatumTeaser";
 import { BookingStickyBar } from "@/components/MobileStickyBar";
 
@@ -182,7 +181,7 @@ export default function LocationTossaPage() {
       {/* Honest warning: Tossa is out of range for licence-free boats. Putting
           this immediately under the hero anchors the commercial positioning
           before any other content so users and crawlers see it first. */}
-      <Sheet tone="page" next="page" className="py-8 sm:py-10">
+      <Sheet tone="background" next="background" className="py-8 sm:py-10" contained>
         <Rise className="flex items-start gap-4 rounded-2xl border border-amber-300 bg-amber-50 p-5 dark:border-amber-500/40 dark:bg-amber-950/30 sm:p-6">
           <AlertTriangle
             className="mt-0.5 h-5 w-5 shrink-0 text-amber-600 dark:text-amber-400"
@@ -199,10 +198,18 @@ export default function LocationTossaPage() {
       </Sheet>
 
       {/* Why visit Tossa de Mar by boat */}
-      <Sheet tone="page" next="muted" labelledBy="tossa-why-title" className="pt-8 sm:pt-12">
+      <Sheet
+        tone="background"
+        next="muted"
+        aria-labelledby="tossa-why-title"
+        className="pt-8 sm:pt-12"
+        contained
+      >
         <div className="grid gap-10 lg:grid-cols-[7fr_5fr] lg:items-center lg:gap-16">
           <Rise>
-            <SectionTitle id="tossa-why-title">{s.whyTossaTitle}</SectionTitle>
+            <h2 id="tossa-why-title" className={H2}>
+              {s.whyTossaTitle}
+            </h2>
             <FactPanel
               className="mt-8"
               items={[
@@ -223,13 +230,15 @@ export default function LocationTossaPage() {
       </Sheet>
 
       {/* Main beaches and historic sites */}
-      <Sheet tone="muted" next="page" labelledBy="tossa-attractions-title">
+      <Sheet tone="muted" next="background" aria-labelledby="tossa-attractions-title" contained>
         <div className="grid gap-10 lg:grid-cols-[5fr_7fr] lg:items-center lg:gap-16">
           <Rise>
             <Photo src="/images/blog/ruta-costera.webp" alt="Ruta costera por la Costa Brava" />
           </Rise>
           <Rise delay={0.1}>
-            <SectionTitle id="tossa-attractions-title">{s.attractionsTitle}</SectionTitle>
+            <h2 id="tossa-attractions-title" className={H2}>
+              {s.attractionsTitle}
+            </h2>
             <FactPanel
               className="mt-8"
               items={[
@@ -253,10 +262,12 @@ export default function LocationTossaPage() {
       </Sheet>
 
       {/* What to do in Tossa */}
-      <Sheet tone="page" next="muted" labelledBy="tossa-todo-title">
+      <Sheet tone="background" next="muted" aria-labelledby="tossa-todo-title" contained>
         <div className="grid gap-10 lg:grid-cols-[5fr_7fr] lg:gap-16">
           <Rise>
-            <SectionTitle id="tossa-todo-title">{s.whatToDoTitle}</SectionTitle>
+            <h2 id="tossa-todo-title" className={H2}>
+              {s.whatToDoTitle}
+            </h2>
           </Rise>
           <Rise delay={0.1}>
             <FactPanel
@@ -286,10 +297,12 @@ export default function LocationTossaPage() {
       </Sheet>
 
       {/* Navigation tips */}
-      <Sheet tone="muted" next="page" labelledBy="tossa-tips-title">
+      <Sheet tone="muted" next="background" aria-labelledby="tossa-tips-title" contained>
         <div className="grid gap-10 lg:grid-cols-[5fr_7fr] lg:gap-16">
           <Rise>
-            <SectionTitle id="tossa-tips-title">{s.navigationTipsTitle}</SectionTitle>
+            <h2 id="tossa-tips-title" className={H2}>
+              {s.navigationTipsTitle}
+            </h2>
           </Rise>
           <Rise delay={0.1}>
             <FactPanel
@@ -305,7 +318,7 @@ export default function LocationTossaPage() {
       </Sheet>
 
       {/* Cross-linking to southern towns + related services */}
-      <Sheet tone="page" next="navy">
+      <Sheet tone="background" next="navy" contained>
         <RelatedLinks
           id="tossa-related-title"
           title={s.relatedTitle}
@@ -332,7 +345,7 @@ export default function LocationTossaPage() {
         next="muted"
       />
 
-      <SheetWrap next="page">
+      <SheetWrap next="background">
         <PopularBoatsSection
           bgClass={TONE_BG.muted}
           title={t.popularBoatsSection?.pages?.tossa?.title ?? "Barcos para tu ruta a Tossa de Mar"}
@@ -347,8 +360,8 @@ export default function LocationTossaPage() {
         />
       </SheetWrap>
 
-      <LocationFaq
-        id="tossa-faq"
+      <FaqSheet
+        idPrefix="tossa-faq"
         title="Preguntas frecuentes sobre Tossa de Mar en barco"
         items={processedFaqItems}
         next="muted"

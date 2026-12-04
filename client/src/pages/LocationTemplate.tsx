@@ -26,17 +26,16 @@ import ActivitatumTeaser from "@/components/ActivitatumTeaser";
 import { HeroImage } from "@/components/HeroImage";
 import {
   FactPanel,
+  FaqSheet,
+  H2,
   Lead,
-  LocationCta,
-  LocationFaq,
-  LocationHero,
   Photo,
   Rise,
-  SectionTitle,
   Sheet,
   SheetWrap,
   TONE_BG,
-} from "@/components/location/LocationKit";
+} from "@/components/page";
+import { LocationCta, LocationHero } from "@/components/location/LocationSections";
 import { BookingStickyBar } from "@/components/MobileStickyBar";
 
 // ---------------------------------------------------------------------------
@@ -286,10 +285,12 @@ export default function LocationTemplate({ config, extraCards, afterFaq }: Locat
       {s && (
         <>
           {/* Why rent from Blanes: ruled panel + photo */}
-          <Sheet tone="page" next="muted" labelledBy="loc-why-title">
+          <Sheet tone="background" next="muted" aria-labelledby="loc-why-title" contained>
             <div className="grid gap-10 lg:grid-cols-[7fr_5fr] lg:items-center lg:gap-16">
               <Rise>
-                <SectionTitle id="loc-why-title">{s.whyRentTitle}</SectionTitle>
+                <h2 id="loc-why-title" className={H2}>
+                  {s.whyRentTitle}
+                </h2>
                 <FactPanel
                   className="mt-8"
                   items={[
@@ -307,13 +308,15 @@ export default function LocationTemplate({ config, extraCards, afterFaq }: Locat
           </Sheet>
 
           {/* Town attractions: coast photo + three rows */}
-          <Sheet tone="muted" next="page" labelledBy="loc-attractions-title">
+          <Sheet tone="muted" next="background" aria-labelledby="loc-attractions-title" contained>
             <div className="grid gap-10 lg:grid-cols-[5fr_7fr] lg:items-center lg:gap-16">
               <Rise>
                 <Photo src={coastBreakImg.src} alt={coastBreakImg.alt} />
               </Rise>
               <Rise delay={0.1}>
-                <SectionTitle id="loc-attractions-title">{s.townAttractionsTitle}</SectionTitle>
+                <h2 id="loc-attractions-title" className={H2}>
+                  {s.townAttractionsTitle}
+                </h2>
                 <FactPanel
                   className="mt-8"
                   items={config.attractions.map((attr, i) => ({
@@ -327,10 +330,12 @@ export default function LocationTemplate({ config, extraCards, afterFaq }: Locat
           </Sheet>
 
           {/* How to get to Blanes */}
-          <Sheet tone="page" next="muted" labelledBy="loc-how-title">
+          <Sheet tone="background" next="muted" aria-labelledby="loc-how-title" contained>
             <div className="grid gap-10 lg:grid-cols-[5fr_7fr] lg:gap-16">
               <Rise>
-                <SectionTitle id="loc-how-title">{s.howToGetTitle}</SectionTitle>
+                <h2 id="loc-how-title" className={H2}>
+                  {s.howToGetTitle}
+                </h2>
               </Rise>
               <Rise delay={0.1}>
                 <FactPanel
@@ -346,10 +351,12 @@ export default function LocationTemplate({ config, extraCards, afterFaq }: Locat
           </Sheet>
 
           {/* Boat destinations: real links as rows */}
-          <Sheet tone="muted" next="navy" labelledBy="loc-dest-title">
+          <Sheet tone="muted" next="navy" aria-labelledby="loc-dest-title" contained>
             <div className="grid gap-10 lg:grid-cols-[5fr_7fr] lg:gap-16">
               <Rise>
-                <SectionTitle id="loc-dest-title">{s.boatDestinationsTitle}</SectionTitle>
+                <h2 id="loc-dest-title" className={H2}>
+                  {s.boatDestinationsTitle}
+                </h2>
                 <Lead text={s.boatDestinationsDesc} className="mt-5" />
               </Rise>
               <Rise delay={0.1}>
@@ -375,7 +382,7 @@ export default function LocationTemplate({ config, extraCards, afterFaq }: Locat
           buttonLabel={s.ctaButton}
           onClick={handleBookingWhatsApp}
           testId={`button-whatsapp-${config.slug}`}
-          next={config.popularBoats ? "muted" : "page"}
+          next={config.popularBoats ? "muted" : "background"}
         />
       )}
 
@@ -383,7 +390,7 @@ export default function LocationTemplate({ config, extraCards, afterFaq }: Locat
           (t.popularBoatsSection.pages.<town>) so non-Spanish visitors don't see the
           Spanish config fallback. */}
       {config.popularBoats && (
-        <SheetWrap next="page">
+        <SheetWrap next="background">
           <PopularBoatsSection
             bgClass={TONE_BG.muted}
             title={popularPages?.[config.translationKey]?.title ?? config.popularBoats.title}
@@ -397,7 +404,7 @@ export default function LocationTemplate({ config, extraCards, afterFaq }: Locat
         </SheetWrap>
       )}
 
-      <LocationFaq id="loc-faq" title={config.faqTitle} items={processedFaqItems} next="muted" />
+      <FaqSheet idPrefix="loc-faq" title={config.faqTitle} items={processedFaqItems} next="muted" />
 
       {afterFaq}
 

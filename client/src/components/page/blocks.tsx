@@ -611,3 +611,37 @@ export function PhotoBand({
     </Sheet>
   );
 }
+
+/** Section intro: one highlighted sentence, the rest smaller and muted. */
+export function Lead({ text, className }: { text?: string; className?: string }) {
+  if (!text) return null;
+  const [lead, restList] = splitSentences(text);
+  const rest = restList.join(" ");
+  return (
+    <div className={cn("max-w-xl", className)}>
+      <p className="text-lg font-medium leading-snug text-foreground text-pretty sm:text-xl">
+        {lead}
+      </p>
+      {rest && (
+        <p className="mt-3 text-base leading-relaxed text-muted-foreground text-pretty">{rest}</p>
+      )}
+    </div>
+  );
+}
+
+/** Photo with a gentle hover zoom, rounded like the cards (4:3, 4:5 on desktop). */
+export function Photo({ src, alt, className }: { src: string; alt: string; className?: string }) {
+  return (
+    <div className={cn("group/photo overflow-hidden rounded-2xl", className)}>
+      <img
+        src={src}
+        alt={alt}
+        width={800}
+        height={600}
+        loading="lazy"
+        decoding="async"
+        className="aspect-[4/3] w-full object-cover transition-transform duration-700 ease-out motion-reduce:transition-none [@media(hover:hover)]:group-hover/photo:scale-[1.03] lg:aspect-[4/5]"
+      />
+    </div>
+  );
+}

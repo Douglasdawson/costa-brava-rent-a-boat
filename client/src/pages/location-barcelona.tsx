@@ -19,18 +19,8 @@ import {
 import { trackLocationPageView } from "@/utils/analytics";
 import PopularBoatsSection from "@/components/PopularBoatsSection";
 import { InteractiveHoverButton } from "@/components/ui/interactive-hover-button";
-import {
-  FactPanel,
-  LocationCta,
-  LocationFaq,
-  LocationHero,
-  Photo,
-  Rise,
-  SectionTitle,
-  Sheet,
-  SheetWrap,
-  TONE_BG,
-} from "@/components/location/LocationKit";
+import { FactPanel, FaqSheet, H2, Photo, Rise, Sheet, SheetWrap, TONE_BG } from "@/components/page";
+import { LocationCta, LocationHero } from "@/components/location/LocationSections";
 import { BookingStickyBar } from "@/components/MobileStickyBar";
 
 export default function LocationBarcelonaPage() {
@@ -134,10 +124,12 @@ export default function LocationBarcelonaPage() {
       />
 
       {/* Why Blanes instead of Barcelona */}
-      <Sheet tone="page" next="muted" labelledBy="bcn-why-title">
+      <Sheet tone="background" next="muted" aria-labelledby="bcn-why-title" contained>
         <div className="grid gap-10 lg:grid-cols-[7fr_5fr] lg:items-center lg:gap-16">
           <Rise>
-            <SectionTitle id="bcn-why-title">{lb.whyBlanes.title}</SectionTitle>
+            <h2 id="bcn-why-title" className={H2}>
+              {lb.whyBlanes.title}
+            </h2>
             <FactPanel
               className="mt-8"
               items={[
@@ -158,7 +150,7 @@ export default function LocationBarcelonaPage() {
       </Sheet>
 
       {/* How to get from Barcelona */}
-      <Sheet tone="muted" next="page" labelledBy="bcn-how-title">
+      <Sheet tone="muted" next="background" aria-labelledby="bcn-how-title" contained>
         <div className="grid gap-10 lg:grid-cols-[5fr_7fr] lg:items-center lg:gap-16">
           <Rise>
             <Photo
@@ -167,7 +159,9 @@ export default function LocationBarcelonaPage() {
             />
           </Rise>
           <Rise delay={0.1}>
-            <SectionTitle id="bcn-how-title">{lb.howToGet.title}</SectionTitle>
+            <h2 id="bcn-how-title" className={H2}>
+              {lb.howToGet.title}
+            </h2>
             <FactPanel
               className="mt-8"
               items={[
@@ -196,10 +190,12 @@ export default function LocationBarcelonaPage() {
       </Sheet>
 
       {/* Our boats */}
-      <Sheet tone="page" next="muted" labelledBy="bcn-boats-title">
+      <Sheet tone="background" next="muted" aria-labelledby="bcn-boats-title" contained>
         <div className="grid gap-10 lg:grid-cols-[5fr_7fr] lg:gap-16">
           <Rise>
-            <SectionTitle id="bcn-boats-title">{lb.boats.title}</SectionTitle>
+            <h2 id="bcn-boats-title" className={H2}>
+              {lb.boats.title}
+            </h2>
             <InteractiveHoverButton
               tone="dark"
               as="a"
@@ -234,7 +230,7 @@ export default function LocationBarcelonaPage() {
         </div>
       </Sheet>
 
-      <SheetWrap next="page">
+      <SheetWrap next="background">
         <PopularBoatsSection
           bgClass={TONE_BG.muted}
           title={
@@ -254,7 +250,7 @@ export default function LocationBarcelonaPage() {
         />
       </SheetWrap>
 
-      <LocationFaq id="bcn-faq" title={lb.faqTitle} items={processedFaqItems} next="navy" />
+      <FaqSheet idPrefix="bcn-faq" title={lb.faqTitle} items={processedFaqItems} next="navy" />
 
       <LocationCta
         title={lb.cta.title}
@@ -267,9 +263,11 @@ export default function LocationBarcelonaPage() {
 
       {/* Blog section: closes over the footer colour */}
       <div className="bg-foreground dark:bg-[hsl(215_45%_16%)]">
-        <Sheet tone="muted" next="ink" labelledBy="bcn-blog-title">
+        <Sheet tone="muted" next="footer" aria-labelledby="bcn-blog-title" contained>
           <Rise className="max-w-2xl">
-            <SectionTitle id="bcn-blog-title">{lb.blog.title}</SectionTitle>
+            <h2 id="bcn-blog-title" className={H2}>
+              {lb.blog.title}
+            </h2>
             <p
               className="mt-5 text-base leading-relaxed text-muted-foreground text-pretty sm:text-lg [&_a]:font-medium [&_a]:text-foreground [&_a]:underline [&_a]:underline-offset-4"
               dangerouslySetInnerHTML={{

@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { InteractiveHoverButton } from "@/components/ui/interactive-hover-button";
 import { H2, Sheet, Rise, LeadText, CheckPanel, PageHero, FaqSheet } from "@/components/page";
+import { FoldGroup } from "@/components/FoldGroup";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import { SEO } from "@/components/SEO";
@@ -14,7 +15,6 @@ import {
   generateTouristTripSchema,
 } from "@/utils/seo-schemas";
 import RelatedContent from "@/components/RelatedContent";
-import ReviewsSection from "@/components/ReviewsSection";
 import { getJetSkiProduct, type JetSkiProduct } from "@shared/jetskiProducts";
 import type { PageKey } from "@shared/i18n-routes";
 import { MobileStickyBar } from "@/components/MobileStickyBar";
@@ -53,6 +53,17 @@ export default function JetSkiLanding({ productId, pageKey, copyKey }: JetSkiLan
     `${c?.hero?.title || product.name} | ${g?.fromLabel || "desde"} ${minPrice}€ · Blanes`;
   const seoDescription = c?.hero?.subtitle || product.subtitle;
   const seoKeywords = c?.navLabel || product.name;
+
+  const detail = [
+    (c?.requirements || []).length > 0 && {
+      title: g?.requirementsTitle || "Requisitos",
+      content: <CheckPanel align="center" items={c!.requirements!} />,
+    },
+    included.length > 0 && {
+      title: g?.includedTitle || "Qué incluye",
+      content: <CheckPanel align="center" items={included} />,
+    },
+  ].filter((x): x is { title: string; content: JSX.Element } => Boolean(x));
 
   const faqItems = (c?.faq || []).map(f => ({ question: f.q, answer: f.a }));
   const jsonLd = [
@@ -150,38 +161,38 @@ export default function JetSkiLanding({ productId, pageKey, copyKey }: JetSkiLan
           facts={c?.chips}
         />
 
-        {/* INTRO */}
-        {c?.intro && (
-          <Sheet contained next="muted" className="py-12 sm:py-16">
-            <Rise>
-              <LeadText
-                text={c.intro}
-                className="mx-auto max-w-3xl text-center text-lg sm:text-xl [&>span:first-child]:text-xl sm:[&>span:first-child]:text-2xl"
-              />
-            </Rise>
-          </Sheet>
-        )}
-
-        {/* CÓMO ES */}
-        {(c?.how || []).length > 0 && (
-          <Sheet contained tone="muted" next="background">
-            <div className="grid gap-10 lg:grid-cols-[5fr_7fr] lg:gap-16">
+        {/* INTRO + CÓMO ES */}
+        {(c?.intro || (c?.how || []).length > 0) && (
+          <Sheet contained next="muted">
+            {c?.intro && (
               <Rise>
-                <h2 className={H2}>{c?.howTitle}</h2>
+                <LeadText
+                  text={c.intro}
+                  className="mx-auto max-w-3xl text-center text-lg sm:text-xl [&>span:first-child]:text-xl sm:[&>span:first-child]:text-2xl"
+                />
               </Rise>
-              <Rise delay={0.1} className="space-y-5">
-                {c!.how!.map(para => (
-                  <div key={para} className="border-t border-border pt-5">
-                    <LeadText text={para} />
-                  </div>
-                ))}
-              </Rise>
-            </div>
+            )}
+            {(c?.how || []).length > 0 && (
+              <div
+                className={`grid gap-10 lg:grid-cols-[5fr_7fr] lg:gap-16 ${c?.intro ? "mt-14 sm:mt-16" : ""}`}
+              >
+                <Rise>
+                  <h2 className={H2}>{c?.howTitle}</h2>
+                </Rise>
+                <Rise delay={0.1} className="space-y-5">
+                  {c!.how!.map(para => (
+                    <div key={para} className="border-t border-border pt-5">
+                      <LeadText text={para} />
+                    </div>
+                  ))}
+                </Rise>
+              </div>
+            )}
           </Sheet>
         )}
 
-        {/* FRANJAS Y PRECIOS */}
-        <Sheet contained next="muted" containerClassName="max-w-3xl">
+        {/* FRANJAS Y PRECIOS (+ requisitos e incluye, plegados) */}
+        <Sheet contained tone="muted" next="background" containerClassName="max-w-3xl">
           <Rise>
             <h2 className={H2}>{g?.slotsTitle || "Franjas y precios"}</h2>
             <ul className="mt-10 overflow-hidden rounded-2xl border border-border bg-card">
@@ -218,29 +229,12 @@ export default function JetSkiLanding({ productId, pageKey, copyKey }: JetSkiLan
               <p className="mt-2 text-xs text-muted-foreground">{g?.reassurance}</p>
             </div>
           </Rise>
-        </Sheet>
-
-        {/* REQUISITOS + INCLUYE */}
-        {((c?.requirements || []).length > 0 || included.length > 0) && (
-          <Sheet contained tone="muted" next="background">
-            <Rise>
-              <div className="grid gap-10 md:grid-cols-2">
-                {(c?.requirements || []).length > 0 && (
-                  <div>
-                    <h2 className={`${H2} mb-8`}>{g?.requirementsTitle || "Requisitos"}</h2>
-                    <CheckPanel align="center" items={c!.requirements!} />
-                  </div>
-                )}
-                {included.length > 0 && (
-                  <div>
-                    <h2 className={`${H2} mb-8`}>{g?.includedTitle || "Qué incluye"}</h2>
-                    <CheckPanel align="center" items={included} />
-                  </div>
-                )}
-              </div>
+          {detail.length > 0 && (
+            <Rise className="mt-12">
+              <FoldGroup idPrefix="jetski-detail" items={detail} />
             </Rise>
-          </Sheet>
-        )}
+          )}
+        </Sheet>
 
         {/* FAQ */}
         <FaqSheet
@@ -271,7 +265,6 @@ export default function JetSkiLanding({ productId, pageKey, copyKey }: JetSkiLan
           </div>
         </MobileStickyBar>
 
-        <ReviewsSection />
         <RelatedContent currentPage={pageKey} />
       </main>
       <Footer />

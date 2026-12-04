@@ -30,6 +30,7 @@ import {
   PILL_ON_NAVY,
   PageShell,
 } from "@/components/page";
+import { FoldGroup } from "@/components/FoldGroup";
 
 const faqsFallback: Array<{ question: string; answer: string }> = [];
 
@@ -169,7 +170,7 @@ export default function ActivitySnorkelPage() {
               <Feature title={s?.whyNoExpTitle ?? ""} text={s?.whyNoExpDesc} />
             </div>
           </Rise>
-          <Rise delay={0.1}>
+          <Rise delay={0.1} className="hidden lg:block">
             <img
               src="/images/alquiler-barco-trimarchi-57s-rent-a-boat-costa-brava-blanes-amigos-snorkel.webp"
               alt="Friends enjoying snorkeling from a rented boat"
@@ -203,25 +204,8 @@ export default function ActivitySnorkelPage() {
         </Rise>
       </Sheet>
 
-      {/* Equipment */}
-      <Sheet contained next="muted">
-        <Rise>
-          <h2 className={H2}>{s?.equipmentTitle}</h2>
-          <div className="mt-10 grid gap-10 md:grid-cols-2">
-            <div>
-              <h3 className={`${H3} mb-4`}>{s?.includedTitle}</h3>
-              <CheckPanel align="center" items={s?.includedItems ?? []} />
-            </div>
-            <div>
-              <h3 className={`${H3} mb-4`}>{s?.rentalTitle}</h3>
-              <CheckPanel align="center" items={s?.rentalItems ?? []} />
-            </div>
-          </div>
-        </Rise>
-      </Sheet>
-
       {/* Recommended boats */}
-      <Sheet contained tone="muted" next="background">
+      <Sheet contained next="muted">
         <Rise>
           <h2 className={H2}>{s?.boatsTitle}</h2>
           <div className="mt-10 grid gap-6 md:grid-cols-2">
@@ -248,47 +232,64 @@ export default function ActivitySnorkelPage() {
         </Rise>
       </Sheet>
 
-      {/* Suggested route + links */}
-      <Sheet contained next="navy">
-        <div className="grid gap-10 lg:grid-cols-[5fr_7fr] lg:gap-16">
-          <Rise>
-            <h2 className={H2}>{s?.routeTitle}</h2>
-          </Rise>
-          <Rise delay={0.1}>
-            <ol className="overflow-hidden rounded-2xl border border-border bg-card">
-              {(s?.routeSteps ?? []).map((step, i) => (
-                <li
-                  key={step.title}
-                  className="flex gap-4 border-b border-border px-5 py-4 last:border-b-0 sm:px-6"
-                >
-                  <span className="w-5 shrink-0 font-heading text-base font-semibold tabular-nums text-muted-foreground">
-                    {i + 1}
-                  </span>
+      {/* Detail, folded: route, equipment, links */}
+      <Sheet contained tone="muted" next="navy" containerClassName="max-w-4xl">
+        <FoldGroup
+          idPrefix="snorkel-detail"
+          items={[
+            {
+              title: s?.routeTitle,
+              content: (
+                <ol className="divide-y divide-border">
+                  {(s?.routeSteps ?? []).map((step, i) => (
+                    <li key={step.title} className="flex gap-4 py-3 first:pt-0 last:pb-0">
+                      <span className="w-5 shrink-0 font-heading text-base font-semibold tabular-nums text-muted-foreground">
+                        {i + 1}
+                      </span>
+                      <div>
+                        <h3 className="text-base font-semibold leading-snug text-foreground">
+                          {step.title}
+                        </h3>
+                        <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
+                          {step.desc}
+                        </p>
+                      </div>
+                    </li>
+                  ))}
+                </ol>
+              ),
+            },
+            {
+              title: s?.equipmentTitle,
+              content: (
+                <div className="grid gap-6 md:grid-cols-2">
                   <div>
-                    <h3 className="text-base font-semibold leading-snug text-foreground">
-                      {step.title}
-                    </h3>
-                    <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
-                      {step.desc}
-                    </p>
+                    <h3 className={`${H3} mb-3 text-foreground`}>{s?.includedTitle}</h3>
+                    <CheckPanel align="center" items={s?.includedItems ?? []} />
                   </div>
-                </li>
-              ))}
-            </ol>
-          </Rise>
-        </div>
-        <Rise className="mt-16">
-          <LinkList
-            title={s?.exploreTitle}
-            links={[
-              { href: localizedPath("categoryCaptained"), label: s?.linkNoLicense },
-              { href: localizedPath("categoryLicensed"), label: s?.linkLicensed },
-              { href: localizedPath("activityFamilies"), label: s?.linkFamilies },
-              { href: localizedPath("pricing"), label: s?.linkPrices },
-              { href: localizedPath("routes"), label: s?.linkRoutes },
-            ]}
-          />
-        </Rise>
+                  <div>
+                    <h3 className={`${H3} mb-3 text-foreground`}>{s?.rentalTitle}</h3>
+                    <CheckPanel align="center" items={s?.rentalItems ?? []} />
+                  </div>
+                </div>
+              ),
+            },
+            {
+              title: s?.exploreTitle,
+              content: (
+                <LinkList
+                  links={[
+                    { href: localizedPath("categoryCaptained"), label: s?.linkNoLicense },
+                    { href: localizedPath("categoryLicensed"), label: s?.linkLicensed },
+                    { href: localizedPath("activityFamilies"), label: s?.linkFamilies },
+                    { href: localizedPath("pricing"), label: s?.linkPrices },
+                    { href: localizedPath("routes"), label: s?.linkRoutes },
+                  ]}
+                />
+              ),
+            },
+          ]}
+        />
       </Sheet>
 
       <CtaSheet

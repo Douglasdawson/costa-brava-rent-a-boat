@@ -18,7 +18,6 @@ import {
   Sheet,
   Rise,
   Feature,
-  LeadText,
   CheckPanel,
   LinkList,
   PageHero,
@@ -29,6 +28,7 @@ import {
   PILL_ON_NAVY,
   PageShell,
 } from "@/components/page";
+import { FoldGroup } from "@/components/FoldGroup";
 
 const faqsFallback: Array<{ question: string; answer: string }> = [];
 
@@ -149,7 +149,7 @@ export default function ActivityFishingPage() {
               <Feature title={fi?.whySeasonTitle ?? ""} text={fi?.whySeasonDesc} />
             </div>
           </Rise>
-          <Rise delay={0.1}>
+          <Rise delay={0.1} className="hidden lg:block">
             <img
               src="/images/boats/pacific-craft/alquiler-barco-pacific-craft-625-rent-a-boat-costa-brava-blanes-fondeado-bahia.webp"
               alt="Boat anchored in a bay ready for fishing on the Costa Brava"
@@ -166,36 +166,36 @@ export default function ActivityFishingPage() {
       <Sheet contained tone="muted" next="background">
         <Rise>
           <h2 className={H2}>{fi?.speciesTitle}</h2>
-          <div className="mt-10 overflow-hidden rounded-2xl border border-border bg-card">
-            {fishSpecies.map(species => (
-              <div
-                key={species.name}
-                className="grid gap-3 border-b border-border px-5 py-5 last:border-b-0 sm:px-6 md:grid-cols-[minmax(0,1fr)_minmax(0,3fr)] md:gap-8"
-              >
-                <h3 className={H3}>{species.name}</h3>
-                <dl className="grid gap-x-6 gap-y-2 text-base sm:grid-cols-3">
+          <FoldGroup
+            idPrefix="fishing-species"
+            headingLevel={3}
+            className="mt-10"
+            items={fishSpecies.map(species => ({
+              title: species.name,
+              content: (
+                <dl className="grid gap-x-6 gap-y-3 text-base sm:grid-cols-3">
                   <div>
                     <dt className="text-sm font-medium text-foreground">
                       {fi?.seasonLabel ?? "Temporada:"}
                     </dt>
-                    <dd className="text-muted-foreground">{species.season}</dd>
+                    <dd>{species.season}</dd>
                   </div>
                   <div>
                     <dt className="text-sm font-medium text-foreground">
                       {fi?.whereLabel ?? "Dónde:"}
                     </dt>
-                    <dd className="text-muted-foreground">{species.where}</dd>
+                    <dd>{species.where}</dd>
                   </div>
                   <div>
                     <dt className="text-sm font-medium text-foreground">
                       {fi?.techniqueLabel ?? "Técnica:"}
                     </dt>
-                    <dd className="text-muted-foreground">{species.technique}</dd>
+                    <dd>{species.technique}</dd>
                   </div>
                 </dl>
-              </div>
-            ))}
-          </div>
+              ),
+            }))}
+          />
         </Rise>
       </Sheet>
 
@@ -240,73 +240,81 @@ export default function ActivityFishingPage() {
         </Rise>
       </Sheet>
 
-      {/* Fishing spots */}
-      <Sheet contained tone="muted" next="background">
-        <Rise>
-          <h2 className={H2}>{fi?.spotsTitle}</h2>
-          <div className="mt-10 grid gap-x-10 gap-y-8 md:grid-cols-3">
-            {fishingSpots.map(spot => (
-              <Feature
-                key={spot.name}
-                title={spot.name}
-                meta={`${spot.distance} · ${fi?.targetLabel ?? "Objetivo:"} ${spot.target}`}
-                text={spot.description}
-              />
-            ))}
-          </div>
-        </Rise>
-      </Sheet>
-
-      {/* Regulations */}
-      <Sheet contained next="muted">
-        <Rise>
-          <h2 className={H2}>{fi?.regulationsTitle}</h2>
-          <div className="mt-10 grid gap-10 md:grid-cols-2">
-            <div className="space-y-8">
-              <Feature title={fi?.licenseTitle ?? ""} text={fi?.licenseDesc} />
-              <div>
-                <h3 className={`${H3} mb-4`}>{fi?.catchLimitsTitle}</h3>
-                <CheckPanel align="center" items={fi?.catchLimitsItems ?? []} />
-              </div>
-            </div>
-            <div className="space-y-8">
-              <div>
-                <h3 className={`${H3} mb-4`}>{fi?.minSizesTitle}</h3>
-                <CheckPanel align="center" items={fi?.minSizesItems ?? []} />
-              </div>
-              <Feature title={fi?.prohibitedTitle ?? ""} text={fi?.prohibitedDesc} />
-            </div>
-          </div>
-        </Rise>
-      </Sheet>
-
-      {/* Equipment + links */}
-      <Sheet contained tone="muted" next="navy">
-        <Rise>
-          <h2 className={H2}>{fi?.equipmentTitle}</h2>
-          <div className="mt-10 grid gap-10 md:grid-cols-2">
-            <div>
-              <h3 className={`${H3} mb-4`}>{fi?.whatToBringTitle}</h3>
-              <CheckPanel align="center" items={fi?.whatToBringItems ?? []} />
-            </div>
-            <div className="space-y-8">
-              <Feature title={fi?.whereBaitTitle ?? ""} text={fi?.whereBaitDesc} />
-              <Feature title={fi?.recommendationsTitle ?? ""} text={fi?.recommendationsDesc} />
-            </div>
-          </div>
-        </Rise>
-        <Rise className="mt-16">
-          <LinkList
-            title={fi?.exploreTitle}
-            links={[
-              { href: localizedPath("categoryLicensed"), label: fi?.linkLicensed },
-              { href: localizedPath("navigationLicense"), label: fi?.linkNoLicense },
-              { href: localizedPath("activitySnorkel"), label: fi?.linkSnorkel },
-              { href: localizedPath("pricing"), label: fi?.linkPrices },
-              { href: localizedPath("locationBlanes"), label: fi?.linkBlanes },
-            ]}
-          />
-        </Rise>
+      {/* Detail, folded: spots, regulations, equipment, links */}
+      <Sheet contained tone="muted" next="navy" containerClassName="max-w-4xl">
+        <FoldGroup
+          idPrefix="fishing-detail"
+          items={[
+            {
+              title: fi?.spotsTitle,
+              content: (
+                <div className="grid gap-x-10 gap-y-6 md:grid-cols-3">
+                  {fishingSpots.map(spot => (
+                    <Feature
+                      key={spot.name}
+                      title={spot.name}
+                      meta={`${spot.distance} · ${fi?.targetLabel ?? "Objetivo:"} ${spot.target}`}
+                      text={spot.description}
+                    />
+                  ))}
+                </div>
+              ),
+            },
+            {
+              title: fi?.regulationsTitle,
+              content: (
+                <div className="grid gap-8 md:grid-cols-2">
+                  <div className="space-y-6">
+                    <Feature title={fi?.licenseTitle ?? ""} text={fi?.licenseDesc} />
+                    <div>
+                      <h3 className={`${H3} mb-3 text-foreground`}>{fi?.catchLimitsTitle}</h3>
+                      <CheckPanel align="center" items={fi?.catchLimitsItems ?? []} />
+                    </div>
+                  </div>
+                  <div className="space-y-6">
+                    <div>
+                      <h3 className={`${H3} mb-3 text-foreground`}>{fi?.minSizesTitle}</h3>
+                      <CheckPanel align="center" items={fi?.minSizesItems ?? []} />
+                    </div>
+                    <Feature title={fi?.prohibitedTitle ?? ""} text={fi?.prohibitedDesc} />
+                  </div>
+                </div>
+              ),
+            },
+            {
+              title: fi?.equipmentTitle,
+              content: (
+                <div className="grid gap-8 md:grid-cols-2">
+                  <div>
+                    <h3 className={`${H3} mb-3 text-foreground`}>{fi?.whatToBringTitle}</h3>
+                    <CheckPanel align="center" items={fi?.whatToBringItems ?? []} />
+                  </div>
+                  <div className="space-y-6">
+                    <Feature title={fi?.whereBaitTitle ?? ""} text={fi?.whereBaitDesc} />
+                    <Feature
+                      title={fi?.recommendationsTitle ?? ""}
+                      text={fi?.recommendationsDesc}
+                    />
+                  </div>
+                </div>
+              ),
+            },
+            {
+              title: fi?.exploreTitle,
+              content: (
+                <LinkList
+                  links={[
+                    { href: localizedPath("categoryLicensed"), label: fi?.linkLicensed },
+                    { href: localizedPath("navigationLicense"), label: fi?.linkNoLicense },
+                    { href: localizedPath("activitySnorkel"), label: fi?.linkSnorkel },
+                    { href: localizedPath("pricing"), label: fi?.linkPrices },
+                    { href: localizedPath("locationBlanes"), label: fi?.linkBlanes },
+                  ]}
+                />
+              ),
+            },
+          ]}
+        />
       </Sheet>
 
       <CtaSheet

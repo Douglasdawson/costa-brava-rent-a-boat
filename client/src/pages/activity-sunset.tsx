@@ -28,6 +28,7 @@ import {
   PILL_ON_NAVY,
   PageShell,
 } from "@/components/page";
+import { FoldGroup } from "@/components/FoldGroup";
 
 const faqsFallback: Array<{ question: string; answer: string }> = [];
 
@@ -159,7 +160,7 @@ export default function ActivitySunsetPage() {
               <Feature title={s.whyTemperatureTitle} text={s.whyTemperatureDesc} />
             </div>
           </Rise>
-          <Rise delay={0.1}>
+          <Rise delay={0.1} className="hidden lg:block">
             <img
               src="/images/boats/trimarchi/alquiler-barco-trimarchi-57s-rent-a-boat-costa-brava-blanes-popa-atardecer.webp"
               alt="Boat stern at sunset on the Costa Brava waters"
@@ -194,16 +195,16 @@ export default function ActivitySunsetPage() {
         <Rise>
           <h2 className={H2}>{s.sunsetTimesTitle}</h2>
           <div className="mt-10 overflow-x-auto rounded-2xl border border-border bg-card">
-            <table className="w-full text-left text-base">
+            <table className="w-full text-left text-sm sm:text-base">
               <thead className="bg-muted/60 text-sm text-muted-foreground">
                 <tr className="border-b border-border">
-                  <th scope="col" className="px-5 py-3 font-medium sm:px-6">
+                  <th scope="col" className="px-3 py-2.5 font-medium sm:px-6 sm:py-3">
                     {s.sunsetTimesTableMonth}
                   </th>
-                  <th scope="col" className="px-5 py-3 font-medium sm:px-6">
+                  <th scope="col" className="px-3 py-2.5 font-medium sm:px-6 sm:py-3">
                     {s.sunsetTimesTableTime}
                   </th>
-                  <th scope="col" className="px-5 py-3 font-medium sm:px-6">
+                  <th scope="col" className="px-3 py-2.5 font-medium sm:px-6 sm:py-3">
                     {s.sunsetTimesTableDeparture}
                   </th>
                 </tr>
@@ -211,13 +212,18 @@ export default function ActivitySunsetPage() {
               <tbody>
                 {sunsetTimes.map(row => (
                   <tr key={row.month} className="border-b border-border last:border-0">
-                    <th scope="row" className="px-5 py-3.5 font-medium text-foreground sm:px-6">
+                    <th
+                      scope="row"
+                      className="px-3 py-2.5 font-medium text-foreground sm:px-6 sm:py-3.5"
+                    >
                       {row.month}
                     </th>
-                    <td className="px-5 py-3.5 font-semibold tabular-nums text-foreground sm:px-6">
+                    <td className="px-3 py-2.5 font-semibold tabular-nums text-foreground sm:px-6 sm:py-3.5">
                       {row.time}
                     </td>
-                    <td className="px-5 py-3.5 text-muted-foreground sm:px-6">{row.suggestion}</td>
+                    <td className="px-3 py-2.5 text-sm text-muted-foreground sm:px-6 sm:py-3.5 sm:text-base">
+                      {row.suggestion}
+                    </td>
                   </tr>
                 ))}
               </tbody>
@@ -229,45 +235,52 @@ export default function ActivitySunsetPage() {
         </Rise>
       </Sheet>
 
-      {/* Romantic ideas */}
-      <Sheet contained tone="muted" next="background">
-        <Rise>
-          <h2 className={H2}>{s.romanticIdeasTitle}</h2>
-          <div className="mt-10 grid gap-x-10 gap-y-8 sm:grid-cols-2">
-            {romanticIdeas.map(idea => (
-              <Feature key={idea.title} title={idea.title} text={idea.description} />
-            ))}
-          </div>
-        </Rise>
-      </Sheet>
-
-      {/* What to bring + links */}
-      <Sheet contained next="navy">
-        <Rise>
-          <h2 className={H2}>{s.whatToBringTitle}</h2>
-          <div className="mt-10 grid gap-10 md:grid-cols-2">
-            <div>
-              <h3 className={`${H3} mb-4`}>{s.whatToBringEssentials}</h3>
-              <CheckPanel align="center" items={s.whatToBringEssentialItems ?? []} />
-            </div>
-            <div>
-              <h3 className={`${H3} mb-4`}>{s.whatToBringNice}</h3>
-              <CheckPanel align="center" items={s.whatToBringNiceItems ?? []} />
-            </div>
-          </div>
-        </Rise>
-        <Rise className="mt-16">
-          <LinkList
-            title={s.exploreMore}
-            links={[
-              { href: localizedPath("categoryLicensed"), label: s.linkNoLicense },
-              { href: localizedPath("activitySnorkel"), label: s.linkSnorkel },
-              { href: localizedPath("pricing"), label: s.linkPrices },
-              { href: localizedPath("locationBlanes"), label: s.linkBlanes },
-              { href: localizedPath("routes"), label: s.linkRoutes },
-            ]}
-          />
-        </Rise>
+      {/* Detail, folded: romantic ideas, what to bring, links */}
+      <Sheet contained tone="muted" next="navy" containerClassName="max-w-4xl">
+        <FoldGroup
+          idPrefix="sunset-detail"
+          items={[
+            {
+              title: s.romanticIdeasTitle,
+              content: (
+                <div className="grid gap-x-10 gap-y-6 sm:grid-cols-2">
+                  {romanticIdeas.map(idea => (
+                    <Feature key={idea.title} title={idea.title} text={idea.description} />
+                  ))}
+                </div>
+              ),
+            },
+            {
+              title: s.whatToBringTitle,
+              content: (
+                <div className="grid gap-6 md:grid-cols-2">
+                  <div>
+                    <h3 className={`${H3} mb-3 text-foreground`}>{s.whatToBringEssentials}</h3>
+                    <CheckPanel align="center" items={s.whatToBringEssentialItems ?? []} />
+                  </div>
+                  <div>
+                    <h3 className={`${H3} mb-3 text-foreground`}>{s.whatToBringNice}</h3>
+                    <CheckPanel align="center" items={s.whatToBringNiceItems ?? []} />
+                  </div>
+                </div>
+              ),
+            },
+            {
+              title: s.exploreMore,
+              content: (
+                <LinkList
+                  links={[
+                    { href: localizedPath("categoryLicensed"), label: s.linkNoLicense },
+                    { href: localizedPath("activitySnorkel"), label: s.linkSnorkel },
+                    { href: localizedPath("pricing"), label: s.linkPrices },
+                    { href: localizedPath("locationBlanes"), label: s.linkBlanes },
+                    { href: localizedPath("routes"), label: s.linkRoutes },
+                  ]}
+                />
+              ),
+            },
+          ]}
+        />
       </Sheet>
 
       <CtaSheet

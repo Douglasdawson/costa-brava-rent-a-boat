@@ -123,21 +123,17 @@ export default function ScootersPage() {
           facts={s?.chips}
         />
 
-        {/* Intro: one sentence as the point, the rest as detail */}
-        {s?.intro && (
-          <Sheet contained next="muted" className="py-12 sm:py-16">
+        {/* Intro + vehicles */}
+        <Sheet contained next="muted">
+          {s?.intro && (
             <Rise>
               <LeadText
                 text={s.intro}
                 className="mx-auto max-w-3xl text-center text-lg sm:text-xl [&>span:first-child]:text-xl sm:[&>span:first-child]:text-2xl"
               />
             </Rise>
-          </Sheet>
-        )}
-
-        {/* Vehicles */}
-        <Sheet contained tone="muted" next="background">
-          <Rise>
+          )}
+          <Rise className="mt-12 sm:mt-16">
             <h2 className={H2}>{s?.vehiclesTitle}</h2>
             <div className="mt-10 grid gap-x-10 gap-y-8 sm:grid-cols-2">
               {(s?.vehicles || []).map(v => (
@@ -159,8 +155,8 @@ export default function ScootersPage() {
           </Rise>
         </Sheet>
 
-        {/* Combine sea + road */}
-        <Sheet contained next="muted">
+        {/* Combine sea + road, and who operates it */}
+        <Sheet contained tone="muted" next="background">
           <div className="grid gap-8 lg:grid-cols-[5fr_7fr] lg:gap-16">
             <Rise>
               <h2 className={H2}>{s?.combineTitle}</h2>
@@ -172,11 +168,7 @@ export default function ScootersPage() {
               />
             </Rise>
           </div>
-        </Sheet>
-
-        {/* Operated by Coast Rent */}
-        <Sheet contained tone="muted" next="background">
-          <Rise className="mx-auto max-w-3xl rounded-2xl border border-border bg-card p-6 sm:p-8">
+          <Rise className="mx-auto mt-12 max-w-3xl rounded-2xl border border-border bg-card p-6 sm:p-8">
             <h2 className="font-heading text-xl font-semibold tracking-tight text-balance sm:text-2xl">
               {s?.operatedByTitle}
             </h2>

@@ -29,6 +29,7 @@ import {
   PILL_ON_NAVY,
   PageShell,
 } from "@/components/page";
+import { FoldGroup } from "@/components/FoldGroup";
 
 const faqsFallback: Array<{ question: string; answer: string }> = [];
 
@@ -149,7 +150,7 @@ export default function ActivityFamiliesPage() {
               <Feature title={f?.whyFlexTitle ?? ""} text={f?.whyFlexDesc} />
             </div>
           </Rise>
-          <Rise delay={0.1}>
+          <Rise delay={0.1} className="hidden lg:block">
             <img
               src="/images/boats/remus-450/alquiler-barco-remus-450-rent-a-boat-costa-brava-blanes-familia-navegando.webp"
               alt="Family navigating a boat along the Costa Brava coast"
@@ -206,37 +207,52 @@ export default function ActivityFamiliesPage() {
         </Rise>
       </Sheet>
 
-      {/* What to bring + links */}
-      <Sheet contained tone="muted" next="navy">
-        <Rise>
-          <h2 className={H2}>{f?.whatToBringTitle}</h2>
-          <div className="mt-10 grid gap-8 md:grid-cols-3">
-            <div>
-              <h3 className={`${H3} mb-4`}>{f?.essentialTitle ?? "Imprescindible"}</h3>
-              <CheckPanel align="center" items={f?.essentialItems ?? []} />
-            </div>
-            <div>
-              <h3 className={`${H3} mb-4`}>{f?.recommendedTitle ?? "Recomendado"}</h3>
-              <CheckPanel align="center" items={f?.recommendedItems ?? []} />
-            </div>
-            <div>
-              <h3 className={`${H3} mb-4`}>{f?.optionalTitle ?? "Opcional"}</h3>
-              <CheckPanel align="center" items={f?.optionalItems ?? []} />
-            </div>
-          </div>
-        </Rise>
-        <Rise className="mt-16">
-          <LinkList
-            title={f?.exploreTitle}
-            links={[
-              { href: localizedPath("categoryLicensed"), label: f?.linkNoLicense },
-              { href: localizedPath("activitySnorkel"), label: f?.linkSnorkel },
-              { href: localizedPath("pricing"), label: f?.linkPrices },
-              { href: localizedPath("locationBlanes"), label: f?.linkBlanes },
-              { href: localizedPath("routes"), label: f?.linkRoutes },
-            ]}
-          />
-        </Rise>
+      {/* Detail, folded: what to bring, links */}
+      <Sheet contained tone="muted" next="navy" containerClassName="max-w-4xl">
+        <FoldGroup
+          idPrefix="families-detail"
+          items={[
+            {
+              title: f?.whatToBringTitle,
+              content: (
+                <div className="grid gap-6 md:grid-cols-3">
+                  <div>
+                    <h3 className={`${H3} mb-3 text-foreground`}>
+                      {f?.essentialTitle ?? "Imprescindible"}
+                    </h3>
+                    <CheckPanel align="center" items={f?.essentialItems ?? []} />
+                  </div>
+                  <div>
+                    <h3 className={`${H3} mb-3 text-foreground`}>
+                      {f?.recommendedTitle ?? "Recomendado"}
+                    </h3>
+                    <CheckPanel align="center" items={f?.recommendedItems ?? []} />
+                  </div>
+                  <div>
+                    <h3 className={`${H3} mb-3 text-foreground`}>
+                      {f?.optionalTitle ?? "Opcional"}
+                    </h3>
+                    <CheckPanel align="center" items={f?.optionalItems ?? []} />
+                  </div>
+                </div>
+              ),
+            },
+            {
+              title: f?.exploreTitle,
+              content: (
+                <LinkList
+                  links={[
+                    { href: localizedPath("categoryLicensed"), label: f?.linkNoLicense },
+                    { href: localizedPath("activitySnorkel"), label: f?.linkSnorkel },
+                    { href: localizedPath("pricing"), label: f?.linkPrices },
+                    { href: localizedPath("locationBlanes"), label: f?.linkBlanes },
+                    { href: localizedPath("routes"), label: f?.linkRoutes },
+                  ]}
+                />
+              ),
+            },
+          ]}
+        />
       </Sheet>
 
       <CtaSheet

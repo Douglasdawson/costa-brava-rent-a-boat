@@ -1,6 +1,7 @@
 import { ArrowRight, ShieldCheck, Fuel, Clock, Users } from "lucide-react";
 import { InteractiveHoverButton } from "@/components/ui/interactive-hover-button";
 import { H2, Sheet, Rise, LeadText, PageHero, FaqSheet, PageShell } from "@/components/page";
+import { FoldGroup } from "@/components/FoldGroup";
 import { SEO } from "@/components/SEO";
 import ReviewsSection from "@/components/ReviewsSection";
 import RelatedContent from "@/components/RelatedContent";
@@ -113,6 +114,7 @@ export default function JetSkiBlanesHub() {
           browser chrome doesn't push the bottom of the gradient off screen. */}
       <PageHero
         variant="photo"
+        minHeight="sm:min-h-[100svh]"
         media={
           <picture>
             <source type="image/avif" srcSet={heroSrcSetAvif} sizes="100vw" />
@@ -152,14 +154,14 @@ export default function JetSkiBlanesHub() {
           )}
         </Rise>
 
-        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
+        <div className="mt-10 grid gap-4 sm:mt-12 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3 lg:gap-8">
           {cards.map(c => (
             <Rise key={c.id} className="flex">
               <a
                 href={c.href}
-                className="group flex w-full flex-col overflow-hidden rounded-2xl border border-border bg-card transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cta focus-visible:ring-offset-2 motion-reduce:transition-none [@media(hover:hover)]:hover:border-foreground/30"
+                className="group flex w-full flex-row overflow-hidden rounded-2xl sm:flex-col border border-border bg-card transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cta focus-visible:ring-offset-2 motion-reduce:transition-none [@media(hover:hover)]:hover:border-foreground/30"
               >
-                <div className="relative aspect-[16/11] overflow-hidden">
+                <div className="relative w-28 shrink-0 overflow-hidden sm:aspect-[16/11] sm:w-full">
                   <img
                     src={c.image}
                     alt={c.alt}
@@ -167,26 +169,22 @@ export default function JetSkiBlanesHub() {
                     height={522}
                     loading="lazy"
                     decoding="async"
-                    className="h-full w-full object-cover will-change-transform transition-transform duration-[600ms] ease-out motion-reduce:transition-none [@media(hover:hover)]:group-hover:scale-[1.04]"
+                    className="absolute inset-0 h-full w-full object-cover will-change-transform transition-transform duration-[600ms] ease-out motion-reduce:transition-none [@media(hover:hover)]:group-hover:scale-[1.04]"
                   />
-                  <span className="absolute left-3 top-3 inline-flex items-center gap-1 rounded-full bg-background/90 px-2.5 py-1 text-xs font-semibold text-foreground backdrop-blur-sm">
-                    <ShieldCheck className="h-3.5 w-3.5 text-success" />
-                    {t.boats?.withoutLicense || "Sin licencia"}
-                  </span>
                 </div>
-                <div className="flex flex-1 flex-col gap-2.5 p-5 sm:p-6">
-                  <h3 className="font-heading text-xl font-semibold tracking-tight text-foreground">
+                <div className="flex min-w-0 flex-1 flex-col gap-2 p-4 sm:gap-2.5 sm:p-6">
+                  <h3 className="font-heading text-lg font-semibold tracking-tight text-foreground sm:text-xl">
                     {c.title}
                   </h3>
                   <p className="flex-1 text-sm leading-relaxed text-muted-foreground line-clamp-3">
                     {c.subtitle}
                   </p>
-                  <div className="mt-2 flex items-baseline justify-between border-t border-border pt-4">
+                  <div className="mt-1 flex items-baseline justify-between border-t border-border pt-3 sm:mt-2 sm:pt-4">
                     <span className="flex items-baseline gap-1.5">
                       <span className="text-xs text-muted-foreground">
                         {t.jetskiLanding?.fromLabel || "desde"}
                       </span>
-                      <span className="font-heading text-2xl font-semibold tabular-nums text-foreground">
+                      <span className="font-heading text-xl font-semibold tabular-nums text-foreground sm:text-2xl">
                         {c.minPrice}€
                       </span>
                     </span>
@@ -288,19 +286,13 @@ export default function JetSkiBlanesHub() {
         </div>
       </Sheet>
 
-      {/* GUÍA: two columns of short blocks, the first sentence of each as the point */}
+      {/* GUÍA: folded, the first sentence of each block stays the lead */}
       {(h?.guide || []).length > 0 && (
-        <Sheet contained next="muted">
-          <div className="grid gap-x-14 gap-y-10 md:grid-cols-2">
-            {h!.guide!.map(g => (
-              <Rise key={g.title} className="border-t border-border pt-6">
-                <h2 className="font-heading text-xl font-semibold tracking-tight text-balance text-foreground">
-                  {g.title}
-                </h2>
-                <LeadText text={g.text} className="mt-3" />
-              </Rise>
-            ))}
-          </div>
+        <Sheet contained next="muted" containerClassName="max-w-4xl">
+          <FoldGroup
+            idPrefix="jetski-guide"
+            items={h!.guide!.map(g => ({ title: g.title, content: <LeadText text={g.text} /> }))}
+          />
         </Sheet>
       )}
 

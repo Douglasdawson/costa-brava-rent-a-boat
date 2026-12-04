@@ -298,6 +298,7 @@ function ReviewsSection({ wrapperClassName = "bg-muted/40" }: ReviewsSectionProp
             {hasMore && (
               <div
                 ref={scrollRef}
+                tabIndex={0}
                 className="-mx-4 flex snap-x snap-mandatory scroll-px-4 gap-4 overflow-x-auto px-4 pb-2 sm:-mx-6 sm:scroll-px-6 sm:px-6 lg:-mx-8 lg:scroll-px-8 lg:px-8"
                 style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
               >

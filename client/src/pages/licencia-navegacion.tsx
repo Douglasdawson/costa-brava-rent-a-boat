@@ -164,7 +164,7 @@ export default function NavigationLicensePage() {
       </Sheet>
 
       {/* WHAT IT IS + WHAT IT ALLOWS: one bento group (facts at a glance), definition in the heading band */}
-      <Sheet tone="muted" next="navy" aria-labelledby="titulin-what-title">
+      <Sheet tone="muted" next="navy" className="bg-muted" aria-labelledby="titulin-what-title">
         <div className="container mx-auto max-w-6xl px-4">
           <Rise>
             <h2 id="titulin-what-title" className={H2}>

@@ -1,4 +1,4 @@
-import { Clock, Globe, Mail, MapPin, Phone, Star } from "lucide-react";
+import { Clock, Globe, Mail, MapPin, Phone } from "lucide-react";
 import CoastrentOfficeNote from "@/components/CoastrentOfficeNote";
 import { SEO } from "@/components/SEO";
 import { InteractiveHoverButton } from "@/components/ui/interactive-hover-button";
@@ -7,7 +7,6 @@ import {
   H2,
   ON_NAVY_SOFT,
   PageHero,
-  PhotoBand,
   Rise,
   Sheet,
   splitSentences,
@@ -20,11 +19,7 @@ import { useState } from "react";
 import { isLicenseFreeEraActive } from "@shared/constants";
 import { openWhatsApp, createBookingMessage } from "@/utils/whatsapp";
 import { trackPhoneClick } from "@/utils/analytics";
-import {
-  BUSINESS_RATING_STR,
-  BUSINESS_REVIEW_COUNT_STR,
-  GBP_PROFILE_URL,
-} from "@shared/businessProfile";
+import { BUSINESS_RATING_STR, BUSINESS_REVIEW_COUNT_STR } from "@shared/businessProfile";
 
 // ---------------------------------------------------------------------------
 // Inline translations (8 languages)
@@ -1071,16 +1066,6 @@ export default function AboutPage() {
     { icon: Clock, text: txt.locationSeason },
     { icon: Clock, text: txt.locationHours },
   ];
-  const links = [
-    {
-      href: localizedPath(licenseFreeEra ? "categoryLicenseFree" : "categoryLicensed"),
-      label: txt.linkFleet,
-    },
-    { href: localizedPath("pricing"), label: txt.linkPricing },
-    { href: localizedPath("faq"), label: txt.linkFaq },
-    { href: localizedPath("testimonials"), label: txt.linkTestimonials },
-    { href: localizedPath("routes"), label: txt.linkRoutes },
-  ];
   const pill =
     "inline-flex min-h-11 items-center justify-center gap-2 rounded-full border px-5 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cta focus-visible:ring-offset-2 motion-reduce:transition-none";
 
@@ -1102,28 +1087,7 @@ export default function AboutPage() {
         title={txt.heroHeading}
         subtitle={txt.heroSubheading}
         next="background"
-      >
-        {/* Three facts as one ruled strip, not three loose pills. */}
-        <ul className="mx-auto mt-10 grid max-w-3xl overflow-hidden rounded-2xl border border-primary-foreground/25 text-sm sm:grid-cols-3 dark:border-foreground/20">
-          <li className="flex items-center justify-center px-4 py-3.5 text-center leading-snug text-balance">
-            {txt.badgeFamily}
-          </li>
-          <li className="flex items-center justify-center border-t border-primary-foreground/25 px-4 py-3.5 text-center leading-snug text-balance sm:border-l sm:border-t-0 dark:border-foreground/20">
-            {txt.badgeFleet}
-          </li>
-          <li className="border-t border-primary-foreground/25 sm:border-l sm:border-t-0 dark:border-foreground/20">
-            <a
-              href={GBP_PROFILE_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex h-full items-center justify-center gap-2 px-4 py-3.5 text-center leading-snug text-balance transition-colors hover:bg-primary-foreground/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white motion-reduce:transition-none dark:hover:bg-foreground/10"
-            >
-              <Star className="h-4 w-4 shrink-0" aria-hidden="true" />
-              {txt.badgeReviews}
-            </a>
-          </li>
-        </ul>
-      </PageHero>
+      />
 
       {/* WHO WE ARE: first sentence is the lead, the rest are loose facts with rules */}
       <Sheet tone="background" next="muted">
@@ -1146,7 +1110,7 @@ export default function AboutPage() {
               )}
             </ul>
           </Rise>
-          <Rise className="lg:col-span-2" delay={0.1}>
+          <Rise className="hidden lg:col-span-2 lg:block" delay={0.1}>
             <img
               src="/images/boats/trimarchi/alquiler-barco-trimarchi-57s-rent-a-boat-costa-brava-blanes-vista-completa-puerto.webp"
               alt="Costa Brava Rent a Boat fleet in the Port of Blanes"
@@ -1159,7 +1123,7 @@ export default function AboutPage() {
         </div>
       </Sheet>
 
-      {/* FLEET: three folded rows, the shared note stays visible */}
+      {/* FLEET + WHY US: one sheet, two folded groups */}
       <Sheet tone="muted" next="background">
         <div className="container mx-auto grid max-w-6xl gap-10 px-4 lg:grid-cols-[5fr_6fr] lg:gap-16">
           <Rise>
@@ -1185,19 +1149,7 @@ export default function AboutPage() {
             </p>
           </Rise>
         </div>
-      </Sheet>
-
-      <PhotoBand
-        tone="background"
-        next="muted"
-        webp="/images/blog/ruta-costera.webp"
-        src="/images/blog/ruta-costera.jpg"
-        alt="Coastal route along the Costa Brava from Blanes"
-      />
-
-      {/* WHY US: heading aside + folded reasons */}
-      <Sheet tone="muted" next="background">
-        <div className="container mx-auto grid max-w-6xl gap-10 px-4 lg:grid-cols-[5fr_6fr] lg:gap-16">
+        <div className="container mx-auto mt-12 grid max-w-6xl gap-10 px-4 lg:mt-20 lg:grid-cols-[5fr_6fr] lg:gap-16">
           <Rise className="lg:sticky lg:top-[calc(var(--nav-height,5rem)+1rem)] lg:self-start">
             <h2 className={H2}>{txt.whyTitle}</h2>
           </Rise>
@@ -1218,7 +1170,7 @@ export default function AboutPage() {
       </Sheet>
 
       {/* LOCATION */}
-      <Sheet tone="background" next="muted">
+      <Sheet tone="background" next="navy">
         <div className="container mx-auto grid max-w-6xl gap-10 px-4 md:grid-cols-2 md:gap-16">
           <Rise>
             <h2 className={H2}>{txt.locationTitle}</h2>
@@ -1254,17 +1206,14 @@ export default function AboutPage() {
             />
           </Rise>
         </div>
-      </Sheet>
 
-      {/* CONTACT */}
-      <Sheet tone="muted" next="background">
-        <div className="container mx-auto max-w-6xl px-4">
+        <div className="container mx-auto mt-12 max-w-6xl px-4 lg:mt-20">
           <Rise>
             <h2 className={H2}>{txt.contactTitle}</h2>
             <p className="mt-5 max-w-xl text-base leading-relaxed text-muted-foreground text-pretty sm:text-lg">
               {txt.contactP1}
             </p>
-            <div className="mt-8 grid overflow-hidden rounded-2xl border border-border bg-background sm:grid-cols-3">
+            <div className="mt-8 grid overflow-hidden rounded-2xl border border-border bg-background sm:grid-cols-2">
               <div className="flex items-center gap-3 border-b border-border p-5 sm:border-b-0 sm:border-r">
                 <Phone className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden="true" />
                 <div>
@@ -1278,7 +1227,7 @@ export default function AboutPage() {
                   </a>
                 </div>
               </div>
-              <div className="flex items-center gap-3 border-b border-border p-5 sm:border-b-0 sm:border-r">
+              <div className="flex items-center gap-3 p-5">
                 <Mail className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden="true" />
                 <div className="min-w-0">
                   <p className="text-sm text-muted-foreground">Email</p>
@@ -1290,33 +1239,8 @@ export default function AboutPage() {
                   </a>
                 </div>
               </div>
-              <div className="flex items-center gap-3 p-5">
-                <Clock className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden="true" />
-                <div>
-                  <p className="text-sm text-muted-foreground">{txt.locationSeason}</p>
-                  <p className="font-medium text-foreground">09:00 - 20:00</p>
-                </div>
-              </div>
             </div>
           </Rise>
-        </div>
-      </Sheet>
-
-      {/* INTERNAL LINKS */}
-      <Sheet tone="background" next="navy" className="py-12 sm:py-16">
-        <div className="container mx-auto max-w-6xl px-4">
-          <h2 className="font-heading text-xl font-semibold tracking-tight">{txt.linksTitle}</h2>
-          <nav className="mt-4 flex flex-wrap gap-2" aria-label={txt.linksTitle}>
-            {links.map(l => (
-              <a
-                key={l.href}
-                href={l.href}
-                className={`${pill} border-border text-foreground hover:border-foreground/40 hover:bg-muted`}
-              >
-                {l.label}
-              </a>
-            ))}
-          </nav>
         </div>
       </Sheet>
 

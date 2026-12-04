@@ -36,18 +36,70 @@ test("jet ski landings render and never expose 'partner'", async ({ page }) => {
   }
 });
 
-test("representative pages load", async ({ page }) => {
-  const slugs = [
-    "precios",
-    "faq",
-    "tarjetas-regalo",
-    "salidas-compartidas",
-    "alquiler-barcos-blanes",
-    "excursion-snorkel-barco-blanes",
-  ];
-  for (const slug of slugs) {
-    const resp = await page.goto(`/es/${slug}`);
-    expect(resp?.status(), slug).toBeLessThan(400);
-    await expect(page.locator("h1, h2").first()).toBeVisible();
+// Every public ES route of the inventory (50). Status < 400, the page's own h1 is visible and the
+// client throws nothing. Routes the app redirects (e.g. a hidden product) still end on a page with an h1.
+const PUBLIC_ES_ROUTES = [
+  "/es/",
+  "/es/alquiler-barcos-blanes",
+  "/es/alquiler-barcos-lloret-de-mar",
+  "/es/alquiler-barcos-tossa-de-mar",
+  "/es/alquiler-barcos-malgrat-de-mar",
+  "/es/alquiler-barcos-santa-susanna",
+  "/es/alquiler-barcos-calella",
+  "/es/alquiler-barcos-pineda-de-mar",
+  "/es/alquiler-barcos-palafolls",
+  "/es/alquiler-barcos-tordera",
+  "/es/alquiler-barcos-cerca-barcelona",
+  "/es/alquiler-barcos-costa-brava",
+  "/es/barcos-sin-licencia",
+  "/es/barcos-con-licencia",
+  "/es/alquiler-barco-con-patron",
+  "/es/licencia-navegacion-titulin",
+  "/es/blog",
+  "/es/faq",
+  "/es/glosario",
+  "/es/galeria",
+  "/es/rutas",
+  "/es/precios",
+  "/es/testimonios",
+  "/es/tarjetas-regalo",
+  "/es/sobre-nosotros",
+  "/es/garantias",
+  "/es/destinos",
+  "/es/salidas-compartidas",
+  "/es/circuito-jet-ski-blanes",
+  "/es/excursion-jet-ski-blanes-tossa",
+  "/es/efoil-blanes",
+  "/es/alquiler-moto-de-agua-blanes",
+  "/es/alquiler-motos-lloret",
+  "/es/boat-club-blanes",
+  "/es/actividades-costa-brava",
+  "/es/tienda",
+  "/es/fuegos-blanes",
+  "/es/barco/mingolla-brava-19",
+  "/es/blog/alquilar-barco-con-patron-o-sin-patron-costa-brava",
+  "/es/destinos/sa-palomera",
+  "/es/excursion-snorkel-barco-blanes",
+  "/es/barco-familias-costa-brava",
+  "/es/paseo-atardecer-barco-blanes",
+  "/es/pesca-barco-blanes",
+  "/es/politica-privacidad",
+  "/es/terminos-condiciones",
+  "/es/politica-cookies",
+  "/es/aviso-legal",
+  "/es/condiciones-generales",
+  "/es/accesibilidad",
+];
+
+test("every public ES route renders its h1 without client errors", async ({ page }) => {
+  for (const route of PUBLIC_ES_ROUTES) {
+    const pageErrors: string[] = [];
+    const onError = (e: Error) => pageErrors.push(e.message);
+    page.on("pageerror", onError);
+    const resp = await page.goto(route);
+    expect(resp?.status(), route).toBeLessThan(400);
+    await expect(page.locator("h1").first(), route).toBeVisible();
+    page.off("pageerror", onError);
+    expect(pageErrors, `${route}: ${pageErrors.join("\n")}`).toHaveLength(0);
   }
 });

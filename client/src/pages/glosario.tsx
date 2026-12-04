@@ -1,10 +1,8 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Link } from "wouter";
 import { SEO } from "@/components/SEO";
-import { ChevronRight } from "lucide-react";
 import { InteractiveHoverButton } from "@/components/ui/interactive-hover-button";
-import { H2, ON_NAVY_SOFT, PageHero, Rise, Sheet, PageShell } from "@/components/page";
-import { cn } from "@/lib/utils";
+import { Fold, H2, ON_NAVY_SOFT, PageHero, Rise, Sheet, PageShell } from "@/components/page";
 import { useLanguage } from "@/hooks/use-language";
 import { useTranslations } from "@/lib/translations";
 import { generateCanonicalUrl } from "@/utils/seo-config";
@@ -40,7 +38,8 @@ export default function GlosarioPage() {
   const { language } = useLanguage();
   const t = useTranslations();
   const g = t.glossaryPage;
-  const [selectedCategory, setSelectedCategory] = useState<string>("all");
+  // Categories are born folded; the terms stay in the DOM. A #term or #cat-x hash opens its category.
+  const [openCats, setOpenCats] = useState<ReadonlySet<string>>(() => new Set());
 
   // Resolve the glossary source: prefer per-locale translated entries; fall back
   // to the Spanish canonical in seo-schemas.ts (kept as defensive baseline so a
@@ -73,10 +72,25 @@ export default function GlosarioPage() {
     }));
   }, [terms]);
 
-  const filteredTerms = useMemo(() => {
-    if (selectedCategory === "all") return terms;
-    return terms.filter(entry => entry.category === selectedCategory);
-  }, [selectedCategory, terms]);
+  useEffect(() => {
+    const openFromHash = () => {
+      const hash = decodeURIComponent(window.location.hash.slice(1));
+      if (!hash) return;
+      const cat = hash.startsWith("cat-")
+        ? hash.slice(4)
+        : groups.find(grp => grp.terms.some(entry => slugify(entry.term) === hash))?.category;
+      if (!cat || !groups.some(grp => grp.category === cat)) return;
+      setOpenCats(prev => new Set(prev).add(cat));
+      // Wait for the fold animation, then bring the target into view.
+      window.setTimeout(
+        () => document.getElementById(hash)?.scrollIntoView({ block: "center" }),
+        350
+      );
+    };
+    openFromHash();
+    window.addEventListener("hashchange", openFromHash);
+    return () => window.removeEventListener("hashchange", openFromHash);
+  }, [groups]);
 
   const schema = useMemo(() => {
     const glossarySchema = generateGlossarySchema(t, language);
@@ -95,19 +109,11 @@ export default function GlosarioPage() {
     String(terms.length)
   );
 
-  const filterBtn = (active: boolean) =>
-    cn(
-      "min-h-11 cursor-pointer rounded-full border px-4 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cta focus-visible:ring-offset-2 motion-reduce:transition-none",
-      active
-        ? "border-foreground bg-foreground text-background"
-        : "border-border text-muted-foreground [@media(hover:hover)]:hover:border-foreground/40 [@media(hover:hover)]:hover:text-foreground"
-    );
-
   const renderTerms = (list: typeof terms) => (
     <dl className="overflow-hidden rounded-2xl border border-border bg-card">
-      {list.map(entry => (
+      {list.map((entry, i) => (
         <div
-          key={slugify(entry.term)}
+          key={`${slugify(entry.term)}-${i}`}
           id={slugify(entry.term)}
           className="grid gap-1 border-b border-border px-5 py-4 last:border-b-0 sm:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] sm:gap-8 sm:px-6"
         >
@@ -158,59 +164,33 @@ export default function GlosarioPage() {
           </div>
         </PageHero>
 
-        <Sheet tone="background" next="muted">
+        <Sheet tone="background" next="navy">
           <div className="container mx-auto max-w-4xl px-4">
-            {/* Breadcrumbs */}
-            <nav className="mb-8 text-sm text-muted-foreground" aria-label="Breadcrumb">
-              <Link href={`/${language}`} className="hover:text-foreground">
-                {t.breadcrumbs.home}
-              </Link>
-              <ChevronRight className="mx-1 inline h-4 w-4" aria-hidden="true" />
-              <span className="text-foreground">{g?.breadcrumbName ?? "Glosario Náutico"}</span>
-            </nav>
-
-            {/* Category filter */}
-            <div className="mb-10 flex flex-wrap gap-2">
-              <button
-                type="button"
-                onClick={() => setSelectedCategory("all")}
-                aria-pressed={selectedCategory === "all"}
-                className={filterBtn(selectedCategory === "all")}
-              >
-                {g?.filterAll ?? "Todos"} ({terms.length})
-              </button>
-              {CATEGORY_ORDER.map(cat => {
-                const count = terms.filter(entry => entry.category === cat).length;
-                if (count === 0) return null;
-                return (
-                  <button
-                    key={cat}
-                    type="button"
-                    onClick={() => setSelectedCategory(cat)}
-                    aria-pressed={selectedCategory === cat}
-                    className={filterBtn(selectedCategory === cat)}
+            <div className="space-y-3">
+              {groups.map(({ category, terms: catTerms }) => (
+                <div key={category} id={`cat-${category}`}>
+                  <Fold
+                    id={`gl-${category}`}
+                    headingLevel={2}
+                    open={openCats.has(category)}
+                    onToggle={() =>
+                      setOpenCats(prev => {
+                        const next = new Set(prev);
+                        if (!next.delete(category)) next.add(category);
+                        return next;
+                      })
+                    }
+                    title={
+                      <span className="font-heading text-xl tracking-tight text-balance sm:text-2xl">
+                        {categoryLabel(category)} ({catTerms.length})
+                      </span>
+                    }
                   >
-                    {categoryLabel(cat)} ({count})
-                  </button>
-                );
-              })}
-            </div>
-
-            {/* Terms list */}
-            {selectedCategory === "all" ? (
-              <div className="space-y-12">
-                {groups.map(({ category, terms: catTerms }) => (
-                  <section key={category} id={`cat-${category}`}>
-                    <h2 className="mb-5 font-heading text-2xl font-semibold tracking-tight text-balance sm:text-3xl">
-                      {categoryLabel(category)}
-                    </h2>
                     {renderTerms(catTerms)}
-                  </section>
-                ))}
-              </div>
-            ) : (
-              renderTerms(filteredTerms)
-            )}
+                  </Fold>
+                </div>
+              ))}
+            </div>
           </div>
         </Sheet>
 

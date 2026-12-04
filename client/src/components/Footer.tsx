@@ -77,11 +77,6 @@ export default function Footer() {
     }
   };
 
-  const isOperatingSeason = () => {
-    const currentMonth = new Date().getMonth();
-    return currentMonth >= 3 && currentMonth <= 9;
-  };
-
   const handleLogoClick = () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
@@ -144,9 +139,15 @@ export default function Footer() {
   ];
 
   const columns = [
-    { title: t.footer.information, links: infoLinks },
-    { title: t.footer.locationsHeading, links: locationLinks },
-    { title: t.footer.services, links: serviceLinks },
+    { title: t.footer.information, links: infoLinks, cls: "", list: "" },
+    // Mobile: information and services side by side, the town list full width in two columns.
+    {
+      title: t.footer.locationsHeading,
+      links: locationLinks,
+      cls: "max-lg:order-3 max-lg:col-span-2",
+      list: "max-lg:columns-2 max-lg:gap-x-6 [&>li]:break-inside-avoid",
+    },
+    { title: t.footer.services, links: serviceLinks, cls: "max-lg:order-2", list: "" },
   ];
 
   const legalLinks: FooterLink[] = [
@@ -193,12 +194,12 @@ export default function Footer() {
         initial={reduce ? false : "hidden"}
         whileInView="visible"
         viewport={{ once: true, margin: "-80px" }}
-        className="container mx-auto px-4 py-16 sm:py-20 lg:px-8 max-w-7xl"
+        className="container mx-auto px-4 py-12 sm:py-16 lg:px-8 max-w-7xl"
       >
         {/* Brand + newsletter */}
         <motion.div
           variants={rise}
-          className="grid grid-cols-1 gap-10 border-b border-white/10 pb-12 lg:grid-cols-2 lg:gap-16"
+          className="grid grid-cols-1 gap-8 border-b border-white/10 pb-10 lg:grid-cols-2 lg:gap-16"
         >
           <div>
             <a
@@ -216,26 +217,20 @@ export default function Footer() {
             <p className="max-w-md text-base text-primary-foreground/70 mb-5 leading-relaxed text-pretty">
               {eraCopy(t.footer.description, t.footer.descriptionPostEra ?? t.footer.description)}
             </p>
-            <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
-              <div
-                className="inline-flex items-center gap-1.5 text-xs text-primary-foreground/90 bg-primary-foreground/10 border border-primary-foreground/20 rounded-full px-3 py-1"
+            <div className="flex flex-col gap-1.5 text-sm text-primary-foreground/80 sm:flex-row sm:flex-wrap sm:gap-x-6">
+              <p
+                className="inline-flex items-center gap-1.5"
                 data-testid="footer-independent-operator-badge"
               >
-                <ShieldCheck className="w-3 h-3" aria-hidden="true" />
-                <span>{t.footer.independentOperator}</span>
-              </div>
-              <div className="flex items-center gap-2 text-sm">
-                <div
-                  className={`w-2 h-2 rounded-full ${isOperatingSeason() ? "bg-green-400" : "bg-red-400"}`}
-                  aria-hidden="true"
-                ></div>
-                <span>{t.footer.operatingSeason}</span>
-              </div>
+                <ShieldCheck className="h-4 w-4 shrink-0" aria-hidden="true" />
+                {t.footer.independentOperator}
+              </p>
+              <p>{t.footer.operatingSeason}</p>
             </div>
           </div>
 
           {/* Newsletter */}
-          <div className="w-full rounded-2xl border border-white/10 bg-white/[0.04] p-6 sm:p-7 lg:max-w-md lg:justify-self-end">
+          <div className="w-full lg:max-w-md lg:justify-self-end">
             <h3 className="font-heading text-xl font-semibold text-primary-foreground mb-2 text-balance max-sm:whitespace-nowrap max-sm:text-[clamp(0.85rem,4.2vw,1.25rem)]">
               {t.locationPages.newsletter.title}
             </h3>
@@ -309,11 +304,16 @@ export default function Footer() {
         </motion.div>
 
         {/* Link columns + contact */}
-        <div className="mt-12 grid grid-cols-2 gap-x-8 gap-y-12 lg:grid-cols-4 lg:gap-x-12">
+        <div className="mt-10 grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-4 lg:gap-x-12">
           {columns.map(col => (
-            <motion.nav key={col.title} variants={rise} aria-label={col.title} className="min-w-0">
+            <motion.nav
+              key={col.title}
+              variants={rise}
+              aria-label={col.title}
+              className={`min-w-0 ${col.cls}`}
+            >
               <h3 className="mb-4 text-sm font-semibold text-primary-foreground/60">{col.title}</h3>
-              <ul className="space-y-1">
+              <ul className={`space-y-1 ${col.list}`}>
                 {col.links.map(l => (
                   <li key={`${l.to ?? l.href}-${l.label}`}>
                     <a
@@ -329,7 +329,7 @@ export default function Footer() {
             </motion.nav>
           ))}
 
-          <motion.div variants={rise} className="col-span-2 lg:col-span-1 min-w-0">
+          <motion.div variants={rise} className="col-span-2 min-w-0 max-lg:order-4 lg:col-span-1">
             <h3 className="mb-4 text-sm font-semibold text-primary-foreground/60">
               {t.footer.contact}
             </h3>
@@ -421,7 +421,7 @@ export default function Footer() {
         {/* Brand row: copyright + socials */}
         <motion.div
           variants={rise}
-          className="mt-14 flex flex-col items-center gap-6 border-t border-white/10 pt-8 text-center sm:flex-row sm:justify-between sm:text-left"
+          className="mt-10 flex flex-col items-center gap-5 border-t border-white/10 pt-8 text-center sm:flex-row sm:justify-between sm:text-left"
         >
           <div className="text-primary-foreground/60 text-xs flex flex-col items-center gap-y-1 sm:flex-row sm:flex-wrap sm:justify-start sm:gap-x-3">
             <span>

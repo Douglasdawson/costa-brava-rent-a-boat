@@ -1587,6 +1587,17 @@ export const nl: Translations = {
     yourBoat: "Jouw {boat}",
   },
 
+  homeHowTo: {
+    name: "Zo huurt u een boot in Blanes, Costa Brava",
+    description: "Stap-voor-stap gids om een boot te huren in Blanes: controleer uw vaarbewijs, kies een boot en boek.",
+    steps: [
+      { name: "Controleer uw vaarbewijs", text: "De Licencia de Navegación volstaat voor de hele vloot met vaarbewijs, en gelijkwaardige buitenlandse bewijzen (ICC, Permis Côtier, SBF See) controleren we vóór het boeken gratis online. Zonder bewijs boekt u de privé-excursie met schipper, waarvoor dat niet nodig is." },
+      { name: "Kies uw boot", text: "Motorboten van 80 tot 115 pk die u zelf bestuurt, of een privé-excursie met professionele schipper. Brandstof wordt apart berekend." },
+      { name: "Kies datum en tijd", text: "Kies datum, starttijd en duur. Beschikbaar van april tot oktober, 09:00-20:00." },
+      { name: "Bevestig uw boeking", text: "Boek via WhatsApp (+34 611 500 372) of via de website. Bestuurt u zelf, neem dan op de dag van vertrek het originele bewijs mee." },
+      { name: "Briefing en varen", text: "Veiligheidsbriefing in de haven van Blanes, daarna vrij varen naar de baaien en tot Tossa de Mar." },
+    ],
+  },
   faqPreview: {
     title: "Veelgestelde vragen",
     subtitle: "De antwoorden die je zoekt, zonder kleine lettertjes",

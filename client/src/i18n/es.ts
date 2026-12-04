@@ -3448,6 +3448,17 @@ export const es: Translations = {
     replyTime: "Respondemos en <2h por WhatsApp",
   },
 
+  homeHowTo: {
+    name: "Cómo alquilar un barco en Blanes, Costa Brava",
+    description: "Guía paso a paso para alquilar un barco en Blanes: comprueba tu titulación, elige barco y reserva.",
+    steps: [
+      { name: "Comprueba tu titulación", text: "La Licencia de Navegación basta para toda la flota con licencia, y los títulos extranjeros equivalentes (ICC, Permis Côtier, SBF See) se verifican gratis online antes de reservar. Sin título, reserva la excursión privada con patrón, que no lo necesita." },
+      { name: "Elige tu barco", text: "Lanchas con licencia de 80-115 CV que pilotas tú, o excursión privada con patrón profesional. La gasolina se paga aparte." },
+      { name: "Selecciona fecha y horario", text: "Elige fecha, hora de inicio y duración. Disponible de abril a octubre, 09:00-20:00." },
+      { name: "Confirma tu reserva", text: "Reserva por WhatsApp (+34 611 500 372) o en la web. Si pilotas tú, trae el título original el día de la salida." },
+      { name: "Briefing y a navegar", text: "Briefing de seguridad en el Puerto de Blanes y rumbo libre a las calas y hasta Tossa de Mar." },
+    ],
+  },
   faqPreview: {
     title: "Preguntas frecuentes",
     subtitle: "Las respuestas que buscas, sin letra pequeña",

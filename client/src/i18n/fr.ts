@@ -1590,6 +1590,17 @@ export const fr: Translations = {
     yourBoat: "Votre {boat}",
   },
 
+  homeHowTo: {
+    name: "Comment louer un bateau à Blanes, Costa Brava",
+    description: "Guide pas à pas pour louer un bateau à Blanes : vérifiez votre titre, choisissez le bateau et réservez.",
+    steps: [
+      { name: "Vérifiez votre titre", text: "La Licencia de Navegación suffit pour toute la flotte à permis, et les titres étrangers équivalents (ICC, Permis Côtier, SBF See) sont vérifiés gratuitement en ligne avant la réservation. Sans titre, réservez l'excursion privée avec skipper, qui n'en exige pas." },
+      { name: "Choisissez votre bateau", text: "Bateaux à moteur de 80 à 115 CV que vous pilotez vous-même, ou excursion privée avec skipper professionnel. Le carburant est facturé à part." },
+      { name: "Choisissez la date et l'horaire", text: "Choisissez la date, l'heure de départ et la durée. Disponible d'avril à octobre, 09h00-20h00." },
+      { name: "Confirmez votre réservation", text: "Réservez par WhatsApp (+34 611 500 372) ou sur le site. Si vous pilotez vous-même, apportez le titre original le jour du départ." },
+      { name: "Briefing et en route", text: "Briefing de sécurité au port de Blanes, puis cap libre vers les criques et jusqu'à Tossa de Mar." },
+    ],
+  },
   faqPreview: {
     title: "Questions fréquentes",
     subtitle: "Les réponses que vous cherchez, sans petits caractères",

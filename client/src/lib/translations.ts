@@ -2254,6 +2254,13 @@ export interface Translations {
 
   // Final CTA (peak-end conversion section)
 
+  // HowTo JSON-LD of the home (structured data only, not rendered): localized so the schema is never es/en literals
+  homeHowTo: {
+    name: string;
+    description: string;
+    steps: Array<{ name: string; text: string }>;
+  };
+
   // FAQ Preview (homepage accordion — 12 items)
   faqPreview?: {
     title: string;

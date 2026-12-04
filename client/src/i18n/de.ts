@@ -1587,6 +1587,17 @@ export const de: Translations = {
     yourBoat: "Ihr {boat}",
   },
 
+  homeHowTo: {
+    name: "So mieten Sie ein Boot in Blanes, Costa Brava",
+    description: "Schritt-für-Schritt-Anleitung zur Bootsmiete in Blanes: Schein prüfen, Boot wählen und buchen.",
+    steps: [
+      { name: "Schein prüfen", text: "Die Licencia de Navegación genügt für die gesamte Flotte mit Schein, und gleichwertige ausländische Scheine (ICC, Permis Côtier, SBF See) prüfen wir vor der Buchung kostenlos online. Ohne Schein buchen Sie die private Ausfahrt mit Skipper, die keinen verlangt." },
+      { name: "Boot wählen", text: "Motorboote mit 80 bis 115 PS, die Sie selbst fahren, oder eine private Ausfahrt mit professionellem Skipper. Der Treibstoff wird separat berechnet." },
+      { name: "Datum und Uhrzeit wählen", text: "Wählen Sie Datum, Startzeit und Dauer. Verfügbar von April bis Oktober, 09:00-20:00 Uhr." },
+      { name: "Buchung bestätigen", text: "Buchen Sie per WhatsApp (+34 611 500 372) oder über die Website. Wenn Sie selbst fahren, bringen Sie am Abfahrtstag den Originalschein mit." },
+      { name: "Einweisung und los", text: "Sicherheitseinweisung im Hafen von Blanes, dann freie Fahrt zu den Buchten und bis nach Tossa de Mar." },
+    ],
+  },
   faqPreview: {
     title: "Häufig gestellte Fragen",
     subtitle: "Die Antworten die du suchst, ohne Kleingedrucktes",

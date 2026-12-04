@@ -2213,7 +2213,13 @@ export function buildBoatProductSchema(boat: BoatSchemaInput, lang: LangCode): o
     { "@type": "PropertyValue", name: "Capacity", value: boat.capacity, unitText: "persons" },
   ];
   if (hp) additionalProperty.push({ "@type": "PropertyValue", name: "Engine power", value: Number(hp), unitText: "CV" });
-  if (boat.specifications?.length) additionalProperty.push({ "@type": "PropertyValue", name: "Length", value: boat.specifications.length });
+  // boatData.ts is the source of truth for the registered length; the DB row can lag behind it
+  // (Pacific Craft 625 kept "6,24m" there after the owner arbitrated 5,90 m).
+  const lengthRaw = BOAT_DATA[boat.id]?.specifications?.length ?? boat.specifications?.length;
+  const lengthM = lengthRaw ? Number(lengthRaw.match(/\d+(?:[.,]\d+)?/)?.[0]?.replace(",", ".")) : NaN;
+  if (Number.isFinite(lengthM) && lengthM > 0) {
+    additionalProperty.push({ "@type": "PropertyValue", name: "Length", value: { "@type": "QuantitativeValue", value: lengthM, unitCode: "MTR" } });
+  }
 
   let imgUrl: string | undefined;
   const resolved = resolveBoatImagePath(boat.imageUrl) || resolveBoatImagePath(boat.id);
@@ -2735,7 +2741,7 @@ ${internalLinksHtml(lang, ["licensed", "captained", "pricing", "blanes"])}
           "Alquiler de Barcos Costa Brava",
           "CBRaB",
         ],
-        description: "Alquiler de embarcaciones con titulación en Blanes, Costa Brava. Puerto de Blanes. 9 embarcaciones para 4-7 personas. Basta la Licencia de Navegación y verificamos títulos extranjeros online; también barco con patrón, sin titulación. Desde el 1 de octubre de 2026 (RD 1188/2025) para pilotar un barco a motor de alquiler hace falta título náutico.",
+        description: lang !== "es" ? meta.description : "Alquiler de embarcaciones con titulación en Blanes, Costa Brava. Puerto de Blanes. 9 embarcaciones para 4-7 personas. Basta la Licencia de Navegación y verificamos títulos extranjeros online; también barco con patrón, sin titulación. Desde el 1 de octubre de 2026 (RD 1188/2025) para pilotar un barco a motor de alquiler hace falta título náutico.",
         url: BASE_URL,
         telephone: "+34611500372",
         email: "info@costabravarentaboat.com",
@@ -2805,10 +2811,11 @@ ${internalLinksHtml(lang, ["licensed", "captained", "pricing", "blanes"])}
           "Mediterranean Sea", "Nautical Tourism", "Water Sports",
           "Maritime Safety", "Cabo de Santa Anna", "Botánico Marimurtra",
         ],
-        // sameAs: perfiles oficiales + marcas hermanas del mismo propietario. Este es el
+        // sameAs: SOLO perfiles oficiales de este negocio (sameAs afirma identidad). Este es el
         // que ven los crawlers (el de client/src/utils/seo-config.ts nunca llega al HTML:
-        // SEO.tsx se inhibe si ya hay un ld+json, y client/index.html siempre mete uno),
-        // así que los dominios hermanos tienen que estar AQUÍ. TODO: YouTube cuando exista.
+        // SEO.tsx se inhibe si ya hay un ld+json, y client/index.html siempre mete uno).
+        // Las marcas hermanas NO van aquí: Coast Rent cuelga de hasPOS, la escuela de
+        // subOrganization y Activitatum es un colaborador. TODO: YouTube cuando exista.
         sameAs: [
           "https://maps.app.goo.gl/NHV4PcaFPmwBYqCt5",
           "https://www.instagram.com/costabravarentaboat/",
@@ -2816,10 +2823,9 @@ ${internalLinksHtml(lang, ["licensed", "captained", "pricing", "blanes"])}
           "https://www.tiktok.com/@costabravarentaboat",
           "https://www.linkedin.com/company/costabravarentaboat",
           "https://www.tripadvisor.com/Attraction_Review-g580331-d19938921-Reviews-Costa_Brava_Rent_a_Boat-Blanes_Costa_Brava_Province_of_Girona_Catalonia.html",
-          ESCOLA_NAUTICA_DOMAIN,
-          "https://coastrent.es",
-          "https://activitatum.com",
         ],
+        // Escuela hermana (misma empresa): relación por @id, sin afirmar que imparte nada.
+        subOrganization: [{ "@id": `${ESCOLA_NAUTICA_DOMAIN}/#organization` }],
         // Punto de venta en Lloret: la tienda de Coast Rent en Carabela (mismo @id que en
         // coastrent.es). Se publica ya con validFrom; el copy visible se gatea por fecha.
         hasPOS: carabelaPosJsonLd(),
@@ -2855,29 +2861,19 @@ ${internalLinksHtml(lang, ["licensed", "captained", "pricing", "blanes"])}
         inLanguage: ["es-ES","en-GB","ca-ES","fr-FR","de-DE","nl-NL","it-IT","ru-RU"],
         publisher: { "@type": "LocalBusiness", "@id": `${BASE_URL}/#organization` }
       };
+      // HowTo + (non-es) FAQ come from the locale bundle, never from es/en literals: the home JSON-LD
+      // used to ship Spanish description/FAQ/HowTo to every language.
+      const homeLd = I18N_BY_LANG[lang] ?? i18nEs;
+      const howToT = homeLd.homeHowTo ?? i18nEs.homeHowTo;
       const howTo = {
         "@type": "HowTo",
-        name: lang === "en" ? "How to Rent a Boat in Blanes, Costa Brava" : "Como alquilar un barco en Blanes, Costa Brava",
-        description: lang === "en"
-          ? "Step-by-step guide to renting a boat in Blanes: check your licence, pick the boat and book."
-          : "Guia paso a paso para alquilar un barco en Blanes: comprueba tu titulacion, elige barco y reserva.",
+        name: howToT.name,
+        description: howToT.description,
         totalTime: "PT5M",
         estimatedCost: { "@type": "MonetaryAmount", currency: "EUR", value: String(getSegmentPriceRange("fleet").low) },
-        step: lang === "en" ? [
-          { "@type": "HowToStep", position: 1, name: "Check your licence", text: "The basic Licencia de Navegacion covers the whole licensed fleet, and equivalent foreign titles (ICC, Permis Cotier, SBF See) are verified free online before you book. No licence? We arrange the 1-day course, or you sail with a professional skipper." },
-          { "@type": "HowToStep", position: 2, name: "Choose your boat", text: "Licensed powerboats of 80-115 HP from 175 EUR/2 hours, or a private captained excursion from 265 EUR/2 hours. " + eraCopy("Boats without a licence remain available through September 30, 2026.", "Fuel is charged separately.") },
-          { "@type": "HowToStep", position: 3, name: "Select date and time", text: "Choose date, start time, and duration. Available April to October, 09:00-20:00." },
-          { "@type": "HowToStep", position: 4, name: "Confirm booking", text: "Book via WhatsApp (+34 611 500 372) or website. Bring the original licence on the day of departure." },
-          { "@type": "HowToStep", position: 5, name: "Receive briefing and sail", text: "Safety briefing at Puerto de Blanes, then free rein to the coves and up to Tossa de Mar." },
-        ] : [
-          { "@type": "HowToStep", position: 1, name: "Comprueba tu titulacion", text: "La Licencia de Navegacion basta para toda la flota con licencia, y los titulos extranjeros equivalentes (ICC, Permis Cotier, SBF See) se verifican gratis online antes de reservar. Sin titulo, te organizamos el curso de 1 dia o sales con patron profesional." },
-          { "@type": "HowToStep", position: 2, name: "Elige tu barco", text: "Lanchas con licencia de 80-115 CV desde 175 EUR/2 horas, o excursion privada con patron desde 265 EUR/2 horas. " + eraCopy("Los barcos sin titulacion siguen disponibles hasta el 30 de septiembre de 2026.", "La gasolina se paga aparte.") },
-          { "@type": "HowToStep", position: 3, name: "Selecciona fecha y horario", text: "Elige fecha, hora de inicio y duracion. Disponible de abril a octubre, 09:00-20:00." },
-          { "@type": "HowToStep", position: 4, name: "Confirma tu reserva", text: "Reserva por WhatsApp (+34 611 500 372) o web. Trae el titulo original el dia de la salida." },
-          { "@type": "HowToStep", position: 5, name: "Briefing y a navegar", text: "Briefing de seguridad en el Puerto de Blanes y rumbo libre a las calas y hasta Tossa de Mar." },
-        ]
+        step: howToT.steps.map((st, idx) => ({ "@type": "HowToStep", position: idx + 1, name: st.name, text: st.text })),
       };
-      const faq = {
+      const faqEs = {
         "@type": "FAQPage",
         "@id": `${BASE_URL}/#faq`,
         mainEntity: [
@@ -2972,6 +2968,20 @@ ${internalLinksHtml(lang, ["licensed", "captained", "pricing", "blanes"])}
           },
         ]
       };
+      // Other languages: the same 8 Q&A the home body shows (t.faqPreview.slice(0, 8), {var} interpolation), in the page language.
+      const faqPreviewItems = lang === "es" ? [] : (homeLd.faqPreview?.items ?? []).slice(0, 8);
+      const faqLdVars = faqPreviewItems.length ? await loadFaqVars() : undefined;
+      const faq = faqLdVars
+        ? {
+            "@type": "FAQPage",
+            "@id": `${BASE_URL}/#faq`,
+            mainEntity: faqPreviewItems.map((it) => ({
+              "@type": "Question",
+              name: plainText(substituteFaqVars(it.question, faqLdVars)),
+              acceptedAnswer: { "@type": "Answer", text: plainText(substituteFaqVars(it.answer, faqLdVars)) },
+            })),
+          }
+        : faqEs;
       // The season is already declared in openingHoursSpecification (validFrom/validThrough);
       // a standing "Event" with a forced performer/offer on the home is not an event.
       const siteNav = buildSiteNavigation(lang);

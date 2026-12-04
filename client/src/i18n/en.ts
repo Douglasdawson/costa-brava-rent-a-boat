@@ -1574,6 +1574,17 @@ export const en: Translations = {
   },
 
   // TODO: pro-translate — first 2 items were added for 7-calas range clarity; proofread EN copy before prod marketing
+  homeHowTo: {
+    name: "How to rent a boat in Blanes, Costa Brava",
+    description: "Step-by-step guide to renting a boat in Blanes: check your licence, pick the boat and book.",
+    steps: [
+      { name: "Check your licence", text: "The basic Licencia de Navegación covers the whole licensed fleet, and equivalent foreign titles (ICC, Permis Côtier, SBF See) are verified free online before you book. No licence: book the private captained excursion, which needs none." },
+      { name: "Choose your boat", text: "Licensed powerboats of 80-115 HP that you skipper yourself, or a private captained excursion with a professional skipper. Fuel is charged separately." },
+      { name: "Select date and time", text: "Choose date, start time and duration. Available April to October, 09:00-20:00." },
+      { name: "Confirm your booking", text: "Book via WhatsApp (+34 611 500 372) or on the website. If you skipper yourself, bring the original licence on the day of departure." },
+      { name: "Receive the briefing and sail", text: "Safety briefing at Puerto de Blanes, then free rein to the coves and up to Tossa de Mar." },
+    ],
+  },
   faqPreview: {
     title: "Frequently asked questions",
     subtitle: "Everything you need to know before setting sail",

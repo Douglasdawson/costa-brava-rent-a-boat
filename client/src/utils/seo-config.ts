@@ -1829,13 +1829,6 @@ export function generateLocalBusinessSchema(language: Language = 'es', rating?: 
       "https://www.tiktok.com/@costabravarentaboat",
       "https://www.linkedin.com/company/costabravarentaboat",
       "https://www.tripadvisor.com/Attraction_Review-g580331-d19938921-Reviews-Costa_Brava_Rent_a_Boat-Blanes_Costa_Brava_Province_of_Girona_Catalonia.html",
-      "https://coastrent.es",
-      "https://activitatum.com",
-      // La escuela hermana. Estaba en el sameAs del servidor (server/routes/robots.ts)
-      // pero no aquí, así que la conexión de entidad solo existía para quien lee
-      // /api/ai-context y no para Google — justo lo contrario de lo que pide el
-      // comentario de arriba.
-      "https://escolanauticablanes.com",
     ],
     "hasMerchantReturnPolicy": {
       "@type": "MerchantReturnPolicy",

@@ -1584,6 +1584,17 @@ export const it: Translations = {
     yourBoat: "La tua {boat}",
   },
 
+  homeHowTo: {
+    name: "Come noleggiare una barca a Blanes, Costa Brava",
+    description: "Guida passo passo per noleggiare una barca a Blanes: controlla il tuo titolo, scegli la barca e prenota.",
+    steps: [
+      { name: "Controlla il tuo titolo", text: "La Licencia de Navegación basta per tutta la flotta con patente, e i titoli stranieri equivalenti (ICC, Permis Côtier, SBF See) vengono verificati gratis online prima della prenotazione. Senza titolo, prenota l'escursione privata con skipper, che non lo richiede." },
+      { name: "Scegli la tua barca", text: "Motoscafi da 80 a 115 CV che guidi tu, oppure escursione privata con skipper professionista. Il carburante si paga a parte." },
+      { name: "Scegli data e orario", text: "Scegli data, ora di inizio e durata. Disponibile da aprile a ottobre, 09:00-20:00." },
+      { name: "Conferma la prenotazione", text: "Prenota via WhatsApp (+34 611 500 372) o sul sito. Se guidi tu, porta il titolo originale il giorno della partenza." },
+      { name: "Briefing e si parte", text: "Briefing di sicurezza al porto di Blanes, poi rotta libera verso le calette e fino a Tossa de Mar." },
+    ],
+  },
   faqPreview: {
     title: "Domande frequenti",
     subtitle: "Le risposte che cerchi, senza asterischi",

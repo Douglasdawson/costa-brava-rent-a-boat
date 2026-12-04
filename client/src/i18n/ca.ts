@@ -1582,6 +1582,17 @@ export const ca: Translations = {
     yourBoat: "El teu {boat}",
   },
 
+  homeHowTo: {
+    name: "Com llogar un vaixell a Blanes, Costa Brava",
+    description: "Guia pas a pas per llogar un vaixell a Blanes: comprova la teva titulació, tria vaixell i reserva.",
+    steps: [
+      { name: "Comprova la teva titulació", text: "La Llicència de Navegació és suficient per a tota la flota amb llicència, i els títols estrangers equivalents (ICC, Permis Côtier, SBF See) es verifiquen gratis en línia abans de reservar. Sense títol, reserva l'excursió privada amb patró, que no en necessita." },
+      { name: "Tria el teu vaixell", text: "Llanxes amb llicència de 80-115 CV que pilotes tu, o excursió privada amb patró professional. La gasolina es paga a part." },
+      { name: "Selecciona data i horari", text: "Tria data, hora d'inici i durada. Disponible d'abril a octubre, 09:00-20:00." },
+      { name: "Confirma la reserva", text: "Reserva per WhatsApp (+34 611 500 372) o al web. Si pilotes tu, porta el títol original el dia de la sortida." },
+      { name: "Briefing i a navegar", text: "Briefing de seguretat al Port de Blanes i rumb lliure a les cales i fins a Tossa de Mar." },
+    ],
+  },
   faqPreview: {
     title: "Preguntes freqüents",
     subtitle: "Les respostes que busques, sense lletra petita",

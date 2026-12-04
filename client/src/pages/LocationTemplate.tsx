@@ -21,19 +21,8 @@ import { useTranslations } from "@/lib/translations";
 import { trackLocationPageView } from "@/utils/analytics";
 import ActivitatumTeaser from "@/components/ActivitatumTeaser";
 import { HeroImage } from "@/components/HeroImage";
-import {
-  FactPanel,
-  FaqSheet,
-  H2,
-  Lead,
-  Photo,
-  Rise,
-  Sheet,
-  SheetWrap,
-  TONE_BG,
-  PageShell,
-} from "@/components/page";
-import { LocationCta, LocationHero } from "@/components/location/LocationSections";
+import { FaqSheet, H2, Rise, Sheet, SheetWrap, TONE_BG, PageShell } from "@/components/page";
+import { FoldPanel, LocationCta, LocationHero } from "@/components/location/LocationSections";
 
 // ---------------------------------------------------------------------------
 // Sub-components
@@ -49,11 +38,6 @@ interface AttractionConfig {
   iconBg: string;
   iconColor: string;
   Icon: LucideIcon;
-}
-
-interface ImageSlot {
-  src: string;
-  alt: string;
 }
 
 export interface LocationConfig {
@@ -88,18 +72,12 @@ export interface LocationConfig {
     description?: string;
     boatIds: string[];
     badgeLabel?: (boatId: string) => string;
-    badgeVariant?: (boatId: string) => "default" | "secondary" | "outline";
   };
 
   /** Hero image — basePath auto-generates avif/webp/jpg desktop+mobile variants. Omit for gradient fallback. */
   heroImage?: {
     basePath: string;
     alt: string;
-  };
-  /** Mid-section images. Shared defaults used when omitted. */
-  images?: {
-    whyRent?: ImageSlot;
-    coastBreak?: ImageSlot;
   };
 }
 
@@ -110,26 +88,11 @@ interface LocationTemplateProps {
 }
 
 // ---------------------------------------------------------------------------
-// Shared default images — generic boat/coast shots from existing assets
-// ---------------------------------------------------------------------------
-
-const DEFAULTS = {
-  whyRent: {
-    src: "/images/alquiler-barco-trimarchi-57s-rent-a-boat-costa-brava-blanes-amigos-snorkel.webp",
-    alt: "Friends enjoying a boat day with snorkeling on the Costa Brava",
-  },
-  coastBreak: {
-    src: "/images/mejores-calas-costa-brava-mingolla-brava-rent-a-boat.webp",
-    alt: "Boat anchored in a crystal-clear cove along the Costa Brava coast",
-  },
-};
-
-// ---------------------------------------------------------------------------
 // Template component
 // ---------------------------------------------------------------------------
 
 export default function LocationTemplate({ config, extraCards, afterFaq }: LocationTemplateProps) {
-  const { language, localizedPath } = useLanguage();
+  const { language } = useLanguage();
   const t = useTranslations();
   const { openBookingModal } = useBookingModal();
 
@@ -183,19 +146,6 @@ export default function LocationTemplate({ config, extraCards, afterFaq }: Locat
     openWhatsApp(message);
   };
 
-  // Alt text localized via i18n; the config/DEFAULT strings are the fallback
-  // (they were hardcoded English and leaked into non-EN pages, critique 2026-07).
-  const whyRentImg = {
-    src: (config.images?.whyRent ?? DEFAULTS.whyRent).src,
-    alt: t.locationTemplate?.whyRentImgAlt ?? (config.images?.whyRent ?? DEFAULTS.whyRent).alt,
-  };
-  const coastBreakImg = {
-    src: (config.images?.coastBreak ?? DEFAULTS.coastBreak).src,
-    alt:
-      t.locationTemplate?.coastBreakImgAlt ??
-      (config.images?.coastBreak ?? DEFAULTS.coastBreak).alt,
-  };
-
   const locationSchema = {
     "@type": "TouristDestination",
     name: config.schema.name,
@@ -247,13 +197,6 @@ export default function LocationTemplate({ config, extraCards, afterFaq }: Locat
   const popularPages = t.popularBoatsSection?.pages as
     | Record<string, { title?: string; description?: string }>
     | undefined;
-  const destLinks = [
-    { key: "locationCostaBrava", label: t.locationTemplate?.destCostaBrava ?? "Costa Brava" },
-    { key: "locationLloret", label: t.locationTemplate?.destLloret ?? "Lloret de Mar - 25 min" },
-    { key: "locationTossa", label: t.locationTemplate?.destTossa ?? "Tossa de Mar - 45 min" },
-    { key: "locationBlanes", label: t.locationTemplate?.destBlanesCoves ?? "Calas de Blanes" },
-  ] as const;
-
   return (
     <PageShell
       seo={
@@ -282,15 +225,17 @@ export default function LocationTemplate({ config, extraCards, afterFaq }: Locat
 
       {s && (
         <>
-          {/* Why rent from Blanes: ruled panel + photo */}
+          {/* Why rent from Blanes, town attractions and how to get to the port: folded rows */}
           <Sheet tone="background" next="muted" aria-labelledby="loc-why-title" contained>
-            <div className="grid gap-10 lg:grid-cols-[7fr_5fr] lg:items-center lg:gap-16">
+            <div className="grid gap-8 lg:grid-cols-[5fr_7fr] lg:gap-16">
               <Rise>
                 <h2 id="loc-why-title" className={H2}>
                   {s.whyRentTitle}
                 </h2>
-                <FactPanel
-                  className="mt-8"
+              </Rise>
+              <Rise delay={0.1}>
+                <FoldPanel
+                  idPrefix="loc-why"
                   items={[
                     { title: s.closestPort, desc: s.closestPortDesc },
                     { title: s.varietyBoats, desc: s.varietyBoatsDesc },
@@ -299,24 +244,18 @@ export default function LocationTemplate({ config, extraCards, afterFaq }: Locat
                   ]}
                 />
               </Rise>
-              <Rise delay={0.1}>
-                <Photo src={whyRentImg.src} alt={whyRentImg.alt} />
-              </Rise>
             </div>
           </Sheet>
-
-          {/* Town attractions: coast photo + three rows */}
           <Sheet tone="muted" next="background" aria-labelledby="loc-attractions-title" contained>
-            <div className="grid gap-10 lg:grid-cols-[5fr_7fr] lg:items-center lg:gap-16">
+            <div className="grid gap-8 lg:grid-cols-[5fr_7fr] lg:gap-16">
               <Rise>
-                <Photo src={coastBreakImg.src} alt={coastBreakImg.alt} />
-              </Rise>
-              <Rise delay={0.1}>
                 <h2 id="loc-attractions-title" className={H2}>
                   {s.townAttractionsTitle}
                 </h2>
-                <FactPanel
-                  className="mt-8"
+              </Rise>
+              <Rise delay={0.1}>
+                <FoldPanel
+                  idPrefix="loc-attractions"
                   items={config.attractions.map((attr, i) => ({
                     title: s[`attraction${i + 1}`],
                     desc: s[`attraction${i + 1}Desc`],
@@ -326,17 +265,16 @@ export default function LocationTemplate({ config, extraCards, afterFaq }: Locat
               </Rise>
             </div>
           </Sheet>
-
-          {/* How to get to Blanes */}
           <Sheet tone="background" next="muted" aria-labelledby="loc-how-title" contained>
-            <div className="grid gap-10 lg:grid-cols-[5fr_7fr] lg:gap-16">
+            <div className="grid gap-8 lg:grid-cols-[5fr_7fr] lg:gap-16">
               <Rise>
                 <h2 id="loc-how-title" className={H2}>
                   {s.howToGetTitle}
                 </h2>
               </Rise>
               <Rise delay={0.1}>
-                <FactPanel
+                <FoldPanel
+                  idPrefix="loc-how"
                   items={[
                     { title: s.byCar, desc: s.byCarDesc, icon: Car },
                     { title: s.byPublicTransport, desc: s.byPublicTransportDesc, icon: Train },
@@ -347,42 +285,11 @@ export default function LocationTemplate({ config, extraCards, afterFaq }: Locat
               </Rise>
             </div>
           </Sheet>
-
-          {/* Boat destinations: real links as rows */}
-          <Sheet tone="muted" next="navy" aria-labelledby="loc-dest-title" contained>
-            <div className="grid gap-10 lg:grid-cols-[5fr_7fr] lg:gap-16">
-              <Rise>
-                <h2 id="loc-dest-title" className={H2}>
-                  {s.boatDestinationsTitle}
-                </h2>
-                <Lead text={s.boatDestinationsDesc} className="mt-5" />
-              </Rise>
-              <Rise delay={0.1}>
-                <FactPanel
-                  items={destLinks.map(({ key, label }) => ({
-                    title: label,
-                    href: localizedPath(key),
-                  }))}
-                />
-              </Rise>
-            </div>
-          </Sheet>
         </>
       )}
 
       {/* Extra content slot */}
       {extraCards}
-
-      {s && (
-        <LocationCta
-          title={s.ctaTitle}
-          desc={s.ctaDescription}
-          buttonLabel={s.ctaButton}
-          onClick={handleBookingWhatsApp}
-          testId={`button-whatsapp-${config.slug}`}
-          next={config.popularBoats ? "muted" : "background"}
-        />
-      )}
 
       {/* Popular boats (SEO crosslinking). Title/description come from i18n
           (t.popularBoatsSection.pages.<town>) so non-Spanish visitors don't see the
@@ -397,12 +304,22 @@ export default function LocationTemplate({ config, extraCards, afterFaq }: Locat
             }
             boatIds={config.popularBoats.boatIds}
             badgeLabel={config.popularBoats.badgeLabel}
-            badgeVariant={config.popularBoats.badgeVariant}
           />
         </SheetWrap>
       )}
 
-      <FaqSheet idPrefix="loc-faq" title={config.faqTitle} items={processedFaqItems} next="muted" />
+      <FaqSheet idPrefix="loc-faq" title={config.faqTitle} items={processedFaqItems} next="navy" />
+
+      {s && (
+        <LocationCta
+          title={s.ctaTitle}
+          desc={s.ctaDescription}
+          buttonLabel={s.ctaButton}
+          onClick={handleBookingWhatsApp}
+          testId={`button-whatsapp-${config.slug}`}
+          next="muted"
+        />
+      )}
 
       {afterFaq}
 

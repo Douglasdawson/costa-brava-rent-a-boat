@@ -27,19 +27,8 @@ import { openWhatsApp, createBookingMessage } from "@/utils/whatsapp";
 import { useTranslations } from "@/lib/translations";
 import { trackLocationPageView } from "@/utils/analytics";
 import PopularBoatsSection from "@/components/PopularBoatsSection";
-import {
-  FactPanel,
-  FaqSheet,
-  H2,
-  Photo,
-  RelatedLinks,
-  Rise,
-  Sheet,
-  SheetWrap,
-  TONE_BG,
-  PageShell,
-} from "@/components/page";
-import { LocationCta, LocationHero } from "@/components/location/LocationSections";
+import { FaqSheet, H2, Rise, Sheet, SheetWrap, TONE_BG, PageShell } from "@/components/page";
+import { FoldPanel, LocationCta, LocationHero } from "@/components/location/LocationSections";
 import ActivitatumTeaser from "@/components/ActivitatumTeaser";
 
 export default function LocationTossaPage() {
@@ -203,13 +192,15 @@ export default function LocationTossaPage() {
         className="pt-8 sm:pt-12"
         contained
       >
-        <div className="grid gap-10 lg:grid-cols-[7fr_5fr] lg:items-center lg:gap-16">
+        <div className="grid gap-8 lg:grid-cols-[5fr_7fr] lg:gap-16">
           <Rise>
             <h2 id="tossa-why-title" className={H2}>
               {s.whyTossaTitle}
             </h2>
-            <FactPanel
-              className="mt-8"
+          </Rise>
+          <Rise delay={0.1}>
+            <FoldPanel
+              idPrefix="tossa-why"
               items={[
                 { title: s.jewelCostaBrava, desc: s.jewelCostaBravaDesc },
                 { title: s.historicHeritage, desc: s.historicHeritageDesc },
@@ -218,27 +209,20 @@ export default function LocationTossaPage() {
               ]}
             />
           </Rise>
-          <Rise delay={0.1}>
-            <Photo
-              src="/images/boats/pacific-craft/alquiler-barco-pacific-craft-625-rent-a-boat-costa-brava-blanes-proa-solarium-cala.webp"
-              alt="Pacific Craft 625 fondeado en una cala cerca de Tossa de Mar"
-            />
-          </Rise>
         </div>
       </Sheet>
 
       {/* Main beaches and historic sites */}
       <Sheet tone="muted" next="background" aria-labelledby="tossa-attractions-title" contained>
-        <div className="grid gap-10 lg:grid-cols-[5fr_7fr] lg:items-center lg:gap-16">
+        <div className="grid gap-8 lg:grid-cols-[5fr_7fr] lg:gap-16">
           <Rise>
-            <Photo src="/images/blog/ruta-costera.webp" alt="Ruta costera por la Costa Brava" />
-          </Rise>
-          <Rise delay={0.1}>
             <h2 id="tossa-attractions-title" className={H2}>
               {s.attractionsTitle}
             </h2>
-            <FactPanel
-              className="mt-8"
+          </Rise>
+          <Rise delay={0.1}>
+            <FoldPanel
+              idPrefix="tossa-attractions"
               items={[
                 { title: s.vilaVella, meta: s.vilaVellaSub, desc: s.vilaVellaDesc, icon: Castle },
                 {
@@ -261,14 +245,15 @@ export default function LocationTossaPage() {
 
       {/* What to do in Tossa */}
       <Sheet tone="background" next="muted" aria-labelledby="tossa-todo-title" contained>
-        <div className="grid gap-10 lg:grid-cols-[5fr_7fr] lg:gap-16">
+        <div className="grid gap-8 lg:grid-cols-[5fr_7fr] lg:gap-16">
           <Rise>
             <h2 id="tossa-todo-title" className={H2}>
               {s.whatToDoTitle}
             </h2>
           </Rise>
           <Rise delay={0.1}>
-            <FactPanel
+            <FoldPanel
+              idPrefix="tossa-todo"
               items={[
                 {
                   title: s.cultureHistory,
@@ -294,58 +279,38 @@ export default function LocationTossaPage() {
         </div>
       </Sheet>
 
-      {/* Navigation tips */}
+      {/* Navigation tips + the southern towns (internal links, folded) */}
       <Sheet tone="muted" next="background" aria-labelledby="tossa-tips-title" contained>
-        <div className="grid gap-10 lg:grid-cols-[5fr_7fr] lg:gap-16">
+        <div className="grid gap-8 lg:grid-cols-[5fr_7fr] lg:gap-16">
           <Rise>
             <h2 id="tossa-tips-title" className={H2}>
               {s.navigationTipsTitle}
             </h2>
           </Rise>
           <Rise delay={0.1}>
-            <FactPanel
+            <FoldPanel
+              idPrefix="tossa-tips"
               items={[
                 { title: s.recommendedRoute, desc: s.recommendedRouteDesc },
                 { title: s.bestSeason, desc: s.bestSeasonDesc },
                 { title: s.anchoringZones, desc: s.anchoringZonesDesc },
                 { title: s.safeNavigation, desc: s.safeNavigationDesc },
+                {
+                  title: s.relatedTitle,
+                  html: s.crossLinkingText
+                    .replace("{malgratPath}", localizedPath("locationMalgrat"))
+                    .replace("{santaSusannaPath}", localizedPath("locationSantaSusanna"))
+                    .replace("{calellaPath}", localizedPath("locationCalella")),
+                },
               ]}
             />
           </Rise>
         </div>
       </Sheet>
 
-      {/* Cross-linking to southern towns + related services */}
-      <Sheet tone="background" next="navy" contained>
-        <RelatedLinks
-          id="tossa-related-title"
-          title={s.relatedTitle}
-          html={s.crossLinkingText
-            .replace("{malgratPath}", localizedPath("locationMalgrat"))
-            .replace("{santaSusannaPath}", localizedPath("locationSantaSusanna"))
-            .replace("{calellaPath}", localizedPath("locationCalella"))}
-          links={[
-            { label: s.relatedCostaBrava, href: localizedPath("locationCostaBrava") },
-            { label: s.relatedLicensed, href: localizedPath("categoryLicensed") },
-            { label: s.relatedPricing, href: localizedPath("pricing") },
-            { label: s.relatedLloret, href: localizedPath("locationLloret") },
-            { label: s.relatedBlanes, href: localizedPath("locationBlanes") },
-          ]}
-        />
-      </Sheet>
-
-      <LocationCta
-        title={s.ctaTitle}
-        desc={s.ctaDescription}
-        buttonLabel={s.ctaButton}
-        onClick={handleBookingWhatsApp}
-        testId="button-whatsapp-tossa"
-        next="muted"
-      />
-
-      <SheetWrap next="background">
+      <SheetWrap next="muted">
         <PopularBoatsSection
-          bgClass={TONE_BG.muted}
+          bgClass={TONE_BG.background}
           title={t.popularBoatsSection?.pages?.tossa?.title ?? "Barcos para tu ruta a Tossa de Mar"}
           description={t.popularBoatsSection?.pages?.tossa?.description}
           boatIds={["excursion-privada", "pacific-craft-625", "trimarchi-57s", "mingolla-brava-19"]}
@@ -354,7 +319,6 @@ export default function LocationTossaPage() {
               ? (t.popularBoatsSection?.badges?.captain ?? "Con capitán")
               : (t.popularBoatsSection?.badges?.licensed ?? "Con licencia")
           }
-          badgeVariant={id => (id === "excursion-privada" ? "secondary" : "outline")}
         />
       </SheetWrap>
 
@@ -362,6 +326,17 @@ export default function LocationTossaPage() {
         idPrefix="tossa-faq"
         title="Preguntas frecuentes sobre Tossa de Mar en barco"
         items={processedFaqItems}
+        tone="muted"
+        next="navy"
+      />
+
+      <LocationCta
+        title={s.ctaTitle}
+        desc={s.ctaDescription}
+        buttonLabel={s.ctaButton}
+        onClick={handleBookingWhatsApp}
+        testId="button-whatsapp-tossa"
+        secondary={{ label: s.relatedPricing, href: localizedPath("pricing") }}
         next="muted"
       />
 

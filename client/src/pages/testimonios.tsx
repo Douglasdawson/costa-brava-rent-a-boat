@@ -191,17 +191,18 @@ export default function TestimoniosPage() {
           </a>
         </PageHero>
 
-        {/* INTRO: first sentence is the lead, the rest are loose facts with rules */}
-        <Sheet tone="background" next="muted" aria-labelledby="testimonios-intro-title">
-          <div className="container mx-auto grid max-w-6xl items-center gap-12 px-4 lg:grid-cols-5 lg:gap-16">
-            <Rise className="lg:col-span-3">
+        {/* Real Google reviews */}
+        <Sheet tone="background" next="navy" aria-labelledby="testimonios-intro-title">
+          <div className="container mx-auto max-w-6xl px-4">
+            {/* Intro folded into the reviews sheet: lead, then loose facts with rules */}
+            <Rise className="mb-12 max-w-2xl">
               <h2 id="testimonios-intro-title" className={H2}>
                 {tt?.intro.title ?? "Experiencias reales en el mar"}
               </h2>
-              <p className="mt-5 max-w-xl text-lg font-medium leading-snug text-foreground text-pretty sm:text-xl">
+              <p className="mt-5 text-lg font-medium leading-snug text-foreground text-pretty sm:text-xl">
                 {introLead}
               </p>
-              <ul className="mt-6 max-w-xl border-t border-border">
+              <ul className="mt-6 border-t border-border">
                 {[...(introRest.length ? [introRest.join(" ")] : []), tt?.intro.paragraph2 ?? ""]
                   .filter(Boolean)
                   .map(fact => (
@@ -214,23 +215,6 @@ export default function TestimoniosPage() {
                   ))}
               </ul>
             </Rise>
-            <Rise className="lg:col-span-2" delay={0.1}>
-              <img
-                src="/images/boats/trimarchi/alquiler-barco-trimarchi-57s-rent-a-boat-costa-brava-blanes-pareja-navegando-yates.webp"
-                alt={tt?.intro.imageAlt ?? "Pareja navegando por la Costa Brava"}
-                className="aspect-[4/5] w-full rounded-2xl object-cover"
-                loading="lazy"
-                decoding="async"
-                width={640}
-                height={800}
-              />
-            </Rise>
-          </div>
-        </Sheet>
-
-        {/* Real Google reviews */}
-        <Sheet tone="muted" next="navy" aria-label={tt?.hero.title ?? "Opiniones"}>
-          <div className="container mx-auto max-w-6xl px-4">
             {reviews.length > 0 ? (
               <Rise className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
                 {reviews.map((review, idx) => (
@@ -243,7 +227,7 @@ export default function TestimoniosPage() {
                     </span>
                     <blockquote
                       cite={GOOGLE_REVIEWS_URL}
-                      className="line-clamp-[10] flex-1 text-sm leading-relaxed text-foreground"
+                      className="line-clamp-6 flex-1 sm:line-clamp-[10] text-sm leading-relaxed text-foreground"
                     >
                       {review.text}
                     </blockquote>

@@ -938,14 +938,14 @@ export default function BlogDetailPage({ slug: slugProp }: { slug?: string }) {
   if (isLoading) {
     return (
       <PageShell progress={false} className="flex flex-col">
-        <main id="main-content" className="flex-1 container mx-auto px-4 pb-8 pt-28 max-w-6xl">
+        <div className="container mx-auto px-4 pb-8 pt-28 max-w-6xl">
           <div className="animate-pulse space-y-4">
             <div className="h-8 bg-muted rounded w-3/4"></div>
             <div className="h-64 bg-muted rounded"></div>
             <div className="h-4 bg-muted rounded w-full"></div>
             <div className="h-4 bg-muted rounded w-5/6"></div>
           </div>
-        </main>
+        </div>
       </PageShell>
     );
   }
@@ -953,7 +953,7 @@ export default function BlogDetailPage({ slug: slugProp }: { slug?: string }) {
   if (isError || !post) {
     return (
       <PageShell progress={false} className="flex flex-col">
-        <main id="main-content" className="flex-1">
+        <>
           <PageHero
             variant="navy"
             size="h1"
@@ -973,7 +973,7 @@ export default function BlogDetailPage({ slug: slugProp }: { slug?: string }) {
               </InteractiveHoverButton>
             </div>
           </PageHero>
-        </main>
+        </>
       </PageShell>
     );
   }
@@ -1028,7 +1028,7 @@ export default function BlogDetailPage({ slug: slugProp }: { slug?: string }) {
       {/* E3: Sticky mobile CTA */}
       <StickyMobileCTA slug={post.slug} />
 
-      <main id="main-content" className="flex-1">
+      <>
         {/* Header: navy sheet with category, title, excerpt and meta */}
         <Sheet tone="navy" next="background" as="header" className="pb-14 pt-28 sm:pb-20 sm:pt-36">
           <div className="container mx-auto max-w-4xl px-4">
@@ -1338,7 +1338,7 @@ export default function BlogDetailPage({ slug: slugProp }: { slug?: string }) {
 
         {/* Conversion CTA: closes over the footer colour */}
         <BlogConversionBanner slug={post.slug} />
-      </main>
+      </>
     </PageShell>
   );
 }

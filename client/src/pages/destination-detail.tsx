@@ -80,14 +80,14 @@ export default function DestinationDetailPage({ slug: slugProp }: { slug?: strin
   if (isLoading) {
     return (
       <PageShell progress={false} className="flex flex-col">
-        <main id="main-content" className="flex-1 container mx-auto px-4 py-8 max-w-6xl">
+        <div className="container mx-auto px-4 py-8 max-w-6xl">
           <div className="animate-pulse space-y-4">
             <div className="h-8 bg-muted rounded w-3/4"></div>
             <div className="h-64 bg-muted rounded"></div>
             <div className="h-4 bg-muted rounded w-full"></div>
             <div className="h-4 bg-muted rounded w-5/6"></div>
           </div>
-        </main>
+        </div>
       </PageShell>
     );
   }
@@ -95,7 +95,7 @@ export default function DestinationDetailPage({ slug: slugProp }: { slug?: strin
   if (isError || !destination) {
     return (
       <PageShell progress={false} className="flex flex-col">
-        <main id="main-content" className="flex-1 container mx-auto px-4 py-8 max-w-6xl">
+        <div className="container mx-auto px-4 py-8 max-w-6xl">
           <Card>
             <CardContent className="pt-6">
               <h2 className="text-h2 font-semibold tracking-tight mb-4">Destino no encontrado</h2>
@@ -110,7 +110,7 @@ export default function DestinationDetailPage({ slug: slugProp }: { slug?: strin
               </Button>
             </CardContent>
           </Card>
-        </main>
+        </div>
       </PageShell>
     );
   }
@@ -133,7 +133,7 @@ export default function DestinationDetailPage({ slug: slugProp }: { slug?: strin
       progress={false}
       className="flex flex-col"
     >
-      <main id="main-content" className="flex-1 bg-background">
+      <div className="bg-background">
         <article>
           {/* Header + featured image + content */}
           <Sheet
@@ -294,7 +294,7 @@ export default function DestinationDetailPage({ slug: slugProp }: { slug?: strin
             </Rise>
           </Sheet>
         </article>
-      </main>
+      </div>
     </PageShell>
   );
 }

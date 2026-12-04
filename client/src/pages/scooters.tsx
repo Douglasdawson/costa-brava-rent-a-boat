@@ -79,144 +79,145 @@ export default function ScootersPage() {
         jsonLd={jsonLd}
       />
       <Navigation />
+      <main id="main-content">
+        <PageHero
+          variant="photo"
+          media={
+            <picture>
+              <source
+                media="(max-width: 640px)"
+                type="image/avif"
+                srcSet="/images/scooters/alquiler-scooter-lloret-de-mar-costa-brava-mobile.avif"
+              />
+              <source media="(max-width: 640px)" srcSet={heroImageMobile} />
+              <source
+                type="image/avif"
+                srcSet="/images/scooters/alquiler-scooter-lloret-de-mar-costa-brava.avif"
+              />
+              <img
+                src={heroImage}
+                alt={s?.hero?.title || "Alquiler de scooters en Lloret de Mar"}
+                width={1920}
+                height={1072}
+                decoding="async"
+                draggable={false}
+              />
+            </picture>
+          }
+          title={s?.hero?.title}
+          subtitle={s?.hero?.subtitle}
+          actions={
+            <div className="flex flex-col items-center">
+              <InteractiveHoverButton
+                tone="dark"
+                href={coastRentUrl}
+                target="_blank"
+                rel="noopener"
+                className="min-h-12 w-full px-8 text-base sm:w-auto"
+              >
+                {s?.cta}
+              </InteractiveHoverButton>
+              <p className="mt-2 text-xs text-white/70">{s?.ctaNote}</p>
+            </div>
+          }
+          facts={s?.chips}
+        />
 
-      <PageHero
-        variant="photo"
-        media={
-          <picture>
-            <source
-              media="(max-width: 640px)"
-              type="image/avif"
-              srcSet="/images/scooters/alquiler-scooter-lloret-de-mar-costa-brava-mobile.avif"
-            />
-            <source media="(max-width: 640px)" srcSet={heroImageMobile} />
-            <source
-              type="image/avif"
-              srcSet="/images/scooters/alquiler-scooter-lloret-de-mar-costa-brava.avif"
-            />
-            <img
-              src={heroImage}
-              alt={s?.hero?.title || "Alquiler de scooters en Lloret de Mar"}
-              width={1920}
-              height={1072}
-              decoding="async"
-              draggable={false}
-            />
-          </picture>
-        }
-        title={s?.hero?.title}
-        subtitle={s?.hero?.subtitle}
-        actions={
-          <div className="flex flex-col items-center">
-            <InteractiveHoverButton
-              tone="dark"
-              href={coastRentUrl}
-              target="_blank"
-              rel="noopener"
-              className="min-h-12 w-full px-8 text-base sm:w-auto"
-            >
-              {s?.cta}
-            </InteractiveHoverButton>
-            <p className="mt-2 text-xs text-white/70">{s?.ctaNote}</p>
-          </div>
-        }
-        facts={s?.chips}
-      />
+        {/* Intro: one sentence as the point, the rest as detail */}
+        {s?.intro && (
+          <Sheet contained next="muted" className="py-12 sm:py-16">
+            <Rise>
+              <LeadText
+                text={s.intro}
+                className="mx-auto max-w-3xl text-center text-lg sm:text-xl [&>span:first-child]:text-xl sm:[&>span:first-child]:text-2xl"
+              />
+            </Rise>
+          </Sheet>
+        )}
 
-      {/* Intro: one sentence as the point, the rest as detail */}
-      {s?.intro && (
-        <Sheet contained next="muted" className="py-12 sm:py-16">
+        {/* Vehicles */}
+        <Sheet contained tone="muted" next="background">
           <Rise>
-            <LeadText
-              text={s.intro}
-              className="mx-auto max-w-3xl text-center text-lg sm:text-xl [&>span:first-child]:text-xl sm:[&>span:first-child]:text-2xl"
-            />
+            <h2 className={H2}>{s?.vehiclesTitle}</h2>
+            <div className="mt-10 grid gap-x-10 gap-y-8 sm:grid-cols-2">
+              {(s?.vehicles || []).map(v => (
+                <Feature key={v.name} title={v.name} text={v.description} />
+              ))}
+            </div>
+            <div className="mt-10">
+              <InteractiveHoverButton
+                tone="dark"
+                href={coastRentUrl}
+                target="_blank"
+                rel="noopener"
+                className="min-h-12 px-8 text-base"
+              >
+                {s?.cta}
+              </InteractiveHoverButton>
+              <p className="mt-2 text-xs text-muted-foreground">{s?.ctaNote}</p>
+            </div>
           </Rise>
         </Sheet>
-      )}
 
-      {/* Vehicles */}
-      <Sheet contained tone="muted" next="background">
-        <Rise>
-          <h2 className={H2}>{s?.vehiclesTitle}</h2>
-          <div className="mt-10 grid gap-x-10 gap-y-8 sm:grid-cols-2">
-            {(s?.vehicles || []).map(v => (
-              <Feature key={v.name} title={v.name} text={v.description} />
-            ))}
+        {/* Combine sea + road */}
+        <Sheet contained next="muted">
+          <div className="grid gap-8 lg:grid-cols-[5fr_7fr] lg:gap-16">
+            <Rise>
+              <h2 className={H2}>{s?.combineTitle}</h2>
+            </Rise>
+            <Rise delay={0.1}>
+              <LeadText
+                text={s?.combineText}
+                className="text-lg sm:text-xl [&>span:first-child]:text-xl"
+              />
+            </Rise>
           </div>
-          <div className="mt-10">
+        </Sheet>
+
+        {/* Operated by Coast Rent */}
+        <Sheet contained tone="muted" next="background">
+          <Rise className="mx-auto max-w-3xl rounded-2xl border border-border bg-card p-6 sm:p-8">
+            <h2 className="font-heading text-xl font-semibold tracking-tight text-balance sm:text-2xl">
+              {s?.operatedByTitle}
+            </h2>
+            <p className="mt-3 text-base leading-relaxed text-muted-foreground text-pretty">
+              {s?.operatedByText}
+            </p>
             <InteractiveHoverButton
               tone="dark"
               href={coastRentUrl}
               target="_blank"
               rel="noopener"
-              className="min-h-12 px-8 text-base"
+              className="mt-6 min-h-12 px-7 text-base"
             >
-              {s?.cta}
+              coastrent.es
             </InteractiveHoverButton>
-            <p className="mt-2 text-xs text-muted-foreground">{s?.ctaNote}</p>
-          </div>
-        </Rise>
-      </Sheet>
-
-      {/* Combine sea + road */}
-      <Sheet contained next="muted">
-        <div className="grid gap-8 lg:grid-cols-[5fr_7fr] lg:gap-16">
-          <Rise>
-            <h2 className={H2}>{s?.combineTitle}</h2>
           </Rise>
-          <Rise delay={0.1}>
-            <LeadText
-              text={s?.combineText}
-              className="text-lg sm:text-xl [&>span:first-child]:text-xl"
-            />
-          </Rise>
-        </div>
-      </Sheet>
+        </Sheet>
 
-      {/* Operated by Coast Rent */}
-      <Sheet contained tone="muted" next="background">
-        <Rise className="mx-auto max-w-3xl rounded-2xl border border-border bg-card p-6 sm:p-8">
-          <h2 className="font-heading text-xl font-semibold tracking-tight text-balance sm:text-2xl">
-            {s?.operatedByTitle}
-          </h2>
-          <p className="mt-3 text-base leading-relaxed text-muted-foreground text-pretty">
-            {s?.operatedByText}
-          </p>
-          <InteractiveHoverButton
-            tone="dark"
-            href={coastRentUrl}
-            target="_blank"
-            rel="noopener"
-            className="mt-6 min-h-12 px-7 text-base"
-          >
-            coastrent.es
-          </InteractiveHoverButton>
-        </Rise>
-      </Sheet>
+        <FaqSheet idPrefix="scooters-faq" title={s?.faqTitle} items={faqItems} next="muted" />
 
-      <FaqSheet idPrefix="scooters-faq" title={s?.faqTitle} items={faqItems} next="muted" />
-
-      {/* Sticky mobile CTA */}
-      <MobileStickyBar>
-        <div className="flex items-center justify-between gap-3">
-          <div className="flex items-center gap-2 leading-tight">
-            <CalendarCheck className="h-4 w-4 flex-shrink-0 text-success" />
-            <p className="text-sm font-bold text-foreground">{s?.chips?.[0]}</p>
+        {/* Sticky mobile CTA */}
+        <MobileStickyBar>
+          <div className="flex items-center justify-between gap-3">
+            <div className="flex items-center gap-2 leading-tight">
+              <CalendarCheck className="h-4 w-4 flex-shrink-0 text-success" />
+              <p className="text-sm font-bold text-foreground">{s?.chips?.[0]}</p>
+            </div>
+            <a
+              href={coastRentUrl}
+              target="_blank"
+              rel="noopener"
+              className={`${NAVY_CTA} min-h-11 flex-shrink-0 px-6 text-sm`}
+            >
+              {s?.navLabel}
+              <ExternalLink className="h-4 w-4" />
+            </a>
           </div>
-          <a
-            href={coastRentUrl}
-            target="_blank"
-            rel="noopener"
-            className={`${NAVY_CTA} min-h-11 flex-shrink-0 px-6 text-sm`}
-          >
-            {s?.navLabel}
-            <ExternalLink className="h-4 w-4" />
-          </a>
-        </div>
-      </MobileStickyBar>
+        </MobileStickyBar>
 
-      <RelatedContent currentPage="scooters" />
+        <RelatedContent currentPage="scooters" />
+      </main>
       <Footer />
     </div>
   );

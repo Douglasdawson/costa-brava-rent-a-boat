@@ -289,7 +289,7 @@ export default function GalleryPage() {
         />
       }
     >
-      <main id="main-content">
+      <>
         <PageHero
           variant="navy"
           size="h1"
@@ -453,7 +453,7 @@ export default function GalleryPage() {
           onOpenChange={setShowSubmitForm}
           onSuccess={() => queryClient.invalidateQueries({ queryKey: ["/api/gallery"] })}
         />
-      </main>
+      </>
     </PageShell>
   );
 }

@@ -114,170 +114,182 @@ export default function LocationBarcelonaPage() {
       />
       <Navigation />
       <ReadingProgressBar />
-
-      <LocationHero
-        title={lb.hero.title}
-        subtitle={sub(lb.hero.description)}
-        facts={[lb.hero.badgeDistance, sub(lb.hero.badgeLicense), lb.hero.badgeWaters]}
-        bookLabel={t.nav.bookNow}
-        onBook={() => openBookingModal()}
-      />
-
-      {/* Why Blanes instead of Barcelona */}
-      <Sheet tone="background" next="muted" aria-labelledby="bcn-why-title" contained>
-        <div className="grid gap-10 lg:grid-cols-[7fr_5fr] lg:items-center lg:gap-16">
-          <Rise>
-            <h2 id="bcn-why-title" className={H2}>
-              {lb.whyBlanes.title}
-            </h2>
-            <FactPanel
-              className="mt-8"
-              items={[
-                { title: lb.whyBlanes.betterPricesTitle, desc: sub(lb.whyBlanes.betterPricesBody) },
-                { title: lb.whyBlanes.crystalWatersTitle, desc: lb.whyBlanes.crystalWatersBody },
-                { title: lb.whyBlanes.lessTrafficTitle, desc: lb.whyBlanes.lessTrafficBody },
-                { title: lb.whyBlanes.realCostaBravaTitle, desc: lb.whyBlanes.realCostaBravaBody },
-              ]}
-            />
-          </Rise>
-          <Rise delay={0.1}>
-            <Photo
-              src="/images/boats/trimarchi/alquiler-barco-trimarchi-57s-rent-a-boat-costa-brava-blanes-pareja-navegando.webp"
-              alt="Pareja navegando en Trimarchi 57S por la Costa Brava"
-            />
-          </Rise>
-        </div>
-      </Sheet>
-
-      {/* How to get from Barcelona */}
-      <Sheet tone="muted" next="background" aria-labelledby="bcn-how-title" contained>
-        <div className="grid gap-10 lg:grid-cols-[5fr_7fr] lg:items-center lg:gap-16">
-          <Rise>
-            <Photo
-              src="/images/mejores-calas-costa-brava-mingolla-brava-rent-a-boat.webp"
-              alt="Mejores calas de la Costa Brava"
-            />
-          </Rise>
-          <Rise delay={0.1}>
-            <h2 id="bcn-how-title" className={H2}>
-              {lb.howToGet.title}
-            </h2>
-            <FactPanel
-              className="mt-8"
-              items={[
-                {
-                  title: lb.howToGet.carTitle,
-                  metaHtml: lb.howToGet.carDuration,
-                  desc: lb.howToGet.carBody,
-                  icon: Car,
-                },
-                {
-                  title: lb.howToGet.trainTitle,
-                  metaHtml: lb.howToGet.trainDuration,
-                  desc: lb.howToGet.trainBody,
-                  icon: Train,
-                },
-                {
-                  title: lb.howToGet.busTitle,
-                  metaHtml: lb.howToGet.busDuration,
-                  desc: lb.howToGet.busBody,
-                  icon: Bus,
-                },
-              ]}
-            />
-          </Rise>
-        </div>
-      </Sheet>
-
-      {/* Our boats */}
-      <Sheet tone="background" next="muted" aria-labelledby="bcn-boats-title" contained>
-        <div className="grid gap-10 lg:grid-cols-[5fr_7fr] lg:gap-16">
-          <Rise>
-            <h2 id="bcn-boats-title" className={H2}>
-              {lb.boats.title}
-            </h2>
-            <InteractiveHoverButton
-              tone="dark"
-              as="a"
-              href={localizedPath("home") + "#fleet"}
-              className="mt-8 min-h-12 px-7 text-base dark:text-background"
-            >
-              {lb.boats.viewAllCta}
-            </InteractiveHoverButton>
-          </Rise>
-          <Rise delay={0.1}>
-            <FactPanel
-              items={[
-                {
-                  title: lb.boats.noLicenseTitle,
-                  lines: [
-                    lb.boats.noLicenseBody,
-                    lb.boats.noLicenseBullet1,
-                    lb.boats.noLicenseBullet2,
-                  ],
-                },
-                {
-                  title: lb.boats.licensedTitle,
-                  lines: [
-                    lb.boats.licensedBody,
-                    lb.boats.licensedBullet1,
-                    lb.boats.licensedBullet2,
-                  ],
-                },
-              ]}
-            />
-          </Rise>
-        </div>
-      </Sheet>
-
-      <SheetWrap next="background">
-        <PopularBoatsSection
-          bgClass={TONE_BG.muted}
-          title={
-            t.popularBoatsSection?.pages?.barcelona?.title ??
-            "Barcos para tu escapada desde Barcelona"
-          }
-          description={t.popularBoatsSection?.pages?.barcelona?.description}
-          boatIds={["mingolla-brava-19", "trimarchi-57s", "pacific-craft-625", "excursion-privada"]}
-          badgeLabel={id =>
-            id === "excursion-privada"
-              ? (t.popularBoatsSection?.badges?.captain ?? "Con capitán")
-              : (t.popularBoatsSection?.badges?.licensed ?? "Con licencia")
-          }
-          badgeVariant={id =>
-            id === "excursion-privada" || id === "pacific-craft-625" ? "outline" : "secondary"
-          }
+      <main id="main-content">
+        <LocationHero
+          title={lb.hero.title}
+          subtitle={sub(lb.hero.description)}
+          facts={[lb.hero.badgeDistance, sub(lb.hero.badgeLicense), lb.hero.badgeWaters]}
+          bookLabel={t.nav.bookNow}
+          onBook={() => openBookingModal()}
         />
-      </SheetWrap>
 
-      <FaqSheet idPrefix="bcn-faq" title={lb.faqTitle} items={processedFaqItems} next="navy" />
-
-      <LocationCta
-        title={lb.cta.title}
-        desc={sub(lb.cta.subtitle)}
-        buttonLabel={lb.cta.reserveButton}
-        onClick={() => openBookingModal()}
-        secondary={{ label: lb.cta.viewPricesButton, href: localizedPath("pricing") }}
-        next="muted"
-      />
-
-      {/* Blog section: closes over the footer colour */}
-      <div className="bg-foreground dark:bg-[hsl(215_45%_16%)]">
-        <Sheet tone="muted" next="footer" aria-labelledby="bcn-blog-title" contained>
-          <Rise className="max-w-2xl">
-            <h2 id="bcn-blog-title" className={H2}>
-              {lb.blog.title}
-            </h2>
-            <p
-              className="mt-5 text-base leading-relaxed text-muted-foreground text-pretty sm:text-lg [&_a]:font-medium [&_a]:text-foreground [&_a]:underline [&_a]:underline-offset-4"
-              dangerouslySetInnerHTML={{
-                __html: lb.blog.description.replace("{blogPath}", localizedPath("blog")),
-              }}
-            />
-          </Rise>
+        {/* Why Blanes instead of Barcelona */}
+        <Sheet tone="background" next="muted" aria-labelledby="bcn-why-title" contained>
+          <div className="grid gap-10 lg:grid-cols-[7fr_5fr] lg:items-center lg:gap-16">
+            <Rise>
+              <h2 id="bcn-why-title" className={H2}>
+                {lb.whyBlanes.title}
+              </h2>
+              <FactPanel
+                className="mt-8"
+                items={[
+                  {
+                    title: lb.whyBlanes.betterPricesTitle,
+                    desc: sub(lb.whyBlanes.betterPricesBody),
+                  },
+                  { title: lb.whyBlanes.crystalWatersTitle, desc: lb.whyBlanes.crystalWatersBody },
+                  { title: lb.whyBlanes.lessTrafficTitle, desc: lb.whyBlanes.lessTrafficBody },
+                  {
+                    title: lb.whyBlanes.realCostaBravaTitle,
+                    desc: lb.whyBlanes.realCostaBravaBody,
+                  },
+                ]}
+              />
+            </Rise>
+            <Rise delay={0.1}>
+              <Photo
+                src="/images/boats/trimarchi/alquiler-barco-trimarchi-57s-rent-a-boat-costa-brava-blanes-pareja-navegando.webp"
+                alt="Pareja navegando en Trimarchi 57S por la Costa Brava"
+              />
+            </Rise>
+          </div>
         </Sheet>
-        <BookingStickyBar />
-      </div>
+
+        {/* How to get from Barcelona */}
+        <Sheet tone="muted" next="background" aria-labelledby="bcn-how-title" contained>
+          <div className="grid gap-10 lg:grid-cols-[5fr_7fr] lg:items-center lg:gap-16">
+            <Rise>
+              <Photo
+                src="/images/mejores-calas-costa-brava-mingolla-brava-rent-a-boat.webp"
+                alt="Mejores calas de la Costa Brava"
+              />
+            </Rise>
+            <Rise delay={0.1}>
+              <h2 id="bcn-how-title" className={H2}>
+                {lb.howToGet.title}
+              </h2>
+              <FactPanel
+                className="mt-8"
+                items={[
+                  {
+                    title: lb.howToGet.carTitle,
+                    metaHtml: lb.howToGet.carDuration,
+                    desc: lb.howToGet.carBody,
+                    icon: Car,
+                  },
+                  {
+                    title: lb.howToGet.trainTitle,
+                    metaHtml: lb.howToGet.trainDuration,
+                    desc: lb.howToGet.trainBody,
+                    icon: Train,
+                  },
+                  {
+                    title: lb.howToGet.busTitle,
+                    metaHtml: lb.howToGet.busDuration,
+                    desc: lb.howToGet.busBody,
+                    icon: Bus,
+                  },
+                ]}
+              />
+            </Rise>
+          </div>
+        </Sheet>
+
+        {/* Our boats */}
+        <Sheet tone="background" next="muted" aria-labelledby="bcn-boats-title" contained>
+          <div className="grid gap-10 lg:grid-cols-[5fr_7fr] lg:gap-16">
+            <Rise>
+              <h2 id="bcn-boats-title" className={H2}>
+                {lb.boats.title}
+              </h2>
+              <InteractiveHoverButton
+                tone="dark"
+                as="a"
+                href={localizedPath("home") + "#fleet"}
+                className="mt-8 min-h-12 px-7 text-base dark:text-background"
+              >
+                {lb.boats.viewAllCta}
+              </InteractiveHoverButton>
+            </Rise>
+            <Rise delay={0.1}>
+              <FactPanel
+                items={[
+                  {
+                    title: lb.boats.noLicenseTitle,
+                    lines: [
+                      lb.boats.noLicenseBody,
+                      lb.boats.noLicenseBullet1,
+                      lb.boats.noLicenseBullet2,
+                    ],
+                  },
+                  {
+                    title: lb.boats.licensedTitle,
+                    lines: [
+                      lb.boats.licensedBody,
+                      lb.boats.licensedBullet1,
+                      lb.boats.licensedBullet2,
+                    ],
+                  },
+                ]}
+              />
+            </Rise>
+          </div>
+        </Sheet>
+
+        <SheetWrap next="background">
+          <PopularBoatsSection
+            bgClass={TONE_BG.muted}
+            title={
+              t.popularBoatsSection?.pages?.barcelona?.title ??
+              "Barcos para tu escapada desde Barcelona"
+            }
+            description={t.popularBoatsSection?.pages?.barcelona?.description}
+            boatIds={[
+              "mingolla-brava-19",
+              "trimarchi-57s",
+              "pacific-craft-625",
+              "excursion-privada",
+            ]}
+            badgeLabel={id =>
+              id === "excursion-privada"
+                ? (t.popularBoatsSection?.badges?.captain ?? "Con capitán")
+                : (t.popularBoatsSection?.badges?.licensed ?? "Con licencia")
+            }
+            badgeVariant={id =>
+              id === "excursion-privada" || id === "pacific-craft-625" ? "outline" : "secondary"
+            }
+          />
+        </SheetWrap>
+
+        <FaqSheet idPrefix="bcn-faq" title={lb.faqTitle} items={processedFaqItems} next="navy" />
+
+        <LocationCta
+          title={lb.cta.title}
+          desc={sub(lb.cta.subtitle)}
+          buttonLabel={lb.cta.reserveButton}
+          onClick={() => openBookingModal()}
+          secondary={{ label: lb.cta.viewPricesButton, href: localizedPath("pricing") }}
+          next="muted"
+        />
+
+        {/* Blog section: closes over the footer colour */}
+        <div className="bg-foreground dark:bg-[hsl(215_45%_16%)]">
+          <Sheet tone="muted" next="footer" aria-labelledby="bcn-blog-title" contained>
+            <Rise className="max-w-2xl">
+              <h2 id="bcn-blog-title" className={H2}>
+                {lb.blog.title}
+              </h2>
+              <p
+                className="mt-5 text-base leading-relaxed text-muted-foreground text-pretty sm:text-lg [&_a]:font-medium [&_a]:text-foreground [&_a]:underline [&_a]:underline-offset-4"
+                dangerouslySetInnerHTML={{
+                  __html: lb.blog.description.replace("{blogPath}", localizedPath("blog")),
+                }}
+              />
+            </Rise>
+          </Sheet>
+          <BookingStickyBar />
+        </div>
+      </main>
       <Footer />
     </div>
   );

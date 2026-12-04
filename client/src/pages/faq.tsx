@@ -209,7 +209,7 @@ export default function FAQPage() {
         />
       }
     >
-      <main id="main-content">
+      <>
         <PageHero
           variant="navy"
           size="h1"
@@ -354,7 +354,7 @@ export default function FAQPage() {
             </dl>
           </Rise>
         </Sheet>
-      </main>
+      </>
     </PageShell>
   );
 }

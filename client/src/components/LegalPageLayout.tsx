@@ -22,7 +22,7 @@ export function LegalPageLayout({ heroTitle, lastUpdated, sections }: LegalPageL
 
   return (
     <PageShell>
-      <main id="main-content">
+      <>
         <PageHero
           variant="navy"
           size="h1"
@@ -56,7 +56,7 @@ export function LegalPageLayout({ heroTitle, lastUpdated, sections }: LegalPageL
             ))}
           </div>
         </Sheet>
-      </main>
+      </>
     </PageShell>
   );
 }

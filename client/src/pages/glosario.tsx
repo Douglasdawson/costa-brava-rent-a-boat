@@ -144,7 +144,7 @@ export default function GlosarioPage() {
       }
       progress={false}
     >
-      <main>
+      <>
         <PageHero
           variant="navy"
           size="h1"
@@ -242,7 +242,7 @@ export default function GlosarioPage() {
             </div>
           </Rise>
         </Sheet>
-      </main>
+      </>
     </PageShell>
   );
 }

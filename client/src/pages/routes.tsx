@@ -211,7 +211,7 @@ function RoutesPage() {
         />
       }
     >
-      <main id="main-content">
+      <>
         <PageHero
           variant="navy"
           size="h1"
@@ -355,7 +355,7 @@ function RoutesPage() {
             </ul>
           </Rise>
         </Sheet>
-      </main>
+      </>
     </PageShell>
   );
 }

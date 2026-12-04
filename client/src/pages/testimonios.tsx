@@ -162,7 +162,7 @@ export default function TestimoniosPage() {
         />
       }
     >
-      <main id="main-content">
+      <>
         <PageHero
           variant="navy"
           size="h1"
@@ -304,7 +304,7 @@ export default function TestimoniosPage() {
             </div>
           </Rise>
         </Sheet>
-      </main>
+      </>
     </PageShell>
   );
 }

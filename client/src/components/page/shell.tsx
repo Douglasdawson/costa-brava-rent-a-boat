@@ -7,7 +7,8 @@ import { cn } from "@/lib/utils";
 
 /**
  * The frame every public content page shares: SEO head, navigation, reading progress, the
- * page body, an optional sticky bar and the footer. Keep it dumb: per-page SEO and JSON-LD
+ * page body (inside the single <main id="main-content"> the skip-link targets, so pages must not
+ * render their own <main>), an optional sticky bar and the footer. Keep it dumb: per-page SEO and JSON-LD
  * stay in the page and are passed in as `seo`.
  */
 export function PageShell({
@@ -30,7 +31,9 @@ export function PageShell({
       {seo}
       <Navigation />
       {progress && <ReadingProgressBar />}
-      {children}
+      <main id="main-content" className="flex-1">
+        {children}
+      </main>
       {sticky === "booking" ? <BookingStickyBar /> : sticky}
       <Footer />
     </div>

@@ -487,7 +487,7 @@ function BlogPage() {
         progress={false}
         className="bg-muted/30"
       >
-        <main id="main-content">
+        <>
           {/* Skeleton header */}
           <div className="container mx-auto px-4 pt-20 sm:pt-24 pb-8 md:pb-12">
             <div className="max-w-3xl space-y-4">
@@ -528,7 +528,7 @@ function BlogPage() {
               </div>
             </div>
           </div>
-        </main>
+        </>
       </PageShell>
     );
   }
@@ -550,7 +550,7 @@ function BlogPage() {
         }
         progress={false}
       >
-        <main id="main-content">
+        <>
           <div className="flex flex-col items-center justify-center min-h-[60vh] px-4">
             <div className="text-center max-w-md">
               <h2 className="text-h2 font-semibold tracking-tight text-foreground mb-4">
@@ -566,7 +566,7 @@ function BlogPage() {
               </Button>
             </div>
           </div>
-        </main>
+        </>
       </PageShell>
     );
   }
@@ -586,7 +586,7 @@ function BlogPage() {
       }
       progress={false}
     >
-      <main id="main-content">
+      <>
         <PageHero
           variant="navy"
           size="h1"
@@ -820,7 +820,7 @@ function BlogPage() {
             </div>
           </section>
         </Sheet>
-      </main>
+      </>
     </PageShell>
   );
 }

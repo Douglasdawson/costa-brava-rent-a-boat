@@ -79,7 +79,7 @@ export default function AiCitationsPage() {
     >
       <CitationHeader />
 
-      <main>
+      <>
         <Sheet tone="background" next="footer">
           <div className="container mx-auto max-w-6xl px-4">
             <section className="mb-12">
@@ -262,7 +262,7 @@ export default function AiCitationsPage() {
             </section>
           </div>
         </Sheet>
-      </main>
+      </>
     </PageShell>
   );
 }

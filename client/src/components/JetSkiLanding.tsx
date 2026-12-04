@@ -118,161 +118,162 @@ export default function JetSkiLanding({ productId, pageKey, copyKey }: JetSkiLan
         jsonLd={jsonLd}
       />
       <Navigation />
-
-      <PageHero
-        variant="photo"
-        media={
-          <img
-            src={product.image}
-            alt={product.altText}
-            width={1200}
-            height={675}
-            decoding="async"
-            draggable={false}
-          />
-        }
-        title={c?.hero?.title || product.name}
-        subtitle={c?.hero?.subtitle || product.subtitle}
-        actions={
-          <div className="flex flex-col items-center gap-6">
-            <span className="font-heading text-3xl font-semibold tracking-tight text-white [text-shadow:0_2px_16px_hsl(215_45%_12%/0.55)] sm:text-4xl">
-              {g?.fromLabel || "desde"} {minPrice}€
-            </span>
-            <InteractiveHoverButton
-              tone="dark"
-              onClick={() => setOpen(true)}
-              className="min-h-12 w-full px-9 text-base sm:w-auto"
-            >
-              {g?.ctaRequest || "Solicitar"}
-            </InteractiveHoverButton>
-          </div>
-        }
-        facts={c?.chips}
-      />
-
-      {/* INTRO */}
-      {c?.intro && (
-        <Sheet contained next="muted" className="py-12 sm:py-16">
-          <Rise>
-            <LeadText
-              text={c.intro}
-              className="mx-auto max-w-3xl text-center text-lg sm:text-xl [&>span:first-child]:text-xl sm:[&>span:first-child]:text-2xl"
+      <main id="main-content">
+        <PageHero
+          variant="photo"
+          media={
+            <img
+              src={product.image}
+              alt={product.altText}
+              width={1200}
+              height={675}
+              decoding="async"
+              draggable={false}
             />
-          </Rise>
-        </Sheet>
-      )}
-
-      {/* CÓMO ES */}
-      {(c?.how || []).length > 0 && (
-        <Sheet contained tone="muted" next="background">
-          <div className="grid gap-10 lg:grid-cols-[5fr_7fr] lg:gap-16">
-            <Rise>
-              <h2 className={H2}>{c?.howTitle}</h2>
-            </Rise>
-            <Rise delay={0.1} className="space-y-5">
-              {c!.how!.map(para => (
-                <div key={para} className="border-t border-border pt-5">
-                  <LeadText text={para} />
-                </div>
-              ))}
-            </Rise>
-          </div>
-        </Sheet>
-      )}
-
-      {/* FRANJAS Y PRECIOS */}
-      <Sheet contained next="muted" containerClassName="max-w-3xl">
-        <Rise>
-          <h2 className={H2}>{g?.slotsTitle || "Franjas y precios"}</h2>
-          <ul className="mt-10 overflow-hidden rounded-2xl border border-border bg-card">
-            {product.slots.map(slot => (
-              <li
-                key={slot.id}
-                className="flex items-baseline justify-between gap-4 border-b border-border px-5 py-4 last:border-b-0 sm:px-6"
+          }
+          title={c?.hero?.title || product.name}
+          subtitle={c?.hero?.subtitle || product.subtitle}
+          actions={
+            <div className="flex flex-col items-center gap-6">
+              <span className="font-heading text-3xl font-semibold tracking-tight text-white [text-shadow:0_2px_16px_hsl(215_45%_12%/0.55)] sm:text-4xl">
+                {g?.fromLabel || "desde"} {minPrice}€
+              </span>
+              <InteractiveHoverButton
+                tone="dark"
+                onClick={() => setOpen(true)}
+                className="min-h-12 w-full px-9 text-base sm:w-auto"
               >
-                <span className="text-base text-foreground">
-                  <span className="font-medium">{slot.label}</span>
-                  {slot.price2 && g?.pricePerTwo && (
-                    <span className="ml-2 text-sm text-muted-foreground">
-                      ({g.pricePerTwo.replace("{price}", String(slot.price2))})
-                    </span>
-                  )}
-                </span>
-                <span className="shrink-0 font-heading text-lg font-semibold tabular-nums text-foreground">
-                  {slot.price}€
-                </span>
-              </li>
-            ))}
-          </ul>
-          <p className="mt-4 text-sm text-muted-foreground">
-            {g?.specCapacity ?? product.specifications.capacity} · {t.boats.withoutLicense}
-          </p>
-          <div className="mt-8">
-            <InteractiveHoverButton
-              tone="dark"
-              onClick={() => setOpen(true)}
-              className="min-h-12 px-8 text-base"
-            >
-              {g?.ctaRequest || "Solicitar"}
-            </InteractiveHoverButton>
-            <p className="mt-2 text-xs text-muted-foreground">{g?.reassurance}</p>
-          </div>
-        </Rise>
-      </Sheet>
+                {g?.ctaRequest || "Solicitar"}
+              </InteractiveHoverButton>
+            </div>
+          }
+          facts={c?.chips}
+        />
 
-      {/* REQUISITOS + INCLUYE */}
-      {((c?.requirements || []).length > 0 || included.length > 0) && (
-        <Sheet contained tone="muted" next="background">
+        {/* INTRO */}
+        {c?.intro && (
+          <Sheet contained next="muted" className="py-12 sm:py-16">
+            <Rise>
+              <LeadText
+                text={c.intro}
+                className="mx-auto max-w-3xl text-center text-lg sm:text-xl [&>span:first-child]:text-xl sm:[&>span:first-child]:text-2xl"
+              />
+            </Rise>
+          </Sheet>
+        )}
+
+        {/* CÓMO ES */}
+        {(c?.how || []).length > 0 && (
+          <Sheet contained tone="muted" next="background">
+            <div className="grid gap-10 lg:grid-cols-[5fr_7fr] lg:gap-16">
+              <Rise>
+                <h2 className={H2}>{c?.howTitle}</h2>
+              </Rise>
+              <Rise delay={0.1} className="space-y-5">
+                {c!.how!.map(para => (
+                  <div key={para} className="border-t border-border pt-5">
+                    <LeadText text={para} />
+                  </div>
+                ))}
+              </Rise>
+            </div>
+          </Sheet>
+        )}
+
+        {/* FRANJAS Y PRECIOS */}
+        <Sheet contained next="muted" containerClassName="max-w-3xl">
           <Rise>
-            <div className="grid gap-10 md:grid-cols-2">
-              {(c?.requirements || []).length > 0 && (
-                <div>
-                  <h2 className={`${H2} mb-8`}>{g?.requirementsTitle || "Requisitos"}</h2>
-                  <CheckPanel align="center" items={c!.requirements!} />
-                </div>
-              )}
-              {included.length > 0 && (
-                <div>
-                  <h2 className={`${H2} mb-8`}>{g?.includedTitle || "Qué incluye"}</h2>
-                  <CheckPanel align="center" items={included} />
-                </div>
-              )}
+            <h2 className={H2}>{g?.slotsTitle || "Franjas y precios"}</h2>
+            <ul className="mt-10 overflow-hidden rounded-2xl border border-border bg-card">
+              {product.slots.map(slot => (
+                <li
+                  key={slot.id}
+                  className="flex items-baseline justify-between gap-4 border-b border-border px-5 py-4 last:border-b-0 sm:px-6"
+                >
+                  <span className="text-base text-foreground">
+                    <span className="font-medium">{slot.label}</span>
+                    {slot.price2 && g?.pricePerTwo && (
+                      <span className="ml-2 text-sm text-muted-foreground">
+                        ({g.pricePerTwo.replace("{price}", String(slot.price2))})
+                      </span>
+                    )}
+                  </span>
+                  <span className="shrink-0 font-heading text-lg font-semibold tabular-nums text-foreground">
+                    {slot.price}€
+                  </span>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-4 text-sm text-muted-foreground">
+              {g?.specCapacity ?? product.specifications.capacity} · {t.boats.withoutLicense}
+            </p>
+            <div className="mt-8">
+              <InteractiveHoverButton
+                tone="dark"
+                onClick={() => setOpen(true)}
+                className="min-h-12 px-8 text-base"
+              >
+                {g?.ctaRequest || "Solicitar"}
+              </InteractiveHoverButton>
+              <p className="mt-2 text-xs text-muted-foreground">{g?.reassurance}</p>
             </div>
           </Rise>
         </Sheet>
-      )}
 
-      {/* FAQ */}
-      <FaqSheet
-        idPrefix="jetski-faq"
-        title={g?.faqTitle || "Preguntas frecuentes"}
-        items={faqItems}
-        next="muted"
-      />
+        {/* REQUISITOS + INCLUYE */}
+        {((c?.requirements || []).length > 0 || included.length > 0) && (
+          <Sheet contained tone="muted" next="background">
+            <Rise>
+              <div className="grid gap-10 md:grid-cols-2">
+                {(c?.requirements || []).length > 0 && (
+                  <div>
+                    <h2 className={`${H2} mb-8`}>{g?.requirementsTitle || "Requisitos"}</h2>
+                    <CheckPanel align="center" items={c!.requirements!} />
+                  </div>
+                )}
+                {included.length > 0 && (
+                  <div>
+                    <h2 className={`${H2} mb-8`}>{g?.includedTitle || "Qué incluye"}</h2>
+                    <CheckPanel align="center" items={included} />
+                  </div>
+                )}
+              </div>
+            </Rise>
+          </Sheet>
+        )}
 
-      {/* Sticky mobile CTA */}
-      <MobileStickyBar>
-        <div className="flex items-center justify-between gap-3">
-          <div className="leading-tight">
-            <p className="text-sm font-bold text-foreground">
-              {g?.fromLabel || "desde"} {minPrice}€
-            </p>
-            <p className="text-xs text-muted-foreground">
-              {g?.specCapacity ?? product.specifications.capacity}
-            </p>
+        {/* FAQ */}
+        <FaqSheet
+          idPrefix="jetski-faq"
+          title={g?.faqTitle || "Preguntas frecuentes"}
+          items={faqItems}
+          next="muted"
+        />
+
+        {/* Sticky mobile CTA */}
+        <MobileStickyBar>
+          <div className="flex items-center justify-between gap-3">
+            <div className="leading-tight">
+              <p className="text-sm font-bold text-foreground">
+                {g?.fromLabel || "desde"} {minPrice}€
+              </p>
+              <p className="text-xs text-muted-foreground">
+                {g?.specCapacity ?? product.specifications.capacity}
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => setOpen(true)}
+              className={`${CTA_CLASS} min-h-11 flex-shrink-0 px-6 text-sm`}
+            >
+              {g?.ctaRequest || "Solicitar"}
+            </button>
           </div>
-          <button
-            type="button"
-            onClick={() => setOpen(true)}
-            className={`${CTA_CLASS} min-h-11 flex-shrink-0 px-6 text-sm`}
-          >
-            {g?.ctaRequest || "Solicitar"}
-          </button>
-        </div>
-      </MobileStickyBar>
+        </MobileStickyBar>
 
-      <ReviewsSection />
-      <RelatedContent currentPage={pageKey} />
+        <ReviewsSection />
+        <RelatedContent currentPage={pageKey} />
+      </main>
       <Footer />
 
       <JetSkiRequestModal product={open ? product : null} onClose={() => setOpen(false)} />

@@ -42,6 +42,13 @@ describe("page structure", () => {
     expect(redefined.map(f => f.file)).toEqual([]);
   });
 
+  it("files that render PageShell have no <main> of their own (the shell owns #main-content)", () => {
+    const nested = [...pages, ...components].filter(
+      f => /<PageShell[\s>]/.test(f.src) && /<main[\s>]/.test(f.src)
+    );
+    expect(nested.map(f => f.file)).toEqual([]);
+  });
+
   it("the old kits are gone", () => {
     const stale = [...pages, ...components].filter(f =>
       /from ["'](@\/components\/(page-kit|content-kit|activity-kit)|\.\/location\/LocationKit)["']/.test(

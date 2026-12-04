@@ -197,7 +197,7 @@ export default function GiftCardsPage() {
           />
         }
       >
-        <main id="main-content">
+        <>
           <div className="py-16 sm:py-20 bg-background">
             <div className="max-w-md mx-auto px-4">
               <div className="rounded-2xl border border-border bg-muted p-8 text-center">
@@ -246,7 +246,7 @@ export default function GiftCardsPage() {
               </div>
             </div>
           </div>
-        </main>
+        </>
       </PageShell>
     );
   }
@@ -267,7 +267,7 @@ export default function GiftCardsPage() {
         />
       }
     >
-      <main id="main-content">
+      <>
         <PageHero
           variant="navy"
           size="h1"
@@ -520,7 +520,7 @@ export default function GiftCardsPage() {
             </div>
           </Rise>
         </Sheet>
-      </main>
+      </>
     </PageShell>
   );
 }

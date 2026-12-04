@@ -207,7 +207,7 @@ export function FaqSheet({
               {title ?? t.faqPreview?.title}
             </h2>
             {t.faqPreview?.subtitle && (
-              <p className="mt-4 max-w-md text-base leading-relaxed opacity-80 text-pretty dark:opacity-100">
+              <p className="mt-4 max-w-md text-base leading-relaxed text-primary-foreground/85 text-pretty dark:text-background">
                 {t.faqPreview.subtitle}
               </p>
             )}

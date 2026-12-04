@@ -1,6 +1,4 @@
 import { useQuery } from "@tanstack/react-query";
-import { Badge } from "@/components/ui/badge";
-import { Ship } from "lucide-react";
 import { useLanguage } from "@/hooks/use-language";
 import { useTranslations } from "@/lib/translations";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
@@ -24,8 +22,6 @@ interface PopularBoatsSectionProps {
   boatIds: string[];
   /** Resolves the badge label for each boat (e.g. "Sin licencia" / "Con LNB"). */
   badgeLabel?: (boatId: string) => string;
-  /** Optional custom badge variant resolver. Defaults to outline. */
-  badgeVariant?: (boatId: string) => "default" | "secondary" | "outline";
   /** Optional CTA suffix used on each card. Defaults to the localized "Ver detalles →". */
   ctaLabel?: string;
   /** Section background class. Defaults to "bg-muted". */
@@ -63,7 +59,6 @@ export default function PopularBoatsSection({
   description,
   boatIds,
   badgeLabel,
-  badgeVariant,
   ctaLabel,
   bgClass = "bg-muted",
 }: PopularBoatsSectionProps) {
@@ -83,14 +78,13 @@ export default function PopularBoatsSection({
     (!liveBoats || liveBoats.some(b => b.id === boatId && isPubliclyListed(b)));
 
   return (
-    <RevealSection className={`py-16 sm:py-20 ${bgClass}`}>
+    <RevealSection className={`py-12 sm:py-20 ${bgClass}`}>
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <h2 className="text-h2 font-heading font-semibold tracking-tight text-foreground flex items-center gap-3 mb-6">
-          <Ship className="w-6 h-6 text-primary dark:text-chart-1" />
+        <h2 className="mb-6 text-h2 font-heading font-semibold tracking-tight text-foreground text-balance">
           {title}
         </h2>
         {description && <p className="text-muted-foreground leading-relaxed mb-6">{description}</p>}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4">
           {boatIds
             .map(boatId => ({ boatId, boat: BOAT_DATA[boatId] }))
             .filter(({ boatId, boat }) => !!boat && isLive(boatId))
@@ -104,46 +98,34 @@ export default function PopularBoatsSection({
                   ? t.booking.withoutLicense
                   : t.booking.withLicense;
               const label = badgeLabel ? badgeLabel(boatId) : defaultLabel;
-              const variant = badgeVariant
-                ? badgeVariant(boatId)
-                : isNoLicense
-                  ? "secondary"
-                  : "outline";
               return (
                 <a
                   key={boat.id}
                   href={localizedPath("boatDetail", boat.id)}
-                  className="block border rounded-lg overflow-hidden hover:shadow-md transition-shadow bg-background"
+                  className="flex items-center gap-4 overflow-hidden rounded-2xl border bg-background p-3 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cta sm:block sm:p-0 [@media(hover:hover)]:hover:border-foreground/30"
                   data-testid={`link-popular-boat-${boat.id}`}
                 >
                   <img
                     src={getBoatImage(boat.image)}
                     alt={translateBoatText(boat.name, language)}
-                    className="w-full aspect-[3/2] object-cover"
+                    className="aspect-[4/3] w-28 shrink-0 rounded-xl object-cover sm:aspect-[3/2] sm:w-full sm:rounded-none"
                     loading="lazy"
                     width={600}
                     height={400}
                   />
-                  <div className="p-4">
-                    <div className="flex items-center justify-between mb-2 gap-2">
-                      <h3 className="font-heading font-semibold text-lg">
-                        {translateBoatText(boat.name, language)}
-                      </h3>
-                      <Badge variant={variant} className="text-xs shrink-0">
-                        {label}
-                      </Badge>
-                    </div>
-                    <p className="text-sm text-muted-foreground mb-3 line-clamp-2">
+                  <div className="min-w-0 sm:p-4">
+                    <h3 className="font-heading text-lg font-semibold leading-snug">
+                      {translateBoatText(boat.name, language)}
+                    </h3>
+                    <p className="mt-0.5 hidden text-sm text-muted-foreground line-clamp-2 sm:mb-3 sm:block">
                       {boat.subtitle}
                     </p>
-                    <div className="flex items-center justify-between">
-                      <span className="text-primary dark:text-chart-1 font-semibold text-sm">
-                        {t.boats.from} {lowestPrice} €
-                      </span>
-                      <span className="text-sm text-primary dark:text-chart-1 hover:underline">
-                        {effectiveCtaLabel}
-                      </span>
-                    </div>
+                    <p className="mt-1 text-sm text-muted-foreground sm:mt-0">
+                      {label} · {t.boats.from} {lowestPrice} €
+                    </p>
+                    <span className="mt-1 hidden text-sm font-semibold text-primary dark:text-chart-1 sm:mt-2 sm:inline-block">
+                      {effectiveCtaLabel}
+                    </span>
                   </div>
                 </a>
               );

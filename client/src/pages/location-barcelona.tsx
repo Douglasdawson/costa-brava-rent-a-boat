@@ -2,7 +2,7 @@ import { useEffect, useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
 import type { Boat } from "@shared/schema";
 import { computeFaqVars, substituteFaqVars } from "@/utils/faqVars";
-import { Car, Train, Bus } from "lucide-react";
+import { ArrowRight, Car, Train, Bus } from "lucide-react";
 import Navigation from "@/components/Navigation";
 import { ReadingProgressBar } from "@/components/ReadingProgressBar";
 import Footer from "@/components/Footer";
@@ -18,9 +18,8 @@ import {
 } from "@/utils/seo-config";
 import { trackLocationPageView } from "@/utils/analytics";
 import PopularBoatsSection from "@/components/PopularBoatsSection";
-import { InteractiveHoverButton } from "@/components/ui/interactive-hover-button";
-import { FactPanel, FaqSheet, H2, Photo, Rise, Sheet, SheetWrap, TONE_BG } from "@/components/page";
-import { LocationCta, LocationHero } from "@/components/location/LocationSections";
+import { FaqSheet, H2, Rise, Sheet, SheetWrap, TONE_BG } from "@/components/page";
+import { FoldPanel, LocationCta, LocationHero } from "@/components/location/LocationSections";
 import { BookingStickyBar } from "@/components/MobileStickyBar";
 
 export default function LocationBarcelonaPage() {
@@ -125,13 +124,15 @@ export default function LocationBarcelonaPage() {
 
         {/* Why Blanes instead of Barcelona */}
         <Sheet tone="background" next="muted" aria-labelledby="bcn-why-title" contained>
-          <div className="grid gap-10 lg:grid-cols-[7fr_5fr] lg:items-center lg:gap-16">
+          <div className="grid gap-8 lg:grid-cols-[5fr_7fr] lg:gap-16">
             <Rise>
               <h2 id="bcn-why-title" className={H2}>
                 {lb.whyBlanes.title}
               </h2>
-              <FactPanel
-                className="mt-8"
+            </Rise>
+            <Rise delay={0.1}>
+              <FoldPanel
+                idPrefix="bcn-why"
                 items={[
                   {
                     title: lb.whyBlanes.betterPricesTitle,
@@ -146,30 +147,20 @@ export default function LocationBarcelonaPage() {
                 ]}
               />
             </Rise>
-            <Rise delay={0.1}>
-              <Photo
-                src="/images/boats/trimarchi/alquiler-barco-trimarchi-57s-rent-a-boat-costa-brava-blanes-pareja-navegando.webp"
-                alt="Pareja navegando en Trimarchi 57S por la Costa Brava"
-              />
-            </Rise>
           </div>
         </Sheet>
 
         {/* How to get from Barcelona */}
         <Sheet tone="muted" next="background" aria-labelledby="bcn-how-title" contained>
-          <div className="grid gap-10 lg:grid-cols-[5fr_7fr] lg:items-center lg:gap-16">
+          <div className="grid gap-8 lg:grid-cols-[5fr_7fr] lg:gap-16">
             <Rise>
-              <Photo
-                src="/images/mejores-calas-costa-brava-mingolla-brava-rent-a-boat.webp"
-                alt="Mejores calas de la Costa Brava"
-              />
-            </Rise>
-            <Rise delay={0.1}>
               <h2 id="bcn-how-title" className={H2}>
                 {lb.howToGet.title}
               </h2>
-              <FactPanel
-                className="mt-8"
+            </Rise>
+            <Rise delay={0.1}>
+              <FoldPanel
+                idPrefix="bcn-how"
                 items={[
                   {
                     title: lb.howToGet.carTitle,
@@ -197,38 +188,35 @@ export default function LocationBarcelonaPage() {
 
         {/* Our boats */}
         <Sheet tone="background" next="muted" aria-labelledby="bcn-boats-title" contained>
-          <div className="grid gap-10 lg:grid-cols-[5fr_7fr] lg:gap-16">
+          <div className="grid gap-8 lg:grid-cols-[5fr_7fr] lg:gap-16">
             <Rise>
               <h2 id="bcn-boats-title" className={H2}>
                 {lb.boats.title}
               </h2>
-              <InteractiveHoverButton
-                tone="dark"
-                as="a"
+              <a
                 href={localizedPath("home") + "#fleet"}
-                className="mt-8 min-h-12 px-7 text-base dark:text-background"
+                className="mt-5 inline-flex min-h-11 items-center gap-1.5 text-base font-medium text-foreground underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cta"
               >
                 {lb.boats.viewAllCta}
-              </InteractiveHoverButton>
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </a>
             </Rise>
             <Rise delay={0.1}>
-              <FactPanel
+              <FoldPanel
+                idPrefix="bcn-boats"
                 items={[
                   {
                     title: lb.boats.noLicenseTitle,
-                    lines: [
-                      lb.boats.noLicenseBody,
-                      lb.boats.noLicenseBullet1,
-                      lb.boats.noLicenseBullet2,
+                    desc: lb.boats.noLicenseBody,
+                    list: [
+                      { text: lb.boats.noLicenseBullet1 },
+                      { text: lb.boats.noLicenseBullet2 },
                     ],
                   },
                   {
                     title: lb.boats.licensedTitle,
-                    lines: [
-                      lb.boats.licensedBody,
-                      lb.boats.licensedBullet1,
-                      lb.boats.licensedBullet2,
-                    ],
+                    desc: lb.boats.licensedBody,
+                    list: [{ text: lb.boats.licensedBullet1 }, { text: lb.boats.licensedBullet2 }],
                   },
                 ]}
               />
@@ -254,9 +242,6 @@ export default function LocationBarcelonaPage() {
               id === "excursion-privada"
                 ? (t.popularBoatsSection?.badges?.captain ?? "Con capitán")
                 : (t.popularBoatsSection?.badges?.licensed ?? "Con licencia")
-            }
-            badgeVariant={id =>
-              id === "excursion-privada" || id === "pacific-craft-625" ? "outline" : "secondary"
             }
           />
         </SheetWrap>

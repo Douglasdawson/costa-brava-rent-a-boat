@@ -621,7 +621,7 @@ function BlogPage() {
               <div className="container mx-auto px-4">
                 <Link href={localizedPath("blogDetail", featuredPost.slug)}>
                   <article
-                    className="group relative bg-foreground rounded-2xl overflow-hidden cursor-pointer"
+                    className="group relative bg-foreground dark:bg-[hsl(215_45%_16%)] rounded-2xl overflow-hidden cursor-pointer"
                     data-testid={`link-blog-card-${featuredPost.slug}`}
                   >
                     <div className="grid md:grid-cols-2 min-h-[320px] md:min-h-[420px]">
@@ -658,13 +658,13 @@ function BlogPage() {
                           <div className="absolute inset-0 bg-gradient-to-br from-primary/80 to-primary/40" />
                         )}
                         {/* Gradient fade into text side on mobile */}
-                        <div className="absolute inset-0 bg-gradient-to-b md:bg-gradient-to-r from-transparent via-transparent to-foreground/90 md:to-foreground" />
+                        <div className="absolute inset-0 bg-gradient-to-b md:bg-gradient-to-r from-transparent via-transparent to-foreground/90 md:to-foreground dark:to-[hsl(215_45%_16%)]/90 md:dark:to-[hsl(215_45%_16%)]" />
                       </div>
 
                       {/* Text side */}
                       <div className="relative flex flex-col justify-center p-6 md:p-10 lg:p-14 text-primary-foreground">
                         <p
-                          className="mb-4 text-sm text-white/70"
+                          className="mb-4 text-sm text-primary-foreground/80"
                           data-testid={`badge-category-${featuredPost.slug}`}
                         >
                           {localizeCategory(featuredPost.category, language)}
@@ -683,7 +683,7 @@ function BlogPage() {
 
                         {(featuredPost.excerpt || featuredPost.excerptByLang) && (
                           <p
-                            className="text-white/70 text-base md:text-lg leading-relaxed line-clamp-3 mb-6"
+                            className="text-primary-foreground/80 text-base md:text-lg leading-relaxed line-clamp-3 mb-6"
                             data-testid={`text-excerpt-${featuredPost.slug}`}
                           >
                             {localized(

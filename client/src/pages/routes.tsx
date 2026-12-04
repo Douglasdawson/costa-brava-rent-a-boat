@@ -21,7 +21,7 @@ import { generateRoutesItemListSchema } from "@/utils/seo-schemas";
 
 const difficultyColors: Record<string, string> = {
   easy: "bg-primary/10 text-primary dark:text-chart-1",
-  moderate: "bg-cta/10 text-cta",
+  moderate: "bg-cta/10 text-cta dark:text-foreground",
   advanced: "bg-red-100 text-red-800",
 };
 
@@ -108,7 +108,7 @@ const RouteCard = React.memo(function RouteCard({
         {desc.description}
       </p>
 
-      <div className="flex items-center gap-4 text-sm text-muted-foreground/60 mb-4">
+      <div className="flex items-center gap-4 text-sm text-muted-foreground mb-4">
         <div className="flex items-center gap-1">
           <Ruler className="w-4 h-4" />
           {route.distance}

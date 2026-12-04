@@ -1,7 +1,7 @@
 import { ArrowRight } from "lucide-react";
 import { SEO } from "@/components/SEO";
 import { InteractiveHoverButton } from "@/components/ui/interactive-hover-button";
-import { Fold, H2, PageHero, PhotoBand, Rise, Sheet, PageShell } from "@/components/page";
+import { Fold, H2, PageHero, Rise, Sheet, PageShell } from "@/components/page";
 import { useLanguage } from "@/hooks/use-language";
 import {
   getSEOConfig,
@@ -298,16 +298,8 @@ export default function FAQPage() {
           </div>
         </Sheet>
 
-        <PhotoBand
-          tone="muted"
-          next="background"
-          webp="/images/blog/familias-barco.webp"
-          src="/images/blog/familias-barco.jpg"
-          alt="Families enjoying a boat trip on the Costa Brava"
-        />
-
-        {/* CONTACT */}
-        <Sheet tone="background" next="muted">
+        {/* CONTACT + QUICK INFO: one closing sheet */}
+        <Sheet tone="muted" next="footer">
           <Rise className="container mx-auto max-w-4xl px-4">
             <h2 className={H2}>{fp.contactTitle ?? "Mas Preguntas?"}</h2>
             <p className="mt-5 max-w-xl text-base leading-relaxed text-muted-foreground text-pretty sm:text-lg">
@@ -332,11 +324,8 @@ export default function FAQPage() {
               </button>
             </div>
           </Rise>
-        </Sheet>
-
-        {/* QUICK INFO: three facts as one ruled strip */}
-        <Sheet tone="muted" next="footer">
-          <Rise className="container mx-auto max-w-6xl px-4">
+          {/* Three facts as one ruled strip */}
+          <Rise className="container mx-auto mt-12 max-w-6xl px-4 sm:mt-16">
             <dl className="grid overflow-hidden rounded-2xl border border-border bg-background md:grid-cols-3">
               {infoItems.map(item => (
                 <div

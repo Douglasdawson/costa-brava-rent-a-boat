@@ -8,7 +8,7 @@ import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import { SEO } from "@/components/SEO";
 import { InteractiveHoverButton } from "@/components/ui/interactive-hover-button";
-import { Sheet, PageHeader, Rise, H2, ON_NAVY_MUTED } from "@/components/content-kit";
+import { Sheet, PageHero, Rise, H2, ON_NAVY_SOFT } from "@/components/page";
 import { cn } from "@/lib/utils";
 import {
   Calendar,
@@ -574,13 +574,13 @@ function BlogConversionBanner({ slug }: { slug: string }) {
   const bd = t.blogDetail!;
 
   return (
-    <Sheet tone="navy" next="foot" data-testid="blog-conversion-banner">
+    <Sheet tone="navy" next="footer" data-testid="blog-conversion-banner">
       <Rise className="container mx-auto max-w-4xl px-4 text-center">
         <h2 className={H2}>{bd.ctaTitle || "Listo para tu aventura?"}</h2>
         <p
           className={cn(
             "mx-auto mt-5 max-w-2xl text-base leading-relaxed text-pretty sm:text-lg",
-            ON_NAVY_MUTED
+            ON_NAVY_SOFT
           )}
         >
           {bd.ctaSubtitle ||
@@ -959,7 +959,14 @@ export default function BlogDetailPage({ slug: slugProp }: { slug?: string }) {
       <div className="min-h-screen flex flex-col bg-background">
         <Navigation />
         <main id="main-content" className="flex-1">
-          <PageHeader title={bd.notFoundTitle} subtitle={bd.notFoundDescription} next="background">
+          <PageHero
+            variant="navy"
+            size="h1"
+            as="header"
+            title={bd.notFoundTitle}
+            subtitle={bd.notFoundDescription}
+            next="background"
+          >
             <div className="mt-8 flex justify-center">
               <InteractiveHoverButton
                 as={Link}
@@ -970,7 +977,7 @@ export default function BlogDetailPage({ slug: slugProp }: { slug?: string }) {
                 {bd.backToBlog}
               </InteractiveHoverButton>
             </div>
-          </PageHeader>
+          </PageHero>
         </main>
         <Footer />
       </div>
@@ -1029,7 +1036,7 @@ export default function BlogDetailPage({ slug: slugProp }: { slug?: string }) {
         <Sheet tone="navy" next="background" as="header" className="pb-14 pt-28 sm:pb-20 sm:pt-36">
           <div className="container mx-auto max-w-4xl px-4">
             <p
-              className={cn("flex items-center gap-1.5 text-sm font-medium", ON_NAVY_MUTED)}
+              className={cn("flex items-center gap-1.5 text-sm font-medium", ON_NAVY_SOFT)}
               data-testid={`badge-category-${post.slug}`}
             >
               <Tag className="h-3.5 w-3.5" aria-hidden="true" />
@@ -1045,7 +1052,7 @@ export default function BlogDetailPage({ slug: slugProp }: { slug?: string }) {
 
             {(post.excerpt || post.excerptByLang) && (
               <p
-                className={cn("mt-5 max-w-2xl text-base text-pretty sm:text-lg", ON_NAVY_MUTED)}
+                className={cn("mt-5 max-w-2xl text-base text-pretty sm:text-lg", ON_NAVY_SOFT)}
                 data-testid={`text-excerpt-${post.slug}`}
               >
                 {localized(
@@ -1059,7 +1066,7 @@ export default function BlogDetailPage({ slug: slugProp }: { slug?: string }) {
             <div
               className={cn(
                 "mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm",
-                ON_NAVY_MUTED
+                ON_NAVY_SOFT
               )}
             >
               <div className="flex items-center gap-2" data-testid={`text-date-${post.slug}`}>

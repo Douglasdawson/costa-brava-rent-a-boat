@@ -2,7 +2,7 @@ import Navigation from "@/components/Navigation";
 import { ReadingProgressBar } from "@/components/ReadingProgressBar";
 import Footer from "@/components/Footer";
 import { useTranslations } from "@/lib/translations";
-import { PageHeader, Sheet } from "@/components/content-kit";
+import { PageHero, Sheet } from "@/components/page";
 
 // Shared layout for legal pages (privacy, terms, cookies, accessibility).
 // Content comes from t.legalPages.<page>.sections — each { title, body }.
@@ -28,10 +28,17 @@ export function LegalPageLayout({ heroTitle, lastUpdated, sections }: LegalPageL
       <Navigation />
       <ReadingProgressBar />
 
-      <PageHeader title={heroTitle} subtitle={lastUpdated} next="background" />
+      <PageHero
+        variant="navy"
+        size="h1"
+        as="header"
+        title={heroTitle}
+        subtitle={lastUpdated}
+        next="background"
+      />
 
       {/* Content: typography only, the legal text is untouched */}
-      <Sheet tone="background" next="foot" className="py-12 sm:py-16">
+      <Sheet tone="background" next="footer" className="py-12 sm:py-16">
         <div className="mx-auto max-w-3xl space-y-10 px-4 sm:px-6 lg:px-8">
           {disclaimer && (
             <div className="rounded-2xl bg-amber-50 p-4 text-sm text-amber-900 dark:bg-amber-950/30 dark:text-amber-200">

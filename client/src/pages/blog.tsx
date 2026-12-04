@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/button";
 import { Calendar, User, ChevronLeft, ChevronRight, ArrowRight } from "lucide-react";
 import { useLanguage } from "@/hooks/use-language";
 import { useBookingModal } from "@/hooks/bookingModalContext";
-import { PageHeader, Sheet } from "@/components/content-kit";
+import { PageHero, Sheet } from "@/components/page";
 import { useTranslations } from "@/lib/translations";
 import {
   getSEOConfig,
@@ -573,9 +573,16 @@ function BlogPage() {
       />
       <Navigation />
 
-      <PageHeader title={bp.title} subtitle={bp.subtitle} next="background" />
+      <PageHero
+        variant="navy"
+        size="h1"
+        as="header"
+        title={bp.title}
+        subtitle={bp.subtitle}
+        next="background"
+      />
 
-      <Sheet tone="background" next="foot" className="py-10 sm:py-16">
+      <Sheet tone="background" next="footer" className="py-10 sm:py-16">
         {/* Category pills */}
         <div>
           <div className="container mx-auto px-4 pb-6">

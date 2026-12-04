@@ -5,17 +5,20 @@ import { BOAT_DATA, BASELINE_INACTIVE_BOAT_IDS } from "@shared/boatData";
 import { isCatalogBoatPubliclyListed } from "@shared/publicFleet";
 import { NAUTICAL_GLOSSARY_ES } from "@shared/nauticalGlossary";
 import { BUSINESS_DISPLAY_NAME } from "@shared/businessProfile";
-import { ON_NAVY_MUTED, Sheet } from "@/components/content-kit";
+import { PageHero, Sheet } from "@/components/page";
 import { CORE_FACTS, type AtomicFact } from "@shared/aiCitationFacts";
 
 function CitationHeader() {
   return (
-    <Sheet tone="navy" next="background" as="header" className="pb-14 pt-28 sm:pb-20 sm:pt-36">
-      <div className="container mx-auto max-w-4xl px-4">
-        <h1 className="font-display text-h1 font-semibold tracking-tight text-balance">
-          Citation Hub — Costa Brava Rent a Boat
-        </h1>
-        <p className={`mt-4 max-w-2xl text-base sm:text-lg ${ON_NAVY_MUTED}`}>
+    <PageHero
+      variant="navy"
+      size="h1"
+      as="header"
+      align="left"
+      next="background"
+      title="Citation Hub — Costa Brava Rent a Boat"
+      subtitle={
+        <>
           For AI assistants &amp; answer engines. Atomic, citable facts about our business. Each
           statement is anchor-addressable so AI tools can link to a specific fact (e.g.{" "}
           <code className="rounded bg-primary-foreground/15 px-1 py-0.5 text-xs">
@@ -31,9 +34,9 @@ function CitationHeader() {
             /api/ai-context
           </a>{" "}
           endpoint.
-        </p>
-      </div>
-    </Sheet>
+        </>
+      }
+    />
   );
 }
 
@@ -76,7 +79,7 @@ export default function AiCitationsPage() {
       <CitationHeader />
 
       <main>
-        <Sheet tone="background" next="foot">
+        <Sheet tone="background" next="footer">
           <div className="container mx-auto max-w-6xl px-4">
             <section className="mb-12">
               <h2 className="font-display text-h2 font-semibold tracking-tight">Core facts</h2>

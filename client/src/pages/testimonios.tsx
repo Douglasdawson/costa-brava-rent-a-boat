@@ -1,13 +1,6 @@
 import { Star } from "lucide-react";
 import { InteractiveHoverButton } from "@/components/ui/interactive-hover-button";
-import {
-  H2,
-  ON_NAVY_MUTED,
-  PageHeader,
-  Rise,
-  Sheet,
-  splitSentences,
-} from "@/components/content-kit";
+import { H2, ON_NAVY_SOFT, PageHero, Rise, Sheet, splitSentences } from "@/components/page";
 import Navigation from "@/components/Navigation";
 import { ReadingProgressBar } from "@/components/ReadingProgressBar";
 import Footer from "@/components/Footer";
@@ -165,7 +158,10 @@ export default function TestimoniosPage() {
       <Navigation />
       <ReadingProgressBar />
 
-      <PageHeader
+      <PageHero
+        variant="navy"
+        size="h1"
+        as="header"
         title={tt?.hero.title ?? "Lo que dicen quienes ya han navegado"}
         subtitle={tt?.hero.subtitle ?? ""}
         next="background"
@@ -188,7 +184,7 @@ export default function TestimoniosPage() {
             {ratingLabel} {t.reviews?.googleReviews ?? "en Google"}
           </p>
         </a>
-      </PageHeader>
+      </PageHero>
 
       {/* INTRO: first sentence is the lead, the rest are loose facts with rules */}
       <Sheet tone="background" next="muted" aria-labelledby="testimonios-intro-title">
@@ -275,13 +271,13 @@ export default function TestimoniosPage() {
       </Sheet>
 
       {/* CTA: closes over the footer colour */}
-      <Sheet tone="navy" next="foot" aria-labelledby="testimonios-cta-title">
+      <Sheet tone="navy" next="footer" aria-labelledby="testimonios-cta-title">
         <Rise className="container mx-auto max-w-3xl px-4 text-center">
           <h2 id="testimonios-cta-title" className={H2}>
             {tt?.cta.title ?? ""}
           </h2>
           <p
-            className={`mx-auto mt-5 max-w-xl text-base leading-relaxed text-pretty sm:text-lg ${ON_NAVY_MUTED}`}
+            className={`mx-auto mt-5 max-w-xl text-base leading-relaxed text-pretty sm:text-lg ${ON_NAVY_SOFT}`}
           >
             {tt?.cta.paragraph ?? ""}
           </p>

@@ -4,7 +4,7 @@ import { ReadingProgressBar } from "@/components/ReadingProgressBar";
 import Footer from "@/components/Footer";
 import { SEO } from "@/components/SEO";
 import { InteractiveHoverButton } from "@/components/ui/interactive-hover-button";
-import { Fold, H2, PageHeader, PhotoBand, Rise, Sheet } from "@/components/content-kit";
+import { Fold, H2, PageHero, PhotoBand, Rise, Sheet } from "@/components/page";
 import { useLanguage } from "@/hooks/use-language";
 import {
   getSEOConfig,
@@ -212,7 +212,14 @@ export default function FAQPage() {
       <Navigation />
       <ReadingProgressBar />
 
-      <PageHeader title={fp.heroTitle} subtitle={fp.heroDescription} next="background" />
+      <PageHero
+        variant="navy"
+        size="h1"
+        as="header"
+        title={fp.heroTitle}
+        subtitle={fp.heroDescription}
+        next="background"
+      />
 
       {/* FILTER + FAQ: one ruled panel per category, every question folded */}
       <Sheet tone="background" next="muted">
@@ -330,7 +337,7 @@ export default function FAQPage() {
       </Sheet>
 
       {/* QUICK INFO: three facts as one ruled strip */}
-      <Sheet tone="muted" next="foot">
+      <Sheet tone="muted" next="footer">
         <Rise className="container mx-auto max-w-6xl px-4">
           <dl className="grid overflow-hidden rounded-2xl border border-border bg-background md:grid-cols-3">
             {infoItems.map(item => (

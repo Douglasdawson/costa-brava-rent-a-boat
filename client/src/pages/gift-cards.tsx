@@ -12,13 +12,13 @@ import { InteractiveHoverButton } from "@/components/ui/interactive-hover-button
 import {
   Fold,
   H2,
-  ON_NAVY_MUTED,
-  PageHeader,
+  ON_NAVY_SOFT,
+  PageHero,
   PhotoBand,
   Rise,
   Sheet,
   splitSentences,
-} from "@/components/content-kit";
+} from "@/components/page";
 import Navigation from "@/components/Navigation";
 import { ReadingProgressBar } from "@/components/ReadingProgressBar";
 import Footer from "@/components/Footer";
@@ -267,7 +267,10 @@ export default function GiftCardsPage() {
       <Navigation />
       <ReadingProgressBar />
 
-      <PageHeader
+      <PageHero
+        variant="navy"
+        size="h1"
+        as="header"
         title={t.giftCards?.title || "Tarjetas Regalo"}
         subtitle={
           t.giftCards?.subtitle || "Regala una experiencia inolvidable en barco por la Costa Brava"
@@ -492,11 +495,11 @@ export default function GiftCardsPage() {
       </Sheet>
 
       {/* CTA: closes over the footer colour */}
-      <Sheet tone="navy" next="foot">
+      <Sheet tone="navy" next="footer">
         <Rise className="container mx-auto max-w-4xl px-4 text-center">
           <h2 className={H2}>{t.giftCards?.ctaTitle || "El mar siempre es el mejor regalo"}</h2>
           <p
-            className={`mx-auto mt-5 max-w-2xl text-base leading-relaxed text-pretty sm:text-lg ${ON_NAVY_MUTED}`}
+            className={`mx-auto mt-5 max-w-2xl text-base leading-relaxed text-pretty sm:text-lg ${ON_NAVY_SOFT}`}
           >
             {t.giftCards?.ctaSubtitle ||
               "Sorprende a alguien especial con una experiencia inolvidable navegando por las calas de la Costa Brava."}

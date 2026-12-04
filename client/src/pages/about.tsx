@@ -8,13 +8,13 @@ import { InteractiveHoverButton } from "@/components/ui/interactive-hover-button
 import {
   Fold,
   H2,
-  ON_NAVY_MUTED,
-  PageHeader,
+  ON_NAVY_SOFT,
+  PageHero,
   PhotoBand,
   Rise,
   Sheet,
   splitSentences,
-} from "@/components/content-kit";
+} from "@/components/page";
 import { generateBreadcrumbSchema, generateCanonicalUrl } from "@/utils/seo-config";
 import { useLanguage, type Language } from "@/hooks/use-language";
 import { useTranslations } from "@/lib/translations";
@@ -1097,7 +1097,14 @@ export default function AboutPage() {
       <Navigation />
       <ReadingProgressBar />
 
-      <PageHeader title={txt.heroHeading} subtitle={txt.heroSubheading} next="background">
+      <PageHero
+        variant="navy"
+        size="h1"
+        as="header"
+        title={txt.heroHeading}
+        subtitle={txt.heroSubheading}
+        next="background"
+      >
         {/* Three facts as one ruled strip, not three loose pills. */}
         <ul className="mx-auto mt-10 grid max-w-3xl overflow-hidden rounded-2xl border border-primary-foreground/25 text-sm sm:grid-cols-3 dark:border-foreground/20">
           <li className="flex items-center justify-center px-4 py-3.5 text-center leading-snug text-balance">
@@ -1118,7 +1125,7 @@ export default function AboutPage() {
             </a>
           </li>
         </ul>
-      </PageHeader>
+      </PageHero>
 
       {/* WHO WE ARE: first sentence is the lead, the rest are loose facts with rules */}
       <Sheet tone="background" next="muted">
@@ -1316,11 +1323,11 @@ export default function AboutPage() {
       </Sheet>
 
       {/* CTA: closes over the footer colour */}
-      <Sheet tone="navy" next="foot">
+      <Sheet tone="navy" next="footer">
         <Rise className="container mx-auto max-w-4xl px-4 text-center">
           <h2 className={H2}>{txt.ctaHeading}</h2>
           <p
-            className={`mx-auto mt-5 max-w-2xl text-base leading-relaxed text-pretty sm:text-lg ${ON_NAVY_MUTED}`}
+            className={`mx-auto mt-5 max-w-2xl text-base leading-relaxed text-pretty sm:text-lg ${ON_NAVY_SOFT}`}
           >
             {txt.ctaText}
           </p>

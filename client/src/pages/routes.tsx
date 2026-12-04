@@ -7,15 +7,7 @@ import Footer from "@/components/Footer";
 import { SEO } from "@/components/SEO";
 import { LastUpdated } from "@/components/LastUpdated";
 import { InteractiveHoverButton } from "@/components/ui/interactive-hover-button";
-import {
-  Fold,
-  H2,
-  PageHeader,
-  PhotoBand,
-  Rise,
-  Sheet,
-  splitSentences,
-} from "@/components/content-kit";
+import { Fold, H2, PageHero, PhotoBand, Rise, Sheet, splitSentences } from "@/components/page";
 const RouteMap = lazy(() => import("@/components/RouteMap"));
 import { boatRoutes } from "@shared/routesData";
 import { trackRouteSelected } from "@/utils/analytics";
@@ -213,7 +205,10 @@ function RoutesPage() {
       <Navigation />
       <ReadingProgressBar />
 
-      <PageHeader
+      <PageHero
+        variant="navy"
+        size="h1"
+        as="header"
         title={t.routes?.title || "Rutas Sugeridas"}
         subtitle={
           t.routes?.subtitle || "Descubre las mejores rutas en barco desde el Puerto de Blanes"
@@ -223,7 +218,7 @@ function RoutesPage() {
         <div className="mt-4 [&_p]:!text-primary-foreground/70 dark:[&_p]:!text-foreground/70">
           <LastUpdated date="2026-05-31" />
         </div>
-      </PageHeader>
+      </PageHero>
 
       {/* INTRO: first sentence is the lead, the rest are loose facts with rules */}
       <Sheet tone="background" next="muted">
@@ -326,7 +321,7 @@ function RoutesPage() {
       )}
 
       {/* RELATED: one ruled panel of links, not three identical cards */}
-      <Sheet tone="muted" next="foot">
+      <Sheet tone="muted" next="footer">
         <Rise className="container mx-auto max-w-4xl px-4">
           <ul className="overflow-hidden rounded-2xl border border-border bg-background">
             {related.map(item => (

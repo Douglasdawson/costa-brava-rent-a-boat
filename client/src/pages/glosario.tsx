@@ -5,7 +5,7 @@ import Footer from "@/components/Footer";
 import { SEO } from "@/components/SEO";
 import { ChevronRight } from "lucide-react";
 import { InteractiveHoverButton } from "@/components/ui/interactive-hover-button";
-import { H2, ON_NAVY_MUTED, PageHeader, Rise, Sheet } from "@/components/content-kit";
+import { H2, ON_NAVY_SOFT, PageHero, Rise, Sheet } from "@/components/page";
 import { cn } from "@/lib/utils";
 import { useLanguage } from "@/hooks/use-language";
 import { useTranslations } from "@/lib/translations";
@@ -145,11 +145,18 @@ export default function GlosarioPage() {
       <Navigation />
 
       <main>
-        <PageHeader title={g?.h1 ?? "Glosario Náutico"} subtitle={introText} next="background">
+        <PageHero
+          variant="navy"
+          size="h1"
+          as="header"
+          title={g?.h1 ?? "Glosario Náutico"}
+          subtitle={introText}
+          next="background"
+        >
           <div className="mt-4 [&_p]:!text-primary-foreground/70 dark:[&_p]:!text-foreground/70">
             <LastUpdated date="2026-05-31" />
           </div>
-        </PageHeader>
+        </PageHero>
 
         <Sheet tone="background" next="muted">
           <div className="container mx-auto max-w-4xl px-4">
@@ -208,11 +215,11 @@ export default function GlosarioPage() {
         </Sheet>
 
         {/* CTA: closes over the footer colour */}
-        <Sheet tone="navy" next="foot" className="">
+        <Sheet tone="navy" next="footer" className="">
           <Rise className="container mx-auto max-w-3xl px-4 text-center">
             <h2 className={H2}>{g?.ctaTitle ?? "¿Listo para alquilar tu barco?"}</h2>
             <p
-              className={`mx-auto mt-5 max-w-md text-base leading-relaxed text-pretty sm:text-lg ${ON_NAVY_MUTED}`}
+              className={`mx-auto mt-5 max-w-md text-base leading-relaxed text-pretty sm:text-lg ${ON_NAVY_SOFT}`}
             >
               {g?.ctaDesc ??
                 "Ahora que dominas la terminología, elige tu barco sin licencia o con licencia para explorar la Costa Brava."}

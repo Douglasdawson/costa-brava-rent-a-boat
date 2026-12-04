@@ -43,9 +43,9 @@ import {
   H2,
   MUTED_BG,
   NAVY_BG,
-  ON_NAVY_MUTED,
+  ON_NAVY_SOFT,
   SHEET,
-} from "@/components/content-kit";
+} from "@/components/page";
 
 /**
  * The capsule's own palette, scoped to this page. These are the two inks the
@@ -656,11 +656,11 @@ export default function TiendaPage() {
       {/* CROSS-SELL, closing over the footer: the merch buyer is a warm boat
           lead and the page never said so. The illustration is literally one
           of the boats. */}
-      <ContentSheet tone="navy" next="foot">
+      <ContentSheet tone="navy" next="footer">
         <Rise className="mx-auto flex max-w-5xl flex-col gap-8 px-5 sm:px-8 lg:flex-row lg:items-center lg:justify-between">
           <div className="max-w-[46ch]">
             <h2 className={H2}>{s.boatCta.title}</h2>
-            <p className={`mt-4 text-lg leading-relaxed ${ON_NAVY_MUTED}`}>{s.boatCta.text}</p>
+            <p className={`mt-4 text-lg leading-relaxed ${ON_NAVY_SOFT}`}>{s.boatCta.text}</p>
           </div>
           <InteractiveHoverButton
             as={Link}

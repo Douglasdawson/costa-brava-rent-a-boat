@@ -10,13 +10,13 @@ import PhotoSubmissionForm from "@/components/PhotoSubmissionForm";
 import { InteractiveHoverButton } from "@/components/ui/interactive-hover-button";
 import {
   H2,
-  ON_NAVY_MUTED,
-  PageHeader,
+  ON_NAVY_SOFT,
+  PageHero,
   PhotoBand,
   Rise,
   Sheet,
   splitSentences,
-} from "@/components/content-kit";
+} from "@/components/page";
 import { useLanguage, type Language } from "@/hooks/use-language";
 import { useTranslations } from "@/lib/translations";
 import {
@@ -291,7 +291,10 @@ export default function GalleryPage() {
       <Navigation />
       <ReadingProgressBar />
 
-      <PageHeader
+      <PageHero
+        variant="navy"
+        size="h1"
+        as="header"
         title={t.gallery?.title || "Galeria de Fotos"}
         subtitle={t.gallery?.subtitle || "Fotos de nuestros clientes disfrutando de la Costa Brava"}
         next="background"
@@ -411,11 +414,11 @@ export default function GalleryPage() {
       />
 
       {/* CTA: closes over the footer colour */}
-      <Sheet tone="navy" next="foot">
+      <Sheet tone="navy" next="footer">
         <Rise className="container mx-auto max-w-4xl px-4 text-center">
           <h2 className={H2}>{gt.ctaTitle}</h2>
           <p
-            className={`mx-auto mt-5 max-w-2xl text-base leading-relaxed text-pretty sm:text-lg ${ON_NAVY_MUTED}`}
+            className={`mx-auto mt-5 max-w-2xl text-base leading-relaxed text-pretty sm:text-lg ${ON_NAVY_SOFT}`}
           >
             {gt.ctaSubtitle}
           </p>

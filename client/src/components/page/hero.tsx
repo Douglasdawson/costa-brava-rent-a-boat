@@ -1,0 +1,233 @@
+import { useEffect, useState, type ReactNode } from "react";
+import { cn } from "@/lib/utils";
+import { FactStrip } from "./blocks";
+import { NAVY, ON_NAVY_SOFT, SHEET, Sheet, TONE_BG, type Tone } from "./primitives";
+
+/**
+ * One hero for every page. Three variants:
+ * - photo: full-bleed image sheet with white text (activity pages, town landings, category pages)
+ * - navy: text-only hero on a navy sheet (pricing, content pages, legal pages)
+ * - plain: same as navy but on the light page background
+ *
+ * Divergences kept as explicit props so no page changes when it moves here:
+ * - photo `layout`: "center" (h1 centred, 100svh on mobile) vs "bottom" (h1 anchored bottom-left)
+ * - photo `mediaMode`: "layer" (wrapped in an absolute -z-10 layer with a mount zoom, for <img>/<picture>)
+ *   vs "bare" (the media paints itself, e.g. <HeroImage>, no mount animation)
+ * - photo `minHeight`: desktop min height (80svh activity pages, 72svh town landings, 36rem categories)
+ * - navy/plain `size`: "display" (text-display h1, pt-32/sm:pt-40, max-w-3xl) vs "h1" (text-h1 tracking-tight,
+ *   pt-28/sm:pt-36, max-w-4xl, optional left alignment)
+ */
+
+const TEXT_SHADOW_H1 = "[text-shadow:0_1px_2px_rgba(0,0,0,0.35),0_4px_24px_rgba(0,0,0,0.4)]";
+
+export type PageHeroProps = {
+  variant?: "photo" | "navy" | "plain";
+  title: ReactNode;
+  titleId?: string;
+  subtitle?: ReactNode;
+  actions?: ReactNode;
+  facts?: Array<string | undefined>;
+  /** Colour of the band that follows: the sheet's rounded corners reveal it. */
+  next?: Tone;
+  /** Rendered after the subtitle (navy/plain) or before the h1 (photo). */
+  extra?: ReactNode;
+  children?: ReactNode;
+
+  /* photo */
+  /** <img>, <picture> or <HeroImage>. No media on a photo hero falls back to a navy sheet. */
+  media?: ReactNode;
+  mediaMode?: "layer" | "bare";
+  mediaClassName?: string;
+  layout?: "center" | "bottom";
+  minHeight?: string;
+  factsVariant?: "photo" | "rule";
+
+  /* navy / plain */
+  size?: "display" | "h1";
+  align?: "center" | "left";
+  as?: "section" | "header";
+};
+
+function PhotoView({
+  title,
+  titleId,
+  subtitle,
+  actions,
+  facts,
+  next = "background",
+  extra,
+  media,
+  mediaMode = "layer",
+  mediaClassName,
+  layout = "center",
+  minHeight,
+  factsVariant = "photo",
+}: PageHeroProps) {
+  const layer = mediaMode === "layer";
+  const bottom = layout === "bottom";
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
+  const hasMedia = media != null;
+  const minH = minHeight ?? (bottom ? "sm:min-h-[36rem]" : "sm:min-h-[80svh]");
+
+  return (
+    <div className={TONE_BG[next]}>
+      <section
+        className={cn(
+          "relative isolate flex min-h-[100svh] overflow-hidden",
+          SHEET,
+          bottom ? "w-full flex-col justify-end pt-28" : "items-center pb-16 pt-28",
+          !hasMedia && NAVY,
+          minH
+        )}
+      >
+        {hasMedia && layer && (
+          <div
+            className={cn(
+              "absolute inset-0 -z-10 will-change-transform transition-transform duration-[1200ms] ease-out motion-reduce:transition-none [&_picture]:block [&_picture]:h-full [&_picture]:w-full [&_img]:h-full [&_img]:w-full [&_img]:object-cover",
+              mounted ? "scale-100" : "scale-[1.06]",
+              mediaClassName
+            )}
+          >
+            {media}
+          </div>
+        )}
+        {hasMedia && !layer && media}
+        {hasMedia && (
+          <div
+            className={cn(
+              "absolute inset-0",
+              layer && "-z-10",
+              bottom
+                ? "bg-gradient-to-t from-black/85 via-black/55 via-[80%] to-black/40"
+                : "bg-gradient-to-b from-black/70 via-black/45 to-black/65"
+            )}
+          />
+        )}
+
+        <div
+          className={cn(
+            "mx-auto w-full px-4 sm:px-6",
+            bottom
+              ? "relative z-10 max-w-6xl pb-8 sm:pb-14 lg:px-8"
+              : cn(
+                  "max-w-3xl text-center text-white",
+                  layer
+                    ? cn(
+                        "transition-transform duration-700 ease-out motion-reduce:transition-none",
+                        mounted ? "translate-y-0" : "translate-y-4"
+                      )
+                    : "relative z-10"
+                )
+          )}
+        >
+          {extra}
+          <h1
+            id={titleId}
+            className={cn(
+              "font-heading text-display font-semibold text-balance",
+              bottom ? "max-w-3xl text-white" : "",
+              TEXT_SHADOW_H1
+            )}
+          >
+            {title}
+          </h1>
+          {subtitle && (
+            <p
+              className={
+                bottom
+                  ? "mt-4 max-w-xl text-pretty text-base text-white/90 [text-shadow:0_1px_10px_rgba(0,0,0,0.45)] sm:text-lg"
+                  : "mx-auto mt-5 max-w-xl text-lg text-white/90 text-pretty [text-shadow:0_1px_10px_hsl(215_45%_12%/0.45)]"
+              }
+            >
+              {subtitle}
+            </p>
+          )}
+          {actions && (
+            <div
+              className={
+                bottom
+                  ? "mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center"
+                  : "mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row"
+              }
+            >
+              {actions}
+            </div>
+          )}
+          {facts && <FactStrip items={facts} variant={factsVariant} />}
+        </div>
+      </section>
+    </div>
+  );
+}
+
+function TextView({
+  variant,
+  title,
+  titleId,
+  subtitle,
+  facts,
+  next = "background",
+  children,
+  size = "display",
+  align = "center",
+  as = "section",
+}: PageHeroProps) {
+  const plain = variant === "plain";
+  const display = size === "display";
+  const center = display || align === "center";
+  return (
+    <Sheet
+      tone={plain ? "background" : "navy"}
+      next={next}
+      pad={display ? "none" : "lg"}
+      as={as}
+      className={
+        display
+          ? "flex min-h-[100svh] flex-col justify-center pb-14 pt-32 sm:block sm:min-h-0 sm:pb-20 sm:pt-40"
+          : "flex min-h-[100svh] flex-col justify-center pb-14 pt-28 sm:block sm:min-h-0 sm:pb-20 sm:pt-36"
+      }
+    >
+      <div
+        className={cn(
+          "container mx-auto w-full px-4",
+          display ? "max-w-3xl" : "max-w-4xl",
+          center ? "text-center" : "text-left"
+        )}
+      >
+        <h1
+          id={titleId}
+          className={cn(
+            "font-heading font-semibold text-balance",
+            display ? "text-display" : "text-h1 tracking-tight"
+          )}
+        >
+          {title}
+        </h1>
+        {subtitle && (
+          <p
+            className={cn(
+              "text-pretty",
+              plain ? "text-muted-foreground" : ON_NAVY_SOFT,
+              display
+                ? "mx-auto mt-5 max-w-xl text-lg"
+                : cn("mt-4 max-w-2xl text-base sm:text-lg", center && "mx-auto")
+            )}
+          >
+            {subtitle}
+          </p>
+        )}
+        {children}
+        {facts && <FactStrip items={facts} variant={plain ? "plain" : "navy"} />}
+      </div>
+    </Sheet>
+  );
+}
+
+export function PageHero(props: PageHeroProps) {
+  return props.variant === "navy" || props.variant === "plain" ? (
+    <TextView {...props} />
+  ) : (
+    <PhotoView {...props} />
+  );
+}

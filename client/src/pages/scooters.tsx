@@ -1,6 +1,6 @@
 import { ExternalLink, CalendarCheck } from "lucide-react";
 import { InteractiveHoverButton } from "@/components/ui/interactive-hover-button";
-import { H2, Sheet, Rise, Feature, LeadText, PhotoHero, FaqSheet } from "@/components/activity-kit";
+import { H2, Sheet, Rise, Feature, LeadText, PageHero, FaqSheet } from "@/components/page";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import { SEO } from "@/components/SEO";
@@ -33,6 +33,7 @@ export default function ScootersPage() {
   const heroImage = "/images/scooters/alquiler-scooter-lloret-de-mar-costa-brava.webp";
   const heroImageMobile = "/images/scooters/alquiler-scooter-lloret-de-mar-costa-brava-mobile.webp";
 
+  const faqItems = (s?.faq || []).map(f => ({ question: f.q, answer: f.a }));
   const jsonLd = [
     generateBreadcrumbSchema([
       { name: t.nav.home, url: generateCanonicalUrl("home", language) },
@@ -63,7 +64,7 @@ export default function ScootersPage() {
       },
       areaServed: { "@type": "Place", name: "Lloret de Mar, Costa Brava" },
     },
-    generateFAQSchema((s?.faq || []).map(f => ({ question: f.q, answer: f.a }))),
+    generateFAQSchema(faqItems),
   ];
 
   return (
@@ -79,8 +80,8 @@ export default function ScootersPage() {
       />
       <Navigation />
 
-      <PhotoHero
-        minHeight="sm:min-h-[72svh]"
+      <PageHero
+        variant="photo"
         media={
           <picture>
             <source
@@ -124,7 +125,7 @@ export default function ScootersPage() {
 
       {/* Intro: one sentence as the point, the rest as detail */}
       {s?.intro && (
-        <Sheet next="muted" className="py-12 sm:py-16">
+        <Sheet contained next="muted" className="py-12 sm:py-16">
           <Rise>
             <LeadText
               text={s.intro}
@@ -135,7 +136,7 @@ export default function ScootersPage() {
       )}
 
       {/* Vehicles */}
-      <Sheet tone="muted" next="page">
+      <Sheet contained tone="muted" next="background">
         <Rise>
           <h2 className={H2}>{s?.vehiclesTitle}</h2>
           <div className="mt-10 grid gap-x-10 gap-y-8 sm:grid-cols-2">
@@ -159,7 +160,7 @@ export default function ScootersPage() {
       </Sheet>
 
       {/* Combine sea + road */}
-      <Sheet next="muted">
+      <Sheet contained next="muted">
         <div className="grid gap-8 lg:grid-cols-[5fr_7fr] lg:gap-16">
           <Rise>
             <h2 className={H2}>{s?.combineTitle}</h2>
@@ -174,7 +175,7 @@ export default function ScootersPage() {
       </Sheet>
 
       {/* Operated by Coast Rent */}
-      <Sheet tone="muted" next="page">
+      <Sheet contained tone="muted" next="background">
         <Rise className="mx-auto max-w-3xl rounded-2xl border border-border bg-card p-6 sm:p-8">
           <h2 className="font-heading text-xl font-semibold tracking-tight text-balance sm:text-2xl">
             {s?.operatedByTitle}
@@ -194,7 +195,7 @@ export default function ScootersPage() {
         </Rise>
       </Sheet>
 
-      <FaqSheet idPrefix="scooters-faq" title={s?.faqTitle} items={s?.faq || []} next="muted" />
+      <FaqSheet idPrefix="scooters-faq" title={s?.faqTitle} items={faqItems} next="muted" />
 
       {/* Sticky mobile CTA */}
       <MobileStickyBar>

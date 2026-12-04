@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion, useScroll } from "motion/react";
 import { Check, Copy } from "lucide-react";
 import { InteractiveHoverButton } from "@/components/ui/interactive-hover-button";
-import { H2, Sheet, Rise, FoldedFaq, PILL_SECONDARY } from "@/components/activity-kit";
+import { H2, Sheet, Rise, FaqList, PILL_SECONDARY } from "@/components/page";
 import { SiInstagram, SiWhatsapp } from "@/components/icons/BrandIcons";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
@@ -289,11 +289,11 @@ export default function AdiosPedroPage() {
         </section>
       </div>
 
-      <Sheet tone="page" next="navy" containerClassName="max-w-6xl">
+      <Sheet contained tone="background" next="navy" containerClassName="max-w-6xl">
         <HowItWorks title={s.stepsTitle} steps={s.steps} follow={s.follow} />
       </Sheet>
 
-      <Sheet id="codigo" tone="navy" next="page" className="scroll-mt-20" containerClassName="max-w-xl">
+      <Sheet contained id="codigo" tone="navy" next="background" className="scroll-mt-20" containerClassName="max-w-xl">
         <Rise>
           {status === "success" ? (
             <div ref={successRef} role="status" className="scroll-mt-24 rounded-2xl border border-border bg-card p-6 text-center sm:p-8">
@@ -453,10 +453,15 @@ export default function AdiosPedroPage() {
         </Rise>
       </Sheet>
 
-      <Sheet tone="page" next="footer" containerClassName="max-w-3xl" aria-labelledby="ap-terms-title">
+      <Sheet contained tone="background" next="footer" containerClassName="max-w-3xl" aria-labelledby="ap-terms-title">
         <Rise>
           <h2 id="ap-terms-title" className={`${H2} mb-8 text-center`}>{s.termsTitle}</h2>
-          <FoldedFaq idPrefix="ap-terms" items={s.terms} />
+          <FaqList
+            idPrefix="ap-terms"
+            items={s.terms.map(f => ({ question: f.q, answer: f.a }))}
+            stagger={false}
+            track={false}
+          />
         </Rise>
       </Sheet>
 

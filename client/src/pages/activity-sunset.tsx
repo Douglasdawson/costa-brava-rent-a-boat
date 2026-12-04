@@ -23,13 +23,13 @@ import {
   Feature,
   CheckPanel,
   LinkList,
-  PhotoHero,
+  PageHero,
   CtaSheet,
   NavyButton,
   FaqSheet,
   HERO_SECONDARY,
   PILL_ON_NAVY,
-} from "@/components/activity-kit";
+} from "@/components/page";
 import { BookingStickyBar } from "@/components/MobileStickyBar";
 
 const faqsFallback: Array<{ question: string; answer: string }> = [];
@@ -115,8 +115,8 @@ export default function ActivitySunsetPage() {
       <Navigation />
       <ReadingProgressBar />
 
-      <PhotoHero
-        minHeight="sm:min-h-[72svh]"
+      <PageHero
+        variant="photo"
         media={
           <picture>
             <source type="image/webp" srcSet="/images/blog/atardecer-mar.webp" />
@@ -150,7 +150,7 @@ export default function ActivitySunsetPage() {
       />
 
       {/* Why a sunset trip */}
-      <Sheet next="muted">
+      <Sheet contained next="muted">
         <div className="grid gap-12 lg:grid-cols-[7fr_5fr] lg:items-center lg:gap-16">
           <Rise>
             <h2 className={H2}>{s.whyTitle}</h2>
@@ -175,7 +175,7 @@ export default function ActivitySunsetPage() {
       </Sheet>
 
       {/* Viewpoints */}
-      <Sheet tone="muted" next="page">
+      <Sheet contained tone="muted" next="background">
         <Rise>
           <h2 className={H2}>{s.viewpointsTitle}</h2>
           <div className="mt-10 grid gap-x-10 gap-y-8 md:grid-cols-3">
@@ -192,7 +192,7 @@ export default function ActivitySunsetPage() {
       </Sheet>
 
       {/* Sunset times by month */}
-      <Sheet next="muted" containerClassName="max-w-4xl">
+      <Sheet contained next="muted" containerClassName="max-w-4xl">
         <Rise>
           <h2 className={H2}>{s.sunsetTimesTitle}</h2>
           <div className="mt-10 overflow-x-auto rounded-2xl border border-border bg-card">
@@ -232,7 +232,7 @@ export default function ActivitySunsetPage() {
       </Sheet>
 
       {/* Romantic ideas */}
-      <Sheet tone="muted" next="page">
+      <Sheet contained tone="muted" next="background">
         <Rise>
           <h2 className={H2}>{s.romanticIdeasTitle}</h2>
           <div className="mt-10 grid gap-x-10 gap-y-8 sm:grid-cols-2">
@@ -244,17 +244,17 @@ export default function ActivitySunsetPage() {
       </Sheet>
 
       {/* What to bring + links */}
-      <Sheet next="navy">
+      <Sheet contained next="navy">
         <Rise>
           <h2 className={H2}>{s.whatToBringTitle}</h2>
           <div className="mt-10 grid gap-10 md:grid-cols-2">
             <div>
               <h3 className={`${H3} mb-4`}>{s.whatToBringEssentials}</h3>
-              <CheckPanel items={s.whatToBringEssentialItems ?? []} />
+              <CheckPanel align="center" items={s.whatToBringEssentialItems ?? []} />
             </div>
             <div>
               <h3 className={`${H3} mb-4`}>{s.whatToBringNice}</h3>
-              <CheckPanel items={s.whatToBringNiceItems ?? []} />
+              <CheckPanel align="center" items={s.whatToBringNiceItems ?? []} />
             </div>
           </div>
         </Rise>
@@ -273,7 +273,7 @@ export default function ActivitySunsetPage() {
       </Sheet>
 
       <CtaSheet
-        next="page"
+        next="background"
         title={s.ctaTitle}
         text={s.ctaDescription}
         actions={
@@ -290,12 +290,7 @@ export default function ActivitySunsetPage() {
         }
       />
 
-      <FaqSheet
-        idPrefix="sunset-faq"
-        title={s.faqTitle}
-        items={faqs.map(x => ({ q: x.question, a: x.answer }))}
-        next="muted"
-      />
+      <FaqSheet idPrefix="sunset-faq" title={s.faqTitle} items={faqs} next="muted" />
 
       <RelatedContent currentPage="activitySunset" />
       <BookingStickyBar />

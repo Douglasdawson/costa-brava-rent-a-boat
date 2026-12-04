@@ -7,9 +7,9 @@ import {
   Feature,
   LeadText,
   CheckPanel,
-  PhotoHero,
+  PageHero,
   FaqSheet,
-} from "@/components/activity-kit";
+} from "@/components/page";
 import { SiWhatsapp } from "@/components/icons/BrandIcons";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
@@ -45,6 +45,7 @@ export default function FuegosBlanesPage() {
     { startDate: "2026-07-26" },
   ];
 
+  const faqItems = (s?.faq || []).map(f => ({ question: f.q, answer: f.a }));
   const jsonLd = [
     generateBreadcrumbSchema([
       { name: t.nav.home, url: generateCanonicalUrl("home", language) },
@@ -83,7 +84,7 @@ export default function FuegosBlanesPage() {
         url: BASE_DOMAIN,
       },
     })),
-    generateFAQSchema((s?.faq || []).map(f => ({ question: f.q, answer: f.a }))),
+    generateFAQSchema(faqItems),
   ];
 
   return (
@@ -99,8 +100,8 @@ export default function FuegosBlanesPage() {
       />
       <Navigation />
 
-      <PhotoHero
-        minHeight="sm:min-h-[100svh]"
+      <PageHero
+        variant="photo"
         mediaClassName="[&_img]:object-[center_62%]"
         media={
           <img
@@ -133,7 +134,7 @@ export default function FuegosBlanesPage() {
 
       {/* Intro: one sentence as the point, the rest as detail */}
       {s?.intro && (
-        <Sheet next="muted" className="py-12 sm:py-16">
+        <Sheet contained next="muted" className="py-12 sm:py-16">
           <Rise>
             <LeadText
               text={s.intro}
@@ -144,7 +145,7 @@ export default function FuegosBlanesPage() {
       )}
 
       {/* Price + includes */}
-      <Sheet tone="muted" next="page">
+      <Sheet contained tone="muted" next="background">
         <div className="grid gap-10 lg:grid-cols-[5fr_7fr] lg:items-center lg:gap-16">
           <Rise>
             <p className="font-heading text-6xl font-semibold tracking-tight text-foreground">
@@ -159,13 +160,13 @@ export default function FuegosBlanesPage() {
           </Rise>
           <Rise delay={0.1}>
             <h2 className={`${H2} mb-6`}>{s?.includesTitle}</h2>
-            <CheckPanel items={s?.includes || []} />
+            <CheckPanel align="center" items={s?.includes || []} />
           </Rise>
         </div>
       </Sheet>
 
       {/* How it works */}
-      <Sheet next="muted">
+      <Sheet contained next="muted">
         <Rise>
           <h2 className={H2}>{s?.detailsTitle}</h2>
           <div className="mt-10 grid gap-x-10 gap-y-8 sm:grid-cols-3">
@@ -177,7 +178,7 @@ export default function FuegosBlanesPage() {
       </Sheet>
 
       {/* Program */}
-      <Sheet tone="muted" next="page" containerClassName="max-w-3xl">
+      <Sheet contained tone="muted" next="background" containerClassName="max-w-3xl">
         <Rise>
           <h2 className={H2}>{s?.programTitle}</h2>
           <ul className="mt-10 overflow-hidden rounded-2xl border border-border bg-card">
@@ -206,7 +207,7 @@ export default function FuegosBlanesPage() {
         </Rise>
       </Sheet>
 
-      <FaqSheet idPrefix="fuegos-faq" title={s?.faqTitle} items={s?.faq || []} next="footer" />
+      <FaqSheet idPrefix="fuegos-faq" title={s?.faqTitle} items={faqItems} next="footer" />
 
       {/* Sticky mobile CTA */}
       <MobileStickyBar>

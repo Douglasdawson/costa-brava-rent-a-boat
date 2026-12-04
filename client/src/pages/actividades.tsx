@@ -6,10 +6,10 @@ import {
   Sheet,
   Rise,
   LeadText,
-  PhotoHero,
+  PageHero,
   FaqSheet,
   PILL_SECONDARY,
-} from "@/components/activity-kit";
+} from "@/components/page";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import { SEO } from "@/components/SEO";
@@ -63,12 +63,13 @@ export default function ActivitiesPage() {
   const landDay = activitatumPicksBySlot("landDay");
   const [rainyDay] = activitatumPicksBySlot("rainyDay");
 
+  const faqItems = (s?.faq || []).map(f => ({ question: f.q, answer: f.a }));
   const jsonLd = [
     generateBreadcrumbSchema([
       { name: t.nav.home, url: generateCanonicalUrl("home", language) },
       { name: s?.navLabel || "Actividades", url: canonical },
     ]),
-    generateFAQSchema((s?.faq || []).map(f => ({ question: f.q, answer: f.a }))),
+    generateFAQSchema(faqItems),
   ];
 
   return (
@@ -84,8 +85,8 @@ export default function ActivitiesPage() {
       />
       <Navigation />
 
-      <PhotoHero
-        minHeight="sm:min-h-[72svh]"
+      <PageHero
+        variant="photo"
         media={
           <picture>
             <source
@@ -126,7 +127,7 @@ export default function ActivitiesPage() {
 
       {/* Intro: one sentence as the point, the rest as detail */}
       {s?.intro && (
-        <Sheet next="muted" className="py-12 sm:py-16">
+        <Sheet contained next="muted" className="py-12 sm:py-16">
           <Rise>
             <LeadText
               text={s.intro}
@@ -137,7 +138,7 @@ export default function ActivitiesPage() {
       )}
 
       {/* After the boat: many, cheap, short, so a rate list */}
-      <Sheet tone="muted" next="page">
+      <Sheet contained tone="muted" next="background">
         <div className="grid gap-10 lg:grid-cols-[5fr_7fr] lg:gap-16">
           <Rise>
             <h2 className={H2}>{s?.afterBoatTitle}</h2>
@@ -179,7 +180,7 @@ export default function ActivitiesPage() {
       </Sheet>
 
       {/* Half-day plans: few and pricier, so they get the room */}
-      <Sheet next="muted">
+      <Sheet contained next="muted">
         <Rise>
           <h2 className={H2}>{s?.landDayTitle}</h2>
           <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted-foreground text-pretty">
@@ -234,7 +235,7 @@ export default function ActivitiesPage() {
       </Sheet>
 
       {/* Who operates this */}
-      <Sheet tone="muted" next="page">
+      <Sheet contained tone="muted" next="background">
         <Rise className="mx-auto max-w-3xl rounded-2xl border border-border bg-card p-6 sm:p-8">
           <h2 className={`${H3} text-xl sm:text-2xl`}>{s?.operatedByTitle}</h2>
           <p className="mt-3 text-base leading-relaxed text-muted-foreground text-pretty">
@@ -258,7 +259,7 @@ export default function ActivitiesPage() {
         </Rise>
       </Sheet>
 
-      <FaqSheet idPrefix="activities-faq" title={s?.faqTitle} items={s?.faq || []} next="muted" />
+      <FaqSheet idPrefix="activities-faq" title={s?.faqTitle} items={faqItems} next="muted" />
 
       {/* Sticky mobile CTA */}
       <MobileStickyBar>

@@ -24,13 +24,13 @@ import {
   LeadText,
   CheckPanel,
   LinkList,
-  PhotoHero,
+  PageHero,
   CtaSheet,
   NavyButton,
   FaqSheet,
   HERO_SECONDARY,
   PILL_ON_NAVY,
-} from "@/components/activity-kit";
+} from "@/components/page";
 import { BookingStickyBar } from "@/components/MobileStickyBar";
 
 const faqsFallback: Array<{ question: string; answer: string }> = [];
@@ -105,8 +105,8 @@ export default function ActivityFishingPage() {
       <Navigation />
       <ReadingProgressBar />
 
-      <PhotoHero
-        minHeight="sm:min-h-[72svh]"
+      <PageHero
+        variant="photo"
         media={
           <picture>
             <source type="image/webp" srcSet="/images/blog/puerto-barcos.webp" />
@@ -140,7 +140,7 @@ export default function ActivityFishingPage() {
       />
 
       {/* Why fish from Blanes */}
-      <Sheet next="muted">
+      <Sheet contained next="muted">
         <div className="grid gap-12 lg:grid-cols-[7fr_5fr] lg:items-center lg:gap-16">
           <Rise>
             <h2 className={H2}>{fi?.whyTitle}</h2>
@@ -165,7 +165,7 @@ export default function ActivityFishingPage() {
       </Sheet>
 
       {/* Species */}
-      <Sheet tone="muted" next="page">
+      <Sheet contained tone="muted" next="background">
         <Rise>
           <h2 className={H2}>{fi?.speciesTitle}</h2>
           <div className="mt-10 overflow-hidden rounded-2xl border border-border bg-card">
@@ -202,7 +202,7 @@ export default function ActivityFishingPage() {
       </Sheet>
 
       {/* Recommended boats */}
-      <Sheet next="muted">
+      <Sheet contained next="muted">
         <Rise>
           <h2 className={H2}>{fi?.boatsTitle}</h2>
           <div className="mt-10 grid gap-6 md:grid-cols-2">
@@ -243,7 +243,7 @@ export default function ActivityFishingPage() {
       </Sheet>
 
       {/* Fishing spots */}
-      <Sheet tone="muted" next="page">
+      <Sheet contained tone="muted" next="background">
         <Rise>
           <h2 className={H2}>{fi?.spotsTitle}</h2>
           <div className="mt-10 grid gap-x-10 gap-y-8 md:grid-cols-3">
@@ -260,7 +260,7 @@ export default function ActivityFishingPage() {
       </Sheet>
 
       {/* Regulations */}
-      <Sheet next="muted">
+      <Sheet contained next="muted">
         <Rise>
           <h2 className={H2}>{fi?.regulationsTitle}</h2>
           <div className="mt-10 grid gap-10 md:grid-cols-2">
@@ -268,13 +268,13 @@ export default function ActivityFishingPage() {
               <Feature title={fi?.licenseTitle ?? ""} text={fi?.licenseDesc} />
               <div>
                 <h3 className={`${H3} mb-4`}>{fi?.catchLimitsTitle}</h3>
-                <CheckPanel items={fi?.catchLimitsItems ?? []} />
+                <CheckPanel align="center" items={fi?.catchLimitsItems ?? []} />
               </div>
             </div>
             <div className="space-y-8">
               <div>
                 <h3 className={`${H3} mb-4`}>{fi?.minSizesTitle}</h3>
-                <CheckPanel items={fi?.minSizesItems ?? []} />
+                <CheckPanel align="center" items={fi?.minSizesItems ?? []} />
               </div>
               <Feature title={fi?.prohibitedTitle ?? ""} text={fi?.prohibitedDesc} />
             </div>
@@ -283,13 +283,13 @@ export default function ActivityFishingPage() {
       </Sheet>
 
       {/* Equipment + links */}
-      <Sheet tone="muted" next="navy">
+      <Sheet contained tone="muted" next="navy">
         <Rise>
           <h2 className={H2}>{fi?.equipmentTitle}</h2>
           <div className="mt-10 grid gap-10 md:grid-cols-2">
             <div>
               <h3 className={`${H3} mb-4`}>{fi?.whatToBringTitle}</h3>
-              <CheckPanel items={fi?.whatToBringItems ?? []} />
+              <CheckPanel align="center" items={fi?.whatToBringItems ?? []} />
             </div>
             <div className="space-y-8">
               <Feature title={fi?.whereBaitTitle ?? ""} text={fi?.whereBaitDesc} />
@@ -312,7 +312,7 @@ export default function ActivityFishingPage() {
       </Sheet>
 
       <CtaSheet
-        next="page"
+        next="background"
         title={fi?.ctaTitle}
         text={fi?.ctaDescription}
         actions={
@@ -329,12 +329,7 @@ export default function ActivityFishingPage() {
         }
       />
 
-      <FaqSheet
-        idPrefix="fishing-faq"
-        title={fi?.faqTitle}
-        items={faqs.map(x => ({ q: x.question, a: x.answer }))}
-        next="muted"
-      />
+      <FaqSheet idPrefix="fishing-faq" title={fi?.faqTitle} items={faqs} next="muted" />
 
       <RelatedContent currentPage="activityFishing" />
       <BookingStickyBar />

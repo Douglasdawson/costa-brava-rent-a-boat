@@ -24,13 +24,13 @@ import {
   LeadText,
   CheckPanel,
   LinkList,
-  PhotoHero,
+  PageHero,
   CtaSheet,
   NavyButton,
   FaqSheet,
   HERO_SECONDARY,
   PILL_ON_NAVY,
-} from "@/components/activity-kit";
+} from "@/components/page";
 import { BookingStickyBar } from "@/components/MobileStickyBar";
 
 const faqsFallback: Array<{ question: string; answer: string }> = [];
@@ -105,8 +105,8 @@ export default function ActivityFamiliesPage() {
       <Navigation />
       <ReadingProgressBar />
 
-      <PhotoHero
-        minHeight="sm:min-h-[72svh]"
+      <PageHero
+        variant="photo"
         media={
           <picture>
             <source type="image/webp" srcSet="/images/blog/familias-barco.webp" />
@@ -140,7 +140,7 @@ export default function ActivityFamiliesPage() {
       />
 
       {/* Why families */}
-      <Sheet next="muted">
+      <Sheet contained next="muted">
         <div className="grid gap-12 lg:grid-cols-[7fr_5fr] lg:items-center lg:gap-16">
           <Rise>
             <h2 className={H2}>{f?.whyTitle}</h2>
@@ -165,7 +165,7 @@ export default function ActivityFamiliesPage() {
       </Sheet>
 
       {/* Safety */}
-      <Sheet tone="muted" next="page">
+      <Sheet contained tone="muted" next="background">
         <Rise>
           <h2 className={H2}>{f?.safetyTitle}</h2>
           <div className="mt-10 grid gap-x-10 gap-y-8 sm:grid-cols-2">
@@ -177,7 +177,7 @@ export default function ActivityFamiliesPage() {
       </Sheet>
 
       {/* Routes */}
-      <Sheet next="muted">
+      <Sheet contained next="muted">
         <Rise>
           <h2 className={H2}>{f?.routesTitle}</h2>
           <div className="mt-10 grid gap-6 md:grid-cols-2">
@@ -209,21 +209,21 @@ export default function ActivityFamiliesPage() {
       </Sheet>
 
       {/* What to bring + links */}
-      <Sheet tone="muted" next="navy">
+      <Sheet contained tone="muted" next="navy">
         <Rise>
           <h2 className={H2}>{f?.whatToBringTitle}</h2>
           <div className="mt-10 grid gap-8 md:grid-cols-3">
             <div>
               <h3 className={`${H3} mb-4`}>{f?.essentialTitle ?? "Imprescindible"}</h3>
-              <CheckPanel items={f?.essentialItems ?? []} />
+              <CheckPanel align="center" items={f?.essentialItems ?? []} />
             </div>
             <div>
               <h3 className={`${H3} mb-4`}>{f?.recommendedTitle ?? "Recomendado"}</h3>
-              <CheckPanel items={f?.recommendedItems ?? []} />
+              <CheckPanel align="center" items={f?.recommendedItems ?? []} />
             </div>
             <div>
               <h3 className={`${H3} mb-4`}>{f?.optionalTitle ?? "Opcional"}</h3>
-              <CheckPanel items={f?.optionalItems ?? []} />
+              <CheckPanel align="center" items={f?.optionalItems ?? []} />
             </div>
           </div>
         </Rise>
@@ -242,7 +242,7 @@ export default function ActivityFamiliesPage() {
       </Sheet>
 
       <CtaSheet
-        next="page"
+        next="background"
         title={f?.ctaTitle}
         text={f?.ctaDescription}
         actions={
@@ -259,12 +259,7 @@ export default function ActivityFamiliesPage() {
         }
       />
 
-      <FaqSheet
-        idPrefix="families-faq"
-        title={f?.faqTitle}
-        items={faqs.map(x => ({ q: x.question, a: x.answer }))}
-        next="muted"
-      />
+      <FaqSheet idPrefix="families-faq" title={f?.faqTitle} items={faqs} next="muted" />
 
       <RelatedContent currentPage="activityFamilies" />
       <BookingStickyBar />

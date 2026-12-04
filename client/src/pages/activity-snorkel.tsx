@@ -25,13 +25,13 @@ import {
   LeadText,
   CheckPanel,
   LinkList,
-  PhotoHero,
+  PageHero,
   CtaSheet,
   NavyButton,
   FaqSheet,
   HERO_SECONDARY,
   PILL_ON_NAVY,
-} from "@/components/activity-kit";
+} from "@/components/page";
 import { BookingStickyBar } from "@/components/MobileStickyBar";
 
 const faqsFallback: Array<{ question: string; answer: string }> = [];
@@ -128,8 +128,8 @@ export default function ActivitySnorkelPage() {
       <Navigation />
       <ReadingProgressBar />
 
-      <PhotoHero
-        minHeight="sm:min-h-[72svh]"
+      <PageHero
+        variant="photo"
         media={
           <img
             src="/images/blog/snorkel-mar.webp"
@@ -160,7 +160,7 @@ export default function ActivitySnorkelPage() {
       />
 
       {/* Why snorkel from a boat */}
-      <Sheet next="muted">
+      <Sheet contained next="muted">
         <div className="grid gap-12 lg:grid-cols-[7fr_5fr] lg:items-center lg:gap-16">
           <Rise>
             <h2 className={H2}>{s?.whyTitle}</h2>
@@ -185,7 +185,7 @@ export default function ActivitySnorkelPage() {
       </Sheet>
 
       {/* Spots */}
-      <Sheet tone="muted" next="page">
+      <Sheet contained tone="muted" next="background">
         <Rise>
           <h2 className={H2}>{s?.spotsTitle}</h2>
           <div className="mt-10 grid gap-x-10 gap-y-8 md:grid-cols-3">
@@ -206,24 +206,24 @@ export default function ActivitySnorkelPage() {
       </Sheet>
 
       {/* Equipment */}
-      <Sheet next="muted">
+      <Sheet contained next="muted">
         <Rise>
           <h2 className={H2}>{s?.equipmentTitle}</h2>
           <div className="mt-10 grid gap-10 md:grid-cols-2">
             <div>
               <h3 className={`${H3} mb-4`}>{s?.includedTitle}</h3>
-              <CheckPanel items={s?.includedItems ?? []} />
+              <CheckPanel align="center" items={s?.includedItems ?? []} />
             </div>
             <div>
               <h3 className={`${H3} mb-4`}>{s?.rentalTitle}</h3>
-              <CheckPanel items={s?.rentalItems ?? []} />
+              <CheckPanel align="center" items={s?.rentalItems ?? []} />
             </div>
           </div>
         </Rise>
       </Sheet>
 
       {/* Recommended boats */}
-      <Sheet tone="muted" next="page">
+      <Sheet contained tone="muted" next="background">
         <Rise>
           <h2 className={H2}>{s?.boatsTitle}</h2>
           <div className="mt-10 grid gap-6 md:grid-cols-2">
@@ -251,7 +251,7 @@ export default function ActivitySnorkelPage() {
       </Sheet>
 
       {/* Suggested route + links */}
-      <Sheet next="navy">
+      <Sheet contained next="navy">
         <div className="grid gap-10 lg:grid-cols-[5fr_7fr] lg:gap-16">
           <Rise>
             <h2 className={H2}>{s?.routeTitle}</h2>
@@ -294,7 +294,7 @@ export default function ActivitySnorkelPage() {
       </Sheet>
 
       <CtaSheet
-        next="page"
+        next="background"
         title={s?.ctaTitle}
         text={s?.ctaDescription}
         actions={
@@ -311,12 +311,7 @@ export default function ActivitySnorkelPage() {
         }
       />
 
-      <FaqSheet
-        idPrefix="snorkel-faq"
-        title={s?.faqTitle}
-        items={faqs.map(x => ({ q: x.question, a: x.answer }))}
-        next="muted"
-      />
+      <FaqSheet idPrefix="snorkel-faq" title={s?.faqTitle} items={faqs} next="muted" />
 
       <RelatedContent currentPage="activitySnorkel" />
       <BookingStickyBar />

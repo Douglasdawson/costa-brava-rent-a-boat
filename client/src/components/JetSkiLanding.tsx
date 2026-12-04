@@ -1,14 +1,6 @@
 import { useState } from "react";
 import { InteractiveHoverButton } from "@/components/ui/interactive-hover-button";
-import {
-  H2,
-  Sheet,
-  Rise,
-  LeadText,
-  CheckPanel,
-  PhotoHero,
-  FaqSheet,
-} from "@/components/activity-kit";
+import { H2, Sheet, Rise, LeadText, CheckPanel, PageHero, FaqSheet } from "@/components/page";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import { SEO } from "@/components/SEO";
@@ -62,6 +54,7 @@ export default function JetSkiLanding({ productId, pageKey, copyKey }: JetSkiLan
   const seoDescription = c?.hero?.subtitle || product.subtitle;
   const seoKeywords = c?.navLabel || product.name;
 
+  const faqItems = (c?.faq || []).map(f => ({ question: f.q, answer: f.a }));
   const jsonLd = [
     generateBreadcrumbSchema([
       { name: t.nav.home, url: generateCanonicalUrl("home", language) },
@@ -110,7 +103,7 @@ export default function JetSkiLanding({ productId, pageKey, copyKey }: JetSkiLan
           }),
         ]
       : []),
-    generateFAQSchema((c?.faq || []).map(f => ({ question: f.q, answer: f.a }))),
+    generateFAQSchema(faqItems),
   ];
 
   return (
@@ -126,8 +119,8 @@ export default function JetSkiLanding({ productId, pageKey, copyKey }: JetSkiLan
       />
       <Navigation />
 
-      <PhotoHero
-        minHeight="sm:min-h-[72svh]"
+      <PageHero
+        variant="photo"
         media={
           <img
             src={product.image}
@@ -159,7 +152,7 @@ export default function JetSkiLanding({ productId, pageKey, copyKey }: JetSkiLan
 
       {/* INTRO */}
       {c?.intro && (
-        <Sheet next="muted" className="py-12 sm:py-16">
+        <Sheet contained next="muted" className="py-12 sm:py-16">
           <Rise>
             <LeadText
               text={c.intro}
@@ -171,7 +164,7 @@ export default function JetSkiLanding({ productId, pageKey, copyKey }: JetSkiLan
 
       {/* CÓMO ES */}
       {(c?.how || []).length > 0 && (
-        <Sheet tone="muted" next="page">
+        <Sheet contained tone="muted" next="background">
           <div className="grid gap-10 lg:grid-cols-[5fr_7fr] lg:gap-16">
             <Rise>
               <h2 className={H2}>{c?.howTitle}</h2>
@@ -188,7 +181,7 @@ export default function JetSkiLanding({ productId, pageKey, copyKey }: JetSkiLan
       )}
 
       {/* FRANJAS Y PRECIOS */}
-      <Sheet next="muted" containerClassName="max-w-3xl">
+      <Sheet contained next="muted" containerClassName="max-w-3xl">
         <Rise>
           <h2 className={H2}>{g?.slotsTitle || "Franjas y precios"}</h2>
           <ul className="mt-10 overflow-hidden rounded-2xl border border-border bg-card">
@@ -229,19 +222,19 @@ export default function JetSkiLanding({ productId, pageKey, copyKey }: JetSkiLan
 
       {/* REQUISITOS + INCLUYE */}
       {((c?.requirements || []).length > 0 || included.length > 0) && (
-        <Sheet tone="muted" next="page">
+        <Sheet contained tone="muted" next="background">
           <Rise>
             <div className="grid gap-10 md:grid-cols-2">
               {(c?.requirements || []).length > 0 && (
                 <div>
                   <h2 className={`${H2} mb-8`}>{g?.requirementsTitle || "Requisitos"}</h2>
-                  <CheckPanel items={c!.requirements!} />
+                  <CheckPanel align="center" items={c!.requirements!} />
                 </div>
               )}
               {included.length > 0 && (
                 <div>
                   <h2 className={`${H2} mb-8`}>{g?.includedTitle || "Qué incluye"}</h2>
-                  <CheckPanel items={included} />
+                  <CheckPanel align="center" items={included} />
                 </div>
               )}
             </div>
@@ -253,7 +246,7 @@ export default function JetSkiLanding({ productId, pageKey, copyKey }: JetSkiLan
       <FaqSheet
         idPrefix="jetski-faq"
         title={g?.faqTitle || "Preguntas frecuentes"}
-        items={c?.faq || []}
+        items={faqItems}
         next="muted"
       />
 

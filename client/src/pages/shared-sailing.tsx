@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { CheckCircle2 } from "lucide-react";
 import { InteractiveHoverButton } from "@/components/ui/interactive-hover-button";
-import { H2, Sheet, Rise, PhotoHero, FaqSheet } from "@/components/activity-kit";
+import { H2, Sheet, Rise, PageHero, FaqSheet } from "@/components/page";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import { SEO } from "@/components/SEO";
@@ -41,6 +41,7 @@ export default function SharedSailingPage() {
   const canonical = generateCanonicalUrl("sharedSailing", language);
 
   // GEO / AI-search structured data: breadcrumb + service + FAQ (one array node).
+  const faqItems = s.faq.map(f => ({ question: f.q, answer: f.a }));
   const jsonLd = [
     generateBreadcrumbSchema([
       { name: t.nav.home, url: generateCanonicalUrl("home", language) },
@@ -66,7 +67,7 @@ export default function SharedSailingPage() {
         description: `${s.hero.priceHook} · ${s.hero.priceNote}`,
       },
     },
-    generateFAQSchema(s.faq.map(f => ({ question: f.q, answer: f.a }))),
+    generateFAQSchema(faqItems),
   ];
 
   const [name, setName] = useState("");
@@ -158,8 +159,8 @@ export default function SharedSailingPage() {
       />
       <Navigation />
 
-      <PhotoHero
-        minHeight="sm:min-h-[78svh]"
+      <PageHero
+        variant="photo"
         media={
           <img src={HERO_IMAGE} alt="" aria-hidden="true" decoding="async" draggable={false} />
         }
@@ -188,9 +189,10 @@ export default function SharedSailingPage() {
 
       {/* ═══ Sección formulario (lista de interés) ═══ */}
       <Sheet
+        contained
         id="interes"
         tone="muted"
-        next="page"
+        next="background"
         className="scroll-mt-20"
         containerClassName="max-w-xl"
       >
@@ -408,7 +410,7 @@ export default function SharedSailingPage() {
       </Sheet>
 
       {/* ═══ FAQ (contenido citable para buscadores de IA) ═══ */}
-      <FaqSheet idPrefix="shared-faq" title={s.faqTitle} items={s.faq} next="footer" />
+      <FaqSheet idPrefix="shared-faq" title={s.faqTitle} items={faqItems} next="footer" />
 
       {/* ═══ Barra CTA fija (solo móvil) ═══ */}
       {status !== "success" && (

@@ -1,6 +1,6 @@
 import { ArrowRight, ShieldCheck, Fuel, Clock, Users } from "lucide-react";
 import { InteractiveHoverButton } from "@/components/ui/interactive-hover-button";
-import { H2, Sheet, Rise, LeadText, PhotoHero, FaqSheet } from "@/components/activity-kit";
+import { H2, Sheet, Rise, LeadText, PageHero, FaqSheet } from "@/components/page";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import { SEO } from "@/components/SEO";
@@ -71,6 +71,7 @@ export default function JetSkiBlanesHub() {
     hasTwo: p.slots.some(s => s.price2),
   }));
 
+  const faqItems = (h?.faq || []).map(f => ({ question: f.q, answer: f.a }));
   const jsonLd = [
     generateBreadcrumbSchema([
       { name: t.nav.home, url: generateCanonicalUrl("home", language) },
@@ -92,7 +93,7 @@ export default function JetSkiBlanesHub() {
         })),
       },
     },
-    generateFAQSchema((h?.faq || []).map(f => ({ question: f.q, answer: f.a }))),
+    generateFAQSchema(faqItems),
   ];
 
   return (
@@ -110,8 +111,8 @@ export default function JetSkiBlanesHub() {
 
       {/* HERO: full-bleed coastal photography. Full viewport: `svh` (not `vh`) so the mobile
           browser chrome doesn't push the bottom of the gradient off screen. */}
-      <PhotoHero
-        minHeight="sm:min-h-[100svh]"
+      <PageHero
+        variant="photo"
         media={
           <picture>
             <source type="image/avif" srcSet={heroSrcSetAvif} sizes="100vw" />
@@ -141,7 +142,7 @@ export default function JetSkiBlanesHub() {
       />
 
       {/* EXPERIENCES: image-led ways in */}
-      <Sheet id="experiencias" next="muted" className="scroll-mt-24">
+      <Sheet contained id="experiencias" next="muted" className="scroll-mt-24">
         <Rise className="mx-auto max-w-4xl text-center">
           <h2 className={H2}>{h?.productsTitle || "Nuestras experiencias en moto de agua"}</h2>
           {h?.intro && (
@@ -222,7 +223,7 @@ export default function JetSkiBlanesHub() {
       </Sheet>
 
       {/* PRECIOS: every slot, straight from the catalogue. One card per product; real tables. */}
-      <Sheet tone="muted" next="page">
+      <Sheet contained tone="muted" next="background">
         <Rise>
           <h2 className={H2}>{h?.pricesTitle || "Precios"}</h2>
         </Rise>
@@ -289,7 +290,7 @@ export default function JetSkiBlanesHub() {
 
       {/* GUÍA: two columns of short blocks, the first sentence of each as the point */}
       {(h?.guide || []).length > 0 && (
-        <Sheet next="muted">
+        <Sheet contained next="muted">
           <div className="grid gap-x-14 gap-y-10 md:grid-cols-2">
             {h!.guide!.map(g => (
               <Rise key={g.title} className="border-t border-border pt-6">
@@ -307,7 +308,7 @@ export default function JetSkiBlanesHub() {
       <FaqSheet
         idPrefix="jetski-hub-faq"
         title={h?.faqTitle || "Preguntas frecuentes"}
-        items={h?.faq || []}
+        items={faqItems}
         tone="muted"
         next="muted"
       />

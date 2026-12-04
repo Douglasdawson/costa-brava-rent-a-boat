@@ -29,21 +29,16 @@ export default function BusinessLinesBento() {
   return (
     <section
       id="business-lines"
-      className="bg-background py-12 sm:py-16"
+      className="bg-background py-10 sm:py-16"
       aria-labelledby="business-lines-title"
     >
       <div className="container mx-auto max-w-6xl px-4">
-        <div className="mb-8 flex flex-col gap-4 sm:mb-10 md:flex-row md:items-end md:justify-between md:gap-12">
-          <h2
-            id="business-lines-title"
-            className="max-w-xl font-heading text-h2 font-semibold leading-[1.08] tracking-tight text-balance text-foreground"
-          >
-            {s.title}
-          </h2>
-          <p className="max-w-sm text-base text-muted-foreground text-pretty">{s.subtitle}</p>
-        </div>
+        {/* v2: no visible heading (the tiles say it); kept for the outline and the SSR copy. */}
+        <h2 id="business-lines-title" className="sr-only">
+          {s.title}
+        </h2>
 
-        <div className="grid grid-cols-1 gap-4 md:h-[680px] md:grid-cols-3 md:grid-rows-2">
+        <div className="grid grid-cols-1 gap-4 md:h-[640px] md:grid-cols-3 md:grid-rows-2">
           {s.tiles.map((tile, i) => {
             const big = i === 0;
             const content = (
@@ -59,11 +54,11 @@ export default function BusinessLinesBento() {
                 />
                 {/* Scrim: keeps the white copy above 4.5:1 whatever the photo behind it */}
                 <div
-                  className="absolute inset-0 -z-10 bg-gradient-to-t from-black/75 via-black/30 to-transparent"
+                  className="absolute inset-0 -z-10 bg-gradient-to-t from-black/70 via-black/25 to-transparent"
                   aria-hidden="true"
                 />
                 <div className="flex flex-col items-start gap-2.5 p-5 sm:p-6">
-                  <h3 className="rounded-full bg-cta px-5 py-2 font-heading text-lg font-semibold text-cta-foreground sm:text-xl">
+                  <h3 className="font-heading text-2xl font-semibold leading-tight tracking-tight text-balance [text-shadow:0_1px_12px_rgba(0,0,0,0.35)] sm:text-3xl">
                     {tile.name}
                   </h3>
                   <p

@@ -26,8 +26,6 @@ const LifetimeStatsSection = lazy(() => import("@/components/LifetimeStatsSectio
 const ActivitiesSection = lazy(() => import("@/components/ActivitiesSection"));
 const TitulinSection = lazy(() => import("@/components/TitulinSection"));
 const BusinessLinesBento = lazy(() => import("@/components/BusinessLinesBento"));
-const ExtrasSection = lazy(() => import("@/components/ExtrasSection"));
-const FeaturesSection = lazy(() => import("@/components/FeaturesSection"));
 const GuaranteesSection = lazy(() => import("@/components/GuaranteesSection"));
 const FAQPreview = lazy(() => import("@/components/FAQPreview"));
 const ContactSection = lazy(() => import("@/components/ContactSection"));
@@ -172,9 +170,9 @@ function HomePage() {
         <Suspense fallback={<div className="min-h-[560px]" />}>
           <BusinessLinesBento />
         </Suspense>
-        {/* Order agreed 2026-09-24: boats, then water activities apart, the
-            titulín pitch, extras, trust (guarantees, why us), FAQ and the
-            contact + harbour map close. Licence-free boats leave the fleet on
+        {/* v2 (2026-12): boats, one trust band, water activities, the titulín
+            band, the weather guarantee, FAQ and one contact + map band. Extras
+            and "why us" left the home (they live on the boat pages and footer). Licence-free boats leave the fleet on
             2026-10-01 by themselves (isPubliclyListed). */}
         <Suspense fallback={<div className="min-h-[400px] below-fold" />}>
           <FleetSection excludeActivities />
@@ -189,13 +187,7 @@ function HomePage() {
           <TitulinSection />
         </Suspense>
         <Suspense fallback={<div className="min-h-[400px] below-fold" />}>
-          <ExtrasSection />
-        </Suspense>
-        <Suspense fallback={<div className="min-h-[400px] below-fold" />}>
           <GuaranteesSection />
-        </Suspense>
-        <Suspense fallback={<div className="min-h-[400px] below-fold" />}>
-          <FeaturesSection />
         </Suspense>
         <Suspense fallback={<div className="min-h-[400px] below-fold" />}>
           <FAQPreview />

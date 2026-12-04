@@ -1,6 +1,5 @@
 import { Link } from "wouter";
 import { useRef } from "react";
-import { Check } from "lucide-react";
 import {
   motion,
   useMotionValue,
@@ -11,15 +10,15 @@ import {
   type MotionValue,
 } from "motion/react";
 import { InteractiveHoverButton } from "@/components/ui/interactive-hover-button";
-import { SiWhatsapp } from "@/components/icons/BrandIcons";
+import { Sheet, ON_NAVY_SOFT } from "@/components/page";
 import { useTranslations } from "@/lib/translations";
 import { useLanguage } from "@/hooks/use-language";
-import { WHATSAPP_PHONE } from "@/lib/config";
-import { isLicenseFreeEraActive } from "@shared/constants";
 import { escolaNauticaHandoff } from "@shared/escolaNauticaLinks";
 
 /**
- * Home: the titulín pitch. Sells what we arrange TODAY (the one-day course at an
+ * Home (v2): the titulín pitch as ONE navy band: title, one sentence, one action, one line about
+ * the school. The chips, the course rail (still exported below for /licencia-navegacion), the
+ * WhatsApp button and the dated licence-free note are gone. Sells what we arrange TODAY (the one-day course at an
  * authorised school near Blanes, combined with the first rental). Escola Nàutica
  * Blanes only appears through escolaNauticaHandoff(), whose copy is future tense
  * with a waiting list and is policed by shared/escolaNauticaLinks.test.ts:
@@ -130,128 +129,58 @@ export function CourseRail({ steps }: { steps: CourseStep[] }) {
 }
 
 export default function TitulinSection() {
-  const t = useTranslations();
   const { language, localizedPath } = useLanguage();
+  const t = useTranslations();
   const s = t.titulinSection;
-  const p = t.navigationLicensePage;
   const school = escolaNauticaHandoff(language, "home");
-  const whatsappUrl = `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(p?.whatsappMessage || "")}`;
 
   return (
-    <section
+    <Sheet
+      tone="navy"
+      next="background"
       id="titulin"
-      className="bg-primary py-16 text-primary-foreground rounded-b-2xl squircle-b dark:bg-[hsl(215_45%_16%)] dark:text-foreground sm:py-24"
       aria-labelledby="titulin-title"
+      containerClassName="max-w-3xl text-center"
+      contained
     >
-      <div className="container mx-auto max-w-6xl px-4">
-        <div className="grid gap-14 lg:grid-cols-[6fr_5fr] lg:items-center lg:gap-20">
-          <div className="text-center">
-            <h2
-              id="titulin-title"
-              className="font-heading text-h2 font-semibold leading-[1.08] tracking-tight text-balance lg:text-[clamp(2.25rem,3.2vw,3rem)]"
-            >
-              {s.title}
-            </h2>
-            <p className="mx-auto mt-5 max-w-xl text-base text-primary-foreground/85 text-pretty sm:text-lg">
-              {s.subtitle}
-            </p>
+      <h2
+        id="titulin-title"
+        className="font-heading text-h2 font-semibold leading-[1.08] tracking-tight text-balance lg:text-[clamp(2.25rem,3.2vw,3rem)]"
+      >
+        {s.title}
+      </h2>
+      <p className={`mx-auto mt-5 max-w-xl text-base text-pretty sm:text-lg ${ON_NAVY_SOFT}`}>
+        {s.subtitle}
+      </p>
 
-            {/* Four facts as one ruled strip: equal cells, one hairline grid. */}
-            {p?.chips && (
-              <ul className="mx-auto mt-8 grid max-w-lg grid-cols-2 overflow-hidden rounded-2xl border border-primary-foreground/20 text-sm sm:text-base">
-                {p.chips.map(chip => (
-                  <li
-                    key={chip}
-                    className="flex items-center justify-center gap-2.5 border-primary-foreground/20 px-3 py-4 text-center text-primary-foreground/95 text-balance [&:nth-child(even)]:border-l [&:nth-child(n+3)]:border-t"
-                  >
-                    <Check
-                      className="h-4 w-4 flex-shrink-0 text-primary-foreground/70"
-                      aria-hidden="true"
-                    />
-                    {chip}
-                  </li>
-                ))}
-              </ul>
-            )}
-
-            <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
-              <InteractiveHoverButton
-                tone="light"
-                as={Link}
-                href={localizedPath("navigationLicense")}
-                className="min-h-12 px-7 text-base"
-                data-testid="button-titulin-page"
-              >
-                {s.ctaPrimary}
-              </InteractiveHoverButton>
-              <a
-                href={whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex min-h-12 items-center gap-2 rounded-full border border-primary-foreground/40 px-6 text-base font-medium transition-colors hover:border-primary-foreground hover:bg-primary-foreground/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-foreground motion-reduce:transition-none"
-                data-testid="button-titulin-whatsapp"
-              >
-                <SiWhatsapp className="h-5 w-5" aria-hidden="true" />
-                {p?.ctaButton}
-              </a>
-            </div>
-
-            <p className="mt-8 text-sm text-primary-foreground/75">
-              {s.captainedLine}{" "}
-              <Link
-                href={localizedPath("categoryCaptained")}
-                className="inline-block py-3 -my-3 font-medium text-primary-foreground underline underline-offset-4 hover:opacity-80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-foreground"
-              >
-                {s.captainedCta}
-              </Link>
-            </p>
-          </div>
-
-          {/* The course IS a sequence, so the numbers carry information here:
-              one continuous rail joins the three steps instead of three loose cards. */}
-          {p?.course?.steps && <CourseRail steps={p.course.steps} />}
-        </div>
-
-        {/* Cross-sell to the sister school: its own light panel on the navy band,
-            so it reads as a destination and not as a footnote. Copy is policed by
-            escolaNauticaLinks.test.ts; never hand-write status, dates or prices. */}
-        {school && (
-          <div className="mt-14 grid gap-6 rounded-2xl bg-background p-6 text-foreground dark:bg-[hsl(215_45%_22%)] sm:mt-16 sm:p-8 md:grid-cols-[1fr_auto] md:items-center md:gap-10">
-            <div className="max-w-2xl">
-              <h3 className="font-heading text-xl font-semibold tracking-tight text-balance sm:text-2xl">
-                {school.finalTitle}
-              </h3>
-              <p className="mt-2 text-base leading-relaxed text-muted-foreground text-pretty">
-                {school.finalBody}
-              </p>
-            </div>
-            <InteractiveHoverButton
-              tone="dark"
-              href={school.url}
-              target="_blank"
-              rel="noopener"
-              className="min-h-12 px-7 text-base"
-              data-testid="link-titulin-school"
-            >
-              {school.cta}
-            </InteractiveHoverButton>
-          </div>
-        )}
-
-        {/* Dated licence-free note: self-retires on 2026-10-01 (RD 1188/2025). */}
-        {isLicenseFreeEraActive() && (
-          <p className="mt-8 text-sm text-primary-foreground/75">
-            {t.comparison.licenseFreeBannerTitle}.{" "}
-            <Link
-              href={localizedPath("categoryLicenseFree")}
-              className="inline-block py-3 -my-3 font-medium text-primary-foreground underline underline-offset-4 hover:opacity-80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-foreground"
-              data-testid="link-titulin-license-free"
-            >
-              {t.comparison.licenseFreeBannerCta}
-            </Link>
-          </p>
-        )}
+      <div className="mt-9 flex justify-center">
+        <InteractiveHoverButton
+          tone="light"
+          as={Link}
+          href={localizedPath("navigationLicense")}
+          className="min-h-12 px-7 text-base"
+          data-testid="button-titulin-page"
+        >
+          {s.ctaPrimary}
+        </InteractiveHoverButton>
       </div>
-    </section>
+
+      {/* The school stays one quiet line: its copy is future tense and policed by
+          escolaNauticaLinks.test.ts; never hand-write status, dates or prices here. */}
+      {school && (
+        <p className={`mt-8 text-sm ${ON_NAVY_SOFT}`}>
+          {school.title}.{" "}
+          <a
+            href={school.url}
+            target="_blank"
+            rel="noopener"
+            className="inline-block py-3 -my-3 font-medium text-primary-foreground underline underline-offset-4 hover:opacity-80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-foreground dark:text-foreground"
+            data-testid="link-titulin-school"
+          >
+            {school.cta}
+          </a>
+        </p>
+      )}
+    </Sheet>
   );
 }

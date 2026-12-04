@@ -1,42 +1,20 @@
-import { useEffect, useRef, useState } from "react";
-import { animate, motion, useInView, useReducedMotion } from "motion/react";
+import { Star } from "lucide-react";
+import { Sheet } from "@/components/page";
 import { useTranslations } from "@/lib/translations";
 import { useLanguage } from "@/hooks/use-language";
 import { useLifetimeStats } from "@/hooks/useLifetimeStats";
+import { useBusinessStats } from "@/hooks/useBusinessStats";
+import { GBP_PROFILE_URL } from "@shared/businessProfile";
 
-/** Counts up to `value` once the element is on screen (instant if reduced motion). */
-function CountUp({ value, locale }: { value: number; locale: string }) {
-  const ref = useRef<HTMLSpanElement>(null);
-  const inView = useInView(ref, { once: true, margin: "-60px" });
-  const reduce = useReducedMotion();
-  const [n, setN] = useState(reduce ? value : 0);
-
-  useEffect(() => {
-    if (!inView) return;
-    if (reduce) {
-      setN(value);
-      return;
-    }
-    const controls = animate(0, value, {
-      duration: 1.6,
-      ease: [0.22, 1, 0.36, 1],
-      onUpdate: v => setN(Math.round(v)),
-    });
-    return () => controls.stop();
-  }, [inView, reduce, value]);
-
-  return (
-    <span ref={ref} aria-label={`+${value.toLocaleString(locale)}`}>
-      +{n.toLocaleString(locale)}
-    </span>
-  );
-}
-
+/**
+ * Home, the one trust band (v2): the real CRM figures, still, and the Google rating under
+ * them. The count-up and the hero's trust strip are gone: one place says it, quietly.
+ */
 export default function LifetimeStatsSection() {
   const t = useTranslations();
   const { language } = useLanguage();
   const { data, isLoading } = useLifetimeStats();
-  const reduce = useReducedMotion();
+  const { data: businessStats } = useBusinessStats();
 
   // Never invent numbers: no CRM data, no section.
   if (!isLoading && !data?.available) return null;
@@ -54,60 +32,59 @@ export default function LifetimeStatsSection() {
   ];
 
   return (
-    <div className="bg-muted">
-      <section
-        className="rounded-b-2xl squircle-b bg-background pb-12 pt-4 sm:pb-16 sm:pt-6 lg:pb-20 lg:pt-6"
-        id="stats"
-        aria-labelledby="stats-title"
+    <Sheet
+      tone="background"
+      next="muted"
+      pad="md"
+      id="stats"
+      aria-labelledby="stats-title"
+      containerClassName="max-w-5xl"
+      contained
+    >
+      <h2
+        id="stats-title"
+        className="text-center font-heading text-2xl font-semibold tracking-tight text-foreground text-balance sm:text-3xl"
       >
-        <div className="container mx-auto max-w-5xl px-4">
-          <h2
-            id="stats-title"
-            className="text-center font-heading text-2xl font-semibold tracking-tight text-foreground text-balance sm:text-3xl"
-          >
-            {copy.title}
-          </h2>
+        {copy.title}
+      </h2>
 
-          {/* The figures lead; hairlines separate them instead of three boxes. */}
-          <motion.ul
-            className="mt-8 grid grid-cols-3 divide-x divide-border sm:mt-10"
-            initial={reduce ? false : "hidden"}
-            whileInView="show"
-            viewport={{ once: true, margin: "-80px" }}
-            variants={{ hidden: {}, show: { transition: { staggerChildren: 0.14 } } }}
-          >
-            {cards.map(c => (
-              <motion.li
-                key={c.title}
-                variants={{
-                  hidden: { opacity: 0, y: 24 },
-                  show: {
-                    opacity: 1,
-                    y: 0,
-                    transition: { duration: 0.8, ease: [0.22, 1, 0.36, 1] },
-                  },
-                }}
-                className="px-2 text-center sm:px-8"
-              >
-                <div className="font-heading text-2xl font-semibold tracking-tight tabular-nums text-foreground min-[480px]:text-3xl sm:text-6xl">
-                  <CountUp value={c.value} locale={language} />
-                </div>
-                <div className="mt-2 text-sm font-medium leading-tight text-foreground sm:mt-3 sm:text-lg">
-                  {c.title}
-                </div>
-                <div className="mx-auto mt-1 hidden max-w-[16rem] text-base leading-snug text-muted-foreground text-balance sm:block">
-                  {c.label}
-                </div>
-              </motion.li>
-            ))}
-          </motion.ul>
+      {/* The figures lead; hairlines separate them instead of three boxes. */}
+      <ul className="mt-8 grid grid-cols-3 divide-x divide-border sm:mt-10">
+        {cards.map(c => (
+          <li key={c.title} className="px-2 text-center sm:px-8">
+            <div className="font-heading text-2xl font-semibold tracking-tight tabular-nums text-foreground min-[480px]:text-3xl sm:text-6xl">
+              +{c.value.toLocaleString(language)}
+            </div>
+            <div className="mt-2 text-sm font-medium leading-tight text-foreground sm:mt-3 sm:text-lg">
+              {c.title}
+            </div>
+            <div className="mx-auto mt-1 hidden max-w-[16rem] text-base leading-snug text-muted-foreground text-balance sm:block">
+              {c.label}
+            </div>
+          </li>
+        ))}
+      </ul>
 
-          {/* Provenance, as a quiet footnote under the figures. */}
-          <p className="mx-auto mt-8 max-w-xl px-2 text-center text-sm text-muted-foreground text-balance sm:mt-10">
-            {copy.subtitle}
-          </p>
-        </div>
-      </section>
-    </div>
+      {/* The only rating on the home: Google's, linked to the profile (never a typed figure). */}
+      {businessStats && (
+        <p className="mt-8 text-center sm:mt-10">
+          <a
+            href={GBP_PROFILE_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-11 items-center gap-2 text-base font-medium text-foreground underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cta focus-visible:ring-offset-2"
+          >
+            <Star className="h-4 w-4 fill-amber-400 text-amber-400" aria-hidden="true" />
+            {businessStats.rating.toFixed(1)}/5 · {businessStats.userRatingCount}+{" "}
+            {t.hero.reviewsLabel}
+          </a>
+        </p>
+      )}
+
+      {/* Provenance, as a quiet footnote under the figures. */}
+      <p className="mx-auto mt-2 max-w-xl px-2 text-center text-sm text-muted-foreground text-balance">
+        {copy.subtitle}
+      </p>
+    </Sheet>
   );
 }

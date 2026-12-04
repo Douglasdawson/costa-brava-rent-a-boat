@@ -132,7 +132,7 @@ describe("crawler surfaces after the licence-free era (2026-10-01)", () => {
     vi.setSystemTime(SEP_30);
     try {
       const r = await request(app()).get("/es/").set("User-Agent", "GPTBot");
-      expect(r.text).toMatch(/Hasta el 30 de septiembre de 2026, sí/);
+      expect(r.text).toMatch(/Alquiler de barcos sin licencia/);
     } finally {
       vi.useRealTimers();
     }

@@ -757,6 +757,23 @@ export const en: Translations = {
     viewFleet: "View the fleet",
     ctaTitle: "The sea is always the best gift",
     faqTitle: "Frequently asked questions about gift cards",
+    faqItems: [
+      {
+        question: "How long is the gift card valid?",
+        answer:
+          "The gift card is valid for 1 year from the date of purchase. It can be used at any time during the sailing season (April to October).",
+      },
+      {
+        question: "Can the recipient choose the boat?",
+        answer:
+          "Yes, the recipient can choose any boat in our fleet, subject to availability. If the value of the card does not cover the total, they can pay the difference.",
+      },
+      {
+        question: "How is the gift card redeemed?",
+        answer:
+          "The recipient will receive a unique code by email. To redeem it, they just need to contact us on WhatsApp at +34 611 500 372 or by email, stating the code and the desired date.",
+      },
+    ],
     ctaSubtitle:
       "Surprise someone special with an unforgettable experience sailing the coves of the Costa Brava.",
   },

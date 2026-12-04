@@ -762,6 +762,23 @@ export const nl: Translations = {
     viewFleet: "Bekijk de vloot",
     ctaTitle: "De zee is altijd het beste cadeau",
     faqTitle: "Veelgestelde vragen over cadeaukaarten",
+    faqItems: [
+      {
+        question: "Hoe lang is de cadeaukaart geldig?",
+        answer:
+          "De cadeaukaart is 1 jaar geldig vanaf de aankoopdatum. Hij kan op elk moment tijdens het vaarseizoen (april tot oktober) worden gebruikt.",
+      },
+      {
+        question: "Kan de ontvanger de boot kiezen?",
+        answer:
+          "Ja, de ontvanger kan elke boot uit onze vloot kiezen, afhankelijk van beschikbaarheid. Als de waarde van de kaart het totaal niet dekt, kan het verschil worden bijbetaald.",
+      },
+      {
+        question: "Hoe wordt de cadeaukaart ingewisseld?",
+        answer:
+          "De ontvanger krijgt per e-mail een unieke code. Om de kaart in te wisselen hoeft hij of zij ons alleen te contacteren via WhatsApp op +34 611 500 372 of per e-mail, onder vermelding van de code en de gewenste datum.",
+      },
+    ],
     ctaSubtitle:
       "Verras iemand bijzonders met een onvergetelijke vaartocht langs de baaien van de Costa Brava.",
   },

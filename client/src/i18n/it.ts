@@ -765,6 +765,23 @@ export const it: Translations = {
     viewFleet: "Vedi la flotta",
     ctaTitle: "Il mare è sempre il regalo migliore",
     faqTitle: "Domande frequenti sulle carte regalo",
+    faqItems: [
+      {
+        question: "Per quanto tempo è valida la carta regalo?",
+        answer:
+          "La carta regalo ha una validità di 1 anno dalla data di acquisto. Può essere utilizzata in qualsiasi momento durante la stagione di navigazione (da aprile a ottobre).",
+      },
+      {
+        question: "Il destinatario può scegliere la barca?",
+        answer:
+          "Sì, il destinatario può scegliere qualsiasi barca della nostra flotta, salvo disponibilità. Se il valore della carta non copre il totale, può pagare la differenza.",
+      },
+      {
+        question: "Come si utilizza la carta regalo?",
+        answer:
+          "Il destinatario riceverà un codice univoco via email. Per utilizzarla, basta contattarci su WhatsApp al +34 611 500 372 o via email indicando il codice e la data desiderata.",
+      },
+    ],
     ctaSubtitle:
       "Sorprendi una persona speciale con un'esperienza indimenticabile navigando tra le calette della Costa Brava.",
   },

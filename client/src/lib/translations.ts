@@ -950,6 +950,7 @@ export interface Translations {
     viewFleet?: string;
     ctaTitle?: string;
     faqTitle?: string;
+    faqItems?: Array<{ question: string; answer: string }>;
     ctaSubtitle?: string;
   };
 

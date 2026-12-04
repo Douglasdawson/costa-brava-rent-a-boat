@@ -767,6 +767,23 @@ export const fr: Translations = {
     viewFleet: "Voir la flotte",
     ctaTitle: "La mer est toujours le plus beau cadeau",
     faqTitle: "Questions fréquentes sur les cartes cadeaux",
+    faqItems: [
+      {
+        question: "Combien de temps la carte cadeau est-elle valable ?",
+        answer:
+          "La carte cadeau est valable 1 an à compter de la date d'achat. Elle peut être utilisée à tout moment pendant la saison de navigation (d'avril à octobre).",
+      },
+      {
+        question: "Le destinataire peut-il choisir le bateau ?",
+        answer:
+          "Oui, le destinataire peut choisir n'importe quel bateau de notre flotte, sous réserve de disponibilité. Si la valeur de la carte ne couvre pas le total, il peut payer la différence.",
+      },
+      {
+        question: "Comment utiliser la carte cadeau ?",
+        answer:
+          "Le destinataire recevra un code unique par e-mail. Pour l'utiliser, il lui suffit de nous contacter par WhatsApp au +34 611 500 372 ou par e-mail en indiquant le code et la date souhaitée.",
+      },
+    ],
     ctaSubtitle:
       "Surprenez quelqu'un de spécial avec une expérience inoubliable en naviguant dans les criques de la Costa Brava.",
   },

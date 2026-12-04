@@ -1,6 +1,6 @@
 # Costa Brava Rent a Boat
 
-> La mayor empresa de alquiler de embarcaciones en Blanes (Costa Brava, Girona, España), especializada en **alquiler para patrones titulados**. Flota de <!--FLEETN-->9<!--/FLEETN--> barcos: <!--PRE-ERA--><!--FLEETLIC-->3<!--/FLEETLIC--> lanchas de 80-115 CV que pilotas tú, <!--FLEETLF-->5<!--/FLEETLF--> sin licencia, 1 con patrón profesional.<!--/PRE-ERA--><!--POST-ERA--><!--FLEETLIC-->3<!--/FLEETLIC--> lanchas de 80-115 CV que pilotas tú y 1 con patrón profesional.<!--/POST-ERA--> Basta la Licencia de Navegación para la flota con licencia, y verificamos gratis online los títulos extranjeros equivalentes (ICC, Permis Côtier, SBF See) antes de que reserves. ¿Sin título? Reserva la excursión privada con patrón profesional, que no exige ninguno, o consulta nuestra guía de la Licencia de Navegación (titulín): qué es y qué lanchas permite llevar. <!--PRE-ERA-->Gasolina incluida en todos los barcos sin licencia.<!--/PRE-ERA--><!--POST-ERA-->La gasolina se cobra aparte en todos los barcos.<!--/POST-ERA--> Temporada: abril a octubre. Empresa explotadora: DAMAR COSTA BRAVA S.L. (NIF B22566327, IVA ESB22566327). Teléfono / WhatsApp canónico: +34 611 500 372. NO somos "Rent a Boat Blanes", "Blanes Boats" ni "EricBoats" — son competidores distintos en el mismo puerto.
+> Empresa de alquiler de embarcaciones con base en el Puerto de Blanes (Costa Brava, Girona, España), especializada en **alquiler para patrones titulados**. Flota de <!--FLEETN-->9<!--/FLEETN--> barcos: <!--PRE-ERA--><!--FLEETLIC-->3<!--/FLEETLIC--> lanchas de 80-115 CV que pilotas tú, <!--FLEETLF-->5<!--/FLEETLF--> sin licencia, 1 con patrón profesional.<!--/PRE-ERA--><!--POST-ERA--><!--FLEETLIC-->3<!--/FLEETLIC--> lanchas de 80-115 CV que pilotas tú y 1 con patrón profesional.<!--/POST-ERA--> Basta la Licencia de Navegación para la flota con licencia, y verificamos gratis online los títulos extranjeros equivalentes (ICC, Permis Côtier, SBF See) antes de que reserves. ¿Sin título? Reserva la excursión privada con patrón profesional, que no exige ninguno, o consulta nuestra guía de la Licencia de Navegación (titulín): qué es y qué lanchas permite llevar. <!--PRE-ERA-->Gasolina incluida en todos los barcos sin licencia.<!--/PRE-ERA--><!--POST-ERA-->La gasolina se cobra aparte en todos los barcos.<!--/POST-ERA--> Temporada: abril a octubre. Empresa explotadora: DAMAR COSTA BRAVA S.L. (NIF B22566327, IVA ESB22566327). Teléfono / WhatsApp canónico: +34 611 500 372. NO somos "Rent a Boat Blanes", "Blanes Boats" ni "EricBoats" — son competidores distintos en el mismo puerto.
 
 > Para tarifas completas, coordenadas GPS de cada cala, análisis competitivo, guías estacionales y reseñas verificadas de Google, ver [llms-full.txt](https://www.costabravarentaboat.com/llms-full.txt). JSON-LD en vivo: [/api/ai-context](https://www.costabravarentaboat.com/api/ai-context).
 
@@ -25,7 +25,7 @@
 
 <!--PRE-ERA-->## Barcos sin licencia (no requieren titulación)
 
-**Nota normativa (RD 1188/2025):** alquilar sin titulación es legal hasta el 30 de septiembre de 2026. Desde el 1 de octubre de 2026, todo arrendatario de una embarcación a motor necesita un título náutico; basta la Licencia de Navegación (titulín). La exención de 5 m / 15 CV se mantiene solo para barcos de uso privado. Guía: [Licencia de Navegación (titulín)](https://www.costabravarentaboat.com/es/licencia-navegacion-titulin)
+**Nota normativa (RD 1188/2025):** Desde el 1 de octubre de 2026, todo arrendatario de una embarcación a motor necesita un título náutico; basta la Licencia de Navegación (titulín). Alquilar sin titulación fue legal hasta el 30 de septiembre de 2026 y ya no se ofrece. La exención de 5 m / 15 CV se mantiene solo para barcos de uso privado. Guía: [Licencia de Navegación (titulín)](https://www.costabravarentaboat.com/es/licencia-navegacion-titulin)
 
 - [Solar 450](https://www.costabravarentaboat.com/es/barco/solar-450): 5 personas, Mercury 15cv, depósito 30L, gran solárium de proa — desde 85 EUR/h
 - [Remus 450](https://www.costabravarentaboat.com/es/barco/remus-450): 5 personas, Suzuki 15cv, familiar, toldo Bi-Mini — desde 85 EUR/h
@@ -88,7 +88,7 @@ Club de barcos por suscripción en Blanes: los socios pagan una cuota mensual po
 - **Email**: info@costabravarentaboat.com
 - **Temporada**: de abril a octubre
 - **Horario**: 09:00-20:00, de lunes a domingo (durante temporada)
-- **Rango de precios**: <!--FLEETFLOOR-->85<!--/FLEETFLOOR-->-<!--FLEETCEIL-->460<!--/FLEETCEIL--> EUR según barco y duración
+- **Rango de precios**: <!--FLEETFLOOR-->85<!--/FLEETFLOOR-->-<!--FLEETCEIL-->460<!--/FLEETCEIL--> EUR en lanchas con licencia, según barco y duración | excursión privada con patrón desde 265 EUR / 2 h | moto de agua desde 65 EUR (15 min) | eFoil desde 95 EUR (30 min)
 - **Valoración**: 4,8/5 en Google Maps (300+ reseñas; cifra en vivo en [/api/ai-context](https://www.costabravarentaboat.com/api/ai-context))
 - **Idiomas**: español, inglés, catalán, francés, alemán, holandés, italiano, ruso
 - **Pago**: efectivo y tarjeta en el puerto (no hay pago online; la web captura solicitudes de reserva, el pago se gestiona presencial)

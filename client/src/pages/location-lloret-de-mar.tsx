@@ -28,19 +28,8 @@ import { openWhatsApp, createBookingMessage } from "@/utils/whatsapp";
 import { useTranslations } from "@/lib/translations";
 import { trackLocationPageView } from "@/utils/analytics";
 import PopularBoatsSection from "@/components/PopularBoatsSection";
-import {
-  FactPanel,
-  FaqSheet,
-  H2,
-  Photo,
-  RelatedLinks,
-  Rise,
-  Sheet,
-  SheetWrap,
-  TONE_BG,
-  PageShell,
-} from "@/components/page";
-import { LocationCta, LocationHero } from "@/components/location/LocationSections";
+import { FaqSheet, H2, Rise, Sheet, SheetWrap, TONE_BG, PageShell } from "@/components/page";
+import { FoldPanel, LocationCta, LocationHero } from "@/components/location/LocationSections";
 import ActivitatumTeaser from "@/components/ActivitatumTeaser";
 import CoastrentOfficeNote from "@/components/CoastrentOfficeNote";
 
@@ -163,6 +152,7 @@ export default function LocationLloretPage() {
         ]}
         bookLabel={t.nav.bookNow}
         onBook={() => openBookingModal()}
+        next="muted"
       />
 
       {/* 7-calas timeline (the page's SEO spine) — handled by the reusable
@@ -172,13 +162,15 @@ export default function LocationLloretPage() {
 
       {/* Why visit Lloret de Mar by boat */}
       <Sheet tone="background" next="muted" aria-labelledby="lloret-why-title" contained>
-        <div className="grid gap-10 lg:grid-cols-[7fr_5fr] lg:items-center lg:gap-16">
+        <div className="grid gap-8 lg:grid-cols-[5fr_7fr] lg:gap-16">
           <Rise>
             <h2 id="lloret-why-title" className={H2}>
               {s.whyLloretTitle}
             </h2>
-            <FactPanel
-              className="mt-8"
+          </Rise>
+          <Rise delay={0.1}>
+            <FoldPanel
+              idPrefix="lloret-why"
               items={[
                 { title: s.uniquePerspective, desc: s.uniquePerspectiveDesc },
                 { title: s.spectacularBeaches, desc: s.spectacularBeachesDesc },
@@ -187,27 +179,20 @@ export default function LocationLloretPage() {
               ]}
             />
           </Rise>
-          <Rise delay={0.1}>
-            <Photo
-              src="/images/boats/mingolla/alquiler-barco-mingolla-brava-19-rent-a-boat-costa-brava-blanes-lateral-navegando.webp"
-              alt="Barco Mingolla Brava 19 navegando hacia Lloret de Mar"
-            />
-          </Rise>
         </div>
       </Sheet>
 
       {/* What to do in Lloret */}
       <Sheet tone="muted" next="background" aria-labelledby="lloret-todo-title" contained>
-        <div className="grid gap-10 lg:grid-cols-[5fr_7fr] lg:items-center lg:gap-16">
+        <div className="grid gap-8 lg:grid-cols-[5fr_7fr] lg:gap-16">
           <Rise>
-            <Photo src="/images/blog/calas-costa-brava.webp" alt="Calas de la Costa Brava" />
-          </Rise>
-          <Rise delay={0.1}>
             <h2 id="lloret-todo-title" className={H2}>
               {s.whatToDoTitle}
             </h2>
-            <FactPanel
-              className="mt-8"
+          </Rise>
+          <Rise delay={0.1}>
+            <FoldPanel
+              idPrefix="lloret-todo"
               items={[
                 {
                   title: s.entertainment,
@@ -233,53 +218,37 @@ export default function LocationLloretPage() {
         </div>
       </Sheet>
 
-      {/* Navigation tips */}
+      {/* Navigation tips + the southern towns (internal links, folded) */}
       <Sheet tone="background" next="muted" aria-labelledby="lloret-tips-title" contained>
-        <div className="grid gap-10 lg:grid-cols-[5fr_7fr] lg:gap-16">
+        <div className="grid gap-8 lg:grid-cols-[5fr_7fr] lg:gap-16">
           <Rise>
             <h2 id="lloret-tips-title" className={H2}>
               {s.navigationTipsTitle}
             </h2>
           </Rise>
           <Rise delay={0.1}>
-            <FactPanel
+            <FoldPanel
+              idPrefix="lloret-tips"
               items={[
                 { title: s.recommendedRoute, desc: s.recommendedRouteDesc },
                 { title: s.bestTimes, desc: s.bestTimesDesc },
                 { title: s.whereToAnchor, desc: s.whereToAnchorDesc },
                 { title: s.safety, desc: s.safetyDesc },
+                {
+                  title: s.relatedTitle,
+                  html: s.crossLinkingText
+                    .replace("{malgratPath}", localizedPath("locationMalgrat"))
+                    .replace("{santaSusannaPath}", localizedPath("locationSantaSusanna"))
+                    .replace("{calellaPath}", localizedPath("locationCalella")),
+                  links: [
+                    { label: s.relatedLicenseFree, href: localizedPath("categoryLicenseFree") },
+                  ],
+                },
               ]}
             />
           </Rise>
         </div>
       </Sheet>
-
-      {/* Cross-linking to southern towns + related services */}
-      <Sheet tone="muted" next="navy" contained>
-        <RelatedLinks
-          id="lloret-related-title"
-          title={s.relatedTitle}
-          html={s.crossLinkingText
-            .replace("{malgratPath}", localizedPath("locationMalgrat"))
-            .replace("{santaSusannaPath}", localizedPath("locationSantaSusanna"))
-            .replace("{calellaPath}", localizedPath("locationCalella"))}
-          links={[
-            { label: s.relatedLicenseFree, href: localizedPath("categoryLicenseFree") },
-            { label: s.relatedPricing, href: localizedPath("pricing") },
-            { label: s.relatedTossa, href: localizedPath("locationTossa") },
-            { label: s.relatedCostaBrava, href: localizedPath("locationCostaBrava") },
-          ]}
-        />
-      </Sheet>
-
-      <LocationCta
-        title={s.ctaTitle}
-        desc={s.ctaDescription}
-        buttonLabel={s.ctaButton}
-        onClick={handleBookingWhatsApp}
-        testId="button-whatsapp-lloret"
-        next="muted"
-      />
 
       <SheetWrap next="background">
         <PopularBoatsSection
@@ -297,6 +266,16 @@ export default function LocationLloretPage() {
         idPrefix="lloret-faq"
         title="Preguntas frecuentes sobre Lloret de Mar en barco"
         items={processedFaqItems}
+        next="navy"
+      />
+
+      <LocationCta
+        title={s.ctaTitle}
+        desc={s.ctaDescription}
+        buttonLabel={s.ctaButton}
+        onClick={handleBookingWhatsApp}
+        testId="button-whatsapp-lloret"
+        secondary={{ label: s.relatedPricing, href: localizedPath("pricing") }}
         next="muted"
       />
 

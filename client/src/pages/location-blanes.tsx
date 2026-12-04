@@ -1,23 +1,31 @@
 import { useEffect } from "react";
 import { useBookingModal } from "@/hooks/bookingModalContext";
-import { Anchor, Users, Star, Sun, Waves, Camera, Car, Ship, Compass, Fish } from "lucide-react";
+import {
+  Anchor,
+  ArrowRight,
+  Star,
+  Sun,
+  Waves,
+  Camera,
+  Car,
+  Ship,
+  Compass,
+  Fish,
+} from "lucide-react";
 import { Link } from "wouter";
-import { InteractiveHoverButton } from "@/components/ui/interactive-hover-button";
 import PopularBoatsSection from "@/components/PopularBoatsSection";
 import {
   FactPanel,
   FaqSheet,
   H2,
   Lead,
-  Photo,
-  RelatedLinks,
   Rise,
   Sheet,
   SheetWrap,
   TONE_BG,
   PageShell,
 } from "@/components/page";
-import { LocationCta, LocationHero } from "@/components/location/LocationSections";
+import { FoldPanel, LocationCta, LocationHero } from "@/components/location/LocationSections";
 import RelatedLocationsSection from "@/components/RelatedLocationsSection";
 import RelatedContent from "@/components/RelatedContent";
 import { SEO } from "@/components/SEO";
@@ -146,13 +154,15 @@ export default function LocationBlanesPage() {
 
       {/* Why choose Blanes */}
       <Sheet tone="background" next="muted" aria-labelledby="blanes-why-title" contained>
-        <div className="grid gap-10 lg:grid-cols-[7fr_5fr] lg:items-center lg:gap-16">
+        <div className="grid gap-8 lg:grid-cols-[5fr_7fr] lg:gap-16">
           <Rise>
             <h2 id="blanes-why-title" className={H2}>
               {s.whyBlanesTitle}
             </h2>
-            <FactPanel
-              className="mt-8"
+          </Rise>
+          <Rise delay={0.1}>
+            <FoldPanel
+              idPrefix="blanes-why"
               items={[
                 { title: s.strategicLocation, desc: s.strategicLocationDesc },
                 { title: s.safePorts, desc: s.safePortsDesc },
@@ -161,97 +171,19 @@ export default function LocationBlanesPage() {
               ]}
             />
           </Rise>
-          <Rise delay={0.1}>
-            <Photo
-              src="/images/boats/astec-480/alquiler-barco-astec-480-rent-a-boat-costa-brava-blanes-navegando-costa.webp"
-              alt="Barco navegando por la costa de Blanes"
-            />
-          </Rise>
         </div>
       </Sheet>
 
-      {/* Fleet: each boat is a link row */}
+      {/* Fleet and prices: one sheet, one table (each boat is a link) */}
       <Sheet tone="muted" next="background" aria-labelledby="blanes-fleet-title" contained>
-        <div className="grid gap-10 lg:grid-cols-[5fr_7fr] lg:gap-16">
-          <Rise>
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-[5fr_7fr] lg:grid-rows-[auto_1fr] lg:gap-x-16 lg:gap-y-12">
+          <Rise className="lg:col-start-1 lg:row-start-1">
             <h2 id="blanes-fleet-title" className={H2}>
               {s.fleetTitle}
             </h2>
             <Lead text={s.fleetIntro} className="mt-5" />
           </Rise>
-          <Rise delay={0.1}>
-            <FactPanel
-              items={listedBoats.map(boat => {
-                const isNoLicense = boat.features.some(f =>
-                  f.toLowerCase().includes("sin licencia")
-                );
-                const lowestPrice = Math.min(...Object.values(boat.pricing.BAJA.prices));
-                return {
-                  title: translateBoatText(boat.name, language),
-                  meta: (
-                    <span className="inline-flex flex-wrap items-center gap-x-3 gap-y-0.5">
-                      <span className="inline-flex items-center gap-1">
-                        <Users className="h-3.5 w-3.5" aria-hidden="true" />
-                        {boat.specifications.capacity}
-                      </span>
-                      <span>{boat.specifications.engine}</span>
-                    </span>
-                  ),
-                  lines: [isNoLicense ? s.fleetNoLicense : s.fleetLicense],
-                  aside: `${s.fleetFrom} ${lowestPrice} EUR`,
-                  href: localizedPath("boatDetail", boat.id),
-                };
-              })}
-            />
-          </Rise>
-        </div>
-      </Sheet>
-
-      {/* Complete guide */}
-      <Sheet tone="background" next="muted" aria-labelledby="blanes-guide-title" contained>
-        <div className="grid gap-10 lg:grid-cols-[5fr_7fr] lg:gap-16">
-          <Rise>
-            <h2 id="blanes-guide-title" className={H2}>
-              {s.guideTitle}
-            </h2>
-          </Rise>
-          <Rise delay={0.1}>
-            <FactPanel
-              items={[
-                { title: s.guideRequirementsTitle, desc: s.guideRequirementsText },
-                { title: s.guideSeasonTitle, desc: s.guideSeasonText },
-                { title: s.guideIncludedTitle, desc: s.guideIncludedText },
-                { title: s.guideBookingTitle, desc: s.guideBookingText },
-              ]}
-            />
-          </Rise>
-        </div>
-      </Sheet>
-
-      {/* Pricing table */}
-      <Sheet tone="muted" next="background" aria-labelledby="blanes-pricing-title" contained>
-        <div className="grid grid-cols-1 gap-10 lg:grid-cols-[5fr_7fr] lg:gap-16">
-          <Rise>
-            <h2 id="blanes-pricing-title" className={H2}>
-              {s.pricingTitle}
-            </h2>
-            <Lead text={s.pricingIntro} className="mt-5" />
-            <p className="mt-6 max-w-xl text-sm leading-relaxed text-muted-foreground text-pretty">
-              {s.pricingFuelNote}
-            </p>
-            <p className="mt-2 max-w-xl text-sm leading-relaxed text-muted-foreground text-pretty">
-              {s.pricingSeasons}
-            </p>
-            <InteractiveHoverButton
-              tone="dark"
-              as={Link}
-              href={localizedPath("pricing")}
-              className="mt-8 min-h-12 px-7 text-base dark:text-background"
-            >
-              {s.pricingFullDetails}
-            </InteractiveHoverButton>
-          </Rise>
-          <Rise delay={0.1}>
+          <Rise delay={0.1} className="lg:col-start-2 lg:row-span-2 lg:row-start-1">
             <div className="overflow-x-auto rounded-2xl border border-border bg-card">
               <table className="w-full border-collapse text-xs sm:text-sm">
                 <thead>
@@ -265,39 +197,91 @@ export default function LocationBlanesPage() {
                   </tr>
                 </thead>
                 <tbody>
-                  {listedBoats.map(boat => (
-                    <tr key={boat.id} className="border-b border-border last:border-b-0">
-                      <td className="p-2.5 sm:p-3.5">
-                        <a
-                          href={localizedPath("boatDetail", boat.id)}
-                          className="font-medium text-foreground underline-offset-4 hover:underline"
-                        >
-                          {translateBoatText(boat.name, language)}
-                        </a>
-                      </td>
-                      <td className="p-2.5 sm:p-3.5 text-center">{boat.specifications.capacity}</td>
-                      <td className="p-2.5 sm:p-3.5 text-center">
-                        {boat.pricing.BAJA.prices["2h"]
-                          ? `${boat.pricing.BAJA.prices["2h"]} EUR`
-                          : "-"}
-                      </td>
-                      <td className="p-2.5 sm:p-3.5 text-center">
-                        {boat.pricing.ALTA.prices["2h"]
-                          ? `${boat.pricing.ALTA.prices["2h"]} EUR`
-                          : "-"}
-                      </td>
-                    </tr>
-                  ))}
+                  {listedBoats.map(boat => {
+                    const isNoLicense = boat.features.some(f =>
+                      f.toLowerCase().includes("sin licencia")
+                    );
+                    return (
+                      <tr key={boat.id} className="border-b border-border last:border-b-0">
+                        <td className="p-2.5 sm:p-3.5">
+                          <a
+                            href={localizedPath("boatDetail", boat.id)}
+                            className="font-medium text-foreground underline-offset-4 hover:underline"
+                          >
+                            {translateBoatText(boat.name, language)}
+                          </a>
+                          <span className="mt-0.5 block text-muted-foreground">
+                            {boat.specifications.engine} ·{" "}
+                            {isNoLicense ? s.fleetNoLicense : s.fleetLicense}
+                          </span>
+                        </td>
+                        <td className="p-2.5 sm:p-3.5 text-center">
+                          {boat.specifications.capacity}
+                        </td>
+                        <td className="p-2.5 sm:p-3.5 text-center">
+                          {boat.pricing.BAJA.prices["2h"]
+                            ? `${boat.pricing.BAJA.prices["2h"]} EUR`
+                            : "-"}
+                        </td>
+                        <td className="p-2.5 sm:p-3.5 text-center">
+                          {boat.pricing.ALTA.prices["2h"]
+                            ? `${boat.pricing.ALTA.prices["2h"]} EUR`
+                            : "-"}
+                        </td>
+                      </tr>
+                    );
+                  })}
                 </tbody>
               </table>
             </div>
           </Rise>
+          <Rise className="lg:col-start-1 lg:row-start-2">
+            <h2 id="blanes-pricing-title" className={H2}>
+              {s.pricingTitle}
+            </h2>
+            <Lead text={s.pricingIntro} className="mt-5" />
+            <p className="mt-6 max-w-xl text-sm leading-relaxed text-muted-foreground text-pretty">
+              {s.pricingFuelNote}
+            </p>
+            <p className="mt-2 max-w-xl text-sm leading-relaxed text-muted-foreground text-pretty">
+              {s.pricingSeasons}
+            </p>
+            <Link
+              href={localizedPath("pricing")}
+              className="mt-4 inline-flex min-h-11 items-center gap-1.5 text-base font-medium text-foreground underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cta"
+            >
+              {s.pricingFullDetails}
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+          </Rise>
         </div>
       </Sheet>
 
-      {/* Popular experiences: link rows */}
-      <Sheet tone="background" next="muted" aria-labelledby="blanes-exp-title" contained>
-        <div className="grid gap-10 lg:grid-cols-[5fr_7fr] lg:gap-16">
+      {/* Complete guide */}
+      <Sheet tone="background" next="muted" aria-labelledby="blanes-guide-title" contained>
+        <div className="grid gap-8 lg:grid-cols-[5fr_7fr] lg:gap-16">
+          <Rise>
+            <h2 id="blanes-guide-title" className={H2}>
+              {s.guideTitle}
+            </h2>
+          </Rise>
+          <Rise delay={0.1}>
+            <FoldPanel
+              idPrefix="blanes-guide"
+              items={[
+                { title: s.guideRequirementsTitle, desc: s.guideRequirementsText },
+                { title: s.guideSeasonTitle, desc: s.guideSeasonText },
+                { title: s.guideIncludedTitle, desc: s.guideIncludedText },
+                { title: s.guideBookingTitle, desc: s.guideBookingText },
+              ]}
+            />
+          </Rise>
+        </div>
+      </Sheet>
+
+      {/* Popular experiences (link rows) and key destinations (folded) */}
+      <Sheet tone="muted" next="background" aria-labelledby="blanes-exp-title" contained>
+        <div className="grid gap-8 lg:grid-cols-[5fr_7fr] lg:gap-16">
           <Rise>
             <h2 id="blanes-exp-title" className={H2}>
               {s.experiencesTitle}
@@ -334,23 +318,15 @@ export default function LocationBlanesPage() {
             />
           </Rise>
         </div>
-      </Sheet>
-
-      {/* Key destinations from Blanes */}
-      <Sheet tone="muted" next="background" aria-labelledby="blanes-dest-title" contained>
-        <div className="grid gap-10 lg:grid-cols-[5fr_7fr] lg:items-center lg:gap-16">
+        <div className="mt-14 grid gap-8 border-t border-border pt-14 lg:grid-cols-[5fr_7fr] lg:gap-16">
           <Rise>
-            <Photo
-              src="/images/mejores-calas-costa-brava-mingolla-brava-rent-a-boat.webp"
-              alt="Calas de la Costa Brava desde barco"
-            />
-          </Rise>
-          <Rise delay={0.1}>
             <h2 id="blanes-dest-title" className={H2}>
               {s.destinationsTitle}
             </h2>
-            <FactPanel
-              className="mt-8"
+          </Rise>
+          <Rise delay={0.1}>
+            <FoldPanel
+              idPrefix="blanes-dest"
               items={[
                 { title: s.calaBrava, meta: s.calaBravaTime, desc: s.calaBravaDesc, icon: Waves },
                 { title: s.lloretDeMar, meta: s.lloretTime, desc: s.lloretDesc, icon: Camera },
@@ -366,16 +342,17 @@ export default function LocationBlanesPage() {
         </div>
       </Sheet>
 
-      {/* Local services */}
+      {/* Local services, how to get here and the nearby towns (folded) */}
       <Sheet tone="background" next="muted" aria-labelledby="blanes-services-title" contained>
-        <div className="grid gap-10 lg:grid-cols-[5fr_7fr] lg:gap-16">
+        <div className="grid gap-8 lg:grid-cols-[5fr_7fr] lg:gap-16">
           <Rise>
             <h2 id="blanes-services-title" className={H2}>
               {s.servicesTitle}
             </h2>
           </Rise>
           <Rise delay={0.1}>
-            <FactPanel
+            <FoldPanel
+              idPrefix="blanes-services"
               items={[
                 {
                   title: s.portAmenities,
@@ -395,39 +372,47 @@ export default function LocationBlanesPage() {
                     { text: s.publicTransport },
                   ],
                 },
+                {
+                  title: s.nearbyTownsTitle,
+                  content: (
+                    <>
+                      {s.nearbyTownsIntro}{" "}
+                      <a
+                        href={localizedPath("locationMalgrat")}
+                        className="font-medium text-foreground underline underline-offset-4"
+                      >
+                        Malgrat de Mar
+                      </a>{" "}
+                      ({s.nearbyTownsMalgratTime}),{" "}
+                      <a
+                        href={localizedPath("locationSantaSusanna")}
+                        className="font-medium text-foreground underline underline-offset-4"
+                      >
+                        Santa Susanna
+                      </a>{" "}
+                      ({s.nearbyTownsSantaSusannaTime}) {s.nearbyTownsConjunction}{" "}
+                      <a
+                        href={localizedPath("locationCalella")}
+                        className="font-medium text-foreground underline underline-offset-4"
+                      >
+                        Calella
+                      </a>{" "}
+                      ({s.nearbyTownsCalellaTime}). {s.nearbyTownsTransport}
+                    </>
+                  ),
+                  links: [
+                    { label: s.crossLinkLicenseFree, href: localizedPath("categoryLicenseFree") },
+                  ],
+                },
               ]}
             />
           </Rise>
         </div>
       </Sheet>
 
-      {/* Nearby towns + related services (internal linking) */}
-      <Sheet tone="muted" next="background" contained>
-        <RelatedLinks
-          id="blanes-nearby-title"
-          title={s.nearbyTownsTitle}
-          listTitle={s.crossLinksTitle}
-          links={[
-            { label: s.crossLinkCostaBrava, href: localizedPath("locationCostaBrava") },
-            { label: s.crossLinkLicenseFree, href: localizedPath("categoryLicenseFree") },
-            { label: s.crossLinkLicensed, href: localizedPath("categoryLicensed") },
-            { label: s.crossLinkPricing, href: localizedPath("pricing") },
-            { label: s.crossLinkLloret, href: localizedPath("locationLloret") },
-            { label: s.crossLinkTossa, href: localizedPath("locationTossa") },
-          ]}
-        >
-          {s.nearbyTownsIntro} <a href={localizedPath("locationMalgrat")}>Malgrat de Mar</a> (
-          {s.nearbyTownsMalgratTime}),{" "}
-          <a href={localizedPath("locationSantaSusanna")}>Santa Susanna</a> (
-          {s.nearbyTownsSantaSusannaTime}) {s.nearbyTownsConjunction}{" "}
-          <a href={localizedPath("locationCalella")}>Calella</a> ({s.nearbyTownsCalellaTime}).{" "}
-          {s.nearbyTownsTransport}
-        </RelatedLinks>
-      </Sheet>
-
-      <SheetWrap next="muted">
+      <SheetWrap next="background">
         <PopularBoatsSection
-          bgClass={TONE_BG.background}
+          bgClass={TONE_BG.muted}
           title={
             t.popularBoatsSection?.pages?.blanes?.title ?? "Barcos populares en el Puerto de Blanes"
           }
@@ -436,7 +421,7 @@ export default function LocationBlanesPage() {
         />
       </SheetWrap>
 
-      <FaqSheet idPrefix="blanes-faq" items={blanesFaqItems} next="navy" tone="muted" />
+      <FaqSheet idPrefix="blanes-faq" items={blanesFaqItems} next="navy" />
 
       <LocationCta
         title={s.ctaTitle}

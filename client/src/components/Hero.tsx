@@ -87,18 +87,18 @@ export default function Hero() {
               <InteractiveHoverButton
                 tone="dark"
                 onClick={() => openBookingModal()}
-                className="min-h-12 px-10 py-3 text-base font-medium sm:text-lg"
+                className="min-h-12 px-10 py-3 text-base font-medium sm:text-lg lg:min-h-9 lg:px-7 lg:py-1.5 lg:text-sm"
                 data-testid="button-hero-cta"
               >
                 {t.hero.findYourBoat}
               </InteractiveHoverButton>
               <a
                 href={localizedPath("navigationLicense")}
-                className="inline-flex min-h-12 items-center justify-center gap-1 rounded-full border border-white/70 bg-white/10 px-8 py-3 text-base font-medium text-primary-foreground backdrop-blur-sm transition-colors hover:bg-white/20 sm:text-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black/40"
+                className="inline-flex min-h-12 items-center justify-center gap-1 rounded-full border border-white/70 bg-white/10 px-8 py-3 text-base font-medium text-primary-foreground backdrop-blur-sm transition-colors hover:bg-white/20 sm:text-lg lg:min-h-9 lg:px-5 lg:py-1.5 lg:text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black/40"
                 data-testid="button-hero-titulin"
               >
                 {t.hero.ctaTitulin}
-                <ChevronRight className="h-4 w-4" aria-hidden="true" />
+                <ChevronRight className="h-4 w-4 lg:h-3.5 lg:w-3.5" aria-hidden="true" />
               </a>
             </div>
           </div>

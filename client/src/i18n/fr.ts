@@ -6671,13 +6671,13 @@ export const fr: Translations = {
       },
       {
         name: "Boat Club",
-        status: "Bateau partagé dès 220 € par mois. Liste d'attente, sans frais.",
+        status: "Bateau partagé dès 220 € par mois\nListe d'attente ouverte !",
         cta: "Découvrir le Boat Club",
         imageAlt: "Poste de pilotage d'un bateau dans le port de Blanes",
       },
       {
         name: "École nautique",
-        status: "Elle ouvrira dans le port de Blanes. Il n'y a pas encore d'inscription ni de places ouvertes.",
+        status: "Bientôt au port de Blanes\nPas encore d'inscription ni de places ouvertes",
         cta: "Voir le titulín",
         imageAlt: "Mains sur la barre d'un bateau en navigation",
       },

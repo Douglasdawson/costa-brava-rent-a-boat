@@ -6652,13 +6652,13 @@ export const ca: Translations = {
       },
       {
         name: "Boat Club",
-        status: "Vaixell compartit des de 220 € al mes. Llista d'espera, sense cost.",
+        status: "Vaixell compartit des de 220 € al mes\nLlista d'espera oberta!",
         cta: "Veure el Boat Club",
         imageAlt: "Lloc de comandament d'un vaixell al port de Blanes",
       },
       {
         name: "Escola nàutica",
-        status: "Obrirà al port de Blanes. Encara no hi ha matrícula ni places obertes.",
+        status: "Aviat al port de Blanes\nEncara no hi ha matrícula ni places obertes",
         cta: "Veure el titulí",
         imageAlt: "Mans al timó d'un vaixell navegant",
       },

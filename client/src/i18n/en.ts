@@ -6698,13 +6698,13 @@ export const en: Translations = {
       },
       {
         name: "Boat Club",
-        status: "Shared boat from €220 a month. Waitlist open, no charge.",
+        status: "Shared boat from €220 a month\nWaitlist open!",
         cta: "See the Boat Club",
         imageAlt: "Helm of a boat in Blanes harbour",
       },
       {
         name: "Nautical school",
-        status: "It will open in Blanes harbour. There is no enrolment or open places yet.",
+        status: "Coming soon to Blanes harbour\nNo enrolment or open places yet",
         cta: "See the titulín",
         imageAlt: "Hands on the helm of a boat under way",
       },

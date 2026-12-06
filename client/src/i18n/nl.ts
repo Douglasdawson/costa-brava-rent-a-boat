@@ -6669,13 +6669,13 @@ export const nl: Translations = {
       },
       {
         name: "Boat Club",
-        status: "Gedeelde boot vanaf 220 € per maand. Wachtlijst open, geen kosten.",
+        status: "Gedeelde boot vanaf 220 € per maand\nWachtlijst open!",
         cta: "Bekijk de Boat Club",
         imageAlt: "Stuurstand van een boot in de haven van Blanes",
       },
       {
         name: "Vaarschool",
-        status: "Ze opent in de haven van Blanes. Er is nog geen inschrijving en er zijn nog geen plekken open.",
+        status: "Binnenkort in de haven van Blanes\nNog geen inschrijving en geen plekken open",
         cta: "Bekijk de titulín",
         imageAlt: "Handen aan het stuur van een varende boot",
       },

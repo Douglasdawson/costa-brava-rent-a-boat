@@ -247,7 +247,6 @@ export default function BookingWizardMobile(props: BookingWizardMobileProps) {
             <BookingProgressBar
               currentStep={currentStep}
               totalSteps={totalSteps}
-              showCaption={false}
               stepLabels={[
                 props.t.bookingWizard?.steps?.whenWhoShort ||
                   props.t.bookingWizard?.steps?.whenWho ||

@@ -7067,13 +7067,13 @@ export const es: Translations = {
       },
       {
         name: "Boat Club",
-        status: "Barco compartido desde 220 € al mes. Lista de espera, sin cobros.",
+        status: "Barco compartido desde 220 € al mes\n¡Lista de espera abierta!",
         cta: "Ver el Boat Club",
         imageAlt: "Puesto de mando de un barco en el puerto de Blanes",
       },
       {
         name: "Escuela náutica",
-        status: "Abrirá en el puerto de Blanes. Todavía no hay matrícula ni plazas abiertas.",
+        status: "Próximamente en el puerto de Blanes\nTodavía no hay matrícula ni plazas abiertas",
         cta: "Ver el titulín",
         imageAlt: "Manos al timón de un barco navegando",
       },

@@ -4,29 +4,16 @@ interface BookingProgressBarProps {
   currentStep: number;
   totalSteps: number;
   stepLabels: string[];
-  /** The caption repeats the step's own title; the phone wizard drops it to give the step more height. */
-  showCaption?: boolean;
 }
 
 /**
- * Numbered dots + a single caption for the current step.
- *
- * Six labels never fit: each cell is ~98px on desktop and ~44px on a phone,
- * while "Hora y duración" alone measures ~88px — so they collided (and German
- * or Russian would be worse). Printing only the active label removes the
- * constraint instead of fighting it: one label owns the full width, the copy
- * gets a readable size, and nothing breaks when a step or a language is added.
- * Nothing is lost for assistive tech either — every dot still carries its full
- * name in aria-label, so the caption is aria-hidden to avoid a double reading.
+ * Numbered dots, one per step. Every dot carries its full name in aria-label; there is no visible caption.
  */
 export default function BookingProgressBar({
   currentStep,
   totalSteps,
   stepLabels,
-  showCaption = true,
 }: BookingProgressBarProps) {
-  const activeLabel = stepLabels[currentStep - 1] || "";
-
   return (
     <nav aria-label="Booking progress" className="w-full">
       <div className="flex items-center w-full">
@@ -73,28 +60,6 @@ export default function BookingProgressBar({
           );
         })}
       </div>
-
-      {/* Caption. `key` restarts the fade on every step change, so the label
-          reads as "this changed" instead of silently swapping. */}
-      {showCaption && (
-        <p
-          key={currentStep}
-          className="mt-2 text-center text-[13px] leading-none animate-fade-in"
-          aria-hidden="true"
-        >
-          <span className="tabular-nums text-muted-foreground">
-            {currentStep}/{totalSteps}
-          </span>
-          {activeLabel && (
-            <>
-              <span className="mx-1.5 text-border" aria-hidden="true">
-                ·
-              </span>
-              <span className="font-semibold text-foreground">{activeLabel}</span>
-            </>
-          )}
-        </p>
-      )}
     </nav>
   );
 }

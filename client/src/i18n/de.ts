@@ -6673,13 +6673,13 @@ export const de: Translations = {
       },
       {
         name: "Boat Club",
-        status: "Geteiltes Boot ab 220 € im Monat. Warteliste offen, keine Kosten.",
+        status: "Geteiltes Boot ab 220 € im Monat\nWarteliste offen!",
         cta: "Boat Club ansehen",
         imageAlt: "Steuerstand eines Boots im Hafen von Blanes",
       },
       {
         name: "Nautikschule",
-        status: "Sie wird im Hafen von Blanes eröffnen. Noch gibt es keine Anmeldung und keine offenen Plätze.",
+        status: "Demnächst im Hafen von Blanes\nNoch keine Anmeldung und keine offenen Plätze",
         cta: "Titulín ansehen",
         imageAlt: "Hände am Steuer eines fahrenden Boots",
       },

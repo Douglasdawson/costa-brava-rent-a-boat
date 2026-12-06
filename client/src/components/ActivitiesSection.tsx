@@ -34,7 +34,7 @@ const COPY_KEY_BY_PAGE: Record<string, "circuito" | "excursion" | "efoil"> = {
  * its own landing, where the request modal lives.
  *
  * Phones: Apple "feature card" gallery. Light tile, copy on top (title, line, price), the photo
- * closing the card edge to edge and a round chevron bottom right; the row scrolls and snaps.
+ * as an inset rounded frame and a round chevron bottom right; the row scrolls and snaps.
  */
 export default function ActivitiesSection() {
   const t = useTranslations();
@@ -105,7 +105,7 @@ export default function ActivitiesSection() {
               height={c.isEfoil ? 1100 : 1080}
               loading="lazy"
               decoding="async"
-              className={`absolute inset-0 -z-10 h-full w-full object-cover max-sm:static max-sm:z-0 max-sm:order-2 max-sm:mx-4 max-sm:h-56 max-sm:w-[calc(100%-2rem)] max-sm:shrink-0 max-sm:rounded-t-2xl transition-transform duration-700 ease-out motion-reduce:transition-none [@media(hover:hover)]:group-hover:scale-[1.03] ${
+              className={`absolute inset-0 -z-10 h-full w-full object-cover max-sm:static max-sm:z-0 max-sm:order-2 max-sm:mx-4 max-sm:mb-4 max-sm:h-56 max-sm:w-[calc(100%-2rem)] max-sm:shrink-0 max-sm:rounded-2xl transition-transform duration-700 ease-out motion-reduce:transition-none [@media(hover:hover)]:group-hover:scale-[1.03] ${
                 c.isEfoil ? "object-[52%_10%]" : ""
               }`}
             />
@@ -130,7 +130,7 @@ export default function ActivitiesSection() {
             {/* Phone only: Apple's round chevron on the photo; the whole card is already the link. */}
             <span
               aria-hidden="true"
-              className="absolute bottom-3 right-7 flex size-9 items-center justify-center rounded-full bg-foreground/80 text-background backdrop-blur-sm sm:hidden"
+              className="absolute bottom-7 right-7 flex size-9 items-center justify-center rounded-full bg-foreground/80 text-background backdrop-blur-sm sm:hidden"
             >
               <ChevronRight className="size-5" />
             </span>

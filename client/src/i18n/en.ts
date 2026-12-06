@@ -39,7 +39,7 @@ export const en: Translations = {
     // (server/seoInjector.ts reads summaryGeo ?? subtitle for the home body).
     subtitle:
       "Rent a powerboat at the Port of Blanes and skipper it yourself: up to 115 HP, 7 seats and free rein all the way to Tossa de Mar. The basic Spanish Navigation Licence or an equivalent foreign title is enough, and we verify it online before you book. No licence yet? You sail with a professional skipper.",
-    subtitleLine1: "Rent a powerboat, share a boat as a member or get your boating licence.",
+    subtitleLine1: "Rent a boat, join our Boat Club or get your boating licence.",
     subtitleLine2:
       "No licence yet? Go out with a professional skipper, or take the helm yourself with the titulín.",
     subtitleMobile: "Licensed powerboats from Blanes. Free rein to Tossa de Mar.",
@@ -48,6 +48,9 @@ export const en: Translations = {
       "The basic Navigation Licence is enough. We verify foreign titles online before you book.",
     bookNow: "Check Availability",
     findYourBoat: "Book now",
+    /** Phone-only short labels so the two hero buttons fit on one line. */
+    findYourBoatShort: "Book",
+    ctaTitulinShort: "Get your licence",
     ctaTitulin: "Want your boating licence?",
     // Shown only while isLicenseFreeEraActive() (RD 1188/2025, until 2026-09-30).
     licenseFreeUntil: "No licence yet? Until September 30 you can still rent without one.",

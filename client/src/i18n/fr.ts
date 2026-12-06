@@ -38,7 +38,7 @@ export const fr: Translations = {
     subtitle:
       "Louez un bateau à moteur au port de Blanes et pilotez-le vous-même : jusqu'à 115 CV, 7 places et cap libre jusqu'à Tossa de Mar. La Licencia de Navegación de base ou un titre étranger équivalent suffit, et nous le vérifions en ligne avant votre réservation. Pas encore de permis ? Vous partez avec un skipper professionnel.",
     subtitleLine1:
-      "Louez un bateau, partagez-en un comme membre ou obtenez votre permis bateau.",
+      "Louez un bateau, rejoignez notre Boat Club ou passez votre permis bateau.",
     subtitleLine2:
       "Pas encore de permis ? Vous partez avec un skipper professionnel, ou avec le titulín vous pilotez vous-même.",
     subtitleMobile: "Bateaux avec permis depuis Blanes. Cap libre jusqu'\u00E0 Tossa de Mar.",
@@ -47,6 +47,9 @@ export const fr: Translations = {
       "La Licencia de Navegaci\u00F3n de base suffit. Nous v\u00E9rifions les titres \u00E9trangers en ligne avant la r\u00E9servation.",
     bookNow: "Voir Disponibilit\u00E9s",
     findYourBoat: "R\u00E9server maintenant",
+    /** Phone-only short labels so the two hero buttons fit on one line. */
+    findYourBoatShort: "Réserver",
+    ctaTitulinShort: "Passez le permis",
     ctaTitulin: "Vous voulez votre permis de navigation ?",
     licenseFreeUntil:
       "Pas encore de permis ? Jusqu'au 30 septembre, vous pouvez encore louer sans titre.",

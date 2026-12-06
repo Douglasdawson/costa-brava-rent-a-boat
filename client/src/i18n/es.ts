@@ -40,7 +40,7 @@ export const es: Translations = {
     subtitle:
       "Alquila una lancha en el puerto de Blanes y pilótala tú mismo: hasta 115 CV, 7 plazas y rumbo libre hasta Tossa de Mar. Basta la Licencia de Navegación o un título extranjero equivalente, que verificamos online antes de que reserves. Si aún no tienes título, sales con patrón profesional.",
     subtitleLine1:
-      "Alquila una lancha, comparte un barco como socio o consigue tu título náutico.",
+      "Alquila un barco, únete a nuestro Boat Club o sácate la Licencia de Navegación.",
     subtitleLine2: "¿Aún sin título? Sales con patrón profesional, o con el titulín pilotas tú.",
     subtitleMobile: "Lanchas con titulación en Blanes. Rumbo libre hasta Tossa de Mar.",
     specsLine: "Hasta 115 CV · 7 plazas · Rumbo libre hasta Tossa de Mar y más allá",
@@ -48,6 +48,9 @@ export const es: Translations = {
       "Basta la Licencia de Navegación. Verificamos títulos extranjeros online antes de reservar.",
     bookNow: "Reservar",
     findYourBoat: "Reservar ahora",
+    /** Phone-only short labels so the two hero buttons fit on one line. */
+    findYourBoatShort: "Reservar",
+    ctaTitulinShort: "Sácate la licencia",
     ctaTitulin: "¿Quieres tu licencia de navegación?",
     // Shown only while isLicenseFreeEraActive() (RD 1188/2025, until 2026-09-30).
     licenseFreeUntil: "¿Aún sin título? Hasta el 30 de septiembre puedes alquilar sin titulación.",

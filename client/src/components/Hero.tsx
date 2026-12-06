@@ -93,22 +93,36 @@ export default function Hero() {
               {t.hero.subtitleLine1}
             </p>
 
-            <div className="mt-6 flex flex-col items-center gap-3 sm:mt-8 sm:flex-row sm:justify-center">
+            <div className="mt-6 flex flex-wrap items-center justify-center gap-2 sm:mt-8 sm:gap-3">
               <InteractiveHoverButton
                 tone="dark"
                 onClick={() => openBookingModal()}
-                className="min-h-12 px-10 py-3 text-base font-medium sm:text-lg lg:min-h-9 lg:px-7 lg:py-1.5 lg:text-sm"
+                className="min-h-11 px-4 py-2 text-sm font-medium sm:min-h-12 sm:px-10 sm:py-3 sm:text-lg lg:min-h-9 lg:px-7 lg:py-1.5 lg:text-sm"
                 data-testid="button-hero-cta"
               >
-                {t.hero.findYourBoat}
+                {t.hero.findYourBoatShort ? (
+                <>
+                  <span className="sm:hidden">{t.hero.findYourBoatShort}</span>
+                  <span className="max-sm:hidden">{t.hero.findYourBoat}</span>
+                </>
+              ) : (
+                t.hero.findYourBoat
+              )}
               </InteractiveHoverButton>
               <a
                 href={localizedPath("navigationLicense")}
-                className="inline-flex min-h-12 items-center justify-center gap-1 rounded-full border border-white/70 bg-white/10 px-8 py-3 text-base font-medium text-primary-foreground backdrop-blur-sm transition-colors hover:bg-white/20 sm:text-lg lg:min-h-9 lg:px-5 lg:py-1.5 lg:text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black/40"
+                className="inline-flex min-h-11 items-center justify-center gap-1 whitespace-nowrap rounded-full border border-white/70 bg-white/10 px-4 py-2 text-sm font-medium text-primary-foreground backdrop-blur-sm transition-colors hover:bg-white/20 sm:min-h-12 sm:px-8 sm:py-3 sm:text-lg lg:min-h-9 lg:px-5 lg:py-1.5 lg:text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black/40"
                 data-testid="button-hero-titulin"
               >
-                {t.hero.ctaTitulin}
-                <ChevronRight className="h-4 w-4 lg:h-3.5 lg:w-3.5" aria-hidden="true" />
+                {t.hero.ctaTitulinShort ? (
+                  <>
+                    <span className="sm:hidden">{t.hero.ctaTitulinShort}</span>
+                    <span className="max-sm:hidden">{t.hero.ctaTitulin}</span>
+                  </>
+                ) : (
+                  t.hero.ctaTitulin
+                )}
+                <ChevronRight className="h-3.5 w-3.5 sm:h-4 sm:w-4 lg:h-3.5 lg:w-3.5" aria-hidden="true" />
               </a>
             </div>
           </div>

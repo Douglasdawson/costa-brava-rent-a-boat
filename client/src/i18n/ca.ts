@@ -38,7 +38,7 @@ export const ca: Translations = {
     subtitle:
       "Lloga una llanxa al port de Blanes i pilota-la tu mateix: fins a 115 CV, 7 places i rumb lliure fins a Tossa de Mar. N'hi ha prou amb la Llicència de Navegació o un títol estranger equivalent, que verifiquem en línia abans que reservis. Encara no tens títol? Surts amb patró professional.",
     subtitleLine1:
-      "Lloga una llanxa, comparteix un vaixell com a soci o aconsegueix el teu títol nàutic.",
+      "Lloga un vaixell, uneix-te al nostre Boat Club o treu-te la llicència de navegació.",
     subtitleLine2: "Encara sense títol? Surts amb patró professional, o amb el titulí pilotes tu.",
     subtitleMobile: "Llanxes amb titulaci\u00F3 des de Blanes. Rumb lliure fins a Tossa de Mar.",
     specsLine: "Fins a 115 CV \u00B7 7 places \u00B7 Rumb lliure fins a Tossa de Mar i m\u00E9s enll\u00E0",
@@ -46,6 +46,9 @@ export const ca: Translations = {
       "N'hi ha prou amb la Llic\u00E8ncia de Navegaci\u00F3. Verifiquem t\u00EDtols estrangers en l\u00EDnia abans de reservar.",
     bookNow: "Veure Disponibilitat",
     findYourBoat: "Reservar ara",
+    /** Phone-only short labels so the two hero buttons fit on one line. */
+    findYourBoatShort: "Reservar",
+    ctaTitulinShort: "Treu-te la llicència",
     ctaTitulin: "Vols la teva llicència de navegació?",
     licenseFreeUntil: "Encara sense t\u00EDtol? Fins al 30 de setembre pots llogar sense titulaci\u00F3.",
     licenseFreeUntilCta: "Veure vaixells sense llic\u00E8ncia",

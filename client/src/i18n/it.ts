@@ -38,7 +38,7 @@ export const it: Translations = {
     subtitle:
       "Noleggia un motoscafo nel porto di Blanes e pilotalo tu stesso: fino a 115 CV, 7 posti e rotta libera fino a Tossa de Mar. Basta la Licencia de Navegación di base o un titolo estero equivalente, che verifichiamo online prima che tu prenoti. Non hai ancora la patente? Esci con uno skipper professionista.",
     subtitleLine1:
-      "Noleggia una barca, condividine una da socio o ottieni la patente nautica.",
+      "Noleggia una barca, unisciti al nostro Boat Club o prendi la patente nautica.",
     subtitleLine2:
       "Non hai la patente? Esci con uno skipper, o con il titulín guidi tu.",
     subtitleMobile: "Motoscafi con patente da Blanes. Rotta libera fino a Tossa de Mar.",
@@ -47,6 +47,9 @@ export const it: Translations = {
       "Basta la Licencia de Navegaci\u00F3n di base. Verifichiamo i titoli esteri online prima della prenotazione.",
     bookNow: "Verifica Disponibilit\u00E0",
     findYourBoat: "Prenota ora",
+    /** Phone-only short labels so the two hero buttons fit on one line. */
+    findYourBoatShort: "Prenota",
+    ctaTitulinShort: "Prendi la patente",
     ctaTitulin: "Vuoi la tua patente nautica?",
     licenseFreeUntil:
       "Non hai la patente? Fino al 30 settembre puoi ancora noleggiare senza.",

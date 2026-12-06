@@ -345,8 +345,8 @@ function FleetSection({ excludeActivities = false }: FleetSectionProps) {
     return filtered;
   }, [boats, licenseFilter, showLicenseFilter]);
 
-  // Phones show the fleet as a swipeable tile row; a filter change starts it from the first tile.
-  const gallery = usePhoneGallery(sortedBoats.length);
+  // Phones show the fleet as a swipeable tile row that advances every 3 s until touched; a filter change starts it from the first tile.
+  const gallery = usePhoneGallery(sortedBoats.length, 3000);
   const resetGallery = gallery.reset;
   useEffect(() => resetGallery(), [licenseFilter, resetGallery]);
 
@@ -501,6 +501,8 @@ function FleetSection({ excludeActivities = false }: FleetSectionProps) {
               labels={sortedBoats.map(b => b.name)}
               active={gallery.active}
               onSelect={gallery.goTo}
+              progressMs={gallery.progressMs}
+              onAdvance={gallery.advance}
             />
           </div>
         )}

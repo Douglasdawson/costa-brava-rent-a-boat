@@ -27,14 +27,17 @@ export const useIsPhone = () =>
  * Tracks which tile is in view and lets the dots jump to one. With `autoplayMs` it also advances by
  * itself (looping): the active dot fills over that time (GalleryDots) and its end moves to the next
  * tile, so the bar and the slide never drift apart. It only plays while the row is on screen and the
- * tab is visible, never with prefers-reduced-motion, and stops for good once the visitor touches,
- * scrolls or focuses it. Where the row does not overflow (sm and up) it never plays.
+ * tab is visible, never with prefers-reduced-motion, and stops for good once the visitor moves the
+ * row themselves (a horizontal scroll we did not start). Vertical page scrolling over the row, taps
+ * and the mouse wheel do not count. Where the row does not overflow (sm and up) it never plays.
  */
 export function usePhoneGallery(count: number, autoplayMs?: number) {
   const ref = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
   const [playing, setPlaying] = useState(false);
   const stopped = useRef(false);
+  /** Until this time a scroll event is ours (advance/reset), not the visitor's. */
+  const ours = useRef(0);
   const step = () => {
     const el = ref.current;
     const first = el?.children[0] as HTMLElement | undefined;
@@ -42,6 +45,10 @@ export function usePhoneGallery(count: number, autoplayMs?: number) {
     return first.offsetWidth + (parseFloat(getComputedStyle(el).columnGap) || 0);
   };
   const onScroll = () => {
+    if (performance.now() > ours.current && !stopped.current) {
+      stopped.current = true;
+      setPlaying(false);
+    }
     const w = step();
     if (ref.current && w) setActive(Math.min(count - 1, Math.round(ref.current.scrollLeft / w)));
   };
@@ -52,8 +59,10 @@ export function usePhoneGallery(count: number, autoplayMs?: number) {
     setPlaying(false);
     ref.current?.scrollTo({ left: i * step(), behavior: smooth() });
   };
-  const advance = () =>
+  const advance = () => {
+    ours.current = performance.now() + 1000;
     ref.current?.scrollTo({ left: ((active + 1) % count) * step(), behavior: smooth() });
+  };
 
   useEffect(() => {
     const el = ref.current;
@@ -69,23 +78,17 @@ export function usePhoneGallery(count: number, autoplayMs?: number) {
       recompute();
     }, { threshold: 0.6 });
     io.observe(el);
-    const stop = () => {
-      stopped.current = true;
-      recompute();
-    };
-    const events = ["pointerdown", "touchstart", "wheel", "keydown", "focusin"] as const;
-    events.forEach(ev => el.addEventListener(ev, stop, { passive: true }));
     document.addEventListener("visibilitychange", recompute);
     window.addEventListener("resize", recompute);
     return () => {
       io.disconnect();
-      events.forEach(ev => el.removeEventListener(ev, stop));
       document.removeEventListener("visibilitychange", recompute);
       window.removeEventListener("resize", recompute);
     };
   }, [autoplayMs, count]);
 
   const reset = useCallback(() => {
+    ours.current = performance.now() + 1000;
     ref.current?.scrollTo({ left: 0 });
     setActive(0);
   }, []);

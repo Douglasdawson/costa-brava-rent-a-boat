@@ -234,7 +234,14 @@ function BoatCard({
           <span className="inline-flex h-7 items-center rounded-full bg-background px-3 text-xs font-medium text-[hsl(215_45%_20%)]">
             {isJetSki ? t.jetski?.fromLabel || t.boats.from : licenseLabel}
           </span>
-          <h3 className="mt-3 flex flex-1 items-center font-heading text-2xl font-semibold leading-tight tracking-tight text-foreground text-balance">
+          {/* One line always: 24px, shrunk by name length so the longest ("Excursión Privada con Capitán")
+              still fits the tile (88vw minus the page gutter and the tile padding). */}
+          <h3
+            className="mt-3 flex flex-1 items-center whitespace-nowrap font-heading text-2xl font-semibold leading-tight tracking-tight text-foreground"
+            style={{
+              fontSize: `clamp(12px, calc((88vw - 68px) / ${(name.length * 0.56).toFixed(1)}), 24px)`,
+            }}
+          >
             {name}
           </h3>
         </div>

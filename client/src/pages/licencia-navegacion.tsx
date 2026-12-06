@@ -97,6 +97,8 @@ export default function NavigationLicensePage() {
   const school = escolaNauticaHandoff(language, "titulin-course");
 
   const heroImage = "/images/escuela-nautica-blanes-timon.webp";
+  // The hero covers a 3x phone screen (about 1170x2530 px): same photo upscaled to 1620 px wide so it does not blur.
+  const heroImageHd = "/images/escuela-nautica-blanes-timon-hd.webp";
 
   const figures = b
     ? [
@@ -170,10 +172,10 @@ export default function NavigationLicensePage() {
         media={
           <>
             <img
-              src={heroImage}
+              src={heroImageHd}
               alt={p?.hero?.title || "Licencia de Navegación en Blanes"}
-              width={1170}
-              height={1888}
+              width={1620}
+              height={2604}
               decoding="async"
               draggable={false}
               style={{ objectPosition: "50% 75%" }}

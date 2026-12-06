@@ -2,7 +2,7 @@ import type { Translations } from "../lib/translations";
 
 export const es: Translations = {
   nav: {
-    school: "Escuela",
+    school: "Escuela Náutica",
     home: "Inicio",
     licensedBoats: "Lanchas con licencia",
     captained: "Con patrón",
@@ -32,7 +32,7 @@ export const es: Translations = {
     altFallback: "Foto de experiencia náutica en la Costa Brava de {name}",
   },
   hero: {
-    title: "Alquiler de barcos en Blanes (Costa Brava) y Boat Club",
+    title: "Alquiler de barcos, Boat Club\ny escuela náutica en Blanes, Costa Brava",
     // Also the SSR/GEO fallback paragraph for locales without summaryGeo
     // (server/seoInjector.ts reads summaryGeo ?? subtitle for the home body).
     subtitle:
@@ -46,7 +46,7 @@ export const es: Translations = {
       "Basta la Licencia de Navegación. Verificamos títulos extranjeros online antes de reservar.",
     bookNow: "Reservar",
     findYourBoat: "Reservar ahora",
-    ctaTitulin: "¿Quieres tu título?",
+    ctaTitulin: "¿Quieres tu licencia de navegación?",
     // Shown only while isLicenseFreeEraActive() (RD 1188/2025, until 2026-09-30).
     licenseFreeUntil: "¿Aún sin título? Hasta el 30 de septiembre puedes alquilar sin titulación.",
     licenseFreeUntilCta: "Ver barcos sin licencia",
@@ -7050,7 +7050,7 @@ export const es: Translations = {
   titulinSection: {
     title: "Qué es el titulín y qué lanchas puedes llevar",
     subtitle: "Título náutico de iniciación: 6 horas de curso en una escuela autorizada, sin examen y para toda la vida. Con él pilotas nuestras tres lanchas con licencia.",
-    ctaPrimary: "Qué es el titulín",
+    ctaPrimary: "¿Qué es el titulín?",
     captainedLine: "¿Prefieres no llevar el timón?",
     captainedCta: "Sal con patrón profesional",
   },
@@ -7067,7 +7067,7 @@ export const es: Translations = {
       },
       {
         name: "Boat Club",
-        status: "Un barco compartido con cuota mensual desde 220 €. Lista de espera abierta, no se cobra nada.",
+        status: "Barco compartido desde 220 € al mes. Lista de espera, sin cobros.",
         cta: "Ver el Boat Club",
         imageAlt: "Tres amigos navegando en un barco por una cala de la Costa Brava",
       },

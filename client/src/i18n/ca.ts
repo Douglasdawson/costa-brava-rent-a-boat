@@ -2,7 +2,7 @@ import type { Translations } from "../lib/translations";
 
 export const ca: Translations = {
   nav: {
-    school: "Escola",
+    school: "Escola Nàutica",
     home: "Inici",
     licensedBoats: "Llanxes amb llicència",
     captained: "Amb patró",
@@ -32,7 +32,7 @@ export const ca: Translations = {
     altFallback: "Foto d'experiència nàutica a la Costa Brava de {name}",
   },
   hero: {
-    title: "Lloguer de vaixells, Boat Club i escola nàutica a Blanes",
+    title: "Lloguer de vaixells, Boat Club\ni escola nàutica a Blanes, Costa Brava",
     subtitle:
       "Lloga una llanxa al port de Blanes i pilota-la tu mateix: fins a 115 CV, 7 places i rumb lliure fins a Tossa de Mar. N'hi ha prou amb la Llicència de Navegació o un títol estranger equivalent, que verifiquem en línia abans que reservis. Encara no tens títol? Surts amb patró professional.",
     subtitleLine1:
@@ -44,7 +44,7 @@ export const ca: Translations = {
       "N'hi ha prou amb la Llic\u00E8ncia de Navegaci\u00F3. Verifiquem t\u00EDtols estrangers en l\u00EDnia abans de reservar.",
     bookNow: "Veure Disponibilitat",
     findYourBoat: "Reservar ara",
-    ctaTitulin: "Vols el teu títol?",
+    ctaTitulin: "Vols la teva llicència de navegació?",
     licenseFreeUntil: "Encara sense t\u00EDtol? Fins al 30 de setembre pots llogar sense titulaci\u00F3.",
     licenseFreeUntilCta: "Veure vaixells sense llic\u00E8ncia",
     imageAlt:
@@ -6635,7 +6635,7 @@ export const ca: Translations = {
   titulinSection: {
     title: "Què és el titulí i quines llanxes pots portar",
     subtitle: "Títol nàutic d'iniciació: 6 hores de curs en una escola autoritzada, sense examen i per a tota la vida. Amb ell pilotes les nostres tres llanxes amb llicència.",
-    ctaPrimary: "Què és el titulí",
+    ctaPrimary: "Què és el titulí?",
     captainedLine: "Prefereixes no portar el timó?",
     captainedCta: "Surt amb patró professional",
   },
@@ -6652,7 +6652,7 @@ export const ca: Translations = {
       },
       {
         name: "Boat Club",
-        status: "Un vaixell compartit amb quota mensual des de 220 €. Llista d'espera oberta, no es cobra res.",
+        status: "Vaixell compartit des de 220 € al mes. Llista d'espera, sense cost.",
         cta: "Veure el Boat Club",
         imageAlt: "Tres amics navegant en un vaixell per una cala de la Costa Brava",
       },

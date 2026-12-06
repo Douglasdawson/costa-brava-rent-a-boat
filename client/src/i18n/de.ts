@@ -2,7 +2,7 @@ import type { Translations } from "../lib/translations";
 
 export const de: Translations = {
   nav: {
-    school: "Schule",
+    school: "Nautikschule",
     home: "Startseite",
     licensedBoats: "Boote mit Schein",
     captained: "Mit Skipper",
@@ -32,7 +32,7 @@ export const de: Translations = {
     altFallback: "Foto eines Bootserlebnisses an der Costa Brava von {name}",
   },
   hero: {
-    title: "Bootsverleih, Boat Club und Nautikschule in Blanes",
+    title: "Bootsverleih, Boat Club\nund Nautikschule in Blanes, Costa Brava",
     subtitle:
       "Mieten Sie ein Motorboot im Hafen von Blanes und steuern Sie es selbst: bis zu 115 PS, 7 Plätze und freie Fahrt bis Tossa de Mar. Die einfache Licencia de Navegación oder ein gleichwertiger ausländischer Schein genügt, und wir prüfen ihn online vor Ihrer Buchung. Noch keinen Schein? Dann fahren Sie mit einem professionellen Skipper.",
     subtitleLine1:
@@ -6656,7 +6656,7 @@ export const de: Translations = {
   titulinSection: {
     title: "Was der Titulín ist und welche Boote Sie fahren dürfen",
     subtitle: "Einsteiger-Bootsschein: 6 Stunden an einer zugelassenen Schule, ohne Prüfung und lebenslang gültig. Damit steuern Sie unsere drei Boote mit Lizenz.",
-    ctaPrimary: "Was der Titulín ist",
+    ctaPrimary: "Was ist der Titulín?",
     captainedLine: "Lieber nicht selbst steuern?",
     captainedCta: "Mit professionellem Skipper hinausfahren",
   },
@@ -6673,7 +6673,7 @@ export const de: Translations = {
       },
       {
         name: "Boat Club",
-        status: "Ein gemeinsames Boot mit Monatsbeitrag ab 220 €. Warteliste offen, es wird nichts abgebucht.",
+        status: "Geteiltes Boot ab 220 € im Monat. Warteliste offen, keine Kosten.",
         cta: "Boat Club ansehen",
         imageAlt: "Drei Freunde auf einem Boot in einer Bucht der Costa Brava",
       },

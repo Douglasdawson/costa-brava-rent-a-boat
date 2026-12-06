@@ -2,7 +2,7 @@ import type { Translations } from "../lib/translations";
 
 export const fr: Translations = {
   nav: {
-    school: "École",
+    school: "École nautique",
     home: "Accueil",
     licensedBoats: "Bateaux avec permis",
     captained: "Avec skipper",
@@ -32,7 +32,7 @@ export const fr: Translations = {
     altFallback: "Photo d'expérience nautique sur la Costa Brava par {name}",
   },
   hero: {
-    title: "Location de bateaux, Boat Club et école nautique à Blanes",
+    title: "Location de bateaux, Boat Club\net école nautique à Blanes, Costa Brava",
     subtitle:
       "Louez un bateau à moteur au port de Blanes et pilotez-le vous-même : jusqu'à 115 CV, 7 places et cap libre jusqu'à Tossa de Mar. La Licencia de Navegación de base ou un titre étranger équivalent suffit, et nous le vérifions en ligne avant votre réservation. Pas encore de permis ? Vous partez avec un skipper professionnel.",
     subtitleLine1:
@@ -45,7 +45,7 @@ export const fr: Translations = {
       "La Licencia de Navegaci\u00F3n de base suffit. Nous v\u00E9rifions les titres \u00E9trangers en ligne avant la r\u00E9servation.",
     bookNow: "Voir Disponibilit\u00E9s",
     findYourBoat: "R\u00E9server maintenant",
-    ctaTitulin: "Vous voulez votre permis ?",
+    ctaTitulin: "Vous voulez votre permis de navigation ?",
     licenseFreeUntil:
       "Pas encore de permis ? Jusqu'au 30 septembre, vous pouvez encore louer sans titre.",
     licenseFreeUntilCta: "Voir les bateaux sans permis",
@@ -6654,7 +6654,7 @@ export const fr: Translations = {
   titulinSection: {
     title: "Ce qu'est le titulín et quels bateaux vous pouvez piloter",
     subtitle: "Titre nautique d'initiation : 6 heures dans une école agréée, sans examen et valable à vie. Avec lui, vous pilotez nos trois bateaux avec permis.",
-    ctaPrimary: "Qu'est-ce que le titulín",
+    ctaPrimary: "Qu'est-ce que le titulín ?",
     captainedLine: "Vous préférez ne pas prendre la barre ?",
     captainedCta: "Partez avec un skipper professionnel",
   },
@@ -6671,7 +6671,7 @@ export const fr: Translations = {
       },
       {
         name: "Boat Club",
-        status: "Un bateau partagé avec une cotisation mensuelle à partir de 220 €. Liste d'attente ouverte, rien n'est facturé.",
+        status: "Bateau partagé dès 220 € par mois. Liste d'attente, sans frais.",
         cta: "Découvrir le Boat Club",
         imageAlt: "Trois amis naviguant à bord d'un bateau dans une crique de la Costa Brava",
       },

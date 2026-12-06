@@ -373,7 +373,9 @@ export default function Navigation({ cartCount = 0, onCartClick }: NavigationPro
   // --- Pill behaviour (desktop collapse, sliding highlight) ---
   const isDesktop = useMediaQuery("(min-width: 1024px)");
   // Fine pointer + desktop: the pill folds to logo + CTA after scrolling and reopens on hover / keyboard focus.
-  const canCollapse = useMediaQuery("(min-width: 1024px) and (hover: hover)");
+  // ponytail: the pill now spans the same width as the content container (1120px), so the fold to logo + CTA is off.
+  // Restore it with the media query "(min-width: 1024px) and (hover: hover)" if the narrow pill comes back.
+  const canCollapse = false;
   const [hovered, setHovered] = useState(false);
   const [keyboardIn, setKeyboardIn] = useState(false);
   const leaveTimer = useRef<number | undefined>(undefined);
@@ -464,7 +466,7 @@ export default function Navigation({ cartCount = 0, onCartClick }: NavigationPro
   );
 
   return (
-    <header className="pointer-events-none fixed inset-x-0 top-0 z-50 flex justify-center px-3 pt-[max(1rem,env(safe-area-inset-top))] sm:pt-5 lg:pt-6">
+    <header className="pointer-events-none fixed inset-x-0 top-0 z-50 flex justify-center px-3 lg:px-4 pt-[max(1rem,env(safe-area-inset-top))] sm:pt-5 lg:pt-6">
       {/* Scrim behind the open mobile panel; pointerdown outside the pill closes it (effect above). */}
       <div
         aria-hidden="true"
@@ -484,7 +486,7 @@ export default function Navigation({ cartCount = 0, onCartClick }: NavigationPro
         onPointerLeave={leave}
         onFocus={focusIn}
         onBlur={focusOut}
-        className="group/pill pointer-events-auto w-full max-w-[420px] animate-appear rounded-[26px] bg-background text-foreground shadow-[0_10px_30px_-12px_rgb(0_0_0/0.28)] ring-1 ring-border transition-shadow duration-300 [--appear-y:-14px] motion-reduce:animate-none motion-reduce:transition-none data-[scrolled=true]:shadow-[0_18px_44px_-14px_rgb(0_0_0/0.4)] sm:max-w-[520px] lg:w-auto lg:max-w-none"
+        className="group/pill pointer-events-auto w-full max-w-[420px] animate-appear rounded-[26px] bg-background text-foreground shadow-[0_10px_30px_-12px_rgb(0_0_0/0.28)] ring-1 ring-border transition-shadow duration-300 [--appear-y:-14px] motion-reduce:animate-none motion-reduce:transition-none data-[scrolled=true]:shadow-[0_18px_44px_-14px_rgb(0_0_0/0.4)] sm:max-w-[520px] lg:w-full lg:max-w-[1120px]"
       >
         <nav aria-label="Primary" className="flex h-[52px] items-center pl-4 pr-1.5 lg:pl-5">
           <a
@@ -505,7 +507,7 @@ export default function Navigation({ cartCount = 0, onCartClick }: NavigationPro
           <div
             {...inertAttr(collapsed)}
             style={extrasWidth === null ? undefined : { width: collapsed ? 0 : extrasWidth }}
-            className="hidden overflow-x-clip transition-[width] duration-[var(--nav-dur)] ease-[var(--nav-ease)] motion-reduce:transition-none group-data-[collapsed=true]/pill:delay-[var(--nav-close-delay)] lg:block"
+            className="hidden overflow-x-clip transition-[width] duration-[var(--nav-dur)] ease-[var(--nav-ease)] motion-reduce:transition-none group-data-[collapsed=true]/pill:delay-[var(--nav-close-delay)] lg:mx-auto lg:block"
           >
             <div ref={extrasRef} className="flex w-max items-center px-1 transition-opacity duration-[var(--nav-fade-in)] delay-[var(--nav-fade-in-delay)] ease-[var(--nav-ease)] motion-reduce:transition-none group-data-[collapsed=true]/pill:opacity-0 group-data-[collapsed=true]/pill:delay-0 group-data-[collapsed=true]/pill:duration-[var(--nav-fade-out)]">
               <ul
@@ -620,7 +622,7 @@ export default function Navigation({ cartCount = 0, onCartClick }: NavigationPro
               onClick={() => handleNavigation("#booking", t.nav.bookNow)}
               data-testid={isDesktop ? "desktop-button-book" : "mobile-button-book"}
               aria-label={t.a11y.bookBoatNow}
-              className="h-11 px-[18px] leading-none active:scale-[0.97]"
+              className="h-11 rounded-[13px] px-[18px] leading-none active:scale-[0.97]"
             >
               {t.nav.bookNow}
             </InteractiveHoverButton>

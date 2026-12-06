@@ -2,7 +2,7 @@ import type { Translations } from "../lib/translations";
 
 export const it: Translations = {
   nav: {
-    school: "Scuola",
+    school: "Scuola nautica",
     home: "Home",
     licensedBoats: "Barche con patente",
     captained: "Con skipper",
@@ -32,7 +32,7 @@ export const it: Translations = {
     altFallback: "Foto di un'esperienza in barca sulla Costa Brava di {name}",
   },
   hero: {
-    title: "Noleggio barche, Boat Club e scuola nautica a Blanes",
+    title: "Noleggio barche, Boat Club\ne scuola nautica a Blanes, Costa Brava",
     subtitle:
       "Noleggia un motoscafo nel porto di Blanes e pilotalo tu stesso: fino a 115 CV, 7 posti e rotta libera fino a Tossa de Mar. Basta la Licencia de Navegación di base o un titolo estero equivalente, che verifichiamo online prima che tu prenoti. Non hai ancora la patente? Esci con uno skipper professionista.",
     subtitleLine1:
@@ -45,7 +45,7 @@ export const it: Translations = {
       "Basta la Licencia de Navegaci\u00F3n di base. Verifichiamo i titoli esteri online prima della prenotazione.",
     bookNow: "Verifica Disponibilit\u00E0",
     findYourBoat: "Prenota ora",
-    ctaTitulin: "Vuoi il tuo patentino?",
+    ctaTitulin: "Vuoi la tua patente nautica?",
     licenseFreeUntil:
       "Non hai la patente? Fino al 30 settembre puoi ancora noleggiare senza.",
     licenseFreeUntilCta: "Vedi le barche senza patente",
@@ -6646,7 +6646,7 @@ export const it: Translations = {
   titulinSection: {
     title: "Cos'è il titulín e quali barche puoi guidare",
     subtitle: "Titolo nautico di base: 6 ore in una scuola autorizzata, senza esame e valido per sempre. Con esso guidi le nostre tre barche con patente.",
-    ctaPrimary: "Cos'è il titulín",
+    ctaPrimary: "Cos'è il titulín?",
     captainedLine: "Preferisci non stare al timone?",
     captainedCta: "Esci con uno skipper professionista",
   },
@@ -6663,7 +6663,7 @@ export const it: Translations = {
       },
       {
         name: "Boat Club",
-        status: "Una barca condivisa con quota mensile da 220 €. Lista d'attesa aperta, non viene addebitato nulla.",
+        status: "Barca condivisa da 220 € al mese. Lista d'attesa, nessun costo.",
         cta: "Scopri il Boat Club",
         imageAlt: "Tre amici in barca in una cala della Costa Brava",
       },

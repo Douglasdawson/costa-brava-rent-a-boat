@@ -65,8 +65,7 @@ export default function Hero() {
         <div className="relative z-10 mx-auto flex h-full w-full max-w-screen-2xl flex-col justify-between px-5 pb-10 pt-28 text-center sm:px-8 sm:pb-14 lg:px-16 lg:pt-[clamp(9rem,20vh,14rem)]">
           <div className="mx-auto flex max-w-5xl flex-col items-center">
             <h1
-              className="mb-5 font-heading font-semibold leading-[1.05] tracking-[-0.025em] text-primary-foreground text-balance animate-in slide-in-from-bottom-3 duration-700 motion-reduce:animate-none [text-shadow:0_2px_28px_rgba(0,0,0,0.38)] hyphens-manual break-words"
-              style={{ fontSize: "clamp(2.25rem, 5.2vw + 0.5rem, 4.25rem)" }}
+              className="mb-5 font-heading font-semibold leading-[1.05] tracking-[-0.025em] text-primary-foreground text-balance animate-in slide-in-from-bottom-3 duration-700 motion-reduce:animate-none [text-shadow:0_2px_28px_rgba(0,0,0,0.38)] hyphens-manual break-words text-[clamp(2.25rem,5.2vw_+_0.5rem,4.25rem)] md:whitespace-pre-line md:text-[clamp(1.75rem,3.9vw,3rem)]"
             >
               {t.hero.title}
             </h1>

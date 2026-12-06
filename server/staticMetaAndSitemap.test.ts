@@ -168,7 +168,7 @@ describe("home /es/", () => {
     expect(desc.length).toBeLessThanOrEqual(160);
     expect(unescape(tag(r.text, /<meta property="og:description" content="([^"]*)"/))).toBe(cfg.ogDescription);
     expect(cfg.ogDescription!.length).toBeLessThanOrEqual(160);
-    expect(tag(r.text, /<h1>([^<]+)<\/h1>/)).toBe("Alquiler de barcos en Blanes (Costa Brava) y Boat Club");
+    expect(tag(r.text, /<h1>([^<]+)<\/h1>/)).toBe("Alquiler de barcos, Boat Club\ny escuela náutica en Blanes, Costa Brava");
     // The school is never promised in present tense in the title/description.
     expect(desc).not.toMatch(/escuela/i);
   });

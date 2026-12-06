@@ -2,7 +2,7 @@ import type { Translations } from "../lib/translations";
 
 export const en: Translations = {
   nav: {
-    school: "School",
+    school: "Nautical School",
     home: "Home",
     licensedBoats: "Licensed boats",
     captained: "With skipper",
@@ -32,7 +32,7 @@ export const en: Translations = {
     altFallback: "Boating experience photo on the Costa Brava by {name}",
   },
   hero: {
-    title: "Boat Rental, Boat Club and Nautical School in Blanes",
+    title: "Boat Rental, Boat Club\nand Nautical School in Blanes, Costa Brava",
     // Also the SSR/GEO fallback paragraph for locales without summaryGeo
     // (server/seoInjector.ts reads summaryGeo ?? subtitle for the home body).
     subtitle:
@@ -46,7 +46,7 @@ export const en: Translations = {
       "The basic Navigation Licence is enough. We verify foreign titles online before you book.",
     bookNow: "Check Availability",
     findYourBoat: "Book now",
-    ctaTitulin: "Want your licence?",
+    ctaTitulin: "Want your boating licence?",
     // Shown only while isLicenseFreeEraActive() (RD 1188/2025, until 2026-09-30).
     licenseFreeUntil: "No licence yet? Until September 30 you can still rent without one.",
     licenseFreeUntilCta: "See licence-free boats",
@@ -6681,7 +6681,7 @@ export const en: Translations = {
   titulinSection: {
     title: "What the titulín is and which boats you can take",
     subtitle: "An entry-level boat licence: 6 hours at an authorised school, no exam, and valid for life. With it you skipper our three licensed powerboats.",
-    ctaPrimary: "What the titulín is",
+    ctaPrimary: "What is the titulín?",
     captainedLine: "Rather not take the helm?",
     captainedCta: "Go out with a professional skipper",
   },
@@ -6698,7 +6698,7 @@ export const en: Translations = {
       },
       {
         name: "Boat Club",
-        status: "A shared boat with a monthly fee from €220. Waitlist open, nothing is charged.",
+        status: "Shared boat from €220 a month. Waitlist open, no charge.",
         cta: "See the Boat Club",
         imageAlt: "Three friends sailing on a boat in a Costa Brava cove",
       },

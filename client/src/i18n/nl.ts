@@ -2,7 +2,7 @@ import type { Translations } from "../lib/translations";
 
 export const nl: Translations = {
   nav: {
-    school: "School",
+    school: "Vaarschool",
     home: "Home",
     licensedBoats: "Boten met vaarbewijs",
     captained: "Met schipper",
@@ -32,7 +32,7 @@ export const nl: Translations = {
     altFallback: "Foto van een vaarervaring aan de Costa Brava door {name}",
   },
   hero: {
-    title: "Boot huren, Boat Club en vaarschool in Blanes",
+    title: "Boot huren, Boat Club\nen vaarschool in Blanes, Costa Brava",
     subtitle:
       "Huur een motorboot in de haven van Blanes en vaar hem zelf: tot 115 pk, 7 plaatsen en vrije vaart tot Tossa de Mar. De basis Licencia de Navegación of een gelijkwaardig buitenlands vaarbewijs volstaat, en wij verifiëren het online voordat je boekt. Nog geen vaarbewijs? Dan vaar je met een professionele schipper.",
     subtitleLine1: "Huur een motorboot, deel een boot als lid of haal je vaarbewijs.",
@@ -6652,7 +6652,7 @@ export const nl: Translations = {
   titulinSection: {
     title: "Wat de titulín is en welke boten je ermee vaart",
     subtitle: "Instapvaarbewijs: 6 uur bij een erkende school, zonder examen en levenslang geldig. Daarmee vaar je met onze drie boten met vaarbewijs.",
-    ctaPrimary: "Wat de titulín is",
+    ctaPrimary: "Wat is de titulín?",
     captainedLine: "Liever niet zelf aan het roer?",
     captainedCta: "Vaar mee met een professionele schipper",
   },
@@ -6669,7 +6669,7 @@ export const nl: Translations = {
       },
       {
         name: "Boat Club",
-        status: "Een gedeelde boot met een maandelijkse bijdrage vanaf 220 €. Wachtlijst open, er wordt niets afgeschreven.",
+        status: "Gedeelde boot vanaf 220 € per maand. Wachtlijst open, geen kosten.",
         cta: "Bekijk de Boat Club",
         imageAlt: "Drie vrienden varen met een boot door een baai van de Costa Brava",
       },

@@ -6702,18 +6702,21 @@ export const en: Translations = {
       {
         name: "Boat rental",
         status: "With a licence or a skipper\nBy the hour from Blanes harbour",
+        statusShort: "With a licence or a skipper\nBy the hour from Blanes",
         cta: "See the fleet",
         imageAlt: "Rental boat anchored in a Costa Brava cove",
       },
       {
         name: "Boat Club",
         status: "Shared boat from €220 a month\nWaitlist open!",
+        statusShort: "Shared boat from €220/month\nWaitlist open!",
         cta: "See the Boat Club",
         imageAlt: "Helm of a boat in Blanes harbour",
       },
       {
         name: "Nautical school",
         status: "Coming soon to Blanes harbour\nNo enrolment or open places yet",
+        statusShort: "Coming soon to Blanes\nNo enrolment or places yet",
         cta: "See the school",
         imageAlt: "Hands on the helm of a boat under way",
       },

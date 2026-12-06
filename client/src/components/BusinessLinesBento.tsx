@@ -77,16 +77,30 @@ export default function BusinessLinesBento() {
                   className="absolute inset-0 -z-10 bg-gradient-to-t from-black/70 via-black/25 to-transparent max-sm:bg-gradient-to-b max-sm:from-black/65 max-sm:via-black/25"
                   aria-hidden="true"
                 />
-                <div className="flex flex-col items-start gap-2.5 p-5 sm:p-6 max-sm:items-center max-sm:gap-3 max-sm:px-5 max-sm:pt-7">
+                <div className="flex flex-col items-start gap-2.5 p-5 sm:p-6 max-sm:items-center max-sm:gap-3 max-sm:px-4 max-sm:pt-7">
                   <h3 className="font-heading text-2xl font-semibold leading-tight tracking-tight text-balance [text-shadow:0_1px_12px_rgba(0,0,0,0.35)] sm:text-3xl">
                     {tile.name}
                   </h3>
                   <p
-                    className={`max-w-md whitespace-pre-line text-white text-pretty [text-shadow:0_1px_8px_rgba(0,0,0,0.45)] ${
+                    className={`max-w-md whitespace-pre-line text-white text-pretty max-sm:text-[clamp(11.5px,3.7vw,15px)] [text-shadow:0_1px_8px_rgba(0,0,0,0.45)] ${
                       big ? "text-base sm:text-lg" : "text-[15px]"
                     }`}
                   >
-                    {tile.status}
+                    {tile.statusShort ? (
+                      <>
+                        {/* Phones: two short lines that never wrap, so it is two lines on any screen. */}
+                        <span className="sm:hidden">
+                          {tile.statusShort.split("\n").map(line => (
+                            <span key={line} className="block whitespace-nowrap">
+                              {line}
+                            </span>
+                          ))}
+                        </span>
+                        <span className="max-sm:hidden">{tile.status}</span>
+                      </>
+                    ) : (
+                      tile.status
+                    )}
                   </p>
                   <span className="inline-flex min-h-10 items-center gap-2 text-sm font-semibold max-sm:mt-1 max-sm:min-h-11 max-sm:justify-center max-sm:rounded-[22px] max-sm:bg-white max-sm:px-[18px] max-sm:text-foreground">
                     {tile.cta}

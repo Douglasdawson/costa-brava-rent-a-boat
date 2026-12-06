@@ -6667,18 +6667,21 @@ export const it: Translations = {
       {
         name: "Noleggio barche",
         status: "Con patente o skipper\nA ore dal porto di Blanes",
+        statusShort: "Con patente o skipper\nA ore da Blanes",
         cta: "Vedi la flotta",
         imageAlt: "Barca a noleggio ormeggiata in una cala della Costa Brava",
       },
       {
         name: "Boat Club",
         status: "Barca condivisa da 220 € al mese\nLista d'attesa aperta!",
+        statusShort: "Barca condivisa da 220 €/mese\nLista d'attesa aperta!",
         cta: "Scopri il Boat Club",
         imageAlt: "Postazione di guida di una barca nel porto di Blanes",
       },
       {
         name: "Scuola nautica",
         status: "Presto nel porto di Blanes\nNon ci sono ancora iscrizioni né posti aperti",
+        statusShort: "Presto a Blanes\nAncora nessuna iscrizione",
         cta: "Vedi la scuola",
         imageAlt: "Mani al timone di una barca in navigazione",
       },

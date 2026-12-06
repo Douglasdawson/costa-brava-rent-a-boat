@@ -6677,18 +6677,21 @@ export const de: Translations = {
       {
         name: "Bootsverleih",
         status: "Mit Führerschein oder Skipper\nStundenweise ab dem Hafen von Blanes",
+        statusShort: "Mit Führerschein oder Skipper\nStundenweise ab Blanes",
         cta: "Flotte ansehen",
         imageAlt: "Mietboot vor Anker in einer Bucht der Costa Brava",
       },
       {
         name: "Boat Club",
         status: "Geteiltes Boot ab 220 € im Monat\nWarteliste offen!",
+        statusShort: "Geteiltes Boot ab 220 €/Monat\nWarteliste offen!",
         cta: "Boat Club ansehen",
         imageAlt: "Steuerstand eines Boots im Hafen von Blanes",
       },
       {
         name: "Nautikschule",
         status: "Demnächst im Hafen von Blanes\nNoch keine Anmeldung und keine offenen Plätze",
+        statusShort: "Demnächst in Blanes\nNoch keine Anmeldung",
         cta: "Schule ansehen",
         imageAlt: "Hände am Steuer eines fahrenden Boots",
       },

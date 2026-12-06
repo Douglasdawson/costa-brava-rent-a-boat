@@ -6675,18 +6675,21 @@ export const fr: Translations = {
       {
         name: "Location de bateaux",
         status: "Avec permis ou skipper\nÀ l'heure depuis le port de Blanes",
+        statusShort: "Avec permis ou skipper\nÀ l'heure depuis Blanes",
         cta: "Voir la flotte",
         imageAlt: "Bateau de location ancré dans une crique de la Costa Brava",
       },
       {
         name: "Boat Club",
         status: "Bateau partagé dès 220 € par mois\nListe d'attente ouverte !",
+        statusShort: "Bateau partagé dès 220 €/mois\nListe d'attente ouverte !",
         cta: "Découvrir le Boat Club",
         imageAlt: "Poste de pilotage d'un bateau dans le port de Blanes",
       },
       {
         name: "École nautique",
         status: "Bientôt au port de Blanes\nPas encore d'inscription ni de places ouvertes",
+        statusShort: "Bientôt à Blanes\nPas encore d'inscriptions",
         cta: "Voir l'école",
         imageAlt: "Mains sur la barre d'un bateau en navigation",
       },

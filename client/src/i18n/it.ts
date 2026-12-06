@@ -33,6 +33,8 @@ export const it: Translations = {
   },
   hero: {
     title: "Noleggio barche, Boat Club\ne scuola nautica a Blanes, Costa Brava",
+    /** Phone-only H1 (under sm): the full `title` stays in the DOM as screen-reader text. */
+    titleShort: "Noleggio, Boat Club\nScuola nautica",
     subtitle:
       "Noleggia un motoscafo nel porto di Blanes e pilotalo tu stesso: fino a 115 CV, 7 posti e rotta libera fino a Tossa de Mar. Basta la Licencia de Navegación di base o un titolo estero equivalente, che verifichiamo online prima che tu prenoti. Non hai ancora la patente? Esci con uno skipper professionista.",
     subtitleLine1:

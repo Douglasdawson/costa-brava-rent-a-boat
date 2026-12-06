@@ -67,7 +67,17 @@ export default function Hero() {
             <h1
               className="mb-5 font-heading font-semibold leading-[1.05] tracking-[-0.025em] text-primary-foreground text-balance animate-in slide-in-from-bottom-3 duration-700 motion-reduce:animate-none [text-shadow:0_2px_28px_rgba(0,0,0,0.38)] hyphens-manual break-words text-[clamp(2.25rem,5.2vw_+_0.5rem,4.25rem)] md:whitespace-pre-line md:text-[clamp(1.75rem,3.9vw,3rem)]"
             >
-              {t.hero.title}
+              {t.hero.titleShort ? (
+                <>
+                  {/* Phone: the short two-line version is what you see; the full title stays as text for assistive tech and crawlers. */}
+                  <span aria-hidden="true" className="whitespace-pre-line sm:hidden">
+                    {t.hero.titleShort}
+                  </span>
+                  <span className="max-sm:sr-only">{t.hero.title}</span>
+                </>
+              ) : (
+                t.hero.title
+              )}
             </h1>
 
             {t.hero.summaryShort && (

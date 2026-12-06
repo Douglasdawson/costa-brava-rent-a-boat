@@ -33,6 +33,8 @@ export const de: Translations = {
   },
   hero: {
     title: "Bootsverleih, Boat Club\nund Nautikschule in Blanes, Costa Brava",
+    /** Phone-only H1 (under sm): the full `title` stays in the DOM as screen-reader text. */
+    titleShort: "Bootsverleih, Boat Club\nNautikschule",
     subtitle:
       "Mieten Sie ein Motorboot im Hafen von Blanes und steuern Sie es selbst: bis zu 115 PS, 7 Plätze und freie Fahrt bis Tossa de Mar. Die einfache Licencia de Navegación oder ein gleichwertiger ausländischer Schein genügt, und wir prüfen ihn online vor Ihrer Buchung. Noch keinen Schein? Dann fahren Sie mit einem professionellen Skipper.",
     subtitleLine1:

@@ -33,6 +33,8 @@ export const ru: Translations = {
   },
   hero: {
     title: "Аренда лодок, Boat Club\nи морская школа в Бланесе, Коста-Брава",
+    /** Phone-only H1 (under sm): the full `title` stays in the DOM as screen-reader text. */
+    titleShort: "Аренда, Boat Club\nМорская школа",
     subtitle:
       "Арендуйте катер в порту Бланес и управляйте им сами: до 115 л.с., 7 мест и свободный курс до Тосса-де-Мар. Достаточно базовой Licencia de Navegación или эквивалентного иностранного удостоверения, которое мы проверяем онлайн до бронирования. Ещё нет прав? Вы выходите в море с профессиональным капитаном.",
     subtitleLine1:

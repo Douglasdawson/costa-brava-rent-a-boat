@@ -33,6 +33,8 @@ export const ca: Translations = {
   },
   hero: {
     title: "Lloguer de vaixells, Boat Club\ni escola nàutica a Blanes, Costa Brava",
+    /** Phone-only H1 (under sm): the full `title` stays in the DOM as screen-reader text. */
+    titleShort: "Lloguer, Boat Club\nEscola nàutica",
     subtitle:
       "Lloga una llanxa al port de Blanes i pilota-la tu mateix: fins a 115 CV, 7 places i rumb lliure fins a Tossa de Mar. N'hi ha prou amb la Llicència de Navegació o un títol estranger equivalent, que verifiquem en línia abans que reservis. Encara no tens títol? Surts amb patró professional.",
     subtitleLine1:

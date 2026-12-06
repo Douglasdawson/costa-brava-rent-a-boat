@@ -33,6 +33,8 @@ export const nl: Translations = {
   },
   hero: {
     title: "Boot huren, Boat Club\nen vaarschool in Blanes, Costa Brava",
+    /** Phone-only H1 (under sm): the full `title` stays in the DOM as screen-reader text. */
+    titleShort: "Boot huren, Boat Club\nVaarschool",
     subtitle:
       "Huur een motorboot in de haven van Blanes en vaar hem zelf: tot 115 pk, 7 plaatsen en vrije vaart tot Tossa de Mar. De basis Licencia de Navegación of een gelijkwaardig buitenlands vaarbewijs volstaat, en wij verifiëren het online voordat je boekt. Nog geen vaarbewijs? Dan vaar je met een professionele schipper.",
     subtitleLine1: "Huur een motorboot, deel een boot als lid of haal je vaarbewijs.",

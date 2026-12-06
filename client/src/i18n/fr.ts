@@ -33,6 +33,8 @@ export const fr: Translations = {
   },
   hero: {
     title: "Location de bateaux, Boat Club\net école nautique à Blanes, Costa Brava",
+    /** Phone-only H1 (under sm): the full `title` stays in the DOM as screen-reader text. */
+    titleShort: "Location, Boat Club\nÉcole nautique",
     subtitle:
       "Louez un bateau à moteur au port de Blanes et pilotez-le vous-même : jusqu'à 115 CV, 7 places et cap libre jusqu'à Tossa de Mar. La Licencia de Navegación de base ou un titre étranger équivalent suffit, et nous le vérifions en ligne avant votre réservation. Pas encore de permis ? Vous partez avec un skipper professionnel.",
     subtitleLine1:

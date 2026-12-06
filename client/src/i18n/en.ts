@@ -33,6 +33,8 @@ export const en: Translations = {
   },
   hero: {
     title: "Boat Rental, Boat Club\nand Nautical School in Blanes, Costa Brava",
+    /** Phone-only H1 (under sm): the full `title` stays in the DOM as screen-reader text. */
+    titleShort: "Boat rental, Boat Club\nNautical school",
     // Also the SSR/GEO fallback paragraph for locales without summaryGeo
     // (server/seoInjector.ts reads summaryGeo ?? subtitle for the home body).
     subtitle:

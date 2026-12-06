@@ -152,6 +152,7 @@ export interface Translations {
     summaryGeo?: string;
     /** Visible "at a glance" heading above summaryGeo (home) and a one-sentence screen-reader line in the hero. */
     summaryTitle?: string;
+    titleShort?: string;
     summaryShort?: string;
     /** From 2026-10-01 (RD 1188/2025): licence-free boats are withdrawn. */
     summaryGeoPostEra?: string;

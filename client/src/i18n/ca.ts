@@ -6646,21 +6646,21 @@ export const ca: Translations = {
     tiles: [
       {
         name: "Lloguer de vaixells",
-        status: "Amb titulació o amb patró, per hores des del port de Blanes.",
+        status: "Amb titulació o patró\nPer hores des del port de Blanes",
         cta: "Veure la flota",
-        imageAlt: "Llanxa de lloguer navegant per la costa de Blanes",
+        imageAlt: "Vaixell de lloguer fondejat en una cala de la Costa Brava",
       },
       {
         name: "Boat Club",
         status: "Un vaixell compartit amb quota mensual des de 220 €. Llista d'espera oberta, no es cobra res.",
         cta: "Veure el Boat Club",
-        imageAlt: "Tres amics navegant en un vaixell per una cala de la Costa Brava",
+        imageAlt: "Lloc de comandament d'un vaixell al port de Blanes",
       },
       {
         name: "Escola nàutica",
         status: "Obrirà al port de Blanes. Encara no hi ha matrícula ni places obertes.",
         cta: "Veure el titulí",
-        imageAlt: "Vista del port i la costa de Blanes",
+        imageAlt: "Mans al timó d'un vaixell navegant",
       },
     ],
   },

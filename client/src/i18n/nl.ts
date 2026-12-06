@@ -6663,21 +6663,21 @@ export const nl: Translations = {
     tiles: [
       {
         name: "Boot huren",
-        status: "Met vaarbewijs of met schipper, per uur vanuit de haven van Blanes.",
+        status: "Met vaarbewijs of schipper\nPer uur vanuit de haven van Blanes",
         cta: "Bekijk de vloot",
-        imageAlt: "Huurboot die langs de kust van Blanes vaart",
+        imageAlt: "Huurboot voor anker in een baai van de Costa Brava",
       },
       {
         name: "Boat Club",
         status: "Een gedeelde boot met een maandelijkse bijdrage vanaf 220 €. Wachtlijst open, er wordt niets afgeschreven.",
         cta: "Bekijk de Boat Club",
-        imageAlt: "Drie vrienden varen met een boot door een baai van de Costa Brava",
+        imageAlt: "Stuurstand van een boot in de haven van Blanes",
       },
       {
         name: "Vaarschool",
         status: "Ze opent in de haven van Blanes. Er is nog geen inschrijving en er zijn nog geen plekken open.",
         cta: "Bekijk de titulín",
-        imageAlt: "Uitzicht op de haven en kust van Blanes",
+        imageAlt: "Handen aan het stuur van een varende boot",
       },
     ],
   },

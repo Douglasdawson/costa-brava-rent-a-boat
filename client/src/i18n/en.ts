@@ -6692,21 +6692,21 @@ export const en: Translations = {
     tiles: [
       {
         name: "Boat rental",
-        status: "With a licence or with a skipper, by the hour from Blanes harbour.",
+        status: "With a licence or a skipper\nBy the hour from Blanes harbour",
         cta: "See the fleet",
-        imageAlt: "Rental boat cruising along the Blanes coast",
+        imageAlt: "Rental boat anchored in a Costa Brava cove",
       },
       {
         name: "Boat Club",
         status: "A shared boat with a monthly fee from €220. Waitlist open, nothing is charged.",
         cta: "See the Boat Club",
-        imageAlt: "Three friends sailing on a boat in a Costa Brava cove",
+        imageAlt: "Helm of a boat in Blanes harbour",
       },
       {
         name: "Nautical school",
         status: "It will open in Blanes harbour. There is no enrolment or open places yet.",
         cta: "See the titulín",
-        imageAlt: "View of Blanes harbour and coast",
+        imageAlt: "Hands on the helm of a boat under way",
       },
     ],
   },

@@ -7061,21 +7061,21 @@ export const es: Translations = {
     tiles: [
       {
         name: "Alquiler de barcos",
-        status: "Con titulación o con patrón, por horas desde el puerto de Blanes.",
+        status: "Con titulación o patrón\nPor horas desde el puerto de Blanes",
         cta: "Ver la flota",
-        imageAlt: "Lancha de alquiler navegando por la costa de Blanes",
+        imageAlt: "Barco de alquiler fondeado en una cala de la Costa Brava",
       },
       {
         name: "Boat Club",
         status: "Un barco compartido con cuota mensual desde 220 €. Lista de espera abierta, no se cobra nada.",
         cta: "Ver el Boat Club",
-        imageAlt: "Tres amigos navegando en un barco por una cala de la Costa Brava",
+        imageAlt: "Puesto de mando de un barco en el puerto de Blanes",
       },
       {
         name: "Escuela náutica",
         status: "Abrirá en el puerto de Blanes. Todavía no hay matrícula ni plazas abiertas.",
         cta: "Ver el titulín",
-        imageAlt: "Vista del puerto y la costa de Blanes",
+        imageAlt: "Manos al timón de un barco navegando",
       },
     ],
   },

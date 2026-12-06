@@ -10,10 +10,13 @@ import { useLanguage } from "@/hooks/use-language";
  * enrolment, the club has no member counts, no insurance claims and no "unlimited".
  */
 const IMAGES = [
-  "/images/boats/mingolla/alquiler-barco-mingolla-brava-19-rent-a-boat-costa-brava-blanes-lateral-navegando.webp",
-  "/images/boat-club/boat-club-blanes-socios.webp",
-  "/images/locations/hero-blanes-mobile.webp",
+  "/images/alquiler-barco-brava-familia-cala-costa-brava.webp",
+  "/images/boat-club/boat-club-blanes-consola-puerto.webp",
+  "/images/escuela-nautica-blanes-timon.webp",
 ];
+
+// Vertical source photos are cropped to landscape by object-cover; this picks the visible band.
+const POSITIONS = ["center", "center", "50% 78%"];
 
 const TILE_BASE =
   "group relative isolate flex min-h-[320px] flex-col md:min-h-0 justify-end overflow-hidden rounded-2xl text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cta";
@@ -50,6 +53,7 @@ export default function BusinessLinesBento() {
                   height={800}
                   loading="lazy"
                   decoding="async"
+                  style={{ objectPosition: POSITIONS[i] }}
                   className="absolute inset-0 -z-10 h-full w-full object-cover motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:scale-[1.03]"
                 />
                 {/* Scrim: keeps the white copy above 4.5:1 whatever the photo behind it */}
@@ -62,7 +66,7 @@ export default function BusinessLinesBento() {
                     {tile.name}
                   </h3>
                   <p
-                    className={`max-w-md text-white text-pretty [text-shadow:0_1px_8px_rgba(0,0,0,0.45)] ${
+                    className={`max-w-md whitespace-pre-line text-white text-pretty [text-shadow:0_1px_8px_rgba(0,0,0,0.45)] ${
                       big ? "text-base sm:text-lg" : "text-[15px]"
                     }`}
                   >

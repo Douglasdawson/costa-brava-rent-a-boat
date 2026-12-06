@@ -149,7 +149,7 @@ export default function TitulinSection() {
       >
         {s.title}
       </h2>
-      <p className={`mx-auto mt-5 max-w-xl text-base text-pretty sm:text-lg ${ON_NAVY_SOFT}`}>
+      <p className={`mx-auto mt-5 max-w-xl text-base text-pretty sm:text-lg lg:max-w-3xl ${ON_NAVY_SOFT}`}>
         {s.subtitle}
       </p>
 

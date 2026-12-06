@@ -507,8 +507,8 @@ function FleetSection({ excludeActivities = false }: FleetSectionProps) {
           const btn =
             "inline-flex min-h-12 w-full sm:w-auto items-center justify-center gap-2 rounded-full px-6 py-3 text-sm sm:text-base font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-background focus-visible:ring-offset-2 focus-visible:ring-offset-cta";
           return (
-            <div className="mx-2 sm:mx-0 rounded-2xl bg-cta p-6 sm:p-8 lg:px-10 lg:py-9 text-primary-foreground dark:text-background flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
-              <div className="text-center lg:text-left">
+            <div className="mx-2 sm:mx-0 rounded-2xl bg-cta p-6 sm:p-8 lg:px-10 lg:py-9 text-primary-foreground dark:text-background flex flex-col items-center gap-6">
+              <div className="text-center">
                 <h3 className="font-heading text-2xl sm:text-3xl font-semibold tracking-tight text-balance">
                   {headline}
                 </h3>
@@ -516,7 +516,7 @@ function FleetSection({ excludeActivities = false }: FleetSectionProps) {
                   <p className="mt-2 text-base opacity-80 text-pretty dark:opacity-100">{sub}</p>
                 )}
               </div>
-              <div className="flex flex-col sm:flex-row sm:flex-wrap gap-3 lg:justify-end">
+              <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:flex-wrap sm:justify-center">
                 <button
                   className={`${btn} bg-whatsapp text-cta dark:text-background hover:brightness-95`}
                   onClick={() => openWhatsApp(t.fleet.whatsappHelpPrefill)}

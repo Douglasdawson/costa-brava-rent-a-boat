@@ -25,13 +25,16 @@ export const useIsPhone = () =>
 
 /**
  * Tracks which tile is in view and lets the dots jump to one. With `autoplayMs` it also advances by
- * itself (looping), but only while the row is on screen and the tab is visible, never with
- * prefers-reduced-motion, and for good once the visitor touches, scrolls or focuses it.
- * Where the row does not overflow (sm and up) there is nothing to scroll, so it never ticks.
+ * itself (looping): the active dot fills over that time (GalleryDots) and its end moves to the next
+ * tile, so the bar and the slide never drift apart. It only plays while the row is on screen and the
+ * tab is visible, never with prefers-reduced-motion, and stops for good once the visitor touches,
+ * scrolls or focuses it. Where the row does not overflow (sm and up) it never plays.
  */
 export function usePhoneGallery(count: number, autoplayMs?: number) {
   const ref = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
+  const [playing, setPlaying] = useState(false);
+  const stopped = useRef(false);
   const step = () => {
     const el = ref.current;
     const first = el?.children[0] as HTMLElement | undefined;
@@ -42,52 +45,83 @@ export function usePhoneGallery(count: number, autoplayMs?: number) {
     const w = step();
     if (ref.current && w) setActive(Math.min(count - 1, Math.round(ref.current.scrollLeft / w)));
   };
+  const smooth = () =>
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
   const goTo = (i: number) => {
     stopped.current = true;
-    ref.current?.scrollTo({
-      left: i * step(),
-      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
-    });
+    setPlaying(false);
+    ref.current?.scrollTo({ left: i * step(), behavior: smooth() });
   };
-  const stopped = useRef(false);
+  const advance = () =>
+    ref.current?.scrollTo({ left: ((active + 1) % count) * step(), behavior: smooth() });
+
   useEffect(() => {
     const el = ref.current;
     if (!el || !autoplayMs || count < 2) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     let inView = false;
-    const io = new IntersectionObserver(([e]) => (inView = e.isIntersecting), { threshold: 0.6 });
+    const recompute = () =>
+      setPlaying(
+        !stopped.current && inView && !document.hidden && el.scrollWidth > el.clientWidth + 1
+      );
+    const io = new IntersectionObserver(([e]) => {
+      inView = e.isIntersecting;
+      recompute();
+    }, { threshold: 0.6 });
     io.observe(el);
-    const stop = () => (stopped.current = true);
+    const stop = () => {
+      stopped.current = true;
+      recompute();
+    };
     const events = ["pointerdown", "touchstart", "wheel", "keydown", "focusin"] as const;
     events.forEach(ev => el.addEventListener(ev, stop, { passive: true }));
-    const id = window.setInterval(() => {
-      const w = step();
-      if (stopped.current || !inView || document.hidden || !w || el.scrollWidth <= el.clientWidth + 1)
-        return;
-      const next = (Math.round(el.scrollLeft / w) + 1) % count;
-      el.scrollTo({ left: next * w, behavior: "smooth" });
-    }, autoplayMs);
+    document.addEventListener("visibilitychange", recompute);
+    window.addEventListener("resize", recompute);
     return () => {
-      window.clearInterval(id);
       io.disconnect();
       events.forEach(ev => el.removeEventListener(ev, stop));
+      document.removeEventListener("visibilitychange", recompute);
+      window.removeEventListener("resize", recompute);
     };
   }, [autoplayMs, count]);
+
   const reset = useCallback(() => {
     ref.current?.scrollTo({ left: 0 });
     setActive(0);
   }, []);
-  return { ref, active, onScroll, goTo, reset };
+  return { ref, active, onScroll, goTo, reset, advance, progressMs: playing ? autoplayMs : undefined };
+}
+
+/** The active dot's fill: grows over `ms` and calls `onDone` when full. Remounted per tile. */
+function DotFill({ ms, onDone }: { ms: number; onDone: () => void }) {
+  const [go, setGo] = useState(false);
+  useEffect(() => {
+    const id = requestAnimationFrame(() => setGo(true));
+    return () => cancelAnimationFrame(id);
+  }, []);
+  return (
+    <span
+      aria-hidden="true"
+      onTransitionEnd={onDone}
+      className="block h-full w-full origin-left rounded-full bg-foreground"
+      style={{ transform: `scaleX(${go ? 1 : 0})`, transition: go ? `transform ${ms}ms linear` : "none" }}
+    />
+  );
 }
 
 export function GalleryDots({
   labels,
   active,
   onSelect,
+  progressMs,
+  onAdvance,
 }: {
   labels: string[];
   active: number;
   onSelect: (i: number) => void;
+  /** While set, the active dot is a progress bar that fills in this many ms, then calls onAdvance. */
+  progressMs?: number;
+  onAdvance?: () => void;
 }) {
   if (labels.length < 2) return null;
   return (
@@ -102,10 +136,14 @@ export function GalleryDots({
           className="flex size-8 items-center justify-center"
         >
           <span
-            className={`block h-2 rounded-full transition-all duration-300 motion-reduce:transition-none ${
-              active === i ? "w-5 bg-foreground" : "w-2 bg-foreground/25"
+            className={`block h-2 overflow-hidden rounded-full transition-all duration-300 motion-reduce:transition-none ${
+              active === i ? (progressMs ? "w-5 bg-foreground/25" : "w-5 bg-foreground") : "w-2 bg-foreground/25"
             }`}
-          />
+          >
+            {active === i && progressMs && onAdvance && (
+              <DotFill key={`${i}-${progressMs}`} ms={progressMs} onDone={onAdvance} />
+            )}
+          </span>
         </button>
       ))}
     </div>

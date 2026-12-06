@@ -115,6 +115,8 @@ export default function BusinessLinesBento() {
           labels={s.tiles.map(tile => tile.name)}
           active={gallery.active}
           onSelect={gallery.goTo}
+          progressMs={gallery.progressMs}
+          onAdvance={gallery.advance}
         />
       </div>
     </section>

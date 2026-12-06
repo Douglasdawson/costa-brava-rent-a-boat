@@ -4,6 +4,7 @@ import { useVirtualizer } from "@tanstack/react-virtual";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
 import BoatCard from "./BoatCard";
 import { Skeleton } from "@/components/ui/skeleton";
+import { GalleryDots, PHONE_ITEM, PHONE_SCROLLER, usePhoneGallery } from "@/components/ui/phone-gallery";
 import { Card } from "@/components/ui/card";
 import { openWhatsApp } from "@/utils/whatsapp";
 import { useLocation } from "wouter";
@@ -344,6 +345,11 @@ function FleetSection({ excludeActivities = false }: FleetSectionProps) {
     return filtered;
   }, [boats, licenseFilter, showLicenseFilter]);
 
+  // Phones show the fleet as a swipeable tile row; a filter change starts it from the first tile.
+  const gallery = usePhoneGallery(sortedBoats.length);
+  const resetGallery = gallery.reset;
+  useEffect(() => resetGallery(), [licenseFilter, resetGallery]);
+
   const handleBooking = useCallback(
     (boatId: string) => {
       trackBoatClickedFromFleet(boatId, "book");
@@ -456,10 +462,12 @@ function FleetSection({ excludeActivities = false }: FleetSectionProps) {
 
         {isLoading ? (
           <div
-            className={`grid grid-cols-1 sm:grid-cols-2 ${sortedBoats.length % 3 === 0 ? "min-[900px]:grid-cols-3" : "min-[900px]:grid-cols-4"} gap-4 sm:gap-6 xl:gap-8 mb-10 sm:mb-14 lg:mb-16`}
+            className={`grid grid-cols-1 sm:grid-cols-2 ${sortedBoats.length % 3 === 0 ? "min-[900px]:grid-cols-3" : "min-[900px]:grid-cols-4"} gap-4 sm:gap-6 xl:gap-8 mb-10 sm:mb-14 lg:mb-16 ${PHONE_SCROLLER}`}
           >
             {Array.from({ length: 6 }).map((_, i) => (
-              <BoatCardSkeleton key={i} />
+              <div key={i} className={PHONE_ITEM}>
+                <BoatCardSkeleton />
+              </div>
             ))}
           </div>
         ) : sortedBoats.length > VIRTUALIZATION_THRESHOLD ? (
@@ -471,10 +479,12 @@ function FleetSection({ excludeActivities = false }: FleetSectionProps) {
           />
         ) : (
           <div
-            className={`grid grid-cols-1 sm:grid-cols-2 ${sortedBoats.length % 3 === 0 ? "min-[900px]:grid-cols-3" : "min-[900px]:grid-cols-4"} gap-4 sm:gap-6 xl:gap-8 mb-10 sm:mb-14 lg:mb-16`}
+            className={`grid grid-cols-1 sm:grid-cols-2 ${sortedBoats.length % 3 === 0 ? "min-[900px]:grid-cols-3" : "min-[900px]:grid-cols-4"} gap-4 sm:gap-6 xl:gap-8 mb-3 sm:mb-14 lg:mb-16 ${PHONE_SCROLLER}`}
+            ref={gallery.ref}
+            onScroll={gallery.onScroll}
           >
             {sortedBoats.map(boat => (
-              <div key={boat.id}>
+              <div key={boat.id} className={PHONE_ITEM}>
                 <BoatCard
                   {...boat}
                   isPopular={boat.id === popularBoatId}
@@ -483,6 +493,15 @@ function FleetSection({ excludeActivities = false }: FleetSectionProps) {
                 />
               </div>
             ))}
+          </div>
+        )}
+        {sortedBoats.length <= VIRTUALIZATION_THRESHOLD && (
+          <div className="mb-10 sm:mb-0">
+            <GalleryDots
+              labels={sortedBoats.map(b => b.name)}
+              active={gallery.active}
+              onSelect={gallery.goTo}
+            />
           </div>
         )}
         {sortedBoats.length === 0 && !isLoading && (

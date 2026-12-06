@@ -1,8 +1,8 @@
-import { useRef, useState } from "react";
 import { Link } from "wouter";
 import { ArrowRight } from "lucide-react";
 import { useTranslations } from "@/lib/translations";
 import { useLanguage } from "@/hooks/use-language";
+import { GalleryDots, PHONE_SCROLLER, usePhoneGallery } from "@/components/ui/phone-gallery";
 
 /**
  * Home, right under the hero: the three business lines as a bento (boat rental, Boat Club,
@@ -12,7 +12,8 @@ import { useLanguage } from "@/hooks/use-language";
  *
  * Phones (under sm): the tiles become a horizontal scroll-snap gallery in the style of Apple's
  * media-card gallery: caption on top and centred, a white pill CTA, the photo free below, the next
- * card peeking in, dots underneath. From sm up it is the bento it always was.
+ * card peeking in, dots underneath; it advances by itself every 3 s until the visitor takes over.
+ * From sm up it is the bento it always was.
  */
 const IMAGES = [
   "/images/alquiler-barco-brava-familia-cala-costa-brava.webp",
@@ -29,8 +30,6 @@ const TILE_BASE =
 // Phone-only layer on top of TILE_BASE (every class is max-sm: so sm and up are untouched).
 const TILE_PHONE =
   "max-sm:min-h-[28rem] max-sm:w-[84%] max-sm:shrink-0 max-sm:snap-start max-sm:justify-start max-sm:text-center";
-const SCROLLER_PHONE =
-  "max-sm:-mx-4 max-sm:flex max-sm:snap-x max-sm:snap-mandatory max-sm:gap-3 max-sm:overflow-x-auto max-sm:px-4 max-sm:pb-1 max-sm:scroll-px-4 max-sm:[scrollbar-width:none] max-sm:[&::-webkit-scrollbar]:hidden";
 
 export default function BusinessLinesBento() {
   const t = useTranslations();
@@ -40,25 +39,7 @@ export default function BusinessLinesBento() {
   // Boats tile jumps to the fleet, which sits right below this section.
   const hrefs = ["#fleet", localizedPath("boatClub"), localizedPath("navigationLicense")];
 
-  // Phone gallery: which card is in view (for the dots) and a way to jump to one.
-  const scroller = useRef<HTMLDivElement>(null);
-  const [active, setActive] = useState(0);
-  const step = () => {
-    const el = scroller.current;
-    const first = el?.children[0] as HTMLElement | undefined;
-    if (!el || !first) return 0;
-    return first.offsetWidth + (parseFloat(getComputedStyle(el).columnGap) || 0);
-  };
-  const onScroll = () => {
-    const el = scroller.current;
-    const w = step();
-    if (el && w) setActive(Math.min(s.tiles.length - 1, Math.round(el.scrollLeft / w)));
-  };
-  const goTo = (i: number) =>
-    scroller.current?.scrollTo({
-      left: i * step(),
-      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
-    });
+  const gallery = usePhoneGallery(s.tiles.length, 3000);
 
   return (
     <section
@@ -73,9 +54,9 @@ export default function BusinessLinesBento() {
         </h2>
 
         <div
-          ref={scroller}
-          onScroll={onScroll}
-          className={`grid grid-cols-1 gap-4 md:h-[640px] md:grid-cols-3 md:grid-rows-2 ${SCROLLER_PHONE}`}
+          ref={gallery.ref}
+          onScroll={gallery.onScroll}
+          className={`grid grid-cols-1 gap-4 md:h-[640px] md:grid-cols-3 md:grid-rows-2 ${PHONE_SCROLLER}`}
         >
           {s.tiles.map((tile, i) => {
             const big = i === 0;
@@ -130,25 +111,11 @@ export default function BusinessLinesBento() {
           })}
         </div>
 
-        {/* Phone-only dots; the cards stay plain links, so no tab semantics are needed. */}
-        <div className="mt-4 flex justify-center sm:hidden">
-          {s.tiles.map((tile, i) => (
-            <button
-              key={tile.name}
-              type="button"
-              onClick={() => goTo(i)}
-              aria-label={tile.name}
-              aria-current={active === i ? "true" : undefined}
-              className="flex size-8 items-center justify-center"
-            >
-              <span
-                className={`block h-2 rounded-full transition-all duration-300 motion-reduce:transition-none ${
-                  active === i ? "w-5 bg-foreground" : "w-2 bg-foreground/25"
-                }`}
-              />
-            </button>
-          ))}
-        </div>
+        <GalleryDots
+          labels={s.tiles.map(tile => tile.name)}
+          active={gallery.active}
+          onSelect={gallery.goTo}
+        />
       </div>
     </section>
   );

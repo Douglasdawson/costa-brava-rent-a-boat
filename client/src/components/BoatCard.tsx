@@ -1,11 +1,12 @@
 import React, { lazy, memo, Suspense, useCallback, useRef, useState } from "react";
 import { Card } from "@/components/ui/card";
-import { Anchor, Star, ThumbsUp } from "lucide-react";
+import { Anchor, ChevronRight, Star, ThumbsUp } from "lucide-react";
 import { useTranslations } from "@/lib/translations";
 import { useLanguage } from "@/hooks/use-language";
 import { isCaptainedBoat } from "@shared/boatData";
 import { trackEvent } from "@/utils/analytics";
 import { InteractiveHoverButton } from "@/components/ui/interactive-hover-button";
+import { useIsPhone } from "@/components/ui/phone-gallery";
 
 // The quick view (Radix dialog + motion layout animation) is its own chunk; it is preloaded on hover/focus.
 const loadQuickView = () => import("./BoatQuickView");
@@ -144,6 +145,7 @@ function BoatCard({
 }: BoatCardProps) {
   const t = useTranslations();
   const { localizedPath } = useLanguage();
+  const isPhone = useIsPhone();
   const [imageError, setImageError] = useState(false);
   const [quickOpen, setQuickOpen] = useState(false);
   const [quickMounted, setQuickMounted] = useState(false);
@@ -184,6 +186,117 @@ function BoatCard({
       ? t.boats.navigationLicenseName
       : t.boats.withoutLicense;
   const detailsHref = isJetSki ? jetskiHref || "#" : localizedPath("boatDetail", id);
+
+  const quickView = quickMounted && !isJetSki && (
+    <Suspense fallback={null}>
+      <BoatQuickView
+        open={quickOpen}
+        onOpenChange={setQuickOpen}
+        id={id}
+        name={name}
+        image={image}
+        imageSrcSet={imageSrcSet}
+        imageAlt={imageAlt}
+        capacity={capacity}
+        requiresLicense={requiresLicense}
+        licenseLabel={licenseLabel}
+        description={description}
+        basePrice={basePrice}
+        features={features}
+        enginePower={enginePower}
+        detailsHref={detailsHref}
+        returnFocusRef={quickTrigger}
+        onBooking={onBooking}
+        onDetails={onDetails}
+      />
+    </Suspense>
+  );
+
+  // Phones: Apple "product tile". Badge and name on top, the photo edge to edge, one line of facts,
+  // the price, then a filled pill plus a text link. Same handlers and test ids as the desktop card.
+  if (isPhone) {
+    return (
+      <Card
+        className={`flex h-full flex-col items-center overflow-hidden border-0 bg-muted text-center ${
+          isRecommended ? "ring-2 ring-cta" : ""
+        }`}
+      >
+        <div className="flex min-h-[7.25rem] w-full flex-col items-center px-5 pt-6">
+          <span className="inline-flex h-7 items-center rounded-full bg-background px-3 text-xs font-medium text-[hsl(215_45%_20%)]">
+            {isJetSki ? t.jetski?.fromLabel || t.boats.from : licenseLabel}
+          </span>
+          <h3 className="mt-3 flex flex-1 items-center font-heading text-2xl font-semibold leading-tight tracking-tight text-foreground text-balance">
+            {name}
+          </h3>
+        </div>
+        <a
+          href={detailsHref}
+          onClick={handleDetailsClick}
+          onPointerEnter={preloadQuickView}
+          onFocus={preloadQuickView}
+          className="relative mt-4 block w-full cursor-pointer focus-visible:ring-2 focus-visible:ring-cta focus-visible:outline-none"
+          data-testid={`image-${id}`}
+          aria-label={isJetSki ? name : `${t.a11y.viewBoatDetails} ${name}`}
+        >
+          <BoatCardImage
+            image={image}
+            imageSrcSet={imageSrcSet}
+            imageTablet={imageTablet}
+            imageMobile={imageMobile}
+            imageAlt={imageAlt}
+            imageError={imageError}
+            onImageError={handleImageError}
+          />
+          {!isJetSki && (isRecommended || isPopular) && (
+            <span
+              className={`absolute right-3 top-3 inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-bold ${
+                isRecommended
+                  ? "bg-cta text-primary-foreground dark:text-background"
+                  : "bg-popular text-popular-foreground"
+              }`}
+            >
+              {isRecommended ? (
+                <ThumbsUp className="h-3 w-3" aria-hidden="true" />
+              ) : (
+                <Star className="h-3 w-3 fill-popular-foreground" aria-hidden="true" />
+              )}
+              {isRecommended ? t.recommendation?.recommendedForYou : t.boats.mostPopular}
+            </span>
+          )}
+        </a>
+        <div className="flex w-full flex-col items-center px-5 pb-6 pt-4">
+          <p className="text-sm text-muted-foreground">
+            {capacity} {t.boats.people}
+            {enginePower ? ` · ${enginePower}` : ""}
+          </p>
+          <p className="mt-1 text-base text-foreground">
+            {isJetSki ? t.jetski?.fromLabel || t.boats.from : t.boats.from}{" "}
+            <span className="font-heading text-xl font-semibold tabular-nums">{basePrice}&euro;</span>
+          </p>
+          <div className="mt-4 flex items-center justify-center gap-4">
+            <InteractiveHoverButton
+              tone="dark"
+              onClick={handleBooking}
+              className="px-[18px]"
+              data-testid={`button-book-${id}`}
+            >
+              {isJetSki ? t.jetski?.requestCta || t.boats.book : t.boats.book}
+            </InteractiveHoverButton>
+            <a
+              href={detailsHref}
+              onClick={handleDetailsClick}
+              onPointerEnter={preloadQuickView}
+              className="inline-flex min-h-11 items-center gap-0.5 text-sm font-medium text-cta hover:underline focus-visible:ring-2 focus-visible:ring-cta focus-visible:outline-none"
+            >
+              {t.boats.viewDetails}
+              <ChevronRight className="h-4 w-4" aria-hidden="true" />
+            </a>
+          </div>
+        </div>
+        {quickView}
+      </Card>
+    );
+  }
 
   return (
     <Card
@@ -280,30 +393,7 @@ function BoatCard({
         </div>
       </div>
 
-      {quickMounted && !isJetSki && (
-        <Suspense fallback={null}>
-          <BoatQuickView
-            open={quickOpen}
-            onOpenChange={setQuickOpen}
-            id={id}
-            name={name}
-            image={image}
-            imageSrcSet={imageSrcSet}
-            imageAlt={imageAlt}
-            capacity={capacity}
-            requiresLicense={requiresLicense}
-            licenseLabel={licenseLabel}
-            description={description}
-            basePrice={basePrice}
-            features={features}
-            enginePower={enginePower}
-            detailsHref={detailsHref}
-            returnFocusRef={quickTrigger}
-            onBooking={onBooking}
-            onDetails={onDetails}
-          />
-        </Suspense>
-      )}
+      {quickView}
     </Card>
   );
 }

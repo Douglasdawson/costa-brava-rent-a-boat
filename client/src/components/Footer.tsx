@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { motion, useReducedMotion, type Variants } from "motion/react";
 import { eraCopy, isLicenseFreeEraActive } from "@shared/constants";
-import { Phone, Mail, MapPin, Clock, ShieldCheck, Lock } from "lucide-react";
+import { Phone, Mail, MapPin, Clock, Lock } from "lucide-react";
 import LogoCostaBravaFooter from "@/components/icons/LogoCostaBravaFooter";
 import { SiWhatsapp, SiInstagram, SiFacebook, SiTiktok } from "@/components/icons/BrandIcons";
 import { useTranslations } from "@/lib/translations";
@@ -214,19 +214,19 @@ export default function Footer() {
             >
               <LogoCostaBravaFooter className="h-12" />
             </a>
-            <p className="max-w-md text-base text-primary-foreground/70 mb-5 leading-relaxed text-pretty">
+            {/* Phones: the same two-line short title as the hero; sm and up keep the full description. */}
+            {t.hero.titleShort && (
+              <p className="mb-5 whitespace-pre-line text-base leading-relaxed text-primary-foreground/70 sm:hidden">
+                {t.hero.titleShort}
+              </p>
+            )}
+            <p
+              className={`max-w-md text-base text-primary-foreground/70 mb-5 leading-relaxed text-pretty ${
+                t.hero.titleShort ? "max-sm:hidden" : ""
+              }`}
+            >
               {eraCopy(t.footer.description, t.footer.descriptionPostEra ?? t.footer.description)}
             </p>
-            <div className="flex flex-col gap-1.5 text-sm text-primary-foreground/80 sm:flex-row sm:flex-wrap sm:gap-x-6">
-              <p
-                className="inline-flex items-center gap-1.5"
-                data-testid="footer-independent-operator-badge"
-              >
-                <ShieldCheck className="h-4 w-4 shrink-0" aria-hidden="true" />
-                {t.footer.independentOperator}
-              </p>
-              <p>{t.footer.operatingSeason}</p>
-            </div>
           </div>
 
           {/* Newsletter */}

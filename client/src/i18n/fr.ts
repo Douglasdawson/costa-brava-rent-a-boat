@@ -66,6 +66,8 @@ export const fr: Translations = {
     askWhatsApp: "Demandez-nous sur WhatsApp",
     testimonialQuote: "Exp\u00E9rience incroyable, nous reviendrons",
     testimonialQuoteShort: "Nous reviendrons",
+    summaryTitle: "Costa Brava Rent a Boat en bref",
+    summaryShort: "Bateaux à moteur avec permis ou avec skipper depuis le port de Blanes, jet skis, eFoil et Boat Club. Accueil en 8 langues.",
     summaryGeoPostEra: "Costa Brava Rent a Boat exploite depuis le port de Blanes trois activités : la location de bateaux à moteur de 80 à 115 CV pour skippers diplômés et une excursion privée avec capitaine, ainsi que des jet skis et de l'eFoil ; le Boat Club, un bateau partagé avec une cotisation mensuelle à partir de 220 € et une liste d'attente ouverte ; et une école nautique qui ouvrira dans le port et n'a pas encore d'inscription. Depuis le 1er octobre 2026, le RD 1188/2025 exige un permis bateau pour louer : la Licencia de Navegación, que l'on obtient en 1 jour sans examen, suffit, tout comme un permis étranger équivalent que nous vérifions en ligne. Accueil en 8 langues. Saison d'avril à octobre.",
     summaryGeo:
       "Costa Brava Rent a Boat exploite la plus grande flotte de location de bateaux du Port de Blanes avec 9 bateaux : 3 bateaux \u00E0 moteur de 80 \u00E0 115 CV pour skippers dipl\u00F4m\u00E9s, 5 bateaux sans permis (louables jusqu'au 30 septembre 2026, date \u00E0 laquelle le RD 1188/2025 exige un titre nautique de tout locataire) et 1 excursion priv\u00E9e avec capitaine. La Licencia de Navegaci\u00F3n, le titul\u00EDn d'une journ\u00E9e sans examen, ou un titre \u00E9tranger \u00E9quivalent que nous v\u00E9rifions en ligne. Service en 8 langues. Saison d'avril \u00E0 octobre. 4,8\u2605 sur Google avec plus de 300 avis.",

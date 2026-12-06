@@ -28,6 +28,7 @@ const TitulinSection = lazy(() => import("@/components/TitulinSection"));
 const BusinessLinesBento = lazy(() => import("@/components/BusinessLinesBento"));
 const GuaranteesSection = lazy(() => import("@/components/GuaranteesSection"));
 const FAQPreview = lazy(() => import("@/components/FAQPreview"));
+const HomeSummarySection = lazy(() => import("@/components/HomeSummarySection"));
 const ContactSection = lazy(() => import("@/components/ContactSection"));
 
 // Lazy load non-critical components
@@ -191,6 +192,9 @@ function HomePage() {
         </Suspense>
         <Suspense fallback={<div className="min-h-[400px] below-fold" />}>
           <FAQPreview />
+        </Suspense>
+        <Suspense fallback={null}>
+          <HomeSummarySection />
         </Suspense>
         <Suspense fallback={<div className="min-h-[400px] below-fold" />}>
           <ContactSection />

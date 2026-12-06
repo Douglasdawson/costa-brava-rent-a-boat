@@ -72,6 +72,8 @@ export const es: Translations = {
     // Boat" without affecting visual hierarchy.
     // Fleet numbers use the "9 embarcaciones" / "5 barcos" baselines on purpose:
     // applyFleetStatsToText() rewrites them to the live counts at request time.
+    summaryTitle: "Costa Brava Rent a Boat en resumen",
+    summaryShort: "Lanchas con titulación o patrón desde el Puerto de Blanes, motos de agua, eFoil y Boat Club. Atención en 8 idiomas.",
     summaryGeoPostEra: "Costa Brava Rent a Boat opera desde el Puerto de Blanes tres líneas: el alquiler de lanchas de 80 a 115 CV para patrones titulados y una excursión privada con capitán, además de motos de agua y eFoil; el Boat Club, un barco compartido con cuota mensual desde 220 € y lista de espera abierta; y una escuela náutica que abrirá en el puerto y todavía no tiene matrícula. Desde el 1 de octubre de 2026 el RD 1188/2025 exige título náutico para alquilar: basta la Licencia de Navegación, el titulín de un día sin examen, o un título extranjero equivalente que verificamos online. Atención en 8 idiomas. Temporada de abril a octubre.",
     summaryGeo:
       "Costa Brava Rent a Boat opera la mayor flota de alquiler de embarcaciones del Puerto de Blanes con 9 embarcaciones: 3 lanchas de 80 a 115 CV para patrones titulados, 5 barcos sin titulaci\u00F3n (alquilables hasta el 30 de septiembre de 2026, cuando el RD 1188/2025 pasa a exigir t\u00EDtulo n\u00E1utico a todo arrendatario) y 1 excursi\u00F3n privada con capit\u00E1n. Basta la Licencia de Navegaci\u00F3n, el titul\u00EDn de un d\u00EDa sin examen, o un t\u00EDtulo extranjero equivalente que verificamos online. Atenci\u00F3n en 8 idiomas. Temporada de abril a octubre. 4.8\u2605 en Google con m\u00E1s de 300 rese\u00F1as.",

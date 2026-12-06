@@ -64,6 +64,8 @@ export const ca: Translations = {
     askWhatsApp: "Pregunta'ns per WhatsApp",
     testimonialQuote: "Experi\u00E8ncia incre\u00EFble, repetirem segur",
     testimonialQuoteShort: "Repetirem segur",
+    summaryTitle: "Costa Brava Rent a Boat en resum",
+    summaryShort: "Llanxes amb titulació o amb patró des del Port de Blanes, motos d'aigua, eFoil i Boat Club. Atenció en 8 idiomes.",
     summaryGeoPostEra: "Costa Brava Rent a Boat opera des del Port de Blanes tres línies: el lloguer de llanxes de 80 a 115 CV per a patrons titulats i una excursió privada amb capità, a més de motos d'aigua i eFoil; el Boat Club, un vaixell compartit amb quota mensual des de 220 € i llista d'espera oberta; i una escola nàutica que obrirà al port i encara no té matrícula. Des de l'1 d'octubre de 2026 el RD 1188/2025 exigeix títol nàutic per llogar: n'hi ha prou amb la Llicència de Navegació, el titulet d'un dia sense examen, o un títol estranger equivalent que verifiquem en línia. Atenció en 8 idiomes. Temporada d'abril a octubre.",
     summaryGeo:
       "Costa Brava Rent a Boat opera la flota de lloguer d'embarcacions m\u00E9s gran del Port de Blanes amb 9 vaixells: 3 llanxes de 80 a 115 CV per a patrons titulats, 5 vaixells sense titulaci\u00F3 (llogables fins al 30 de setembre de 2026, quan el RD 1188/2025 passa a exigir t\u00EDtol n\u00E0utic a tot arrendatari) i 1 excursi\u00F3 privada amb patr\u00F3. N'hi ha prou amb la Llic\u00E8ncia de Navegaci\u00F3, el titul\u00EDn d'un dia sense examen, o un t\u00EDtol estranger equivalent que verifiquem en l\u00EDnia. Atenci\u00F3 en 8 idiomes. Temporada d'abril a octubre. 4,8\u2605 a Google amb m\u00E9s de 300 ressenyes.",

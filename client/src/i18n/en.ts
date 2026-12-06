@@ -67,6 +67,8 @@ export const en: Translations = {
     askWhatsApp: "Ask us on WhatsApp",
     testimonialQuote: "Amazing experience, we will definitely come back",
     testimonialQuoteShort: "We will be back",
+    summaryTitle: "Costa Brava Rent a Boat at a glance",
+    summaryShort: "Licensed motorboats or boats with a skipper from Blanes harbour, plus jet skis, eFoil and the Boat Club. Service in 8 languages.",
     summaryGeoPostEra: "Costa Brava Rent a Boat runs three lines from the Port of Blanes: rental of 80 to 115 HP powerboats for licensed skippers and a private excursion with a captain, plus jet skis and eFoil; the Boat Club, a shared boat with a monthly fee from €220 and an open waitlist; and a nautical school that will open in the port and has no enrolment yet. From 1 October 2026 Spanish law (RD 1188/2025) requires a boating licence to rent: the Licencia de Navegación, which takes 1 day with no exam, is enough, as is an equivalent foreign licence that we verify online. Service in 8 languages. Season from April to October.",
     summaryGeo:
       "Costa Brava Rent a Boat operates the largest boat rental fleet in the Port of Blanes with 9 boats: 3 powerboats of 80 to 115 HP for licensed skippers, 5 boats without a licence (rentable through September 30, 2026, when Royal Decree 1188/2025 starts requiring a nautical qualification from every renter) and 1 private excursion with skipper. The basic Navigation Licence, the one-day no-exam titul\u00EDn, or an equivalent foreign title we verify online. Assistance in 8 languages. Season from April to October. 4.8\u2605 on Google with over 300 reviews.",

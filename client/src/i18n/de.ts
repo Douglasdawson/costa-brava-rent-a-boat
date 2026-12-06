@@ -66,6 +66,8 @@ export const de: Translations = {
     askWhatsApp: "Fragen Sie uns per WhatsApp",
     testimonialQuote: "Unglaubliche Erfahrung, wir kommen wieder",
     testimonialQuoteShort: "Wir kommen wieder",
+    summaryTitle: "Costa Brava Rent a Boat im Überblick",
+    summaryShort: "Motorboote mit Bootsführerschein oder mit Skipper ab dem Hafen von Blanes, dazu Jetskis, eFoil und der Boat Club. Service in 8 Sprachen.",
     summaryGeoPostEra: "Costa Brava Rent a Boat betreibt im Hafen von Blanes drei Bereiche: die Vermietung von Motorbooten mit 80 bis 115 PS für Skipper mit Schein und eine private Ausfahrt mit Kapitän, dazu Jetskis und eFoil; den Boat Club, ein gemeinsames Boot mit Monatsbeitrag ab 220 € und offener Warteliste; und eine Nautikschule, die im Hafen eröffnen wird und noch keine Anmeldung hat. Seit dem 1. Oktober 2026 verlangt das RD 1188/2025 für die Miete einen Bootsführerschein: Es reicht die Licencia de Navegación, an 1 Tag ohne Prüfung erhältlich, oder ein gleichwertiger ausländischer Schein, den wir online prüfen. Service in 8 Sprachen. Saison von April bis Oktober.",
     summaryGeo:
       "Costa Brava Rent a Boat betreibt die gr\u00F6\u00DFte Bootsverleihflotte im Hafen von Blanes mit 9 Boote: 3 Motorboote von 80 bis 115 PS f\u00FCr Skipper mit Schein, 5 Boote ohne F\u00FChrerschein (mietbar bis zum 30. September 2026, wenn das RD 1188/2025 von jedem Mieter einen Bootsf\u00FChrerschein verlangt) und 1 Privatausflug mit Skipper. Die Licencia de Navegaci\u00F3n, der eint\u00E4gige Titul\u00EDn ohne Pr\u00FCfung, oder ein gleichwertiger ausl\u00E4ndischer Schein, den wir online pr\u00FCfen. Beratung in 8 Sprachen. Saison April bis Oktober. 4,8\u2605 bei Google mit \u00FCber 300 Bewertungen.",

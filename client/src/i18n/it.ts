@@ -66,6 +66,8 @@ export const it: Translations = {
     askWhatsApp: "Chiedici su WhatsApp",
     testimonialQuote: "Esperienza incredibile, torneremo sicuramente",
     testimonialQuoteShort: "Torneremo sicuramente",
+    summaryTitle: "Costa Brava Rent a Boat in sintesi",
+    summaryShort: "Barche a motore con patente o con skipper dal porto di Blanes, più moto d'acqua, eFoil e Boat Club. Assistenza in 8 lingue.",
     summaryGeoPostEra: "Costa Brava Rent a Boat gestisce dal Porto di Blanes tre linee: il noleggio di motoscafi da 80 a 115 CV per skipper patentati e un'escursione privata con capitano, oltre a moto d'acqua ed eFoil; il Boat Club, una barca condivisa con quota mensile da 220 € e lista d'attesa aperta; e una scuola nautica che aprirà nel porto e non ha ancora iscrizioni. Dal 1° ottobre 2026 il RD 1188/2025 richiede la patente nautica per noleggiare: basta la Licencia de Navegación, che si ottiene in 1 giorno senza esame, o una patente straniera equivalente che verifichiamo online. Assistenza in 8 lingue. Stagione da aprile a ottobre.",
     summaryGeo:
       "Costa Brava Rent a Boat gestisce la flotta di noleggio imbarcazioni pi\u00F9 grande del Porto di Blanes con 9 barche: 3 motoscafi da 80 a 115 CV per skipper patentati, 5 barche senza patente (noleggiabili fino al 30 settembre 2026, quando il RD 1188/2025 inizia a richiedere un titolo nautico a ogni noleggiatore) e 1 escursione privata con skipper. Basta la Licencia de Navegaci\u00F3n, il titul\u00EDn di un giorno senza esame, o un titolo estero equivalente che verifichiamo online. Assistenza in 8 lingue. Stagione da aprile a ottobre. 4.8\u2605 su Google con oltre 300 recensioni.",

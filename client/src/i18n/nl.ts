@@ -64,6 +64,8 @@ export const nl: Translations = {
     askWhatsApp: "Vraag ons via WhatsApp",
     testimonialQuote: "Ongelooflijke ervaring, we komen terug",
     testimonialQuoteShort: "We komen terug",
+    summaryTitle: "Costa Brava Rent a Boat in het kort",
+    summaryShort: "Motorboten met vaarbewijs of met schipper vanuit de haven van Blanes, plus jetski's, eFoil en de Boat Club. Service in 8 talen.",
     summaryGeoPostEra: "Costa Brava Rent a Boat heeft vanuit de haven van Blanes drie takken: de verhuur van motorboten van 80 tot 115 pk voor schippers met vaarbewijs en een privé-excursie met kapitein, plus jetski's en eFoil; de Boat Club, een gedeelde boot met een maandelijkse bijdrage vanaf 220 € en een open wachtlijst; en een vaarschool die in de haven zal openen en nog geen inschrijving heeft. Sinds 1 oktober 2026 eist het RD 1188/2025 een vaarbewijs om te huren: de Licencia de Navegación, die je in 1 dag haalt zonder examen, volstaat, net als een gelijkwaardig buitenlands vaarbewijs dat we online controleren. Service in 8 talen. Seizoen van april tot oktober.",
     summaryGeo:
       "Costa Brava Rent a Boat beheert de grootste bootverhuurvloot van de haven van Blanes met 9 boten: 3 motorboten van 80 tot 115 pk voor schippers met vaarbewijs, 5 boten zonder vaarbewijs (te huren tot 30 september 2026, wanneer RD 1188/2025 van elke huurder een vaarbewijs gaat eisen) en 1 priv\u00E9-excursie met schipper. De Licencia de Navegaci\u00F3n, de eendaagse titul\u00EDn zonder examen, of een gelijkwaardig buitenlands vaarbewijs dat wij online verifi\u00EBren. Service in 8 talen. Seizoen van april tot oktober. 4.8\u2605 op Google met meer dan 300 beoordelingen.",

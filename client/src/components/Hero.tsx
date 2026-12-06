@@ -70,9 +70,9 @@ export default function Hero() {
               {t.hero.title}
             </h1>
 
-            {t.hero.summaryGeo && (
+            {t.hero.summaryShort && (
               <p className="sr-only" data-testid="hero-summary-geo">
-                {eraCopy(t.hero.summaryGeo, t.hero.summaryGeoPostEra ?? t.hero.summaryGeo)}
+                {t.hero.summaryShort}
               </p>
             )}
 

@@ -194,7 +194,7 @@ export default function Footer() {
         initial={reduce ? false : "hidden"}
         whileInView="visible"
         viewport={{ once: true, margin: "-80px" }}
-        className="container mx-auto px-4 py-12 sm:py-16 lg:px-8 max-w-7xl"
+        className="container mx-auto px-4 pt-12 pb-24 sm:py-16 lg:px-8 max-w-7xl"
       >
         {/* Brand + newsletter */}
         <motion.div
@@ -279,7 +279,7 @@ export default function Footer() {
                 <button
                   type="submit"
                   disabled={newsletterState === "loading"}
-                  className={`bg-background text-foreground hover:bg-background/90 rounded-full px-6 py-3 min-h-12 text-sm font-semibold whitespace-nowrap transition-colors disabled:opacity-50 ${ring}`}
+                  className={`bg-background text-foreground hover:bg-background/90 rounded-[22px] px-6 py-3 min-h-12 text-sm font-semibold whitespace-nowrap transition-colors disabled:opacity-50 ${ring}`}
                 >
                   {newsletterState === "loading" ? "..." : t.locationPages.newsletter.button}
                 </button>
@@ -353,7 +353,7 @@ export default function Footer() {
               <button
                 type="button"
                 onClick={() => openWhatsApp(t.fleet.whatsappHelpPrefill)}
-                className={`inline-flex min-h-12 w-full sm:w-auto items-center justify-center gap-2 rounded-full bg-whatsapp px-6 py-3 text-sm font-semibold text-cta dark:text-nav hover:brightness-95 transition ${ring}`}
+                className={`inline-flex min-h-12 w-full sm:w-auto items-center justify-center gap-2 rounded-[22px] bg-whatsapp px-6 py-3 text-sm font-semibold text-cta dark:text-nav hover:brightness-95 transition ${ring}`}
               >
                 <SiWhatsapp className="w-5 h-5" aria-hidden="true" />
                 {t.contact.whatsapp}

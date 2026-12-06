@@ -251,7 +251,7 @@ export default function TestimoniosPage() {
                 href={GOOGLE_REVIEWS_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-11 items-center justify-center rounded-full border border-border px-6 text-sm font-medium text-foreground transition-colors hover:border-foreground/40 hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cta focus-visible:ring-offset-2 motion-reduce:transition-none"
+                className="inline-flex min-h-11 items-center justify-center rounded-[22px] border border-border px-6 text-sm font-medium text-foreground transition-colors hover:border-foreground/40 hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cta focus-visible:ring-offset-2 motion-reduce:transition-none"
               >
                 {`${ratingDisplay} · ${countDisplay} ${t.reviews?.opinions ?? "opiniones"} ${t.reviews?.googleReviews ?? "en Google"}`}
               </a>
@@ -281,7 +281,7 @@ export default function TestimoniosPage() {
               <button
                 type="button"
                 onClick={() => setLocation(localizedPath("faq"))}
-                className="inline-flex min-h-12 cursor-pointer items-center justify-center rounded-full border border-primary-foreground/50 px-6 text-base font-medium text-primary-foreground transition-colors hover:bg-primary-foreground/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white motion-reduce:transition-none dark:border-foreground/40 dark:text-foreground dark:hover:bg-foreground/10"
+                className="inline-flex min-h-12 cursor-pointer items-center justify-center rounded-[22px] border border-primary-foreground/50 px-6 text-base font-medium text-primary-foreground transition-colors hover:bg-primary-foreground/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white motion-reduce:transition-none dark:border-foreground/40 dark:text-foreground dark:hover:bg-foreground/10"
               >
                 {tt?.cta.secondary ?? ""}
               </button>

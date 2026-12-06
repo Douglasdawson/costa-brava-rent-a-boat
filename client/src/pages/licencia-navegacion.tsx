@@ -350,7 +350,7 @@ export default function NavigationLicensePage() {
               <button
                 type="button"
                 onClick={() => openBookingModal()}
-                className="inline-flex min-h-11 flex-shrink-0 items-center justify-center gap-2 rounded-full bg-cta px-6 text-sm font-semibold text-cta-foreground transition-colors hover:bg-cta/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cta focus-visible:ring-offset-2"
+                className="inline-flex min-h-11 flex-shrink-0 items-center justify-center gap-2 rounded-[22px] bg-cta px-6 text-sm font-semibold text-cta-foreground transition-colors hover:bg-cta/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cta focus-visible:ring-offset-2"
                 data-testid="cta-sticky-titulin"
               >
                 {t.nav.bookNow}

@@ -14,7 +14,7 @@ export default function HomeSummarySection() {
 
   return (
     <Sheet tone="background" next="background" pad="md" aria-labelledby="home-summary-title" contained>
-      <div className="mx-auto max-w-3xl">
+      <div className="mx-auto max-w-3xl max-sm:text-center">
         <h2
           id="home-summary-title"
           className="font-heading text-h2 font-semibold tracking-tight text-foreground text-balance"

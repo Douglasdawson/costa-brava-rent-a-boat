@@ -380,12 +380,12 @@ function FleetSection({ excludeActivities = false }: FleetSectionProps) {
       className={`pt-8 sm:pt-12 lg:pt-14 ${excludeActivities ? "pb-8 sm:pb-10 lg:pb-12" : "pb-16 sm:pb-24 lg:pb-32"} bg-background transition-[opacity,filter] duration-500 ${isVisible ? "opacity-100 blur-none" : "opacity-0 blur-[2px]"}`}
       id="fleet"
     >
-      <div className="container mx-auto px-3 sm:px-4 max-w-7xl">
+      <div className="container mx-auto px-4 max-w-7xl">
         <div className="text-center mb-6 sm:mb-8 lg:mb-10">
-          <h2 className="font-heading text-h2 font-semibold text-foreground tracking-tight mb-2 sm:mb-3 lg:mb-4 px-2 text-balance">
+          <h2 className="font-heading text-h2 font-semibold text-foreground tracking-tight mb-2 sm:mb-3 lg:mb-4 px-1 sm:px-2 text-balance">
             {t.fleet.title}
           </h2>
-          <p className="text-base sm:text-lg text-muted-foreground font-normal mt-3 max-w-xl sm:max-w-2xl lg:max-w-4xl mx-auto px-2 sm:px-4 text-pretty">
+          <p className="text-base sm:text-lg text-muted-foreground font-normal mt-3 max-w-xl sm:max-w-2xl lg:max-w-4xl mx-auto px-1 sm:px-4 text-pretty">
             {t.fleet.subtitle}
           </p>
         </div>
@@ -395,10 +395,10 @@ function FleetSection({ excludeActivities = false }: FleetSectionProps) {
         {/* Mobile + Tablet: native OS selects */}
         <div
           /* El sangrado negativo DEBE igualar el padding del contenedor padre
-             (`container px-3 sm:px-4`). Con `-mx-4` fijo se pasaba 4px por lado
-             por debajo de sm y la home arrastraba 4px en horizontal en todos los
+             (`container px-4`): si dejan de coincidir se pasa por lado
+             y la home arrastraba 4px en horizontal en todos los
              moviles; no se veia porque body lleva overflow-x:hidden y lo recorta. */
-          className="flex lg:hidden items-center justify-center gap-3 mb-6 sticky z-30 bg-background/95 backdrop-blur-sm py-2 -mx-3 px-3 sm:-mx-4 sm:px-4 md:static md:bg-transparent md:backdrop-blur-none md:py-0 md:mx-0 md:px-0"
+          className="flex lg:hidden items-center justify-center gap-3 mb-6 sticky z-30 bg-background/95 backdrop-blur-sm py-2 -mx-4 px-4 md:static md:bg-transparent md:backdrop-blur-none md:py-0 md:mx-0 md:px-0"
           style={{ top: "calc(var(--nav-height) + 8px)" }}
         >
           {showLicenseFilter && (
@@ -492,7 +492,7 @@ function FleetSection({ excludeActivities = false }: FleetSectionProps) {
               onClick={() => {
                 setLicenseFilter("all");
               }}
-              className="px-4 py-2 rounded-full border border-border text-foreground text-sm font-medium hover:bg-muted transition-colors"
+              className="px-4 py-2 rounded-[22px] border border-border text-foreground text-sm font-medium hover:bg-muted transition-colors"
             >
               {t.recommendation?.all || "All"}
             </button>
@@ -505,9 +505,9 @@ function FleetSection({ excludeActivities = false }: FleetSectionProps) {
           const headline = q > -1 ? t.fleet.helpText.slice(0, q + 1) : t.fleet.helpText;
           const sub = q > -1 ? t.fleet.helpText.slice(q + 1).trim() : "";
           const btn =
-            "inline-flex min-h-12 w-full sm:w-auto items-center justify-center gap-2 rounded-full px-6 py-3 text-sm sm:text-base font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-background focus-visible:ring-offset-2 focus-visible:ring-offset-cta";
+            "inline-flex min-h-12 w-full sm:w-auto items-center justify-center gap-2 rounded-[22px] px-6 py-3 text-sm sm:text-base font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-background focus-visible:ring-offset-2 focus-visible:ring-offset-cta";
           return (
-            <div className="mx-2 sm:mx-0 rounded-2xl bg-cta p-6 sm:p-8 lg:px-10 lg:py-9 text-primary-foreground dark:text-background flex flex-col items-center gap-6">
+            <div className="rounded-2xl bg-cta p-6 sm:p-8 lg:px-10 lg:py-9 text-primary-foreground dark:text-background flex flex-col items-center gap-6">
               <div className="text-center">
                 <h3 className="font-heading text-2xl sm:text-3xl font-semibold tracking-tight text-balance">
                   {headline}

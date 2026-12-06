@@ -303,7 +303,7 @@ export default function GalleryPage() {
             <button
               type="button"
               onClick={() => setShowSubmitForm(true)}
-              className="mb-8 inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-full border border-border px-5 text-sm font-medium text-foreground transition-colors hover:border-foreground/40 hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cta focus-visible:ring-offset-2 motion-reduce:transition-none"
+              className="mb-8 inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-[22px] border border-border px-5 text-sm font-medium text-foreground transition-colors hover:border-foreground/40 hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cta focus-visible:ring-offset-2 motion-reduce:transition-none"
             >
               <Plus className="h-4 w-4" aria-hidden="true" />
               {t.gallery?.sharePhoto || "Comparte tu foto"}
@@ -373,7 +373,7 @@ export default function GalleryPage() {
               </InteractiveHoverButton>
               <a
                 href={localizedPath("routes")}
-                className="inline-flex min-h-12 items-center justify-center rounded-full border border-primary-foreground/50 px-6 text-base font-medium text-primary-foreground transition-colors hover:bg-primary-foreground/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white motion-reduce:transition-none dark:border-foreground/40 dark:text-foreground dark:hover:bg-foreground/10"
+                className="inline-flex min-h-12 items-center justify-center rounded-[22px] border border-primary-foreground/50 px-6 text-base font-medium text-primary-foreground transition-colors hover:bg-primary-foreground/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white motion-reduce:transition-none dark:border-foreground/40 dark:text-foreground dark:hover:bg-foreground/10"
               >
                 {gt.ctaRoutes}
               </a>

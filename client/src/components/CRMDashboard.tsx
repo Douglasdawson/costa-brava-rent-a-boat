@@ -99,6 +99,13 @@ export default function CRMDashboard({ adminToken }: CRMDashboardProps) {
   const { toast } = useToast();
 
   // Dynamic document.title per tab
+  // The admin keeps the original pill buttons: ui/button.tsx scopes its squircle shape out via `.crm-scope`
+  // (on <body> so portalled dialogs inherit it too).
+  useEffect(() => {
+    document.body.classList.add("crm-scope");
+    return () => document.body.classList.remove("crm-scope");
+  }, []);
+
   useEffect(() => {
     const titles: Record<string, string> = {
       dashboard: "Dashboard",

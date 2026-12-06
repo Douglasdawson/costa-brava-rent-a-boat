@@ -271,7 +271,7 @@ export function BookingConfirmation({
                   <button
                     type="button"
                     onClick={handleShareWhatsApp}
-                    className={`inline-flex min-h-11 min-w-[10rem] flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-success px-5 text-sm font-medium text-success-foreground transition-colors hover:bg-success/90 ${focus}`}
+                    className={`inline-flex min-h-11 min-w-[10rem] flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-[22px] bg-success px-5 text-sm font-medium text-success-foreground transition-colors hover:bg-success/90 ${focus}`}
                   >
                     <SiWhatsapp className="h-4 w-4" aria-hidden="true" />
                     {ct.shareWhatsApp}
@@ -279,7 +279,7 @@ export function BookingConfirmation({
                   <button
                     type="button"
                     onClick={handleCopyLink}
-                    className={`inline-flex min-h-11 min-w-[10rem] flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-full border border-border bg-background px-5 text-sm font-medium text-foreground transition-colors hover:bg-muted ${focus}`}
+                    className={`inline-flex min-h-11 min-w-[10rem] flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-[22px] border border-border bg-background px-5 text-sm font-medium text-foreground transition-colors hover:bg-muted ${focus}`}
                   >
                     <Copy className="h-4 w-4" aria-hidden="true" />
                     {ct.copyLink}
@@ -337,7 +337,7 @@ export function BookingConfirmation({
                             )}
                             target="_blank"
                             rel="noopener"
-                            className={`inline-flex min-h-11 items-center gap-2 rounded-full border border-border bg-background px-4 text-sm font-medium text-foreground transition-colors hover:bg-muted ${focus}`}
+                            className={`inline-flex min-h-11 items-center gap-2 rounded-[22px] border border-border bg-background px-4 text-sm font-medium text-foreground transition-colors hover:bg-muted ${focus}`}
                           >
                             {copy.name}
                             <span className="font-normal text-muted-foreground">
@@ -354,7 +354,7 @@ export function BookingConfirmation({
                       href={coastrentUrl("home", language, "post-booking")}
                       target="_blank"
                       rel="noopener"
-                      className={`inline-flex min-h-11 items-center rounded-full border border-border bg-background px-4 text-sm font-medium text-foreground transition-colors hover:bg-muted ${focus}`}
+                      className={`inline-flex min-h-11 items-center rounded-[22px] border border-border bg-background px-4 text-sm font-medium text-foreground transition-colors hover:bg-muted ${focus}`}
                     >
                       {t.coastrentOffice.postBooking}
                     </a>

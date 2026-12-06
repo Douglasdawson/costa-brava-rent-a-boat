@@ -78,7 +78,7 @@ export default function ActivitiesSection() {
           <Link
             key={c.id}
             href={c.href}
-            className={`group relative isolate flex min-h-[22rem] overflow-hidden rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cta focus-visible:ring-offset-2 lg:min-h-[28rem] ${
+            className={`group relative isolate flex min-h-[22rem] max-sm:min-h-[26rem] overflow-hidden rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cta focus-visible:ring-offset-2 lg:min-h-[28rem] ${
               c.isEfoil ? "sm:col-span-2 lg:col-span-1" : ""
             }`}
           >
@@ -99,7 +99,7 @@ export default function ActivitiesSection() {
                 c.isEfoil ? "object-[52%_10%]" : ""
               }`}
             />
-            <div className="absolute inset-0 -z-10 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
+            <div className="absolute inset-0 -z-10 bg-gradient-to-t from-black/80 via-black/30 to-transparent max-sm:via-black/45" />
 
             {/* v2: no "new" badge, no arrow disc, no rule: title, one line, the price. */}
             <div className="mt-auto w-full p-6 text-white sm:p-7">

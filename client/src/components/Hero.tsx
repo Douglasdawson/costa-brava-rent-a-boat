@@ -111,7 +111,7 @@ export default function Hero() {
               </InteractiveHoverButton>
               <a
                 href={localizedPath("navigationLicense")}
-                className="inline-flex min-h-11 items-center justify-center gap-1 whitespace-nowrap rounded-full border border-white/70 bg-white/10 px-4 py-2 text-sm font-medium text-primary-foreground backdrop-blur-sm transition-colors hover:bg-white/20 sm:min-h-12 sm:px-8 sm:py-3 sm:text-lg lg:min-h-9 lg:px-5 lg:py-1.5 lg:text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black/40"
+                className="inline-flex min-h-11 items-center justify-center gap-1 whitespace-nowrap rounded-[22px] border border-white/70 bg-white/10 px-4 py-2 text-sm font-medium text-primary-foreground backdrop-blur-sm transition-colors hover:bg-white/20 sm:min-h-12 sm:px-8 sm:py-3 sm:text-lg lg:min-h-9 lg:px-5 lg:py-1.5 lg:text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black/40"
                 data-testid="button-hero-titulin"
               >
                 {t.hero.ctaTitulinShort ? (

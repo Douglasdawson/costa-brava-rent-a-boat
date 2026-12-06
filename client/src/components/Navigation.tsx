@@ -488,7 +488,7 @@ export default function Navigation({ cartCount = 0, onCartClick }: NavigationPro
         onBlur={focusOut}
         className="group/pill pointer-events-auto w-full max-w-[420px] animate-appear rounded-[26px] bg-background text-foreground shadow-[0_10px_30px_-12px_rgb(0_0_0/0.28)] ring-1 ring-border transition-shadow duration-300 [--appear-y:-14px] motion-reduce:animate-none motion-reduce:transition-none data-[scrolled=true]:shadow-[0_18px_44px_-14px_rgb(0_0_0/0.4)] sm:max-w-[520px] lg:w-full lg:max-w-[1120px]"
       >
-        <nav aria-label="Primary" className="flex h-[52px] items-center pl-4 pr-1.5 lg:pl-5">
+        <nav aria-label="Primary" className="flex h-[52px] items-center pl-4 pr-1 lg:pl-5">
           <a
             href={localizedPath("home")}
             onClick={e => {
@@ -622,7 +622,8 @@ export default function Navigation({ cartCount = 0, onCartClick }: NavigationPro
               onClick={() => handleNavigation("#booking", t.nav.bookNow)}
               data-testid={isDesktop ? "desktop-button-book" : "mobile-button-book"}
               aria-label={t.a11y.bookBoatNow}
-              className="h-11 rounded-[13px] px-[18px] leading-none active:scale-[0.97]"
+              // Same squircle as the pill (see index.css corner-shape), concentric: pill radius 26 - 4px gap = 22.
+              className="h-11 rounded-[22px] px-[18px] leading-none active:scale-[0.97]"
             >
               {t.nav.bookNow}
             </InteractiveHoverButton>

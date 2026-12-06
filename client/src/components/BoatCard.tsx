@@ -234,7 +234,7 @@ function BoatCard({
           onClick={handleDetailsClick}
           onPointerEnter={preloadQuickView}
           onFocus={preloadQuickView}
-          className="relative mt-4 block w-full cursor-pointer focus-visible:ring-2 focus-visible:ring-cta focus-visible:outline-none"
+          className="relative mx-4 mt-4 block w-[calc(100%-2rem)] cursor-pointer overflow-hidden rounded-2xl focus-visible:ring-2 focus-visible:ring-cta focus-visible:outline-none"
           data-testid={`image-${id}`}
           aria-label={isJetSki ? name : `${t.a11y.viewBoatDetails} ${name}`}
         >

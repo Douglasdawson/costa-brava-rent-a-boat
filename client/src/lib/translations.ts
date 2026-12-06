@@ -3280,6 +3280,8 @@ export interface Translations {
     whatIs: { title: string; body: string };
     allows: {
       title: string;
+      /** Label of the daylight card (when you can sail); `title` stays for the rest. */
+      daylightLabel: string;
       items: string[];
       limits: { label: string; title: string; body: string };
       note: string;

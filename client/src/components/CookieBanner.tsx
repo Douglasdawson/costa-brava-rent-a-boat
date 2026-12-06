@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { useLocation } from "wouter";
-import { Button } from "@/components/ui/button";
+import { InteractiveHoverButton } from "@/components/ui/interactive-hover-button";
 import { Cookie, Waves } from "lucide-react";
 import { trackCookieConsent } from "@/utils/analytics";
 import { useLanguage } from "@/hooks/use-language";
@@ -136,7 +136,7 @@ export default function CookieBanner() {
           <p className="text-sm text-foreground">
             {cb?.wink && <span className="font-medium">{cb.wink} </span>}
             {cb?.message ??
-              "Usamos cookies propias y, solo si las aceptas, de terceros para analítica y publicidad."}{" "}
+              "Las propias van de serie. Las de terceros, para analítica y publicidad, solo suben a bordo si tú las aceptas."}{" "}
             <a
               href={localizedPath("cookiesPolicy")}
               className="whitespace-nowrap text-primary dark:text-chart-1 underline hover:text-primary dark:hover:text-chart-1/80 transition-colors"
@@ -145,13 +145,21 @@ export default function CookieBanner() {
             </a>
           </p>
         </div>
-        <div className="flex flex-row gap-2">
-          <Button size="sm" onClick={handleEssentialOnly} className="min-h-11 flex-1 text-xs md:flex-none md:px-5">
+        <div className="flex flex-row items-center gap-2">
+          {/* Accept is the main action (wider, 25% taller). Reject stays a full button on the same row and layer, at the 44px touch-target minimum: the label does not fit in half the width. */}
+          <InteractiveHoverButton
+            tone="light"
+            onClick={handleEssentialOnly}
+            className="h-11 flex-[2] border-cta/40 px-[18px] text-xs leading-none md:flex-none md:px-5"
+          >
             {cb?.essentialOnly ?? "Solo esenciales"}
-          </Button>
-          <Button size="sm" onClick={handleAcceptAll} className="min-h-11 flex-1 text-xs md:flex-none md:px-5">
+          </InteractiveHoverButton>
+          <InteractiveHoverButton
+            onClick={handleAcceptAll}
+            className="h-[55px] flex-[3] px-[18px] text-xs leading-none md:flex-none md:px-5"
+          >
             {cb?.acceptAll ?? "Aceptar todas"}
-          </Button>
+          </InteractiveHoverButton>
         </div>
       </div>
     </div>

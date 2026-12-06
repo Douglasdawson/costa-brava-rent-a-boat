@@ -105,7 +105,7 @@ export const es: Translations = {
   fleet: {
     title: "Elige tu experiencia en el mar",
     subtitle:
-      "Según el tamaño de tu grupo y la experiencia que buscas. Todos con seguro y equipo de seguridad incluido.",
+      "Según el tamaño de tu grupo y la experiencia que buscas.",
     helpText: "¿No sabes cuál elegir? Te ayudamos en menos de 5 minutos",
     callButton: "Llama al +34 611 500 372",
     whatsappHelpPrefill:
@@ -5625,7 +5625,7 @@ export const es: Translations = {
     ariaLabel: "Aviso de cookies",
     wink: "Cookies saladas, como el mar.",
     message:
-      "Usamos cookies propias y, solo si las aceptas, de terceros para analítica y publicidad.",
+      "Las propias van de serie. Las de terceros, para analítica y publicidad, solo suben a bordo si tú las aceptas.",
     cookiesPolicy: "Política de Cookies",
     privacyPolicy: "Política de Privacidad",
     essentialOnly: "Solo esenciales",
@@ -6290,7 +6290,7 @@ export const es: Translations = {
     navLabel: "Titulín",
     hero: {
       title: "Licencia de Navegación (Titulín) en Blanes",
-      subtitle: "Obtén tu licencia en un día, sin examen y no caduca.",
+      subtitle: "Obtén tu licencia en un día, sin examen y sin que caduque nunca.",
     },
     paths: {
       title: "El curso, en tres pasos",
@@ -6314,16 +6314,17 @@ export const es: Translations = {
         "Es el título náutico de iniciación regulado por el RD 875/2014. No tiene examen: lo expiden las escuelas náuticas de recreo y las federaciones de vela y motonáutica tras un curso de un día con 2 horas de teoría y 4 horas de prácticas a bordo. Pueden obtenerlo los mayores de 18 años, y también los jóvenes de 16 o 17 con el consentimiento de sus padres o tutores.",
     },
     allows: {
-      title: "¿Qué te permite el titulín?",
+      title: "¿Qué más te permitirá la Licencia Básica?",
+      daylightLabel: "¿Cuándo te permite navegar la Licencia Básica?",
       items: [
         "Gobernar embarcaciones de recreo a motor de hasta 6 metros de eslora",
         "Navegar hasta 2 millas náuticas de un puerto, marina o lugar de abrigo",
         "Navegación diurna, la franja en la que se disfruta la Costa Brava",
-        "Llevar motos de agua de clase C (las de menos de 55 CV)",
+        "También te permitirá llevar motos de agua.",
       ],
       limits: {
         label: "¿Qué límites tiene el titulín?",
-        title: "Ni de noche, ni más de 6 metros, ni a más de 2 millas",
+        title: "Uno de los límites es que no es posible navegar de noche.",
         body: "Para eso existen los títulos superiores (PNB y PER), que ya requieren examen.",
       },
       note:
@@ -6346,12 +6347,12 @@ export const es: Translations = {
       rangeLabel: "¿Hasta dónde llegas?",
       rangeFigure: "2",
       rangeUnit: "millas náuticas",
-      rangeNote: "De un puerto o lugar de abrigo",
+      rangeNote: "De un puerto o lugar de abrigo.",
       rangeAria: "Recorrido de 2 millas náuticas desde un puerto",
       lengthLabel: "¿Qué eslora puedes llevar?",
       lengthFigure: "6",
       lengthUnit: "m",
-      lengthNote: "Embarcaciones de recreo a motor",
+      lengthNote: "Embarcaciones de recreo a motor.",
       fleetLabel: "Con el titulín llevas",
       fleetCta: "Ver los barcos",
       photoAlt: "Lancha fondeada en una cala de aguas cristalinas de la Costa Brava",
@@ -6379,7 +6380,7 @@ export const es: Translations = {
         "El curso lo dan escuelas náuticas de recreo autorizadas y federaciones náuticas, no nosotros: tú eliges dónde y cuándo sacártelo. Con el titulín en la mano, reservas la lancha que quieras de nuestra flota con licencia.",
     },
     fleet: {
-      title: "Con el titulín, esta flota es tuya",
+      title: "¡Con la Licencia Básica, esta flota es tuya!",
       body:
         "La Licencia de Navegación te basta para alquilar nuestras lanchas Mingolla Brava 19, Trimarchi 57S y Pacific Craft 625, con motores de 80, 110 y 115 CV y rumbo libre hasta Tossa de Mar. Desde octubre de 2026 es además el título mínimo que pide la ley para alquilar cualquier barco a motor. Un curso de un día, y navegas por tu cuenta muchos veranos.",
       cta: "Ver los barcos que puedes llevar",
@@ -6509,15 +6510,15 @@ export const es: Translations = {
     navLabel: "Boat Club",
     hero: {
       eyebrow: "Puerto de Blanes · Costa Brava",
-        title: "Boat Club en Blanes: navega sin comprar barco",
+        title: "Boat Club en Blanes. ¡Navega sin comprar barco!",
         subtitle:
-          "Club de navegación por suscripción mensual en el Puerto de Blanes. Paga una cuota fija, reserva tus salidas por la Costa Brava y olvídate del amarre y el mantenimiento.",
+          "Club de navegación por suscripción mensual en Blanes. Paga una cuota fija, reserva tus salidas y olvídate del amarre y el mantenimiento.",
     },
     cta: "Apuntarme a la lista de espera",
     ctaWhatsapp: "Preguntar por WhatsApp",
     ctaNote: "Pre-lanzamiento: apuntarte es gratis y sin compromiso.",
     closeTitle: "Apúntate a la lista de espera del Boat Club en Blanes",
-    howTitle: "Cómo funcionará el Boat Club en Blanes",
+    howTitle: "¿Cómo funciona el Boat Club?",
     howImageAlt: "Pareja a bordo del Trimarchi 57S, uno de los barcos de la flota, navegando en el puerto",
     steps: [
       {

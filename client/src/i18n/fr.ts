@@ -99,7 +99,7 @@ export const fr: Translations = {
   fleet: {
     title: "Choisissez votre expérience en mer",
     subtitle:
-      "Selon la taille de votre groupe et l'expérience souhaitée. Assurance et équipement de sécurité inclus.",
+      "Selon la taille de votre groupe et l'expérience souhaitée.",
     helpText: "Vous hésitez ? On vous aide en moins de 5 minutes",
     callButton: "Appelez le +34 611 500 372",
     whatsappHelpPrefill:
@@ -3345,7 +3345,7 @@ export const fr: Translations = {
     ariaLabel: "Information sur les cookies",
     wink: "Cookies salés, comme la mer.",
     message:
-      "Nous utilisons nos propres cookies et, si vous acceptez, des cookies tiers d'analyse et de publicité.",
+      "Nos propres cookies sont de série. Les cookies tiers d'analyse et de publicité ne montent à bord que si vous les acceptez.",
     cookiesPolicy: "Politique de Cookies",
     privacyPolicy: "Politique de Confidentialité",
     essentialOnly: "Essentiels uniquement",
@@ -4961,7 +4961,7 @@ export const fr: Translations = {
     navLabel: "Permis bateau",
     hero: {
       title: "La Licencia de Navegación (titulín)",
-      subtitle: "Obtenez votre permis en un jour, sans examen, sans expiration.",
+      subtitle: "Obtenez votre permis en un jour, sans examen et sans qu'il expire jamais.",
     },
     paths: {
       title: "Le cours en trois étapes",
@@ -4985,16 +4985,17 @@ export const fr: Translations = {
         "C'est le titre nautique d'initiation espagnol, régi par le RD 875/2014. Il n'y a pas d'examen : les écoles nautiques de plaisance agréées et les fédérations de voile et de motonautisme le délivrent après un cours d'une journée avec 2 heures de théorie et 4 heures de pratique à bord. Accessible dès 18 ans, ou à 16-17 ans avec le consentement des parents ou tuteurs.",
     },
     allows: {
-      title: "Que permet le titulín ?",
+      title: "Que vous permettra aussi la Licence de base ?",
+      daylightLabel: "Quand la Licence de base vous permet-elle de naviguer ?",
       items: [
         "Piloter des bateaux de plaisance à moteur jusqu'à 6 mètres de longueur",
         "Naviguer jusqu'à 2 milles nautiques d'un port, d'une marina ou d'un abri",
         "Navigation de jour, le meilleur moment pour profiter de la Costa Brava",
-        "Conduire des motos aquatiques de classe C (moins de 55 CV)",
+        "Il vous permettra aussi de conduire des motos aquatiques.",
       ],
       limits: {
         label: "Quelles sont les limites du titulín ?",
-        title: "Ni de nuit, ni plus de 6 mètres, ni au-delà de 2 milles",
+        title: "L'une des limites est qu'il n'est pas possible de naviguer de nuit.",
         body: "Pour cela, il existe des titres supérieurs (PNB et PER), qui exigent un examen.",
       },
       note:
@@ -5017,12 +5018,12 @@ export const fr: Translations = {
       rangeLabel: "Jusqu'où pouvez-vous aller ?",
       rangeFigure: "2",
       rangeUnit: "milles nautiques",
-      rangeNote: "D'un port ou d'un abri",
+      rangeNote: "D'un port ou d'un abri.",
       rangeAria: "Parcours de 2 milles nautiques depuis un port",
       lengthLabel: "Quelle longueur de bateau pouvez-vous piloter ?",
       lengthFigure: "6",
       lengthUnit: "m",
-      lengthNote: "Bateaux de plaisance à moteur",
+      lengthNote: "Bateaux de plaisance à moteur.",
       fleetLabel: "Avec le titulín, vous pilotez",
       fleetCta: "Voir les bateaux",
       photoAlt: "Bateau ancré dans une crique aux eaux cristallines de la Costa Brava",
@@ -5050,7 +5051,7 @@ export const fr: Translations = {
         "Le cours est assuré par des écoles nautiques de plaisance agréées et des fédérations, pas par nous : vous choisissez où et quand le passer. Avec le titulín en main, vous réservez le bateau de votre choix dans notre flotte avec permis.",
     },
     fleet: {
-      title: "Avec le titulín, cette flotte est à vous",
+      title: "Avec la Licence de base, cette flotte est à vous !",
       body:
         "La Licencia de Navegación suffit pour louer nos vedettes Mingolla Brava 19, Trimarchi 57S et Pacific Craft 625, avec des moteurs de 80, 110 et 115 CV et Tossa de Mar à portée. Depuis octobre 2026, c'est aussi le titre minimum exigé par la loi pour louer tout bateau à moteur. Un jour de cours, et vous naviguez par vous-même pendant de nombreux étés.",
       cta: "Voir les bateaux que vous pouvez piloter",
@@ -5262,15 +5263,15 @@ export const fr: Translations = {
     navLabel: "Boat Club",
     hero: {
       eyebrow: "Port de Blanes · Costa Brava",
-        title: "Boat Club à Blanes : naviguez sans acheter de bateau",
+        title: "Boat Club à Blanes. Naviguez sans acheter de bateau !",
         subtitle:
-          "Club nautique par abonnement mensuel dans le port de Blanes. Payez une cotisation fixe, réservez vos sorties sur la Costa Brava et oubliez l'amarrage et l'entretien.",
+          "Club nautique par abonnement mensuel à Blanes. Payez une cotisation fixe, réservez vos sorties et oubliez l'amarrage et l'entretien.",
     },
     cta: "Rejoindre la liste d'attente",
     ctaWhatsapp: "Poser une question sur WhatsApp",
     ctaNote: "Pré-lancement : vous inscrire est gratuit et sans engagement.",
     closeTitle: "Inscrivez-vous sur la liste d'attente du Boat Club à Blanes",
-    howTitle: "Comment fonctionnera le Boat Club à Blanes",
+    howTitle: "Comment fonctionne le Boat Club ?",
     howImageAlt: "Couple à bord du Trimarchi 57S, l'un des bateaux de la flotte, naviguant dans le port",
     steps: [
       {

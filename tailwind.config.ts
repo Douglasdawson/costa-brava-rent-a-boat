@@ -162,12 +162,62 @@ export default {
           from: { transform: "translateX(0)" },
           to: { transform: "translateX(56px)" },
         },
+        // Selection frame hopping through three calendar slots (TitulinIllustrations calendar): step-like, 3 s loop.
+        // Clipboard lines filling in one by one, then the check popping in (TitulinIllustrations clipboard): 3 s loop.
+        "line-fill-1": {
+          "0%, 3%": { transform: "scaleX(0)", opacity: "1" },
+          "17%, 92%": { transform: "scaleX(1)", opacity: "1" },
+          "98%": { transform: "scaleX(1)", opacity: "0" },
+          "100%": { transform: "scaleX(0)", opacity: "0" },
+        },
+        "line-fill-2": {
+          "0%, 14%": { transform: "scaleX(0)", opacity: "1" },
+          "30%, 92%": { transform: "scaleX(1)", opacity: "1" },
+          "98%": { transform: "scaleX(1)", opacity: "0" },
+          "100%": { transform: "scaleX(0)", opacity: "0" },
+        },
+        "line-fill-3": {
+          "0%, 27%": { transform: "scaleX(0)", opacity: "1" },
+          "38%, 92%": { transform: "scaleX(1)", opacity: "1" },
+          "98%": { transform: "scaleX(1)", opacity: "0" },
+          "100%": { transform: "scaleX(0)", opacity: "0" },
+        },
+        "check-pop": {
+          "0%, 40%": { transform: "scale(0)", opacity: "0" },
+          "50%": { transform: "scale(1.2)", opacity: "1" },
+          "58%, 92%": { transform: "scale(1)", opacity: "1" },
+          "98%": { transform: "scale(1)", opacity: "0" },
+          "100%": { transform: "scale(0)", opacity: "0" },
+        },
+        "slot-pick": {
+          "0%, 20%": { transform: "translateY(0)" },
+          "32%, 54%": { transform: "translateY(32px)" },
+          "66%, 90%": { transform: "translateY(64px)" },
+          "100%": { transform: "translateY(0)" },
+        },
+        // Sun rays turning a full circle (TitulinIllustrations Sun); linear so the speed never changes.
+        "sun-spin": {
+          from: { transform: "rotate(0deg)" },
+          to: { transform: "rotate(360deg)" },
+        },
+        // Boat riding the same wave (2.8 s beat): a small lift and tilt, back to where it started.
+        "boat-bob": {
+          "0%, 100%": { transform: "translateY(0) rotate(-1deg)" },
+          "50%": { transform: "translateY(-4px) rotate(1deg)" },
+        },
       },
       animation: {
         appear: "appear 0.9s cubic-bezier(0.22, 1, 0.36, 1) both",
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
         "wave-flow": "wave-flow 2.8s linear infinite",
+        "boat-bob": "boat-bob 2.8s ease-in-out infinite",
+        "sun-spin": "sun-spin 24s linear infinite",
+        "slot-pick": "slot-pick 3s ease-in-out infinite",
+        "line-fill-1": "line-fill-1 3s cubic-bezier(0.25, 1, 0.5, 1) infinite",
+        "line-fill-2": "line-fill-2 3s cubic-bezier(0.25, 1, 0.5, 1) infinite",
+        "line-fill-3": "line-fill-3 3s cubic-bezier(0.25, 1, 0.5, 1) infinite",
+        "check-pop": "check-pop 3s cubic-bezier(0.34, 1.56, 0.64, 1) infinite",
       },
     },
   },

@@ -200,6 +200,7 @@ export function FaqSheet({
   ctaClassName,
   subtitleClassName,
   questionClassName,
+  sheetClassName,
 }: {
   items: Array<{ question: string; answer: string }>;
   idPrefix: string;
@@ -215,12 +216,21 @@ export function FaqSheet({
   /** Extra classes for the line under the title and for each question. */
   subtitleClassName?: string;
   questionClassName?: string;
+  /** Extra classes for the section itself (a page can round its bottom corners more on phones). */
+  sheetClassName?: string;
 }) {
   const t = useTranslations();
   const { localizedPath } = useLanguage();
   if (!items.length) return null;
   return (
-    <Sheet tone={tone} next={next} pad={pad} contained aria-labelledby={`${idPrefix}-title`}>
+    <Sheet
+      tone={tone}
+      next={next}
+      pad={pad}
+      contained
+      className={sheetClassName}
+      aria-labelledby={`${idPrefix}-title`}
+    >
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-10">
         <aside className="flex flex-col justify-between gap-10 rounded-2xl bg-cta p-7 text-primary-foreground dark:text-background sm:p-9 lg:sticky lg:top-[calc(var(--nav-height,5rem)+1rem)] lg:self-start">
           <div>

@@ -6,7 +6,16 @@ import type { ReactNode } from "react";
  * strokes where a line is needed, and pieces cropped by the card edge. Drawn in a 320x216 box and
  * anchored to the bottom-centre of the card; the colour is currentColor, so the parent sets it.
  */
-export type ArtKind = "range" | "length" | "daylight" | "jetski" | "night";
+export type ArtKind =
+  | "range"
+  | "length"
+  | "daylight"
+  | "jetski"
+  | "night"
+  | "clipboard"
+  | "calendar"
+  | "sail"
+  | "anchor";
 
 const WHITE = "#fff";
 
@@ -30,46 +39,68 @@ function Disc({ cx, cy, r }: { cx: number; cy: number; r: number }) {
 
 /**
  * Sea wave. With `flow` it drifts to the right forever (one 56-unit period per loop, so it never jumps),
- * faded in at its left end so it does not pop out of nowhere; motion-safe only, still when reduced motion.
+ * faded in at its left end (and out at the right with `fadeEnd`) so it does not pop in or get cut;
+ * motion-safe only, still when reduced motion. `id` keeps the mask unique when a page has several.
  */
 function Waves({
   x = 0,
   y,
   width = 340,
   flow = false,
+  fadeEnd = false,
+  id = "a",
 }: {
   x?: number;
   y: number;
   width?: number;
   flow?: boolean;
+  fadeEnd?: boolean;
+  id?: string;
 }) {
   const wave = (from: number, w: number) => {
     const n = Math.ceil(w / 28);
     return `M${from} ${y}q14-12 28 0${"t28 0".repeat(n - 1)}`;
   };
   if (!flow) return <path {...line} d={wave(x, width)} />;
+  const fade = 40 / width;
   return (
     <>
       <defs>
-        <linearGradient id="titulin-wave-fade" gradientUnits="userSpaceOnUse" x1={x} x2={x + 40}>
+        <linearGradient
+          id={`titulin-wave-fade-${id}`}
+          gradientUnits="userSpaceOnUse"
+          x1={x}
+          x2={x + width}
+        >
           <stop offset="0" stopColor="#fff" stopOpacity="0" />
-          <stop offset="1" stopColor="#fff" stopOpacity="1" />
+          <stop offset={fade} stopColor="#fff" stopOpacity="1" />
+          <stop offset={fadeEnd ? 1 - fade : 1} stopColor="#fff" stopOpacity="1" />
+          {fadeEnd && <stop offset="1" stopColor="#fff" stopOpacity="0" />}
         </linearGradient>
         <mask
-          id="titulin-wave-mask"
+          id={`titulin-wave-mask-${id}`}
           maskUnits="userSpaceOnUse"
           x={x}
           y={y - 24}
           width={width}
           height={48}
         >
-          <rect x={x} y={y - 24} width={width} height={48} fill="url(#titulin-wave-fade)" />
+          <rect x={x} y={y - 24} width={width} height={48} fill={`url(#titulin-wave-fade-${id})`} />
         </mask>
       </defs>
-      <g mask="url(#titulin-wave-mask)">
+      <g mask={`url(#titulin-wave-mask-${id})`}>
         <path className="motion-safe:animate-wave-flow" {...line} d={wave(x - 56, width + 112)} />
       </g>
     </>
+  );
+}
+
+/** Rocks a piece on the water (same 2.8 s beat as the wave); still when reduced motion. */
+function Bob({ children }: { children: ReactNode }) {
+  return (
+    <g className="origin-center [transform-box:fill-box] motion-safe:animate-boat-bob">
+      {children}
+    </g>
   );
 }
 
@@ -85,14 +116,27 @@ function Motorboat({ x, y, scale }: { x: number; y: number; scale: number }) {
   );
 }
 
-/** Jet ski, side view, bow to the right. Box 200x90. */
+/**
+ * Personal watercraft, side view, bow to the right, planing (nose tipped up 5 degrees): one long low hull,
+ * a flat saddle that ends in a raised tail fin, the steering pole leaning back over the hood, white
+ * stripes along the deck line, and spray behind. Box 210x90.
+ */
 function JetSki({ x, y, scale }: { x: number; y: number; scale: number }) {
   return (
     <g transform={`translate(${x} ${y}) scale(${scale})`}>
-      <path d="M0 60H30L50 46H170Q190 48 198 62Q192 84 164 84H36Q6 84 0 60Z" fill="currentColor" />
-      <path {...cut} d="M22 68H168" />
-      <rect x="38" y="26" width="72" height="18" rx="9" fill="currentColor" />
-      <path {...line} strokeWidth={6} d="M136 46L150 12M132 12H166" />
+      <g transform="rotate(-5 100 60)">
+        <path
+          d="M10 72L14 58L28 54Q34 38 46 26Q52 24 58 34L66 44Q88 46 112 44Q126 42 132 36H142Q156 36 172 44Q194 50 206 58Q198 70 178 77Q152 83 112 83H34Q14 82 10 72Z"
+          fill="currentColor"
+        />
+        <path {...line} strokeWidth={6} d="M150 38L138 18H124" />
+        <path {...cut} d="M20 63H176Q194 63 202 58" />
+        <path {...cut} strokeWidth={3} d="M34 71H150" />
+      </g>
+      <circle cx="2" cy="64" r="5" fill="currentColor" />
+      <circle cx="-9" cy="54" r="4" fill="currentColor" />
+      <circle cx="-3" cy="42" r="3" fill="currentColor" />
+      <circle cx="-17" cy="66" r="3" fill="currentColor" />
     </g>
   );
 }
@@ -110,36 +154,61 @@ function Lighthouse({ x, y }: { x: number; y: number }) {
   );
 }
 
+/**
+ * Twelve rays (long and short in turn) that turn once every 24 s around the sun; still when reduced motion.
+ * The set is symmetric, so its box centre is the sun centre and the CSS rotation needs no origin maths.
+ */
+function Sun({ cx, cy }: { cx: number; cy: number }) {
+  const d = Array.from({ length: 12 }, (_, i) => {
+    const a = (i * Math.PI) / 6;
+    const r2 = i % 2 === 0 ? 64 : 56;
+    const pt = (r: number) =>
+      `${(cx + r * Math.cos(a)).toFixed(1)} ${(cy + r * Math.sin(a)).toFixed(1)}`;
+    return `M${pt(44)}L${pt(r2)}`;
+  }).join("");
+  return (
+    <g className="origin-center [transform-box:fill-box] motion-safe:animate-sun-spin">
+      <path {...line} strokeWidth={7} d={d} />
+    </g>
+  );
+}
+
 const SCENES: Record<ArtKind, ReactNode> = {
   range: (
     <>
       <Disc cx={236} cy={92} r={54} />
       <Lighthouse x={20} y={46} />
-      <Motorboat x={168} y={126} scale={0.66} />
-      <Waves x={136} y={196} width={220} flow />
+      <Bob>
+        <Motorboat x={168} y={126} scale={0.66} />
+      </Bob>
+      <Waves x={136} y={196} width={220} flow id="range" />
     </>
   ),
   length: (
     <>
       <Disc cx={170} cy={116} r={96} />
-      <Motorboat x={44} y={72} scale={1.25} />
+      <Bob>
+        <Motorboat x={44} y={72} scale={1.25} />
+      </Bob>
+      <Waves x={32} y={164} width={260} flow fadeEnd id="length" />
       <path {...line} d="M32 194H292M32 180V208M292 180V208" />
       <path {...line} d="M48 184L32 194L48 204M276 184L292 194L276 204" />
     </>
   ),
   daylight: (
     <>
-      {/* Sun pulled in from the right so its rays are not cut by the card edge (the art is cropped there) */}
-      <g transform="translate(-14 0)">
-        <Disc cx={226} cy={110} r={100} />
-        <circle cx="226" cy="100" r="40" fill="currentColor" />
-        <path
-          {...line}
-          strokeWidth={7}
-          d="M226 36V22M226 178V164M162 100H148M304 100H290M181 55L171 45M281 155L271 145M181 145L171 155M281 55L271 45"
-        />
+      {/* Sun kept inside the visible band (the art is cropped at the card sides) and clear of the boat, so the
+          rays can turn all the way round without touching it. */}
+      {/* Raised by a quarter of its height (50): the svg lets this scene overflow upward, see TitulinArt */}
+      <g transform="translate(0 -50)">
+        <Disc cx={222} cy={100} r={100} />
+        <circle cx="222" cy="92" r="46" fill="currentColor" fillOpacity={0.1} />
+        <circle cx="222" cy="92" r="28" fill="currentColor" />
+        <Sun cx={222} cy={92} />
       </g>
-      <Motorboat x={20} y={134} scale={0.9} />
+      <Bob>
+        <Motorboat x={20} y={134} scale={0.9} />
+      </Bob>
     </>
   ),
   night: (
@@ -159,8 +228,107 @@ const SCENES: Record<ArtKind, ReactNode> = {
   jetski: (
     <>
       <Disc cx={170} cy={128} r={98} />
-      <JetSki x={22} y={82} scale={1.25} />
-      <Waves x={-10} y={206} width={350} />
+      <Bob>
+        <JetSki x={32} y={93} scale={1.3} />
+      </Bob>
+      <Waves x={-10} y={206} width={350} flow fadeEnd id="jetski" />
+    </>
+  ),
+  // Boat Club "how it works" cards (same pictogram language, shared by TitulinFacts).
+  clipboard: (
+    <g transform="translate(16 -21.6)">
+      <Disc cx={160} cy={112} r={92} />
+      <g transform="rotate(-5 160 112)">
+        <rect x="100" y="34" width="120" height="156" rx="14" fill="currentColor" />
+        <rect x="132" y="22" width="56" height="22" rx="8" fill="currentColor" />
+        <rect x="112" y="54" width="96" height="124" rx="6" fill={WHITE} />
+        {/* Three lines fill in one after another, then the check pops in; 3 s loop (one gallery tile), still when reduced motion */}
+        <path
+          {...line}
+          d="M126 80H194"
+          className="origin-left [transform-box:fill-box] motion-safe:animate-line-fill-1"
+        />
+        <path
+          {...line}
+          d="M126 100H194"
+          className="origin-left [transform-box:fill-box] motion-safe:animate-line-fill-2"
+        />
+        <path
+          {...line}
+          d="M126 120H168"
+          className="origin-left [transform-box:fill-box] motion-safe:animate-line-fill-3"
+        />
+        <g className="origin-center [transform-box:fill-box] motion-safe:animate-check-pop">
+          <circle cx="190" cy="152" r="17" fill="currentColor" />
+          <path {...cut} d="M182 152L188 158L199 145" />
+        </g>
+      </g>
+    </g>
+  ),
+  calendar: (
+    <>
+      <Disc cx={160} cy={112} r={92} />
+      <rect x="78" y="40" width="164" height="152" rx="14" fill="currentColor" />
+      <rect x="106" y="26" width="9" height="26" rx="4.5" fill="currentColor" />
+      <rect x="205" y="26" width="9" height="26" rx="4.5" fill="currentColor" />
+      <rect x="90" y="68" width="140" height="112" rx="8" fill={WHITE} />
+      {[0, 1, 2].map(i => (
+        <g key={i}>
+          <rect
+            x="100"
+            y={78 + i * 32}
+            width="120"
+            height="26"
+            rx="8"
+            fill="currentColor"
+            fillOpacity={0.1}
+          />
+          <circle cx="116" cy={91 + i * 32} r="6" fill="currentColor" />
+          <path {...line} d={`M132 ${91 + i * 32}H200`} />
+        </g>
+      ))}
+      {/* The frame hops from morning to midday to afternoon, like picking a slot */}
+      <rect
+        x="100"
+        y="78"
+        width="120"
+        height="26"
+        rx="8"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="5"
+        className="motion-safe:animate-slot-pick"
+      />
+    </>
+  ),
+  sail: (
+    <>
+      <Disc cx={170} cy={134} r={94} />
+      <circle cx="262" cy="52" r="14" fill="currentColor" />
+      <Bob>
+        <Motorboat x={52} y={116} scale={1.1} />
+      </Bob>
+      <Waves x={-10} y={200} width={350} flow fadeEnd id="sail" />
+    </>
+  ),
+  anchor: (
+    <>
+      <g transform="translate(32 0)">
+        <Disc cx={160} cy={126} r={88} />
+        <Bob>
+          <g
+            {...line}
+            strokeWidth={9}
+            transform="translate(160 128) scale(0.8) translate(-160 -110)"
+          >
+            <circle cx="160" cy="46" r="14" />
+            <path d="M160 60V168M130 86H190" />
+            <path d="M92 130Q100 176 160 176Q220 176 228 130" />
+            <path d="M84 138L92 128L104 138M236 138L228 128L216 138" />
+          </g>
+        </Bob>
+      </g>
+      <Waves x={-10} y={200} width={350} flow fadeEnd id="anchor" />
     </>
   ),
 };
@@ -170,7 +338,7 @@ export default function TitulinArt({ kind, className }: { kind: ArtKind; classNa
     <svg
       viewBox="0 0 320 216"
       preserveAspectRatio="xMidYMax slice"
-      className={className}
+      className={kind === "daylight" ? `${className ?? ""} overflow-visible` : className}
       aria-hidden="true"
       focusable="false"
     >

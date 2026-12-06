@@ -8,6 +8,8 @@ import RelatedContent from "@/components/RelatedContent";
 import { PlansComparison } from "@/components/boat-club/PlansComparison";
 import BoatClubWaitlistModal from "@/components/BoatClubWaitlistModal";
 import { MobileStickyBar } from "@/components/MobileStickyBar";
+import TitulinFacts from "@/components/TitulinFacts";
+import { InteractiveHoverButton } from "@/components/ui/interactive-hover-button";
 import { useLanguage } from "@/hooks/use-language";
 import { useThrottledScroll } from "@/hooks/useThrottledScroll";
 import { useTranslations } from "@/lib/translations";
@@ -22,10 +24,11 @@ const ON_NAVY_SOFT = "text-primary-foreground/80 dark:text-foreground/80";
 
 const PRIMARY_CTA =
   "inline-flex items-center justify-center gap-2 rounded-full bg-cta text-cta-foreground hover:bg-cta/90 font-semibold btn-elevated transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cta focus-visible:ring-offset-2";
-const LIGHT_CTA =
-  "inline-flex items-center justify-center gap-2 rounded-full bg-white text-primary hover:bg-white/90 font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-primary";
 const TEXT_LINK =
   "inline-flex min-h-11 items-center gap-2 rounded-full px-1 font-semibold underline decoration-current/40 underline-offset-4 transition-colors hover:decoration-current focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-primary";
+
+/** One pictogram per step, in order (TitulinIllustrations). */
+const HOW_ART = ["clipboard", "calendar", "sail"] as const;
 
 const SECTION = "px-4 py-10 sm:px-6 sm:py-12 lg:py-16";
 // Past the hero, whose own CTA would otherwise be duplicated by the mobile bar.
@@ -46,8 +49,6 @@ const FONDO = "/images/boat-club/boat-club-blanes-fondo-desktop.webp";
 const FONDO_MOBILE = "/images/boat-club/boat-club-blanes-fondo-mobile.webp";
 // Landscape photo for og:image and the Service schema (mirrored in server/seoInjector.ts).
 const OG_IMAGE = "/images/boat-club/boat-club-blanes-hero.webp";
-const MEMBERS =
-  "/images/boats/trimarchi/alquiler-barco-trimarchi-57s-rent-a-boat-costa-brava-blanes-pareja-navegando-yates.webp";
 
 // react-dom 18.3 drops camelCase `fetchPriority`: the lowercase attribute is the one that reaches the DOM.
 const HIGH_PRIORITY = { fetchpriority: "high" } as unknown as ImgHTMLAttributes<HTMLImageElement>;
@@ -87,7 +88,7 @@ export default function BoatClubPage() {
   const { language, localizedPath } = useLanguage();
   const t = useTranslations();
   const s = t.boatClubPage;
-  const heroTitle = s.hero.title.match(/^(.+?\s?:)\s+(.+)$/);
+  const heroTitle = s.hero.title.match(/^(.+?)\.\s+(.+)$/);
 
   const [waitlistOpen, setWaitlistOpen] = useState(false);
   const [pastHero, setPastHero] = useState(false);
@@ -162,19 +163,14 @@ export default function BoatClubPage() {
             className="absolute inset-0 -z-10 hidden bg-gradient-to-r from-black/40 via-black/15 via-45% to-transparent to-65% lg:block"
           />
 
-          <div className="mx-auto flex min-h-[100svh] w-full max-w-6xl flex-col min-[1700px]:mx-0 min-[1700px]:max-w-none min-[1700px]:pl-[10vw] px-4 pb-10 pt-24 sm:px-6 lg:min-h-[100svh] lg:justify-center lg:pb-44 lg:pt-32">
+          <div className="mx-auto flex min-h-[100svh] w-full max-w-6xl flex-col min-[1700px]:mx-0 min-[1700px]:max-w-none min-[1700px]:pl-[10vw] px-4 pb-10 pt-24 max-sm:pt-[calc(6rem+7.5svh)] sm:px-6 lg:min-h-[100svh] lg:justify-center lg:pb-44 lg:pt-32">
             <div className="lg:max-w-[min(30rem,38vw)]">
-              <p className="mb-3 text-sm font-semibold tracking-wide text-primary-foreground/90 dark:text-foreground/90">
-                {s.hero.eyebrow}
-              </p>
-              <h1 className="font-heading text-display font-semibold text-balance lg:w-max lg:max-w-[60vw]">
-                {/* Desktop: the headline's two halves ("Boat Club en Blanes:" / "navega sin comprar barco") sit on their own line */}
+              <h1 className="font-heading text-display font-semibold text-balance max-sm:text-[clamp(1.35rem,6.6vw,2rem)] lg:w-max lg:max-w-[60vw]">
+                {/* Two lines at every width: the place, then the promise ("Boat Club en Blanes." / "¡Navega sin comprar barco!"). */}
                 {heroTitle ? (
                   <>
-                    {heroTitle[1]}
-                    <br className="hidden lg:block" />
-                    <span className="lg:hidden"> </span>
-                    {heroTitle[2]}
+                    <span className="block">{heroTitle[1]}</span>
+                    <span className="block">{heroTitle[2]}</span>
                   </>
                 ) : (
                   s.hero.title
@@ -186,14 +182,13 @@ export default function BoatClubPage() {
                 {s.hero.subtitle}
               </p>
               <div className="mt-6 flex flex-col items-start gap-3 sm:mt-8 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-6 sm:gap-y-2">
-                <button
-                  type="button"
+                <InteractiveHoverButton
+                  tone="light"
                   onClick={openWaitlist}
-                  className={`${LIGHT_CTA} min-h-12 whitespace-nowrap px-7 text-base`}
+                  className="h-12 px-7 text-base leading-none"
                 >
                   {s.cta}
-                  <ArrowRight className="h-5 w-5" aria-hidden="true" />
-                </button>
+                </InteractiveHoverButton>
                 {/* Phones already have the floating WhatsApp button */}
                 <button
                   type="button"
@@ -204,75 +199,43 @@ export default function BoatClubPage() {
                   {s.ctaWhatsapp}
                 </button>
               </div>
-              <p className="mt-3 max-w-[46ch] text-sm text-pretty sm:mt-4 text-primary-foreground/90 dark:text-foreground/90 lg:text-primary-foreground/80 lg:dark:text-foreground/80">
-                {s.ctaNote}
-              </p>
             </div>
           </div>
         </section>
 
-        {/* HOW IT WORKS + WHAT THE FEE COVERS: one block, steps on one side, photo on the other */}
+        {/* HOW IT WORKS + WHAT THE FEE COVERS: a gallery of cards with animated pictograms (same family as the titulin page) */}
         <section
           className={`${SECTION} relative z-10 rounded-b-[2.5rem] bg-background`}
           aria-labelledby="bc-how-title"
         >
           <div className="mx-auto max-w-6xl">
-            <h2 id="bc-how-title" className={H2}>
+            <h2
+              id="bc-how-title"
+              className="font-heading text-h2 font-semibold tracking-tight text-foreground text-balance"
+            >
               {s.howTitle}
             </h2>
-            <div className="mt-8 grid items-stretch gap-8 sm:mt-10 lg:grid-cols-2 lg:gap-14">
-              <div className="relative aspect-[16/10] overflow-hidden rounded-2xl rounded-b-[2.5rem] sm:aspect-[4/3] lg:aspect-auto">
-                <img
-                  src={MEMBERS}
-                  alt={s.howImageAlt}
-                  width={1200}
-                  height={707}
-                  loading="lazy"
-                  decoding="async"
-                  className="absolute inset-0 h-full w-full object-cover object-[22%_50%]"
-                />
-                <div
-                  aria-hidden="true"
-                  className="absolute inset-x-0 bottom-0 h-1/4 bg-gradient-to-t from-black/30 to-transparent"
-                />
-              </div>
-              <div>
-                <ol>
-                  {s.steps.map((step, i) => (
-                    <li key={step.title} className="relative flex gap-4 pb-7 last:pb-0">
-                      {i < s.steps.length - 1 && (
-                        <span
-                          aria-hidden="true"
-                          className="absolute bottom-1 left-4 top-9 w-px -translate-x-1/2 bg-border"
-                        />
-                      )}
-                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary text-sm font-semibold text-primary-foreground dark:bg-[hsl(215_45%_22%)]">
-                        {i + 1}
-                      </span>
-                      <div>
-                        <h3 className="font-heading text-lg font-semibold text-foreground">
-                          {step.title}
-                        </h3>
-                        <p className="mt-1 leading-relaxed text-muted-foreground text-pretty">
-                          {step.text}
-                        </p>
-                      </div>
-                    </li>
-                  ))}
-                </ol>
-                <div className="mt-8 border-t border-border pt-6">
-                  <h3 className="font-heading text-lg font-semibold text-foreground">
-                    {s.includesTitle}
-                  </h3>
-                  <ul className="mt-2 divide-y divide-border">
-                    {s.includes.map(item => (
-                      <li key={item} className="py-2.5 leading-snug text-foreground text-pretty">
-                        {item}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
+            <div className="mt-8 sm:mt-10">
+              <TitulinFacts
+                cards={[
+                  ...s.steps.map((step, i) => ({
+                    label: `${i + 1} / ${s.steps.length}`,
+                    headline: step.title,
+                    body: step.text,
+                    art: HOW_ART[i] ?? "sail",
+                  })),
+                  {
+                    label: "",
+                    headline: s.includesTitle,
+                    list: s.includes,
+                    art: "anchor" as const,
+                  },
+                ]}
+                cardClassName="min-h-[32rem] bg-muted dark:bg-card sm:min-h-[27rem]"
+                columns="sm:grid-cols-2 lg:grid-cols-4"
+                autoplayMs={3000}
+                textHeadlineClassName="text-[1.75rem] leading-[1.125]"
+              />
             </div>
           </div>
         </section>
@@ -387,14 +350,13 @@ export default function BoatClubPage() {
             </h2>
             <p className={`mt-3 text-pretty ${ON_NAVY_SOFT}`}>{s.waitlist.intro}</p>
             <div className="mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-6">
-              <button
-                type="button"
+              <InteractiveHoverButton
+                tone="light"
                 onClick={openWaitlist}
-                className={`${LIGHT_CTA} min-h-12 px-7 text-base`}
+                className="h-12 px-7 text-base leading-none"
               >
                 {s.cta}
-                <ArrowRight className="h-5 w-5" aria-hidden="true" />
-              </button>
+              </InteractiveHoverButton>
               <button
                 type="button"
                 onClick={() => askWhatsApp("boat_club_footer")}

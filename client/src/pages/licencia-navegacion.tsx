@@ -125,7 +125,8 @@ export default function NavigationLicensePage() {
       art: (["range", "length"] as const)[i],
     })),
     ...(p?.allows?.items || []).slice(2, 4).map((text, i) => ({
-      label: p?.allows?.title || "",
+      // the daylight card says when you can sail; the jet-ski one is the generic "what else"
+      label: (i === 0 && p?.allows?.daylightLabel) || p?.allows?.title || "",
       headline: text,
       art: (["daylight", "jetski"] as const)[i],
     })),
@@ -281,7 +282,7 @@ export default function NavigationLicensePage() {
         next="background"
         contained
         id="titulin-flota"
-        className="scroll-mt-24"
+        className="scroll-mt-24 max-sm:pb-[2.4rem]"
         aria-labelledby="titulin-fleet-title"
       >
         <div className="grid gap-6 lg:grid-cols-[5fr_6fr] lg:items-end lg:gap-16">
@@ -306,6 +307,7 @@ export default function NavigationLicensePage() {
         ctaClassName="max-sm:min-h-11 max-sm:gap-1 max-sm:rounded-[22px] max-sm:px-4 max-sm:py-2"
         subtitleClassName="max-sm:max-w-none max-sm:[text-wrap:wrap]"
         questionClassName="max-sm:[text-wrap:wrap]"
+        sheetClassName="max-sm:relative max-sm:z-10 max-sm:rounded-b-[40px] max-sm:[--sq:2.5rem] max-sm:shadow-[0_18px_24px_-18px_rgb(15_23_42/0.28)]"
         title={p?.faqTitle}
         tone="background"
         next="muted"

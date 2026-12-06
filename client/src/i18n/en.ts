@@ -100,7 +100,7 @@ export const en: Translations = {
   fleet: {
     title: "Choose your experience at sea",
     subtitle:
-      "Based on your group size and the experience you want. All include insurance and safety equipment.",
+      "Based on your group size and the experience you want.",
     helpText: "Not sure which one? We'll help you in under 5 minutes",
     callButton: "Call +34 611 500 372",
     whatsappHelpPrefill:
@@ -3377,7 +3377,7 @@ export const en: Translations = {
     ariaLabel: "Cookie notice",
     wink: "Salty cookies, like the sea.",
     message:
-      "We use our own cookies and, only if you accept, third-party cookies for analytics and advertising.",
+      "Our own cookies come standard. Third-party ones, for analytics and advertising, only come aboard if you accept them.",
     cookiesPolicy: "Cookie Policy",
     privacyPolicy: "Privacy Policy",
     essentialOnly: "Essential only",
@@ -4993,7 +4993,7 @@ export const en: Translations = {
     navLabel: "Boat licence",
     hero: {
       title: "The Licencia de Navegación (titulín)",
-      subtitle: "Get your licence in one day, no exam, never expires.",
+      subtitle: "Get your licence in one day, with no exam and without it ever expiring.",
     },
     paths: {
       title: "The course in three steps",
@@ -5017,16 +5017,17 @@ export const en: Translations = {
         "It is Spain's entry-level boat licence, regulated by RD 875/2014. There is no exam: authorised recreational nautical schools and the sailing and motorboat federations issue it after a one-day course with 2 hours of theory and 4 hours of on-board practice. You can get it from age 18, or at 16 or 17 with parental consent.",
     },
     allows: {
-      title: "What does the titulín allow?",
+      title: "What else will the Basic Licence let you do?",
+      daylightLabel: "When does the Basic Licence let you sail?",
       items: [
         "Skipper recreational motor boats of up to 6 metres in length",
         "Navigate up to 2 nautical miles from a port, marina or shelter",
         "Daytime navigation, when the Costa Brava is at its best",
-        "Ride class C jet skis (under 55 HP)",
+        "It also lets you ride jet skis.",
       ],
       limits: {
         label: "What are the titulín's limits?",
-        title: "Not at night, not over 6 metres, not beyond 2 miles",
+        title: "One of the limits is that you can't sail at night.",
         body: "That is what the higher licences (PNB and PER) are for, and they do require an exam.",
       },
       note:
@@ -5049,12 +5050,12 @@ export const en: Translations = {
       rangeLabel: "How far can you go?",
       rangeFigure: "2",
       rangeUnit: "nautical miles",
-      rangeNote: "From a port or sheltered spot",
+      rangeNote: "From a port or sheltered spot.",
       rangeAria: "Route of 2 nautical miles from a port",
       lengthLabel: "How long a boat can you take?",
       lengthFigure: "6",
       lengthUnit: "m",
-      lengthNote: "Motor pleasure boats",
+      lengthNote: "Motor pleasure boats.",
       fleetLabel: "With the licence you can take",
       fleetCta: "See the boats",
       photoAlt: "Boat anchored in a clear-water cove on the Costa Brava",
@@ -5082,7 +5083,7 @@ export const en: Translations = {
         "The course is run by authorised recreational nautical schools and federations, not by us: you choose where and when to take it. With the titulín in hand, you book any powerboat from our licensed fleet.",
     },
     fleet: {
-      title: "With the titulín, this fleet is yours",
+      title: "With the Basic Licence, this fleet is yours!",
       body:
         "The Licencia de Navegación is all you need to rent our Mingolla Brava 19, Trimarchi 57S and Pacific Craft 625 powerboats, with 80, 110 and 115 HP engines and Tossa de Mar within reach. From October 2026 it is also the minimum qualification the law requires to rent any motor boat. One day of course, many summers of skippering yourself.",
       cta: "See the boats you can skipper",
@@ -5294,15 +5295,15 @@ export const en: Translations = {
     navLabel: "Boat Club",
     hero: {
       eyebrow: "Port of Blanes · Costa Brava",
-        title: "Boat Club in Blanes: sail without buying a boat",
+        title: "Boat Club in Blanes. Sail without buying a boat!",
         subtitle:
-          "A boat club on a monthly subscription at the Port of Blanes. Pay one fixed fee, book your outings along the Costa Brava and forget about mooring and maintenance.",
+          "A boat club on a monthly subscription in Blanes. Pay one fixed fee, book your outings and forget about mooring and maintenance.",
     },
     cta: "Join the waitlist",
     ctaWhatsapp: "Ask on WhatsApp",
     ctaNote: "Pre-launch: joining the waitlist is free and non-binding.",
     closeTitle: "Join the Boat Club waitlist in Blanes",
-    howTitle: "How the Boat Club in Blanes will work",
+    howTitle: "How does the Boat Club work?",
     howImageAlt: "Couple aboard the Trimarchi 57S, one of the boats in the fleet, cruising in the harbour",
     steps: [
       {

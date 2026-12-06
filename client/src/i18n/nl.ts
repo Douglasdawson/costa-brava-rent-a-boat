@@ -97,7 +97,7 @@ export const nl: Translations = {
   fleet: {
     title: "Kies jouw ervaring op zee",
     subtitle:
-      "Op basis van je groepsgrootte en de ervaring die je zoekt. Verzekering en veiligheidsuitrusting inbegrepen.",
+      "Op basis van je groepsgrootte en de ervaring die je zoekt.",
     helpText: "Twijfel je? We helpen je binnen 5 minuten",
     callButton: "Bel +34 611 500 372",
     whatsappHelpPrefill:
@@ -3340,7 +3340,7 @@ export const nl: Translations = {
     ariaLabel: "Cookiemelding",
     wink: "Zoute koekjes, zoals de zee.",
     message:
-      "We gebruiken eigen cookies en, alleen als je accepteert, cookies van derden voor analyse en advertenties.",
+      "Eigen cookies zijn standaard aan boord. Cookies van derden voor analyse en advertenties komen alleen mee als je accepteert.",
     cookiesPolicy: "Cookiebeleid",
     privacyPolicy: "Privacybeleid",
     essentialOnly: "Alleen essentiële",
@@ -4959,7 +4959,7 @@ export const nl: Translations = {
     navLabel: "Vaarbewijs",
     hero: {
       title: "De Licencia de Navegación (titulín)",
-      subtitle: "Haal je vaarbewijs in één dag, geen examen, verloopt nooit.",
+      subtitle: "Haal je vaarbewijs in één dag, zonder examen en zonder dat het ooit verloopt.",
     },
     paths: {
       title: "De cursus in drie stappen",
@@ -4983,16 +4983,17 @@ export const nl: Translations = {
         "Het is het Spaanse instapvaarbewijs, geregeld in RD 875/2014. Er is geen examen: erkende watersportscholen en de zeil- en motorbootfederaties geven hem af na een cursus van één dag met 2 uur theorie en 4 uur praktijk aan boord. Te halen vanaf 18 jaar, of met 16 of 17 met toestemming van ouders of voogd.",
     },
     allows: {
-      title: "Wat mag je met de titulín?",
+      title: "Wat mag je nog meer met de Basislicentie?",
+      daylightLabel: "Wanneer mag je varen met de Basislicentie?",
       items: [
         "Recreatieve motorboten tot 6 meter lengte besturen",
         "Tot 2 zeemijl van een haven, jachthaven of schuilplaats varen",
         "Varen bij daglicht, wanneer de Costa Brava op zijn mooist is",
-        "Waterscooters van klasse C rijden (minder dan 55 pk)",
+        "Je mag ook waterscooters rijden.",
       ],
       limits: {
         label: "Welke grenzen heeft de titulín?",
-        title: "Niet 's nachts, niet langer dan 6 meter, niet verder dan 2 mijl",
+        title: "Een van de beperkingen is dat je 's nachts niet mag varen.",
         body: "Daarvoor bestaan de hogere bewijzen (PNB en PER), die wel een examen vereisen.",
       },
       note:
@@ -5015,12 +5016,12 @@ export const nl: Translations = {
       rangeLabel: "Hoe ver kom je?",
       rangeFigure: "2",
       rangeUnit: "zeemijlen",
-      rangeNote: "Vanaf een haven of beschutte plek",
+      rangeNote: "Vanaf een haven of beschutte plek.",
       rangeAria: "Route van 2 zeemijlen vanaf een haven",
       lengthLabel: "Hoe lang mag je boot zijn?",
       lengthFigure: "6",
       lengthUnit: "m",
-      lengthNote: "Recreatieboten met motor",
+      lengthNote: "Recreatieboten met motor.",
       fleetLabel: "Met de titulín vaar je",
       fleetCta: "Bekijk de boten",
       photoAlt: "Boot voor anker in een baai met helder water aan de Costa Brava",
@@ -5048,7 +5049,7 @@ export const nl: Translations = {
         "De cursus wordt gegeven door erkende watersportscholen en federaties, niet door ons: jij kiest waar en wanneer je hem volgt. Met de titulín in handen boek je elke boot uit onze vloot met vaarbewijs.",
     },
     fleet: {
-      title: "Met de titulín is deze vloot van jou",
+      title: "Met de Basislicentie is deze vloot van jou!",
       body:
         "De Licencia de Navegación is genoeg om onze speedboten Mingolla Brava 19, Trimarchi 57S en Pacific Craft 625 te huren, met motoren van 80, 110 en 115 pk en Tossa de Mar binnen bereik. Sinds oktober 2026 is het bovendien het minimale vaarbewijs dat de wet eist om welke motorboot dan ook te huren. Eén cursusdag, vele zomers zelf aan het roer.",
       cta: "Bekijk de boten die je mag besturen",
@@ -5260,15 +5261,15 @@ export const nl: Translations = {
     navLabel: "Boat Club",
     hero: {
       eyebrow: "Haven van Blanes · Costa Brava",
-        title: "Boat Club in Blanes: varen zonder een boot te kopen",
+        title: "Boat Club in Blanes. Varen zonder een boot te kopen!",
         subtitle:
-          "Een vaarclub met maandabonnement in de haven van Blanes. Betaal een vaste bijdrage, reserveer je tochten langs de Costa Brava en vergeet ligplaats en onderhoud.",
+          "Een vaarclub met maandabonnement in Blanes. Betaal een vaste bijdrage, reserveer je tochten en vergeet ligplaats en onderhoud.",
     },
     cta: "Zet me op de wachtlijst",
     ctaWhatsapp: "Vraag het via WhatsApp",
     ctaNote: "Pre-launch: je inschrijven is gratis en vrijblijvend.",
     closeTitle: "Schrijf je in op de wachtlijst van de Boat Club in Blanes",
-    howTitle: "Zo werkt de Boat Club in Blanes",
+    howTitle: "Hoe werkt de Boat Club?",
     howImageAlt: "Stel aan boord van de Trimarchi 57S, een van de boten van de vloot, varend in de haven",
     steps: [
       {

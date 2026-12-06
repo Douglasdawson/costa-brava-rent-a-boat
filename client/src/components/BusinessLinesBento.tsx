@@ -18,7 +18,7 @@ import { GalleryDots, PHONE_SCROLLER, usePhoneGallery } from "@/components/ui/ph
 const IMAGES = [
   "/images/alquiler-barco-brava-familia-cala-costa-brava.webp",
   "/images/boat-club/boat-club-blanes-consola-puerto.webp",
-  "/images/escuela-nautica-blanes-timon.webp",
+  "/images/escuela-nautica-blanes-timon-hd.webp",
 ];
 
 // Vertical source photos are cropped to landscape by object-cover; this picks the visible band.

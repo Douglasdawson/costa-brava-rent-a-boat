@@ -99,7 +99,7 @@ export const de: Translations = {
   fleet: {
     title: "Wähle dein Erlebnis auf dem Meer",
     subtitle:
-      "Je nach Gruppengröße und gewünschtem Erlebnis. Versicherung und Sicherheitsausrüstung inklusive.",
+      "Je nach Gruppengröße und gewünschtem Erlebnis.",
     helpText: "Nicht sicher welches? Wir helfen dir in unter 5 Minuten",
     callButton: "Anrufen +34 611 500 372",
     whatsappHelpPrefill:
@@ -3347,7 +3347,7 @@ export const de: Translations = {
     ariaLabel: "Cookie-Hinweis",
     wink: "Salzige Cookies, wie das Meer.",
     message:
-      "Wir nutzen eigene Cookies und, nur mit deiner Zustimmung, Drittanbieter-Cookies für Analyse und Werbung.",
+      "Eigene Cookies sind serienmäßig an Bord. Cookies von Drittanbietern für Analyse und Werbung kommen nur mit, wenn du zustimmst.",
     cookiesPolicy: "Cookie-Richtlinie",
     privacyPolicy: "Datenschutzerklärung",
     essentialOnly: "Nur essenzielle",
@@ -4966,7 +4966,7 @@ export const de: Translations = {
     navLabel: "Bootsführerschein",
     hero: {
       title: "Die Licencia de Navegación (Titulín)",
-      subtitle: "Holen Sie sich Ihren Schein an einem Tag, ohne Prüfung, läuft nie ab.",
+      subtitle: "Holen Sie sich Ihren Schein an einem Tag, ohne Prüfung und ohne dass er jemals abläuft.",
     },
     paths: {
       title: "Der Kurs in drei Schritten",
@@ -4990,16 +4990,17 @@ export const de: Translations = {
         "Es ist Spaniens Einsteiger-Bootsführerschein, geregelt im RD 875/2014. Es gibt keine Prüfung: Zugelassene Wassersportschulen und die Segel- und Motorbootverbände stellen ihn nach einem eintägigen Kurs mit 2 Stunden Theorie und 4 Stunden Praxis an Bord aus. Erhältlich ab 18 Jahren, oder mit 16 oder 17 mit Einverständnis der Eltern.",
     },
     allows: {
-      title: "Was erlaubt der Titulín?",
+      title: "Was erlaubt Ihnen die Basislizenz noch?",
+      daylightLabel: "Wann dürfen Sie mit der Basislizenz fahren?",
       items: [
         "Sportmotorboote bis 6 Meter Länge führen",
         "Bis zu 2 Seemeilen von einem Hafen, einer Marina oder einem Schutzort entfernt fahren",
         "Fahrten bei Tag, wenn die Costa Brava am schönsten ist",
-        "Jetskis der Klasse C fahren (unter 55 PS)",
+        "Du darfst außerdem Jetskis fahren.",
       ],
       limits: {
         label: "Welche Grenzen hat der Titulín?",
-        title: "Nicht nachts, nicht über 6 Meter, nicht weiter als 2 Meilen",
+        title: "Eine der Grenzen: Nachts darf man nicht fahren.",
         body: "Dafür gibt es die höheren Scheine (PNB und PER), die eine Prüfung verlangen.",
       },
       note:
@@ -5022,12 +5023,12 @@ export const de: Translations = {
       rangeLabel: "Wie weit kommst du?",
       rangeFigure: "2",
       rangeUnit: "Seemeilen",
-      rangeNote: "Von einem Hafen oder Schutzort",
+      rangeNote: "Von einem Hafen oder Schutzort.",
       rangeAria: "Strecke von 2 Seemeilen ab einem Hafen",
       lengthLabel: "Welche Länge darf dein Boot haben?",
       lengthFigure: "6",
       lengthUnit: "m",
-      lengthNote: "Motorboote für die Freizeit",
+      lengthNote: "Motorboote für die Freizeit.",
       fleetLabel: "Mit dem Titulín fährst du",
       fleetCta: "Boote ansehen",
       photoAlt: "Boot vor Anker in einer klaren Bucht der Costa Brava",
@@ -5055,7 +5056,7 @@ export const de: Translations = {
         "Der Kurs findet an zugelassenen Wassersportschulen und Verbänden statt, nicht bei uns: Sie wählen, wo und wann Sie ihn machen. Mit dem Titulín in der Hand buchen Sie jedes Boot unserer Flotte mit Lizenz.",
     },
     fleet: {
-      title: "Mit dem Titulín gehört diese Flotte Ihnen",
+      title: "Mit der Basislizenz gehört diese Flotte Ihnen!",
       body:
         "Die Licencia de Navegación genügt, um unsere Motorboote Mingolla Brava 19, Trimarchi 57S und Pacific Craft 625 zu mieten, mit 80, 110 und 115 PS und freier Fahrt bis Tossa de Mar. Seit Oktober 2026 ist sie außerdem der Mindestschein, den das Gesetz für die Miete jedes Motorboots verlangt. Ein Kurstag, viele Sommer am eigenen Steuer.",
       cta: "Boote ansehen, die Sie führen dürfen",
@@ -5267,15 +5268,15 @@ export const de: Translations = {
     navLabel: "Boat Club",
     hero: {
       eyebrow: "Hafen von Blanes · Costa Brava",
-        title: "Boat Club in Blanes: Boot fahren ohne Bootskauf",
+        title: "Boat Club in Blanes. Boot fahren ohne Bootskauf!",
         subtitle:
-          "Bootsclub mit Monatsabo im Hafen von Blanes. Zahlen Sie einen festen Beitrag, buchen Sie Ihre Ausfahrten an der Costa Brava und vergessen Sie Liegeplatz und Wartung.",
+          "Bootsclub mit Monatsabo in Blanes. Zahlen Sie einen festen Beitrag, buchen Sie Ihre Ausfahrten und vergessen Sie Liegeplatz und Wartung.",
     },
     cta: "Auf die Warteliste",
     ctaWhatsapp: "Per WhatsApp nachfragen",
     ctaNote: "Vorstart: Die Eintragung ist kostenlos und unverbindlich.",
     closeTitle: "Tragen Sie sich in die Warteliste des Boat Club in Blanes ein",
-    howTitle: "So funktioniert der Boat Club in Blanes",
+    howTitle: "Wie funktioniert der Boat Club?",
     howImageAlt: "Paar an Bord der Trimarchi 57S, einem der Boote der Flotte, bei der Fahrt im Hafen",
     steps: [
       {

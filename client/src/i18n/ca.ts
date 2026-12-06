@@ -97,7 +97,7 @@ export const ca: Translations = {
   fleet: {
     title: "Tria la teva experiència al mar",
     subtitle:
-      "Segons la mida del teu grup i l'experiència que busques. Assegurança i equip de seguretat inclosos.",
+      "Segons la mida del teu grup i l'experiència que busques.",
     helpText: "No saps quin triar? T'ajudem en menys de 5 minuts",
     callButton: "Truca al +34 611 500 372",
     whatsappHelpPrefill:
@@ -3329,7 +3329,7 @@ export const ca: Translations = {
     ariaLabel: "Avís de cookies",
     wink: "Galetes salades, com el mar.",
     message:
-      "Fem servir galetes pròpies i, només si les acceptes, de tercers per a analítica i publicitat.",
+      "Les pròpies venen de sèrie. Les de tercers, per a analítica i publicitat, només pugen a bord si tu les acceptes.",
     cookiesPolicy: "Política de Cookies",
     privacyPolicy: "Política de Privacitat",
     essentialOnly: "Només essencials",
@@ -4945,7 +4945,7 @@ export const ca: Translations = {
     navLabel: "Titulí",
     hero: {
       title: "La Llicència de Navegació (titulí)",
-      subtitle: "Obtén la teva llicència en un dia, sense examen i no caduca.",
+      subtitle: "Obtén la teva llicència en un dia, sense examen i sense que caduqui mai.",
     },
     paths: {
       title: "El curs en tres passos",
@@ -4969,16 +4969,17 @@ export const ca: Translations = {
         "És el títol nàutic d'iniciació regulat pel RD 875/2014. No té examen: l'expedeixen les escoles nàutiques d'esbarjo i les federacions de vela i motonàutica després d'un curs d'un dia amb 2 hores de teoria i 4 hores de pràctiques a bord. Poden obtenir-lo els majors de 18 anys, i també els joves de 16 o 17 amb el consentiment dels pares o tutors.",
     },
     allows: {
-      title: "Què et permet el titulí?",
+      title: "Què més et permetrà la Llicència Bàsica?",
+      daylightLabel: "Quan et permet navegar la Llicència Bàsica?",
       items: [
         "Governar embarcacions d'esbarjo a motor de fins a 6 metres d'eslora",
         "Navegar fins a 2 milles nàutiques d'un port, marina o lloc d'abric",
         "Navegació diürna, la franja en què es gaudeix la Costa Brava",
-        "Portar motos d'aigua de classe C (les de menys de 55 CV)",
+        "També et permetrà portar motos d'aigua.",
       ],
       limits: {
         label: "Quins límits té el titulí?",
-        title: "Ni de nit, ni més de 6 metres, ni a més de 2 milles",
+        title: "Un dels límits és que no es pot navegar de nit.",
         body: "Per a això hi ha els títols superiors (PNB i PER), que ja requereixen examen.",
       },
       note:
@@ -5001,12 +5002,12 @@ export const ca: Translations = {
       rangeLabel: "Fins on arribes?",
       rangeFigure: "2",
       rangeUnit: "milles nàutiques",
-      rangeNote: "D'un port o lloc d'abric",
+      rangeNote: "D'un port o lloc d'abric.",
       rangeAria: "Recorregut de 2 milles nàutiques des d'un port",
       lengthLabel: "Quina eslora pots portar?",
       lengthFigure: "6",
       lengthUnit: "m",
-      lengthNote: "Embarcacions d'esbarjo a motor",
+      lengthNote: "Embarcacions d'esbarjo a motor.",
       fleetLabel: "Amb el titulí portes",
       fleetCta: "Veure els vaixells",
       photoAlt: "Llanxa fondejada en una cala d'aigües cristal·lines de la Costa Brava",
@@ -5034,7 +5035,7 @@ export const ca: Translations = {
         "El curs el fan escoles nàutiques d'esbarjo autoritzades i federacions nàutiques, no nosaltres: tu tries on i quan treure-te'l. Amb el titulí a la mà, reserves la llanxa que vulguis de la nostra flota amb llicència.",
     },
     fleet: {
-      title: "Amb el titulí, aquesta flota és teva",
+      title: "Amb la Llicència Bàsica, aquesta flota és teva!",
       body:
         "La Llicència de Navegació et basta per llogar les nostres llanxes Mingolla Brava 19, Trimarchi 57S i Pacific Craft 625, amb motors de 80, 110 i 115 CV i rumb lliure fins a Tossa de Mar. Des d'octubre de 2026 és, a més, el títol mínim que demana la llei per llogar qualsevol vaixell a motor. Un curs d'un dia, i navegues pel teu compte molts estius.",
       cta: "Veure els vaixells que pots portar",
@@ -5246,15 +5247,15 @@ export const ca: Translations = {
     navLabel: "Boat Club",
     hero: {
       eyebrow: "Port de Blanes · Costa Brava",
-        title: "Boat Club a Blanes: navega sense comprar vaixell",
+        title: "Boat Club a Blanes. Navega sense comprar vaixell!",
         subtitle:
-          "Club de navegació per subscripció mensual al Port de Blanes. Paga una quota fixa, reserva les teves sortides per la Costa Brava i oblida't de l'amarratge i el manteniment.",
+          "Club de navegació per subscripció mensual a Blanes. Paga una quota fixa, reserva les teves sortides i oblida't de l'amarratge i el manteniment.",
     },
     cta: "Apunta'm a la llista d'espera",
     ctaWhatsapp: "Pregunta per WhatsApp",
     ctaNote: "Pre-llançament: apuntar-te és gratuït i sense compromís.",
     closeTitle: "Apunta't a la llista d'espera del Boat Club a Blanes",
-    howTitle: "Com funcionarà el Boat Club a Blanes",
+    howTitle: "Com funciona el Boat Club?",
     howImageAlt: "Parella a bord del Trimarchi 57S, un dels vaixells de la flota, navegant pel port",
     steps: [
       {

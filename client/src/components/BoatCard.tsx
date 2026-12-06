@@ -273,11 +273,11 @@ function BoatCard({
             {isJetSki ? t.jetski?.fromLabel || t.boats.from : t.boats.from}{" "}
             <span className="font-heading text-xl font-semibold tabular-nums">{basePrice}&euro;</span>
           </p>
-          <div className="mt-4 flex items-center justify-center gap-4">
+          <div className="mt-4 flex flex-wrap items-center justify-center gap-3">
             <InteractiveHoverButton
               tone="dark"
               onClick={handleBooking}
-              className="px-[18px]"
+              className="whitespace-nowrap px-[18px]"
               data-testid={`button-book-${id}`}
             >
               {isJetSki ? t.jetski?.requestCta || t.boats.book : t.boats.book}
@@ -287,7 +287,7 @@ function BoatCard({
               href={detailsHref}
               onClick={handleDetailsClick}
               onPointerEnter={preloadQuickView}
-              className="px-[18px]"
+              className="whitespace-nowrap px-[18px]"
             >
               {t.boats.viewDetails}
             </InteractiveHoverButton>

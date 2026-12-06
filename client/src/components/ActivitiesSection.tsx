@@ -56,14 +56,21 @@ export default function ActivitiesSection() {
 
   return (
     <Sheet tone="muted" next="navy" id="activities" aria-labelledby="activities-title" contained>
-      <div className="mx-auto mb-10 max-w-3xl text-center sm:mb-14">
+      <div className="mx-auto mb-10 max-w-4xl text-center sm:mb-14">
         <h2
           id="activities-title"
           className="font-heading text-h2 font-semibold tracking-tight text-foreground text-balance"
         >
           {s.title}
         </h2>
-        <p className="mt-3 text-base text-muted-foreground text-pretty sm:text-lg">{s.subtitle}</p>
+        <p className="mt-3 text-base text-muted-foreground text-pretty sm:text-lg">
+          {/* One sentence per line from sm up; flows normally on a phone. Language-agnostic. */}
+          {s.subtitle.split(/(?<=\.)\s+/).map(sentence => (
+            <span key={sentence} className="sm:block">
+              {sentence}{" "}
+            </span>
+          ))}
+        </p>
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">

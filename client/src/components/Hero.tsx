@@ -83,7 +83,7 @@ export default function Hero() {
               {t.hero.subtitleLine1}
             </p>
 
-            <div className="mt-6 flex flex-col items-center gap-1 sm:mt-8">
+            <div className="mt-6 flex flex-col items-center gap-3 sm:mt-8 sm:flex-row sm:justify-center">
               <InteractiveHoverButton
                 tone="dark"
                 onClick={() => openBookingModal()}
@@ -94,7 +94,7 @@ export default function Hero() {
               </InteractiveHoverButton>
               <a
                 href={localizedPath("navigationLicense")}
-                className="inline-flex min-h-11 items-center gap-1 text-base font-medium text-primary-foreground underline-offset-4 [text-shadow:0_1px_12px_rgba(0,0,0,0.5)] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black/40"
+                className="inline-flex min-h-12 items-center justify-center gap-1 rounded-full border border-white/70 bg-white/10 px-8 py-3 text-base font-medium text-primary-foreground backdrop-blur-sm transition-colors hover:bg-white/20 sm:text-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black/40"
                 data-testid="button-hero-titulin"
               >
                 {t.hero.ctaTitulin}

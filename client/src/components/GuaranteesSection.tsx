@@ -23,7 +23,7 @@ export default function GuaranteesSection() {
       next="muted"
       pad="md"
       aria-labelledby="guarantees-title"
-      containerClassName="max-w-3xl text-center"
+      containerClassName="max-w-3xl text-center lg:max-w-5xl"
       contained
     >
       <h2
@@ -32,7 +32,7 @@ export default function GuaranteesSection() {
       >
         {g.heroTitle}
       </h2>
-      <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground text-pretty sm:text-lg">
+      <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground text-pretty sm:text-lg lg:max-w-5xl lg:text-balance">
         {g.heroSubtitle}
       </p>
       <div className="mt-8 flex justify-center">

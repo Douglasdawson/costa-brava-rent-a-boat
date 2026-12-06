@@ -157,11 +157,17 @@ export default {
           from: { height: "var(--radix-accordion-content-height)" },
           to: { height: "0" },
         },
+        // One full period of the 28px-step sea wave in TitulinIllustrations (56 user units): loops without a seam.
+        "wave-flow": {
+          from: { transform: "translateX(0)" },
+          to: { transform: "translateX(56px)" },
+        },
       },
       animation: {
         appear: "appear 0.9s cubic-bezier(0.22, 1, 0.36, 1) both",
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
+        "wave-flow": "wave-flow 2.8s linear infinite",
       },
     },
   },

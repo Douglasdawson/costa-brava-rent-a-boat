@@ -1487,7 +1487,7 @@ export const it: Translations = {
       "Il titulín è il titolo nautico di base. Con lui guidi le nostre barche con patente, e lo rilasciano scuole nautiche autorizzate.",
     titulinBadge: "Si ottiene in 1 giorno, senza esame",
     titulinFeature1: "2 ore di teoria e 4 di pratica a bordo",
-    titulinFeature2: "Titolo rilasciato subito, senza esame",
+    titulinFeature2: "Senza esame, patente fisica in circa 2 settimane",
     titulinFeature3: "Non scade ed \u00E8 valida in tutta la Spagna",
     titulinFeature4: "Copre le nostre tre barche con patente",
     titulinCta: "Come funziona",
@@ -3336,6 +3336,7 @@ export const it: Translations = {
 
   cookieBanner: {
     ariaLabel: "Avviso sui cookie",
+    wink: "Cookie salati, come il mare.",
     message:
       "Usiamo cookie propri e, solo se li accetti, di terze parti per analisi e pubblicità.",
     cookiesPolicy: "Politica dei Cookie",
@@ -4952,9 +4953,16 @@ export const it: Translations = {
       "Cos'è la Licencia de Navegación (titulín), cosa permette e quali barche puoi guidare con essa. Senza esame. Da ottobre 2026 la legge la richiede per noleggiare.",
     navLabel: "Patente nautica",
     hero: {
-      title: "La Licencia de Navegación: cos'è il titulín e quali barche puoi guidare",
-      subtitle:
-        "Il titulín è la patente nautica più rapida di Spagna: 6 ore in una scuola nautica autorizzata, senza esame, e non scade mai. Ti apre le barche a motore fino a 6 metri e, da ottobre 2026, è la chiave per continuare a noleggiare barche in autonomia.",
+      title: "La Licencia de Navegación (titulín)",
+      subtitle: "Ottieni la tua patente in un giorno, senza esame e non scade.",
+    },
+    paths: {
+      title: "Il corso in tre passaggi",
+      tiles: [
+        { imageAlt: "Barca nel porto di Blanes, con una boa rossa e la costa sullo sfondo" },
+        { imageAlt: "Timone e sedile del pilota di una barca a noleggio, con il porto di Blanes sullo sfondo" },
+        { imageAlt: "Famiglia a bordo di una barca a noleggio all'ancora in una caletta della Costa Brava" },
+      ],
     },
     chips: ["Si ottiene in 1 giorno (6 ore)", "Senza esame", "Non scade mai", "Valida in tutta la Spagna"],
     newRule: {
@@ -4965,18 +4973,23 @@ export const it: Translations = {
         "Fino al 30 settembre 2026 noleggiavamo barche senza patente; dal 1° ottobre, non più. Con la Licencia de Navegación, che si ottiene in 1 giorno senza esame, guidi i nostri tre motoscafi con patente; senza patente, esci con lo skipper nell'escursione privata.",
     },
     whatIs: {
-      title: "Cos'è la Licencia de Navegación (il titulín)",
+      title: "Cos'è la Licencia de Navegación (il titulín)?",
       body:
         "È il titolo nautico di base spagnolo, regolato dal RD 875/2014. Non c'è esame: la rilasciano le scuole nautiche da diporto autorizzate e le federazioni di vela e motonautica dopo un corso di un giorno con 2 ore di teoria e 4 ore di pratica a bordo. Si può ottenere dai 18 anni, o a 16-17 anni con il consenso dei genitori o tutori.",
     },
     allows: {
-      title: "Cosa ti permette il titulín",
+      title: "Cosa ti permette il titulín?",
       items: [
         "Condurre imbarcazioni da diporto a motore fino a 6 metri di lunghezza",
         "Navigare fino a 2 miglia nautiche da un porto, un marina o un rifugio",
         "Navigazione diurna, la fascia in cui la Costa Brava dà il meglio",
         "Guidare moto d'acqua di classe C (meno di 55 CV)",
       ],
+      limits: {
+        label: "Quali limiti ha il titulín?",
+        title: "Né di notte, né oltre 6 metri, né oltre 2 miglia",
+        body: "Per questo esistono i titoli superiori (PNB e PER), che richiedono un esame.",
+      },
       note:
         "Per barche più grandi, navigazione notturna o allontanarsi di più dalla costa esistono i titoli superiori (PNB e PER), che richiedono un esame.",
     },
@@ -4991,15 +5004,15 @@ export const it: Translations = {
       examLabel: "Esame",
       examFigure: "0",
       examUnit: "esami",
-      examNote: "La scuola rilascia la patente al termine",
+      examNote: "Senza esame. La patente fisica arriva in circa 2 settimane",
       expiryLabel: "Scadenza",
       expiryStatement: "Non scade mai",
-      rangeLabel: "Fin dove arrivi",
+      rangeLabel: "Fin dove arrivi?",
       rangeFigure: "2",
       rangeUnit: "miglia nautiche",
-      rangeNote: "Da un porto o luogo riparato, di giorno",
+      rangeNote: "Da un porto o luogo riparato",
       rangeAria: "Percorso di 2 miglia nautiche da un porto",
-      lengthLabel: "Lunghezza massima",
+      lengthLabel: "Che lunghezza puoi portare?",
       lengthFigure: "6",
       lengthUnit: "m",
       lengthNote: "Imbarcazioni da diporto a motore",
@@ -5021,9 +5034,9 @@ export const it: Translations = {
             "Manovre, ormeggi e navigazione reale su una barca scuola con istruttore.",
         },
         {
-          title: "Titolo rilasciato subito",
+          title: "Hai la tua patente",
           description:
-            "La scuola stessa rilascia la patente al termine del corso. Senza esame, senza attese e senza scadenza.",
+            "Al termine del corso la tua patente viene emessa e quella fisica ti arriva in circa due settimane. Senza esame e senza scadenza.",
         },
       ],
       note:
@@ -5043,7 +5056,7 @@ export const it: Translations = {
       },
       {
         q: "Quanto dura il corso e c'è un esame?",
-        a: "Un solo giorno: 2 ore di teoria e 4 ore di pratica a bordo. Non c'è esame; alla fine, la scuola rilascia direttamente la patente.",
+        a: "Un solo giorno: 2 ore di teoria e 4 ore di pratica a bordo. Non c'è esame; alla fine la patente viene emessa e quella fisica ti arriva in circa due settimane.",
       },
       {
         q: "Cosa posso condurre con la Licencia de Navegación?",
@@ -5067,6 +5080,7 @@ export const it: Translations = {
       body:
         "Con l'escursione privata con skipper non serve nessun titolo, né ora né con la nuova legge: uno skipper professionista vi porta a calette e grotte marine tra Blanes e Tossa de Mar mentre voi vi godete solo il viaggio.",
       cta: "Vedi l'escursione con skipper",
+      imageAlt: "Prua della barca dell'escursione privata all'ancora in una caletta tra Blanes e Tossa de Mar",
     },
     boatClub: {
       text:

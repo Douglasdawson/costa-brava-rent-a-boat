@@ -3340,7 +3340,7 @@ export const es: Translations = {
       "El titulín es el título náutico de iniciación. Con él pilotas nuestras lanchas con licencia, y lo expiden escuelas náuticas autorizadas.",
     titulinBadge: "Se saca en 1 día, sin examen",
     titulinFeature1: "2 horas de teoría y 4 de prácticas a bordo",
-    titulinFeature2: "Titulación en el acto, sin examen",
+    titulinFeature2: "Sin examen, licencia física en unas 2 semanas",
     titulinFeature3: "No caduca y es válida en toda España",
     titulinFeature4: "Con él llevas nuestras tres lanchas con licencia",
     titulinCta: "Cómo funciona",
@@ -5623,6 +5623,7 @@ export const es: Translations = {
   // Página /testimonios — contenido completo de la página de opiniones.
   cookieBanner: {
     ariaLabel: "Aviso de cookies",
+    wink: "Cookies saladas, como el mar.",
     message:
       "Usamos cookies propias y, solo si las aceptas, de terceros para analítica y publicidad.",
     cookiesPolicy: "Política de Cookies",
@@ -6288,9 +6289,16 @@ export const es: Translations = {
       "Qué es la Licencia de Navegación (titulín), qué te permite y qué lanchas llevas con ella. Sin examen. Desde octubre de 2026 la ley la pide para alquilar.",
     navLabel: "Titulín",
     hero: {
-      title: "Licencia de Navegación (Titulín) en Blanes: qué es y qué lanchas puedes llevar",
-      subtitle:
-        "El titulín es el título náutico más rápido de España: se saca en 6 horas en una escuela náutica autorizada, sin examen, y no caduca. Te abre las lanchas de hasta 6 metros y, desde octubre de 2026, es la llave para seguir alquilando barcos por tu cuenta.",
+      title: "Licencia de Navegación (Titulín) en Blanes",
+      subtitle: "Obtén tu licencia en un día, sin examen y no caduca.",
+    },
+    paths: {
+      title: "El curso, en tres pasos",
+      tiles: [
+        { imageAlt: "Lancha en el puerto de Blanes, con una boya roja y la costa al fondo" },
+        { imageAlt: "Timón y asiento del piloto de una lancha de alquiler, con el puerto de Blanes al fondo" },
+        { imageAlt: "Familia a bordo de una lancha de alquiler fondeada en una cala de la Costa Brava" },
+      ],
     },
     chips: ["Se saca en 1 día (6 horas)", "Sin examen", "No caduca", "Válida en toda España"],
     newRule: {
@@ -6301,18 +6309,23 @@ export const es: Translations = {
         "Hasta el 30 de septiembre de 2026 alquilábamos barcos sin licencia; desde el 1 de octubre, ya no. Con la Licencia de Navegación, que se saca en 1 día sin examen, llevas nuestras tres lanchas con licencia; sin título, sales con patrón en la excursión privada.",
     },
     whatIs: {
-      title: "Qué es la Licencia de Navegación (el titulín)",
+      title: "¿Qué es la Licencia de Navegación (el titulín)?",
       body:
         "Es el título náutico de iniciación regulado por el RD 875/2014. No tiene examen: lo expiden las escuelas náuticas de recreo y las federaciones de vela y motonáutica tras un curso de un día con 2 horas de teoría y 4 horas de prácticas a bordo. Pueden obtenerlo los mayores de 18 años, y también los jóvenes de 16 o 17 con el consentimiento de sus padres o tutores.",
     },
     allows: {
-      title: "Qué te permite el titulín",
+      title: "¿Qué te permite el titulín?",
       items: [
         "Gobernar embarcaciones de recreo a motor de hasta 6 metros de eslora",
         "Navegar hasta 2 millas náuticas de un puerto, marina o lugar de abrigo",
         "Navegación diurna, la franja en la que se disfruta la Costa Brava",
         "Llevar motos de agua de clase C (las de menos de 55 CV)",
       ],
+      limits: {
+        label: "¿Qué límites tiene el titulín?",
+        title: "Ni de noche, ni más de 6 metros, ni a más de 2 millas",
+        body: "Para eso existen los títulos superiores (PNB y PER), que ya requieren examen.",
+      },
       note:
         "Para esloras mayores, navegación nocturna o alejarse más de la costa existen los títulos superiores (PNB y PER), que ya requieren examen.",
     },
@@ -6327,15 +6340,15 @@ export const es: Translations = {
       examLabel: "Examen",
       examFigure: "0",
       examUnit: "exámenes",
-      examNote: "La escuela expide la licencia al terminar",
+      examNote: "Sin examen. La licencia física llega en unas 2 semanas",
       expiryLabel: "Caducidad",
       expiryStatement: "No caduca nunca",
-      rangeLabel: "Hasta dónde llegas",
+      rangeLabel: "¿Hasta dónde llegas?",
       rangeFigure: "2",
       rangeUnit: "millas náuticas",
-      rangeNote: "De un puerto o lugar de abrigo, de día",
+      rangeNote: "De un puerto o lugar de abrigo",
       rangeAria: "Recorrido de 2 millas náuticas desde un puerto",
-      lengthLabel: "Eslora máxima",
+      lengthLabel: "¿Qué eslora puedes llevar?",
       lengthFigure: "6",
       lengthUnit: "m",
       lengthNote: "Embarcaciones de recreo a motor",
@@ -6357,9 +6370,9 @@ export const es: Translations = {
             "Maniobras, atraques y navegación real en una embarcación de prácticas con instructor.",
         },
         {
-          title: "Titulación en el acto",
+          title: "Ya tienes tu licencia",
           description:
-            "La propia escuela expide la licencia al terminar. Sin examen, sin esperas y sin caducidad.",
+            "Al terminar el curso se tramita tu licencia y la física te llega en unas dos semanas aproximadamente. Sin examen y sin caducidad.",
         },
       ],
       note:
@@ -6379,7 +6392,7 @@ export const es: Translations = {
       },
       {
         q: "¿Cuánto dura el curso y hay examen?",
-        a: "Un solo día: 2 horas de teoría y 4 horas de prácticas a bordo. No hay examen; al terminar, la escuela expide la licencia directamente.",
+        a: "Un solo día: 2 horas de teoría y 4 horas de prácticas a bordo. No hay examen; al terminar se tramita la licencia y la física te llega en unas dos semanas aproximadamente.",
       },
       {
         q: "¿Qué puedo llevar con la Licencia de Navegación?",
@@ -6403,6 +6416,7 @@ export const es: Translations = {
       body:
         "Con la excursión privada con patrón no necesitas ningún título, ni ahora ni con la nueva ley: un patrón profesional os lleva a calas y cuevas entre Blanes y Tossa de Mar mientras vosotros solo disfrutáis.",
       cta: "Ver la excursión con patrón",
+      imageAlt: "Proa de la lancha de la excursión privada fondeada en una cala entre Blanes y Tossa de Mar",
     },
     boatClub: {
       text:

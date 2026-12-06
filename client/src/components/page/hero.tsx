@@ -10,7 +10,8 @@ import { NAVY, ON_NAVY_SOFT, SHEET, Sheet, TONE_BG, type Tone } from "./primitiv
  * - plain: same as navy but on the light page background
  *
  * Divergences kept as explicit props so no page changes when it moves here:
- * - photo `layout`: "center" (h1 centred, 100svh on mobile) vs "bottom" (h1 anchored bottom-left)
+ * - photo `layout`: "center" (h1 centred, 100svh on mobile), "bottom" (h1 anchored bottom-left) or "top" (the home hero:
+ *   copy centred at the top, full-height photo, light home scrim, buttons in one centred row)
  * - photo `mediaMode`: "layer" (wrapped in an absolute -z-10 layer with a mount zoom, for <img>/<picture>)
  *   vs "bare" (the media paints itself, e.g. <HeroImage>, no mount animation)
  * - photo `minHeight`: desktop min height (80svh activity pages, 72svh town landings, 36rem categories)
@@ -32,10 +33,18 @@ const TEXT_SHADOW_H1 = "[text-shadow:0_1px_2px_rgba(0,0,0,0.35),0_4px_24px_rgba(
 const HERO_H1 =
   "font-heading text-[length:clamp(2rem,5.2vw_+_0.5rem,4.25rem)] font-semibold leading-[1.05] tracking-[-0.025em] text-balance break-words";
 
+/** Same scale and shadow as the home hero (components/Hero.tsx), for layout="top". */
+const HERO_H1_TOP =
+  "mb-5 font-heading font-semibold leading-[1.05] tracking-[-0.025em] text-balance break-words text-[clamp(2.25rem,5.2vw_+_0.5rem,4.25rem)] md:text-[clamp(1.75rem,3.9vw,3rem)] [text-shadow:0_2px_28px_rgba(0,0,0,0.38)]";
+
 export type PageHeroProps = {
   variant?: "photo" | "navy" | "plain";
   title: ReactNode;
   titleId?: string;
+  /** Extra classes for the photo-hero h1 (e.g. a phone font size so a nowrap phrase fits). */
+  titleClassName?: string;
+  /** Extra classes for the photo-hero scrim (e.g. `max-sm:hidden` when the page paints its own veil). */
+  scrimClassName?: string;
   subtitle?: ReactNode;
   actions?: ReactNode;
   facts?: Array<string | undefined>;
@@ -51,7 +60,7 @@ export type PageHeroProps = {
   media?: ReactNode;
   mediaMode?: "layer" | "bare";
   mediaClassName?: string;
-  layout?: "center" | "bottom";
+  layout?: "center" | "bottom" | "top";
   minHeight?: string;
   factsVariant?: "photo" | "rule";
 
@@ -64,6 +73,8 @@ export type PageHeroProps = {
 function PhotoView({
   title,
   titleId,
+  titleClassName,
+  scrimClassName,
   subtitle,
   actions,
   facts,
@@ -79,10 +90,12 @@ function PhotoView({
 }: PageHeroProps) {
   const layer = mediaMode === "layer";
   const bottom = layout === "bottom";
+  const top = layout === "top";
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);
   const hasMedia = media != null;
-  const minH = minHeight ?? (bottom ? "sm:min-h-[36rem]" : "sm:min-h-[80svh]");
+  const minH =
+    minHeight ?? (bottom ? "sm:min-h-[36rem]" : top ? "sm:min-h-[100svh]" : "sm:min-h-[80svh]");
 
   return (
     <div className={TONE_BG[next]}>
@@ -90,7 +103,11 @@ function PhotoView({
         className={cn(
           "relative isolate flex min-h-[100svh] overflow-hidden",
           SHEET,
-          bottom ? "w-full flex-col justify-end pt-28" : "items-center pb-16 pt-28",
+          bottom
+            ? "w-full flex-col justify-end pt-28"
+            : top
+              ? "w-full flex-col items-center pb-10 pt-28 sm:pb-14 lg:pt-[clamp(9rem,20vh,14rem)]"
+              : "items-center pb-16 pt-28",
           !hasMedia && NAVY,
           minH
         )}
@@ -112,9 +129,12 @@ function PhotoView({
             className={cn(
               "absolute inset-0",
               layer && "-z-10",
+              scrimClassName,
               bottom
                 ? "bg-gradient-to-t from-black/65 via-black/15 via-[80%] to-black/40"
-                : "bg-gradient-to-b from-black/70 via-black/45 to-black/65"
+                : top
+                  ? "bg-gradient-to-b from-black/50 via-black/5 to-black/55"
+                  : "bg-gradient-to-b from-black/70 via-black/45 to-black/65"
             )}
           />
         )}
@@ -125,7 +145,8 @@ function PhotoView({
             bottom
               ? "relative z-10 max-w-6xl pb-8 sm:pb-14 lg:px-8"
               : cn(
-                  "max-w-3xl text-center text-white",
+                  "text-center text-white",
+                  top ? "flex max-w-5xl flex-col items-center px-5 sm:px-8" : "max-w-3xl",
                   layer
                     ? cn(
                         "transition-transform duration-700 ease-out motion-reduce:transition-none",
@@ -138,7 +159,10 @@ function PhotoView({
           {extra}
           <h1
             id={titleId}
-            className={cn(HERO_H1, bottom ? "max-w-3xl text-white" : "", TEXT_SHADOW_H1)}
+            className={cn(
+              top ? HERO_H1_TOP : cn(HERO_H1, bottom ? "max-w-3xl text-white" : "", TEXT_SHADOW_H1),
+              titleClassName
+            )}
           >
             {title}
           </h1>
@@ -147,7 +171,9 @@ function PhotoView({
               className={
                 bottom
                   ? "mt-4 max-w-xl text-pretty text-base text-white/90 [text-shadow:0_1px_10px_rgba(0,0,0,0.45)] sm:text-lg"
-                  : "mx-auto mt-5 max-w-xl text-lg text-white/90 text-pretty [text-shadow:0_1px_10px_hsl(215_45%_12%/0.45)]"
+                  : top
+                    ? "max-w-3xl text-lg font-normal leading-snug text-white/95 text-balance max-sm:text-[clamp(14px,4.2vw,18px)] sm:text-xl [text-shadow:0_1px_16px_rgba(0,0,0,0.4)]"
+                    : "mx-auto mt-5 max-w-xl text-lg text-white/90 text-pretty [text-shadow:0_1px_10px_hsl(215_45%_12%/0.45)]"
               }
             >
               {subtitle}
@@ -158,7 +184,9 @@ function PhotoView({
               className={
                 bottom
                   ? "mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center"
-                  : "mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row"
+                  : top
+                    ? "mt-6 flex flex-wrap items-center justify-center gap-2 sm:mt-8 sm:gap-3"
+                    : "mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row"
               }
             >
               {actions}

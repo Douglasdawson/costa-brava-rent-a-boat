@@ -1476,7 +1476,7 @@ export const en: Translations = {
       "The titulín is the entry-level boat licence. With it you skipper our licensed powerboats, and authorised nautical schools issue it.",
     titulinBadge: "Takes 1 day, no exam",
     titulinFeature1: "2 hours of theory and 4 on board",
-    titulinFeature2: "Licence issued on the spot, no exam",
+    titulinFeature2: "No exam, physical licence in about 2 weeks",
     titulinFeature3: "Never expires, valid across Spain",
     titulinFeature4: "It covers our three licensed powerboats",
     titulinCta: "How it works",
@@ -3375,6 +3375,7 @@ export const en: Translations = {
 
   cookieBanner: {
     ariaLabel: "Cookie notice",
+    wink: "Salty cookies, like the sea.",
     message:
       "We use our own cookies and, only if you accept, third-party cookies for analytics and advertising.",
     cookiesPolicy: "Cookie Policy",
@@ -4991,9 +4992,16 @@ export const en: Translations = {
       "What the Licencia de Navegación (titulín) is, what it allows and which boats you can take with it. No exam. From October 2026 Spanish law requires it to rent.",
     navLabel: "Boat licence",
     hero: {
-      title: "The Licencia de Navegación: what the titulín is and which boats you can take",
-      subtitle:
-        "The titulín is Spain's fastest boat licence: 6 hours at an authorised nautical school, no exam, and it never expires. It opens up powerboats of up to 6 metres and, from October 2026, it is the key to keep renting boats on your own.",
+      title: "The Licencia de Navegación (titulín)",
+      subtitle: "Get your licence in one day, no exam, never expires.",
+    },
+    paths: {
+      title: "The course in three steps",
+      tiles: [
+        { imageAlt: "Boat in the port of Blanes, with a red buoy and the coast behind" },
+        { imageAlt: "Helm and pilot seat of a rental boat, with the port of Blanes behind" },
+        { imageAlt: "Family aboard a rental boat anchored in a Costa Brava cove" },
+      ],
     },
     chips: ["Takes 1 day (6 hours)", "No exam", "Never expires", "Valid across Spain"],
     newRule: {
@@ -5004,18 +5012,23 @@ export const en: Translations = {
         "Until 30 September 2026 we rented licence-free boats; from 1 October, we no longer do. With the Licencia de Navegación, which takes 1 day with no exam, you skipper our three licensed motorboats; without a licence, you go out with a skipper on the private excursion.",
     },
     whatIs: {
-      title: "What the Licencia de Navegación (titulín) is",
+      title: "What is the Licencia de Navegación (titulín)?",
       body:
         "It is Spain's entry-level boat licence, regulated by RD 875/2014. There is no exam: authorised recreational nautical schools and the sailing and motorboat federations issue it after a one-day course with 2 hours of theory and 4 hours of on-board practice. You can get it from age 18, or at 16 or 17 with parental consent.",
     },
     allows: {
-      title: "What the titulín allows",
+      title: "What does the titulín allow?",
       items: [
         "Skipper recreational motor boats of up to 6 metres in length",
         "Navigate up to 2 nautical miles from a port, marina or shelter",
         "Daytime navigation, when the Costa Brava is at its best",
         "Ride class C jet skis (under 55 HP)",
       ],
+      limits: {
+        label: "What are the titulín's limits?",
+        title: "Not at night, not over 6 metres, not beyond 2 miles",
+        body: "That is what the higher licences (PNB and PER) are for, and they do require an exam.",
+      },
       note:
         "For longer boats, night navigation or going further offshore there are the higher Spanish titles (PNB and PER), which do require an exam.",
     },
@@ -5030,15 +5043,15 @@ export const en: Translations = {
       examLabel: "Exam",
       examFigure: "0",
       examUnit: "exams",
-      examNote: "The school issues the licence when you finish",
+      examNote: "No exam. The physical licence arrives in about 2 weeks",
       expiryLabel: "Expiry",
       expiryStatement: "Never expires",
-      rangeLabel: "How far you can go",
+      rangeLabel: "How far can you go?",
       rangeFigure: "2",
       rangeUnit: "nautical miles",
-      rangeNote: "From a port or sheltered spot, by day",
+      rangeNote: "From a port or sheltered spot",
       rangeAria: "Route of 2 nautical miles from a port",
-      lengthLabel: "Maximum length",
+      lengthLabel: "How long a boat can you take?",
       lengthFigure: "6",
       lengthUnit: "m",
       lengthNote: "Motor pleasure boats",
@@ -5060,9 +5073,9 @@ export const en: Translations = {
             "Manoeuvres, docking and real navigation on a training boat with an instructor.",
         },
         {
-          title: "Licence issued on the spot",
+          title: "You have your licence",
           description:
-            "The school itself issues the licence when you finish. No exam, no waiting and no expiry date.",
+            "When the course ends your licence is processed and the physical one reaches you in about two weeks. No exam and no expiry date.",
         },
       ],
       note:
@@ -5082,7 +5095,7 @@ export const en: Translations = {
       },
       {
         q: "How long is the course and is there an exam?",
-        a: "A single day: 2 hours of theory and 4 hours of practice on board. There is no exam; the school issues the licence directly when you finish.",
+        a: "A single day: 2 hours of theory and 4 hours of practice on board. There is no exam; when you finish, your licence is processed and the physical one reaches you in about two weeks.",
       },
       {
         q: "What can I skipper with the Licencia de Navegación?",
@@ -5106,6 +5119,7 @@ export const en: Translations = {
       body:
         "With the private captained excursion you need no qualification at all, now or under the new law: a professional skipper takes you to coves and sea caves between Blanes and Tossa de Mar while you simply enjoy the ride.",
       cta: "See the captained excursion",
+      imageAlt: "Bow of the private excursion boat anchored in a cove between Blanes and Tossa de Mar",
     },
     boatClub: {
       text:

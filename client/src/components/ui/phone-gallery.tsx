@@ -45,7 +45,12 @@ export function usePhoneGallery(count: number, autoplayMs?: number) {
     return first.offsetWidth + (parseFloat(getComputedStyle(el).columnGap) || 0);
   };
   const onScroll = () => {
-    if (performance.now() > ours.current && !stopped.current) {
+    const now = performance.now();
+    if (now <= ours.current) {
+      // Our own scroll is still running (the loop back from the last tile crosses several and
+      // outlasts the first second): keep the window open while its events keep coming.
+      ours.current = now + 200;
+    } else if (!stopped.current) {
       stopped.current = true;
       setPlaying(false);
     }

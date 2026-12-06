@@ -1490,7 +1490,7 @@ export const nl: Translations = {
       "De titulín is het instapvaarbewijs. Daarmee vaar je met onze boten met vaarbewijs, en erkende watersportscholen geven hem af.",
     titulinBadge: "In 1 dag te halen, geen examen",
     titulinFeature1: "2 uur theorie en 4 uur aan boord",
-    titulinFeature2: "Vaarbewijs direct afgegeven, geen examen",
+    titulinFeature2: "Geen examen, fysiek bewijs na ongeveer 2 weken",
     titulinFeature3: "Verloopt nooit, geldig in heel Spanje",
     titulinFeature4: "Hij dekt onze drie boten met vaarbewijs",
     titulinCta: "Hoe het werkt",
@@ -3338,6 +3338,7 @@ export const nl: Translations = {
 
   cookieBanner: {
     ariaLabel: "Cookiemelding",
+    wink: "Zoute koekjes, zoals de zee.",
     message:
       "We gebruiken eigen cookies en, alleen als je accepteert, cookies van derden voor analyse en advertenties.",
     cookiesPolicy: "Cookiebeleid",
@@ -4957,9 +4958,16 @@ export const nl: Translations = {
       "Wat de Licencia de Navegación (titulín) is, wat ermee mag en welke boten je ermee vaart. Zonder examen. Vanaf oktober 2026 verplicht om te huren.",
     navLabel: "Vaarbewijs",
     hero: {
-      title: "De Licencia de Navegación: wat de titulín is en welke boten je ermee vaart",
-      subtitle:
-        "De titulín is het snelste vaarbewijs van Spanje: 6 uur bij een erkende watersportschool, geen examen, en hij verloopt nooit. Hij opent motorboten tot 6 meter en is vanaf oktober 2026 de sleutel om zelf boten te blijven huren.",
+      title: "De Licencia de Navegación (titulín)",
+      subtitle: "Haal je vaarbewijs in één dag, geen examen, verloopt nooit.",
+    },
+    paths: {
+      title: "De cursus in drie stappen",
+      tiles: [
+        { imageAlt: "Boot in de haven van Blanes, met een rode boei en de kust op de achtergrond" },
+        { imageAlt: "Roer en bestuurdersstoel van een huurboot, met de haven van Blanes op de achtergrond" },
+        { imageAlt: "Gezin aan boord van een huurboot voor anker in een baai aan de Costa Brava" },
+      ],
     },
     chips: ["In 1 dag te halen (6 uur)", "Geen examen", "Verloopt nooit", "Geldig in heel Spanje"],
     newRule: {
@@ -4970,18 +4978,23 @@ export const nl: Translations = {
         "Tot 30 september 2026 verhuurden we boten zonder vaarbewijs; sinds 1 oktober niet meer. Met de Licencia de Navegación, die je in 1 dag haalt zonder examen, vaar je onze drie motorboten met vaarbewijs; zonder vaarbewijs ga je mee met schipper op de privé-excursie.",
     },
     whatIs: {
-      title: "Wat de Licencia de Navegación (de titulín) is",
+      title: "Wat is de Licencia de Navegación (de titulín)?",
       body:
         "Het is het Spaanse instapvaarbewijs, geregeld in RD 875/2014. Er is geen examen: erkende watersportscholen en de zeil- en motorbootfederaties geven hem af na een cursus van één dag met 2 uur theorie en 4 uur praktijk aan boord. Te halen vanaf 18 jaar, of met 16 of 17 met toestemming van ouders of voogd.",
     },
     allows: {
-      title: "Wat mag je met de titulín",
+      title: "Wat mag je met de titulín?",
       items: [
         "Recreatieve motorboten tot 6 meter lengte besturen",
         "Tot 2 zeemijl van een haven, jachthaven of schuilplaats varen",
         "Varen bij daglicht, wanneer de Costa Brava op zijn mooist is",
         "Waterscooters van klasse C rijden (minder dan 55 pk)",
       ],
+      limits: {
+        label: "Welke grenzen heeft de titulín?",
+        title: "Niet 's nachts, niet langer dan 6 meter, niet verder dan 2 mijl",
+        body: "Daarvoor bestaan de hogere bewijzen (PNB en PER), die wel een examen vereisen.",
+      },
       note:
         "Voor grotere boten, nachtvaart of verder uit de kust bestaan de hogere Spaanse vaarbewijzen (PNB en PER), waarvoor wel een examen nodig is.",
     },
@@ -4996,15 +5009,15 @@ export const nl: Translations = {
       examLabel: "Examen",
       examFigure: "0",
       examUnit: "examens",
-      examNote: "De school geeft het bewijs af na afloop",
+      examNote: "Geen examen. Het fysieke bewijs komt na ongeveer 2 weken",
       expiryLabel: "Vervaldatum",
       expiryStatement: "Verloopt nooit",
-      rangeLabel: "Hoe ver je komt",
+      rangeLabel: "Hoe ver kom je?",
       rangeFigure: "2",
       rangeUnit: "zeemijlen",
-      rangeNote: "Vanaf een haven of beschutte plek, overdag",
+      rangeNote: "Vanaf een haven of beschutte plek",
       rangeAria: "Route van 2 zeemijlen vanaf een haven",
-      lengthLabel: "Maximale lengte",
+      lengthLabel: "Hoe lang mag je boot zijn?",
       lengthFigure: "6",
       lengthUnit: "m",
       lengthNote: "Recreatieboten met motor",
@@ -5026,9 +5039,9 @@ export const nl: Translations = {
             "Manoeuvres, aanleggen en echt varen op een lesboot met instructeur.",
         },
         {
-          title: "Vaarbewijs direct uitgereikt",
+          title: "Je hebt je vaarbewijs",
           description:
-            "De school geeft het vaarbewijs meteen na afloop af. Zonder examen, zonder wachttijd en zonder vervaldatum.",
+            "Na de cursus wordt je vaarbewijs geregeld en het fysieke bewijs komt binnen ongeveer twee weken bij je aan. Zonder examen en zonder vervaldatum.",
         },
       ],
       note:
@@ -5048,7 +5061,7 @@ export const nl: Translations = {
       },
       {
         q: "Hoe lang duurt de cursus en is er een examen?",
-        a: "Eén dag: 2 uur theorie en 4 uur praktijk aan boord. Er is geen examen; na afloop reikt de school het vaarbewijs direct uit.",
+        a: "Eén dag: 2 uur theorie en 4 uur praktijk aan boord. Er is geen examen; na afloop wordt het vaarbewijs geregeld en het fysieke bewijs komt binnen ongeveer twee weken bij je aan.",
       },
       {
         q: "Wat mag ik besturen met de Licencia de Navegación?",
@@ -5072,6 +5085,7 @@ export const nl: Translations = {
       body:
         "Bij de privé-excursie met schipper heb je geen enkel vaarbewijs nodig, nu niet en ook niet onder de nieuwe wet: een professionele schipper brengt jullie naar baaien en zeegrotten tussen Blanes en Tossa de Mar terwijl jullie er alleen maar van genieten.",
       cta: "Bekijk de excursie met schipper",
+      imageAlt: "Voorsteven van de privé-excursieboot voor anker in een baai tussen Blanes en Tossa de Mar",
     },
     boatClub: {
       text:

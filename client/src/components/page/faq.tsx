@@ -19,6 +19,7 @@ export function Fold({
   flat = false,
   headingLevel = 3,
   testId,
+  titleClassName,
   children,
 }: {
   id: string;
@@ -28,6 +29,8 @@ export function Fold({
   flat?: boolean;
   headingLevel?: 2 | 3;
   testId?: string;
+  /** Extra classes for the question text (e.g. a page can turn off balanced wrapping on phones). */
+  titleClassName?: string;
   children: ReactNode;
 }) {
   const Heading = headingLevel === 2 ? "h2" : "h3";
@@ -58,7 +61,12 @@ export function Fold({
             flat ? "rounded-2xl sm:px-6" : "rounded-2xl"
           )}
         >
-          <span className="flex-1 text-base font-semibold leading-snug text-foreground">
+          <span
+            className={cn(
+              "flex-1 text-base font-semibold leading-snug text-foreground",
+              titleClassName
+            )}
+          >
             {title}
           </span>
           <Plus
@@ -102,15 +110,17 @@ export function FaqItem({
   answer,
   open,
   onToggle,
+  titleClassName,
 }: {
   id: string;
   question: string;
   answer: string;
   open: boolean;
   onToggle: () => void;
+  titleClassName?: string;
 }) {
   return (
-    <Fold id={id} title={question} open={open} onToggle={onToggle}>
+    <Fold id={id} title={question} open={open} onToggle={onToggle} titleClassName={titleClassName}>
       <p className="whitespace-pre-line">{answer}</p>
     </Fold>
   );
@@ -126,12 +136,14 @@ export function FaqList({
   className,
   stagger = true,
   track = true,
+  titleClassName,
 }: {
   idPrefix: string;
   items: Array<{ question: string; answer: string }>;
   className?: string;
   stagger?: boolean;
   track?: boolean;
+  titleClassName?: string;
 }) {
   const reduce = useReducedMotion();
   const [open, setOpen] = useState<number | null>(null);
@@ -142,6 +154,7 @@ export function FaqList({
         id={`${idPrefix}-${i}`}
         question={f.question}
         answer={f.answer}
+        titleClassName={titleClassName}
         open={open === i}
         onToggle={() => {
           const next = open === i ? null : i;
@@ -184,6 +197,9 @@ export function FaqSheet({
   pad = "lg",
   stagger = true,
   track = true,
+  ctaClassName,
+  subtitleClassName,
+  questionClassName,
 }: {
   items: Array<{ question: string; answer: string }>;
   idPrefix: string;
@@ -194,6 +210,11 @@ export function FaqSheet({
   pad?: SheetPad;
   stagger?: boolean;
   track?: boolean;
+  /** Extra classes for the "all questions" link (a page can tighten it on phones). */
+  ctaClassName?: string;
+  /** Extra classes for the line under the title and for each question. */
+  subtitleClassName?: string;
+  questionClassName?: string;
 }) {
   const t = useTranslations();
   const { localizedPath } = useLanguage();
@@ -207,14 +228,22 @@ export function FaqSheet({
               {title ?? t.faqPreview?.title}
             </h2>
             {t.faqPreview?.subtitle && (
-              <p className="mt-4 max-w-md text-base leading-relaxed text-primary-foreground/85 text-pretty dark:text-background">
+              <p
+                className={cn(
+                  "mt-4 max-w-md text-base leading-relaxed text-primary-foreground/85 text-pretty dark:text-background",
+                  subtitleClassName
+                )}
+              >
                 {t.faqPreview.subtitle}
               </p>
             )}
           </div>
           <a
             href={localizedPath("faq")}
-            className="group inline-flex min-h-11 w-full items-center justify-between gap-4 rounded-full bg-background px-6 py-3.5 text-sm font-medium text-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-background focus-visible:ring-offset-2 focus-visible:ring-offset-cta motion-reduce:transition-none sm:w-auto sm:self-start [@media(hover:hover)]:hover:bg-background/90"
+            className={cn(
+              "group inline-flex min-h-11 w-full items-center justify-between gap-4 rounded-full bg-background px-6 py-3.5 text-sm font-medium text-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-background focus-visible:ring-offset-2 focus-visible:ring-offset-cta motion-reduce:transition-none sm:w-auto sm:self-start [@media(hover:hover)]:hover:bg-background/90",
+              ctaClassName
+            )}
           >
             {t.faqPreview?.viewAll}
             <ArrowRight
@@ -223,7 +252,13 @@ export function FaqSheet({
             />
           </a>
         </aside>
-        <FaqList idPrefix={idPrefix} items={items} stagger={stagger} track={track} />
+        <FaqList
+          idPrefix={idPrefix}
+          items={items}
+          stagger={stagger}
+          track={track}
+          titleClassName={questionClassName}
+        />
       </div>
     </Sheet>
   );

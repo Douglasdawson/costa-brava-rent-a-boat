@@ -214,10 +214,10 @@ export default function Footer() {
             >
               <LogoCostaBravaFooter className="h-12" />
             </a>
-            {/* Phones: the same two-line short title as the hero; sm and up keep the full description. */}
+            {/* Phones: the hero's short title on ONE line (its "\n" is the hero's break, not ours); sm and up keep the full description. */}
             {t.hero.titleShort && (
-              <p className="mb-5 whitespace-pre-line text-base leading-relaxed text-primary-foreground/70 sm:hidden">
-                {t.hero.titleShort}
+              <p className="mb-5 text-base leading-relaxed text-primary-foreground/70 sm:hidden">
+                {t.hero.titleShort.replace(/\n/g, " ")}
               </p>
             )}
             <p

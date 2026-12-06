@@ -4417,6 +4417,10 @@ ${nl.course.steps.map((step) => `  <li>${esc(step.title)}: ${esc(step.descriptio
 </ul>
 <p>${esc(nl.course.note)}</p>
 ${school ? `<p>${esc(school.body)} <a href="${esc(school.url)}">${esc(school.cta)}</a></p>` : ""}
+<h2>${esc(nl.fleet.title)}</h2>
+<p>${esc(nl.fleet.body)}</p>
+<h2>${esc(nl.alternative.title)}</h2>
+<p>${esc(nl.alternative.body)} <a href="${esc(getLocalizedPath("categoryCaptained", lang))}">${esc(nl.alternative.cta)}</a></p>
 <h2>${esc(nl.faqTitle)}</h2>
 ${nl.faq.map((f) => `<h3>${esc(f.q)}</h3>\n<p>${esc(f.a)}</p>`).join("\n")}
 ${nl.boatClub ? `<p>${esc(nl.boatClub.text)} <a href="${esc(getLocalizedPath("boatClub", lang))}">${esc(nl.boatClub.cta)}</a></p>` : ""}

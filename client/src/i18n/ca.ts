@@ -1485,7 +1485,7 @@ export const ca: Translations = {
       "El titulí és el títol nàutic d'iniciació. Amb ell pilotes les nostres llanxes amb llicència, i l'expedeixen escoles nàutiques autoritzades.",
     titulinBadge: "Es treu en 1 dia, sense examen",
     titulinFeature1: "2 hores de teoria i 4 de pr\u00E0ctiques a bord",
-    titulinFeature2: "Titulaci\u00F3 a l'acte, sense examen",
+    titulinFeature2: "Sense examen, llicència física en unes 2 setmanes",
     titulinFeature3: "No caduca i \u00E9s v\u00E0lida a tot Espanya",
     titulinFeature4: "Amb ell portes les nostres tres llanxes amb llicència",
     titulinCta: "Com funciona",
@@ -3327,6 +3327,7 @@ export const ca: Translations = {
 
   cookieBanner: {
     ariaLabel: "Avís de cookies",
+    wink: "Galetes salades, com el mar.",
     message:
       "Fem servir galetes pròpies i, només si les acceptes, de tercers per a analítica i publicitat.",
     cookiesPolicy: "Política de Cookies",
@@ -4943,9 +4944,16 @@ export const ca: Translations = {
       "Què és la Llicència de Navegació (titulí), què et permet i quines llanxes portes amb ella. Sense examen. Des d'octubre de 2026 la llei la demana per llogar.",
     navLabel: "Titulí",
     hero: {
-      title: "La Llicència de Navegació: què és el titulí i quines llanxes pots portar",
-      subtitle:
-        "El titulí és el títol nàutic més ràpid d'Espanya: 6 hores en una escola nàutica autoritzada, sense examen, i no caduca. T'obre les llanxes de fins a 6 metres i, des d'octubre de 2026, és la clau per continuar llogant vaixells pel teu compte.",
+      title: "La Llicència de Navegació (titulí)",
+      subtitle: "Obtén la teva llicència en un dia, sense examen i no caduca.",
+    },
+    paths: {
+      title: "El curs en tres passos",
+      tiles: [
+        { imageAlt: "Llanxa al port de Blanes, amb una boia vermella i la costa al fons" },
+        { imageAlt: "Timó i seient del pilot d'una llanxa de lloguer, amb el port de Blanes al fons" },
+        { imageAlt: "Família a bord d'una llanxa de lloguer fondejada en una cala de la Costa Brava" },
+      ],
     },
     chips: ["Es treu en 1 dia (6 hores)", "Sense examen", "No caduca", "Vàlida a tota Espanya"],
     newRule: {
@@ -4956,18 +4964,23 @@ export const ca: Translations = {
         "Fins al 30 de setembre de 2026 llogàvem vaixells sense llicència; des de l'1 d'octubre, ja no. Amb la Llicència de Navegació, que es treu en 1 dia sense examen, portes les nostres tres llanxes amb llicència; sense títol, surts amb patró a l'excursió privada.",
     },
     whatIs: {
-      title: "Què és la Llicència de Navegació (el titulí)",
+      title: "Què és la Llicència de Navegació (el titulí)?",
       body:
         "És el títol nàutic d'iniciació regulat pel RD 875/2014. No té examen: l'expedeixen les escoles nàutiques d'esbarjo i les federacions de vela i motonàutica després d'un curs d'un dia amb 2 hores de teoria i 4 hores de pràctiques a bord. Poden obtenir-lo els majors de 18 anys, i també els joves de 16 o 17 amb el consentiment dels pares o tutors.",
     },
     allows: {
-      title: "Què et permet el titulí",
+      title: "Què et permet el titulí?",
       items: [
         "Governar embarcacions d'esbarjo a motor de fins a 6 metres d'eslora",
         "Navegar fins a 2 milles nàutiques d'un port, marina o lloc d'abric",
         "Navegació diürna, la franja en què es gaudeix la Costa Brava",
         "Portar motos d'aigua de classe C (les de menys de 55 CV)",
       ],
+      limits: {
+        label: "Quins límits té el titulí?",
+        title: "Ni de nit, ni més de 6 metres, ni a més de 2 milles",
+        body: "Per a això hi ha els títols superiors (PNB i PER), que ja requereixen examen.",
+      },
       note:
         "Per a eslores més grans, navegació nocturna o allunyar-se més de la costa hi ha els títols superiors (PNB i PER), que ja requereixen examen.",
     },
@@ -4982,15 +4995,15 @@ export const ca: Translations = {
       examLabel: "Examen",
       examFigure: "0",
       examUnit: "exàmens",
-      examNote: "L'escola expedeix la llicència en acabar",
+      examNote: "Sense examen. La llicència física arriba en unes 2 setmanes",
       expiryLabel: "Caducitat",
       expiryStatement: "No caduca mai",
-      rangeLabel: "Fins on arribes",
+      rangeLabel: "Fins on arribes?",
       rangeFigure: "2",
       rangeUnit: "milles nàutiques",
-      rangeNote: "D'un port o lloc d'abric, de dia",
+      rangeNote: "D'un port o lloc d'abric",
       rangeAria: "Recorregut de 2 milles nàutiques des d'un port",
-      lengthLabel: "Eslora màxima",
+      lengthLabel: "Quina eslora pots portar?",
       lengthFigure: "6",
       lengthUnit: "m",
       lengthNote: "Embarcacions d'esbarjo a motor",
@@ -5012,9 +5025,9 @@ export const ca: Translations = {
             "Maniobres, atracades i navegació real en una embarcació de pràctiques amb instructor.",
         },
         {
-          title: "Titulació a l'acte",
+          title: "Ja tens la teva llicència",
           description:
-            "La mateixa escola expedeix la llicència en acabar. Sense examen, sense esperes i sense caducitat.",
+            "En acabar el curs es tramita la teva llicència i la física t'arriba en unes dues setmanes aproximadament. Sense examen i sense caducitat.",
         },
       ],
       note:
@@ -5034,7 +5047,7 @@ export const ca: Translations = {
       },
       {
         q: "Quant dura el curs i hi ha examen?",
-        a: "Un sol dia: 2 hores de teoria i 4 hores de pràctiques a bord. No hi ha examen; en acabar, l'escola expedeix la llicència directament.",
+        a: "Un sol dia: 2 hores de teoria i 4 hores de pràctiques a bord. No hi ha examen; en acabar es tramita la llicència i la física t'arriba en unes dues setmanes aproximadament.",
       },
       {
         q: "Què puc portar amb la Llicència de Navegació?",
@@ -5058,6 +5071,7 @@ export const ca: Translations = {
       body:
         "Amb l'excursió privada amb patró no necessites cap títol, ni ara ni amb la nova llei: un patró professional us porta a cales i coves entre Blanes i Tossa de Mar mentre vosaltres només en gaudiu.",
       cta: "Veure l'excursió amb patró",
+      imageAlt: "Proa de la llanxa de l'excursió privada fondejada en una cala entre Blanes i Tossa de Mar",
     },
     boatClub: {
       text:

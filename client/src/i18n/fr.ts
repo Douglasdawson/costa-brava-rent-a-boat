@@ -1492,7 +1492,7 @@ export const fr: Translations = {
       "Le titulín est le titre nautique d'initiation. Il permet de piloter nos bateaux avec permis, et il est délivré par des écoles nautiques agréées.",
     titulinBadge: "S'obtient en 1 jour, sans examen",
     titulinFeature1: "2 heures de th\u00E9orie et 4 de pratique \u00E0 bord",
-    titulinFeature2: "Titre d\u00E9livr\u00E9 sur place, sans examen",
+    titulinFeature2: "Sans examen, permis physique sous environ 2 semaines",
     titulinFeature3: "N'expire jamais, valable dans toute l'Espagne",
     titulinFeature4: "Il couvre nos trois bateaux avec permis",
     titulinCta: "Comment \u00E7a marche",
@@ -3343,6 +3343,7 @@ export const fr: Translations = {
 
   cookieBanner: {
     ariaLabel: "Information sur les cookies",
+    wink: "Cookies salés, comme la mer.",
     message:
       "Nous utilisons nos propres cookies et, si vous acceptez, des cookies tiers d'analyse et de publicité.",
     cookiesPolicy: "Politique de Cookies",
@@ -4959,9 +4960,16 @@ export const fr: Translations = {
       "La Licencia de Navegación (titulín) : ce qu'elle permet et quels bateaux vous pouvez piloter. Sans examen. Dès octobre 2026, la loi l'exige pour louer.",
     navLabel: "Permis bateau",
     hero: {
-      title: "La Licencia de Navegación : ce qu'est le titulín et quels bateaux vous pouvez piloter",
-      subtitle:
-        "Le titulín est le permis bateau le plus rapide d'Espagne : 6 heures dans une école nautique agréée, sans examen, et il n'expire jamais. Il ouvre les bateaux à moteur jusqu'à 6 mètres et, dès octobre 2026, c'est la clé pour continuer à louer un bateau par vous-même.",
+      title: "La Licencia de Navegación (titulín)",
+      subtitle: "Obtenez votre permis en un jour, sans examen, sans expiration.",
+    },
+    paths: {
+      title: "Le cours en trois étapes",
+      tiles: [
+        { imageAlt: "Bateau dans le port de Blanes, avec une bouée rouge et la côte en arrière-plan" },
+        { imageAlt: "Barre et siège du pilote d'un bateau de location, avec le port de Blanes en arrière-plan" },
+        { imageAlt: "Famille à bord d'un bateau de location au mouillage dans une crique de la Costa Brava" },
+      ],
     },
     chips: ["S'obtient en 1 jour (6 heures)", "Sans examen", "N'expire jamais", "Valable dans toute l'Espagne"],
     newRule: {
@@ -4972,18 +4980,23 @@ export const fr: Translations = {
         "Jusqu'au 30 septembre 2026, nous louions des bateaux sans permis ; depuis le 1er octobre, ce n'est plus le cas. Avec la Licencia de Navegación, que l'on obtient en 1 jour sans examen, vous pilotez nos trois bateaux à moteur avec permis ; sans titre, vous partez avec skipper lors de l'excursion privée.",
     },
     whatIs: {
-      title: "Qu'est-ce que la Licencia de Navegación (le titulín)",
+      title: "Qu'est-ce que la Licencia de Navegación (le titulín) ?",
       body:
         "C'est le titre nautique d'initiation espagnol, régi par le RD 875/2014. Il n'y a pas d'examen : les écoles nautiques de plaisance agréées et les fédérations de voile et de motonautisme le délivrent après un cours d'une journée avec 2 heures de théorie et 4 heures de pratique à bord. Accessible dès 18 ans, ou à 16-17 ans avec le consentement des parents ou tuteurs.",
     },
     allows: {
-      title: "Ce que permet le titulín",
+      title: "Que permet le titulín ?",
       items: [
         "Piloter des bateaux de plaisance à moteur jusqu'à 6 mètres de longueur",
         "Naviguer jusqu'à 2 milles nautiques d'un port, d'une marina ou d'un abri",
         "Navigation de jour, le meilleur moment pour profiter de la Costa Brava",
         "Conduire des motos aquatiques de classe C (moins de 55 CV)",
       ],
+      limits: {
+        label: "Quelles sont les limites du titulín ?",
+        title: "Ni de nuit, ni plus de 6 mètres, ni au-delà de 2 milles",
+        body: "Pour cela, il existe des titres supérieurs (PNB et PER), qui exigent un examen.",
+      },
       note:
         "Pour des bateaux plus grands, la navigation de nuit ou s'éloigner davantage de la côte, il existe les titres supérieurs (PNB et PER), qui exigent un examen.",
     },
@@ -4998,15 +5011,15 @@ export const fr: Translations = {
       examLabel: "Examen",
       examFigure: "0",
       examUnit: "examen",
-      examNote: "L'école délivre le permis à la fin du cours",
+      examNote: "Sans examen. Le permis physique arrive sous environ 2 semaines",
       expiryLabel: "Expiration",
       expiryStatement: "N'expire jamais",
-      rangeLabel: "Jusqu'où vous allez",
+      rangeLabel: "Jusqu'où pouvez-vous aller ?",
       rangeFigure: "2",
       rangeUnit: "milles nautiques",
-      rangeNote: "D'un port ou d'un abri, de jour",
+      rangeNote: "D'un port ou d'un abri",
       rangeAria: "Parcours de 2 milles nautiques depuis un port",
-      lengthLabel: "Longueur maximale",
+      lengthLabel: "Quelle longueur de bateau pouvez-vous piloter ?",
       lengthFigure: "6",
       lengthUnit: "m",
       lengthNote: "Bateaux de plaisance à moteur",
@@ -5028,9 +5041,9 @@ export const fr: Translations = {
             "Manœuvres, accostages et navigation réelle sur un bateau-école avec instructeur.",
         },
         {
-          title: "Titre délivré sur place",
+          title: "Vous avez votre permis",
           description:
-            "L'école délivre elle-même le permis à la fin du cours. Sans examen, sans attente et sans date d'expiration.",
+            "À la fin du cours, votre permis est établi et le permis physique vous parvient en deux semaines environ. Sans examen et sans date d'expiration.",
         },
       ],
       note:
@@ -5050,7 +5063,7 @@ export const fr: Translations = {
       },
       {
         q: "Combien dure le cours et y a-t-il un examen ?",
-        a: "Une seule journée : 2 heures de théorie et 4 heures de pratique à bord. Il n'y a pas d'examen ; à la fin, l'école délivre directement le permis.",
+        a: "Une seule journée : 2 heures de théorie et 4 heures de pratique à bord. Il n'y a pas d'examen ; à la fin, le permis est établi et le permis physique vous parvient en deux semaines environ.",
       },
       {
         q: "Que puis-je piloter avec la Licencia de Navegación ?",
@@ -5074,6 +5087,7 @@ export const fr: Translations = {
       body:
         "Avec l'excursion privée avec skipper, aucun titre n'est nécessaire, ni maintenant ni avec la nouvelle loi : un skipper professionnel vous emmène dans les criques et grottes marines entre Blanes et Tossa de Mar pendant que vous profitez simplement.",
       cta: "Voir l'excursion avec skipper",
+      imageAlt: "Proue du bateau de l'excursion privée au mouillage dans une crique entre Blanes et Tossa de Mar",
     },
     boatClub: {
       text:

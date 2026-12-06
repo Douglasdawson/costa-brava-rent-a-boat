@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
-import { Cookie } from "lucide-react";
+import { Cookie, Waves } from "lucide-react";
 import { trackCookieConsent } from "@/utils/analytics";
 import { useLanguage } from "@/hooks/use-language";
 import { useTranslations } from "@/lib/translations";
@@ -129,11 +129,12 @@ export default function CookieBanner() {
     >
       <div className="flex flex-col gap-3 p-4 md:flex-row md:items-center md:gap-5 md:px-5 md:py-3">
         <div className="flex flex-1 flex-col items-center gap-2 text-center md:flex-row md:gap-3 md:text-left">
-          <Cookie
-            className="h-5 w-5 flex-shrink-0 text-primary dark:text-chart-1"
-            aria-hidden="true"
-          />
+          <span className="flex flex-shrink-0 items-center gap-1" aria-hidden="true">
+            <Cookie className="h-5 w-5 text-primary dark:text-chart-1" />
+            <Waves className="h-4 w-4 text-primary/70 dark:text-chart-1/70" />
+          </span>
           <p className="text-sm text-foreground">
+            {cb?.wink && <span className="font-medium">{cb.wink} </span>}
             {cb?.message ??
               "Usamos cookies propias y, solo si las aceptas, de terceros para analítica y publicidad."}{" "}
             <a

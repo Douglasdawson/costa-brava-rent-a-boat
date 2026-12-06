@@ -200,3 +200,22 @@ describe("boat club bodyFallback is complete in 8 languages", () => {
     });
   }
 });
+
+describe("titulín pillar bodyFallback mirrors the page in 8 languages", () => {
+  for (const lang of LANGS) {
+    it(lang, async () => {
+      const r = await get(getLocalizedPath("navigationLicense", lang));
+      expect(r.status).toBe(200);
+      const body = fallbackOf(r.text);
+      const text = decode(body.replace(/<[^>]+>/g, " ")).replace(/\s+/g, " ");
+      const p = BUNDLES[lang].navigationLicensePage!;
+
+      expect(decode(body.match(/<h1>([\s\S]*?)<\/h1>/)![1])).toBe(p.hero.title);
+      // every band the page renders as its own section, so a crawler without JS sees it too
+      for (const s of [p.whatIs.title, p.allows.items[0], p.newRule.title, p.course.title, p.fleet.title, p.alternative.title, p.faqTitle]) {
+        expect(text, `missing "${s.slice(0, 40)}"`).toContain(s);
+      }
+      expect(internalPaths(body)).toContain(getLocalizedPath("categoryCaptained", lang));
+    });
+  }
+});

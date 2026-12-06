@@ -196,7 +196,7 @@ describe("home /es/", () => {
 describe("/es/licencia-navegacion-titulin", () => {
   it("SSR body is structured (h2/h3), carries the 6 FAQ answers and links the Boat Club", async () => {
     const r = await request(app).get("/es/licencia-navegacion-titulin").set("User-Agent", "Googlebot");
-    expect(tag(r.text, /<h1>([^<]+)<\/h1>/)).toBe("Licencia de Navegación (Titulín) en Blanes: qué es y qué lanchas puedes llevar");
+    expect(tag(r.text, /<h1>([^<]+)<\/h1>/)).toBe("Licencia de Navegación (Titulín) en Blanes");
     expect((r.text.match(/<h2>/g) ?? []).length).toBeGreaterThanOrEqual(4);
     expect((r.text.match(/<h3>/g) ?? []).length).toBeGreaterThanOrEqual(7);
     expect(r.text).toContain("<h3>¿Y si no quiero sacarme ningún título?</h3>");

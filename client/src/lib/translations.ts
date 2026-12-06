@@ -82,8 +82,24 @@ interface TownLocationPage {
 export interface Translations {
   // Home sections (2026-09-24 redesign)
   activitiesSection: { title: string; subtitle: string; subtitleShort?: string; newBadge: string };
-  titulinSection: { title: string; subtitle: string; ctaPrimary: string; captainedLine: string; captainedCta: string };
-  businessLinesSection: { title: string; subtitle: string; tiles: Array<{ name: string; status: string; statusShort?: string; cta: string; imageAlt: string }> };
+  titulinSection: {
+    title: string;
+    subtitle: string;
+    ctaPrimary: string;
+    captainedLine: string;
+    captainedCta: string;
+  };
+  businessLinesSection: {
+    title: string;
+    subtitle: string;
+    tiles: Array<{
+      name: string;
+      status: string;
+      statusShort?: string;
+      cta: string;
+      imageAlt: string;
+    }>;
+  };
   extrasSection: { title: string; subtitle: string; packsTitle: string; packSaving: string };
 
   // Navigation
@@ -3017,6 +3033,7 @@ export interface Translations {
 
   cookieBanner?: {
     ariaLabel: string;
+    wink?: string;
     message: string;
     cookiesPolicy: string;
     privacyPolicy: string;
@@ -3167,11 +3184,33 @@ export interface Translations {
     hero: { title: string; subtitle: string; cta: string };
     facts: string[];
     form: {
-      title: string; subtitle: string; name: string; email: string; phone: string; instagram: string;
-      marketing: string; privacy: string; privacyLink: string; submit: string; submitting: string;
-      errName: string; errEmail: string; errPhone: string; errInstagram: string; errGeneric: string;
+      title: string;
+      subtitle: string;
+      name: string;
+      email: string;
+      phone: string;
+      instagram: string;
+      marketing: string;
+      privacy: string;
+      privacyLink: string;
+      submit: string;
+      submitting: string;
+      errName: string;
+      errEmail: string;
+      errPhone: string;
+      errInstagram: string;
+      errGeneric: string;
     };
-    success: { title: string; text: string; whatsapp: string; waMessage: string; codeLabel: string; copy: string; copied: string; book: string };
+    success: {
+      title: string;
+      text: string;
+      whatsapp: string;
+      waMessage: string;
+      codeLabel: string;
+      copy: string;
+      copied: string;
+      book: string;
+    };
     stepsTitle: string;
     steps: { t: string; d: string }[];
     follow: string;
@@ -3232,10 +3271,19 @@ export interface Translations {
     seoDescription: string;
     navLabel: string;
     hero: { title: string; subtitle: string };
+    paths: {
+      title: string;
+      tiles: Array<{ imageAlt: string }>;
+    };
     chips: string[];
     newRule: { title: string; body: string; note: string };
     whatIs: { title: string; body: string };
-    allows: { title: string; items: string[]; note: string };
+    allows: {
+      title: string;
+      items: string[];
+      limits: { label: string; title: string; body: string };
+      note: string;
+    };
     bento: {
       durationLabel: string;
       durationFigure: string;
@@ -3267,7 +3315,7 @@ export interface Translations {
     fleet: { title: string; body: string; cta: string };
     faqTitle: string;
     faq: { q: string; a: string }[];
-    alternative: { title: string; body: string; cta: string };
+    alternative: { title: string; body: string; cta: string; imageAlt: string };
     boatClub: { text: string; cta: string };
     ctaTitle: string;
     ctaText: string;
@@ -3595,8 +3643,5 @@ export function useTranslations(): Translations {
   // CI (i18n:validate) guarantees all 8 locales are key-complete, so the
   // merge is a safety net against runtime drift, not a correctness need.
   if (!esFallback) return currentTranslation as Translations;
-  return deepMerge(
-    currentTranslation as Record<string, any>,
-    esFallback
-  ) as Translations;
+  return deepMerge(currentTranslation as Record<string, any>, esFallback) as Translations;
 }

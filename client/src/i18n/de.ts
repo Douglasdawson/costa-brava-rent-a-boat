@@ -1489,7 +1489,7 @@ export const de: Translations = {
       "Der Titulín ist der Einsteiger-Bootsschein. Mit ihm steuern Sie unsere Boote mit Lizenz, und zugelassene Wassersportschulen stellen ihn aus.",
     titulinBadge: "An 1 Tag, ohne Prüfung",
     titulinFeature1: "2 Stunden Theorie und 4 an Bord",
-    titulinFeature2: "Schein sofort ausgestellt, ohne Pr\u00FCfung",
+    titulinFeature2: "Ohne Prüfung, physischer Schein in etwa 2 Wochen",
     titulinFeature3: "L\u00E4uft nie ab, gilt in ganz Spanien",
     titulinFeature4: "Er deckt unsere drei Boote mit Lizenz ab",
     titulinCta: "So funktioniert es",
@@ -3345,6 +3345,7 @@ export const de: Translations = {
 
   cookieBanner: {
     ariaLabel: "Cookie-Hinweis",
+    wink: "Salzige Cookies, wie das Meer.",
     message:
       "Wir nutzen eigene Cookies und, nur mit deiner Zustimmung, Drittanbieter-Cookies für Analyse und Werbung.",
     cookiesPolicy: "Cookie-Richtlinie",
@@ -4964,9 +4965,16 @@ export const de: Translations = {
       "Was die Licencia de Navegación (Titulín) ist, was sie erlaubt und welche Boote Sie damit fahren. Ohne Prüfung. Ab Oktober 2026 fürs Mieten Pflicht.",
     navLabel: "Bootsführerschein",
     hero: {
-      title: "Die Licencia de Navegación: was der Titulín ist und welche Boote Sie damit fahren",
-      subtitle:
-        "Der Titulín ist Spaniens schnellster Bootsführerschein: 6 Stunden an einer zugelassenen Wassersportschule, keine Prüfung, und er läuft nie ab. Er öffnet Ihnen Motorboote bis 6 Meter und ist ab Oktober 2026 der Schlüssel, um weiterhin selbst Boote zu mieten.",
+      title: "Die Licencia de Navegación (Titulín)",
+      subtitle: "Holen Sie sich Ihren Schein an einem Tag, ohne Prüfung, läuft nie ab.",
+    },
+    paths: {
+      title: "Der Kurs in drei Schritten",
+      tiles: [
+        { imageAlt: "Boot im Hafen von Blanes, mit einer roten Boje und der Küste im Hintergrund" },
+        { imageAlt: "Steuerrad und Fahrersitz eines Mietboots, im Hintergrund der Hafen von Blanes" },
+        { imageAlt: "Familie an Bord eines Mietboots vor Anker in einer Bucht der Costa Brava" },
+      ],
     },
     chips: ["An 1 Tag (6 Stunden)", "Keine Prüfung", "Läuft nie ab", "Gültig in ganz Spanien"],
     newRule: {
@@ -4977,18 +4985,23 @@ export const de: Translations = {
         "Bis zum 30. September 2026 haben wir führerscheinfreie Boote vermietet; seit dem 1. Oktober nicht mehr. Mit der Licencia de Navegación, an 1 Tag ohne Prüfung erhältlich, steuern Sie unsere drei führerscheinpflichtigen Motorboote; ohne Schein fahren Sie mit Skipper auf der privaten Tour.",
     },
     whatIs: {
-      title: "Was die Licencia de Navegación (der Titulín) ist",
+      title: "Was ist die Licencia de Navegación (der Titulín)?",
       body:
         "Es ist Spaniens Einsteiger-Bootsführerschein, geregelt im RD 875/2014. Es gibt keine Prüfung: Zugelassene Wassersportschulen und die Segel- und Motorbootverbände stellen ihn nach einem eintägigen Kurs mit 2 Stunden Theorie und 4 Stunden Praxis an Bord aus. Erhältlich ab 18 Jahren, oder mit 16 oder 17 mit Einverständnis der Eltern.",
     },
     allows: {
-      title: "Was der Titulín erlaubt",
+      title: "Was erlaubt der Titulín?",
       items: [
         "Sportmotorboote bis 6 Meter Länge führen",
         "Bis zu 2 Seemeilen von einem Hafen, einer Marina oder einem Schutzort entfernt fahren",
         "Fahrten bei Tag, wenn die Costa Brava am schönsten ist",
         "Jetskis der Klasse C fahren (unter 55 PS)",
       ],
+      limits: {
+        label: "Welche Grenzen hat der Titulín?",
+        title: "Nicht nachts, nicht über 6 Meter, nicht weiter als 2 Meilen",
+        body: "Dafür gibt es die höheren Scheine (PNB und PER), die eine Prüfung verlangen.",
+      },
       note:
         "Für größere Boote, Nachtfahrten oder größere Entfernungen von der Küste gibt es die höheren spanischen Scheine (PNB und PER), die eine Prüfung erfordern.",
     },
@@ -5003,15 +5016,15 @@ export const de: Translations = {
       examLabel: "Prüfung",
       examFigure: "0",
       examUnit: "Prüfungen",
-      examNote: "Die Schule stellt den Schein am Kursende aus",
+      examNote: "Ohne Prüfung. Der physische Schein kommt in etwa 2 Wochen",
       expiryLabel: "Ablauf",
       expiryStatement: "Läuft nie ab",
-      rangeLabel: "Wie weit du kommst",
+      rangeLabel: "Wie weit kommst du?",
       rangeFigure: "2",
       rangeUnit: "Seemeilen",
-      rangeNote: "Von einem Hafen oder Schutzort, tagsüber",
+      rangeNote: "Von einem Hafen oder Schutzort",
       rangeAria: "Strecke von 2 Seemeilen ab einem Hafen",
-      lengthLabel: "Maximale Länge",
+      lengthLabel: "Welche Länge darf dein Boot haben?",
       lengthFigure: "6",
       lengthUnit: "m",
       lengthNote: "Motorboote für die Freizeit",
@@ -5033,9 +5046,9 @@ export const de: Translations = {
             "Manöver, Anlegen und echtes Fahren auf einem Schulungsboot mit Ausbilder.",
         },
         {
-          title: "Schein sofort ausgestellt",
+          title: "Sie haben Ihren Schein",
           description:
-            "Die Schule stellt den Führerschein direkt nach dem Kurs aus. Ohne Prüfung, ohne Wartezeit und ohne Ablaufdatum.",
+            "Nach dem Kurs wird Ihr Schein ausgestellt und der physische Schein erreicht Sie in etwa zwei Wochen. Ohne Prüfung und ohne Ablaufdatum.",
         },
       ],
       note:
@@ -5055,7 +5068,7 @@ export const de: Translations = {
       },
       {
         q: "Wie lange dauert der Kurs und gibt es eine Prüfung?",
-        a: "Ein einziger Tag: 2 Stunden Theorie und 4 Stunden Praxis an Bord. Es gibt keine Prüfung; am Ende stellt die Schule den Schein direkt aus.",
+        a: "Ein einziger Tag: 2 Stunden Theorie und 4 Stunden Praxis an Bord. Es gibt keine Prüfung; nach dem Kurs wird der Schein ausgestellt und der physische Schein kommt in etwa zwei Wochen bei Ihnen an.",
       },
       {
         q: "Was darf ich mit der Licencia de Navegación führen?",
@@ -5079,6 +5092,7 @@ export const de: Translations = {
       body:
         "Beim privaten Ausflug mit Skipper brauchen Sie keinerlei Schein, weder jetzt noch mit dem neuen Gesetz: Ein professioneller Skipper bringt Sie zu Buchten und Meereshöhlen zwischen Blanes und Tossa de Mar, während Sie einfach nur genießen.",
       cta: "Ausflug mit Skipper ansehen",
+      imageAlt: "Bug des privaten Ausflugsboots vor Anker in einer Bucht zwischen Blanes und Tossa de Mar",
     },
     boatClub: {
       text:

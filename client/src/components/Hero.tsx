@@ -82,25 +82,25 @@ export default function Hero() {
             >
               {t.hero.subtitleLine1}
             </p>
-          </div>
 
-          <div className="flex flex-col items-center gap-1">
-            <InteractiveHoverButton
-              tone="dark"
-              onClick={() => openBookingModal()}
-              className="min-h-12 px-10 py-3 text-base font-medium sm:text-lg"
-              data-testid="button-hero-cta"
-            >
-              {t.hero.findYourBoat}
-            </InteractiveHoverButton>
-            <a
-              href={localizedPath("navigationLicense")}
-              className="inline-flex min-h-11 items-center gap-1 text-base font-medium text-primary-foreground underline-offset-4 [text-shadow:0_1px_12px_rgba(0,0,0,0.5)] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black/40"
-              data-testid="button-hero-titulin"
-            >
-              {t.hero.ctaTitulin}
-              <ChevronRight className="h-4 w-4" aria-hidden="true" />
-            </a>
+            <div className="mt-6 flex flex-col items-center gap-1 sm:mt-8">
+              <InteractiveHoverButton
+                tone="dark"
+                onClick={() => openBookingModal()}
+                className="min-h-12 px-10 py-3 text-base font-medium sm:text-lg"
+                data-testid="button-hero-cta"
+              >
+                {t.hero.findYourBoat}
+              </InteractiveHoverButton>
+              <a
+                href={localizedPath("navigationLicense")}
+                className="inline-flex min-h-11 items-center gap-1 text-base font-medium text-primary-foreground underline-offset-4 [text-shadow:0_1px_12px_rgba(0,0,0,0.5)] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black/40"
+                data-testid="button-hero-titulin"
+              >
+                {t.hero.ctaTitulin}
+                <ChevronRight className="h-4 w-4" aria-hidden="true" />
+              </a>
+            </div>
           </div>
         </div>
       </div>

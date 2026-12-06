@@ -484,7 +484,7 @@ function FleetSection({ excludeActivities = false }: FleetSectionProps) {
             onScroll={gallery.onScroll}
           >
             {sortedBoats.map(boat => (
-              <div key={boat.id} className={PHONE_ITEM}>
+              <div key={boat.id} className="max-sm:w-[88%] max-sm:shrink-0 max-sm:snap-start">
                 <BoatCard
                   {...boat}
                   isPopular={boat.id === popularBoatId}

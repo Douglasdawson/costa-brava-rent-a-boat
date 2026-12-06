@@ -37,6 +37,15 @@ interface BoatCardProps {
   onDetails: (boatId: string) => void;
 }
 
+/**
+ * The two tile buttons must share one line on any phone, in any language ("Details anzeigen" + "Preis
+ * ansehen" is the longest pair). So: no wrapping, type and padding that scale with the viewport, the hover-only
+ * layer out of the width calculation (it is wider than the label and phones have no hover) and the
+ * decorative dot dropped under 360px.
+ */
+const PHONE_PAIR_BTN =
+  "min-w-0 whitespace-nowrap px-[clamp(10px,3.6vw,16px)] text-[clamp(11px,3.4vw,14px)] max-sm:[&>span>span:nth-child(2)]:absolute max-sm:[&>span>span:nth-child(2)]:inset-0 max-[359px]:[&>span>span:first-child>span:first-child]:hidden";
+
 /** Memoized boat image with picture element and error fallback */
 const BoatCardImage = memo(function BoatCardImage({
   image,
@@ -273,11 +282,11 @@ function BoatCard({
             {isJetSki ? t.jetski?.fromLabel || t.boats.from : t.boats.from}{" "}
             <span className="font-heading text-xl font-semibold tabular-nums">{basePrice}&euro;</span>
           </p>
-          <div className="mt-4 flex flex-wrap items-center justify-center gap-3">
+          <div className="-mx-3 mt-4 flex flex-nowrap items-center justify-center gap-2">
             <InteractiveHoverButton
               tone="dark"
               onClick={handleBooking}
-              className="whitespace-nowrap px-[18px]"
+              className={PHONE_PAIR_BTN}
               data-testid={`button-book-${id}`}
             >
               {isJetSki ? t.jetski?.requestCta || t.boats.book : t.boats.book}
@@ -287,7 +296,7 @@ function BoatCard({
               href={detailsHref}
               onClick={handleDetailsClick}
               onPointerEnter={preloadQuickView}
-              className="whitespace-nowrap px-[18px]"
+              className={PHONE_PAIR_BTN}
             >
               {t.boats.viewDetails}
             </InteractiveHoverButton>

@@ -41,6 +41,7 @@ export const es: Translations = {
       "Alquila una lancha en el puerto de Blanes y pilótala tú mismo: hasta 115 CV, 7 plazas y rumbo libre hasta Tossa de Mar. Basta la Licencia de Navegación o un título extranjero equivalente, que verificamos online antes de que reserves. Si aún no tienes título, sales con patrón profesional.",
     subtitleLine1:
       "Alquila un barco, únete a nuestro Boat Club o sácate la Licencia de Navegación.",
+    subtitleShort: "Alquila un barco, únete al Boat Club\no sácate la Licencia de Navegación.",
     subtitleLine2: "¿Aún sin título? Sales con patrón profesional, o con el titulín pilotas tú.",
     subtitleMobile: "Lanchas con titulación en Blanes. Rumbo libre hasta Tossa de Mar.",
     specsLine: "Hasta 115 CV · 7 plazas · Rumbo libre hasta Tossa de Mar y más allá",
@@ -102,7 +103,7 @@ export const es: Translations = {
   },
 
   fleet: {
-    title: "Elige tu plan en el mar",
+    title: "Elige tu experiencia en el mar",
     subtitle:
       "Según el tamaño de tu grupo y la experiencia que buscas. Todos con seguro y equipo de seguridad incluido.",
     helpText: "¿No sabes cuál elegir? Te ayudamos en menos de 5 minutos",
@@ -7082,7 +7083,7 @@ export const es: Translations = {
       {
         name: "Escuela náutica",
         status: "Próximamente en el puerto de Blanes\nTodavía no hay matrícula ni plazas abiertas",
-        cta: "Ver el titulín",
+        cta: "Ver la escuela",
         imageAlt: "Manos al timón de un barco navegando",
       },
     ],

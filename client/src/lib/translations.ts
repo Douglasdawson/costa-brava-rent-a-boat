@@ -125,6 +125,7 @@ export interface Translations {
     title: string;
     subtitle: string;
     subtitleLine1: string;
+    subtitleShort?: string;
     subtitleLine2: string;
     subtitleMobile: string;
     specsLine: string;

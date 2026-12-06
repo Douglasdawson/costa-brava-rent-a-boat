@@ -39,6 +39,7 @@ export const it: Translations = {
       "Noleggia un motoscafo nel porto di Blanes e pilotalo tu stesso: fino a 115 CV, 7 posti e rotta libera fino a Tossa de Mar. Basta la Licencia de Navegación di base o un titolo estero equivalente, che verifichiamo online prima che tu prenoti. Non hai ancora la patente? Esci con uno skipper professionista.",
     subtitleLine1:
       "Noleggia una barca, unisciti al nostro Boat Club o prendi la patente nautica.",
+    subtitleShort: "Noleggia una barca, unisciti al Boat Club\no prendi la patente nautica.",
     subtitleLine2:
       "Non hai la patente? Esci con uno skipper, o con il titulín guidi tu.",
     subtitleMobile: "Motoscafi con patente da Blanes. Rotta libera fino a Tossa de Mar.",
@@ -96,7 +97,7 @@ export const it: Translations = {
   },
 
   fleet: {
-    title: "Scegli la tua uscita in mare",
+    title: "Scegli la tua esperienza in mare",
     subtitle:
       "In base al tuo gruppo e all'esperienza che cerchi. Assicurazione e attrezzatura di sicurezza incluse.",
     helpText: "Non sai quale scegliere? Ti aiutiamo in meno di 5 minuti",
@@ -6678,7 +6679,7 @@ export const it: Translations = {
       {
         name: "Scuola nautica",
         status: "Presto nel porto di Blanes\nNon ci sono ancora iscrizioni né posti aperti",
-        cta: "Vedi il titulín",
+        cta: "Vedi la scuola",
         imageAlt: "Mani al timone di una barca in navigazione",
       },
     ],

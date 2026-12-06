@@ -39,6 +39,7 @@ export const fr: Translations = {
       "Louez un bateau à moteur au port de Blanes et pilotez-le vous-même : jusqu'à 115 CV, 7 places et cap libre jusqu'à Tossa de Mar. La Licencia de Navegación de base ou un titre étranger équivalent suffit, et nous le vérifions en ligne avant votre réservation. Pas encore de permis ? Vous partez avec un skipper professionnel.",
     subtitleLine1:
       "Louez un bateau, rejoignez notre Boat Club ou passez votre permis bateau.",
+    subtitleShort: "Louez un bateau, rejoignez le Boat Club\nou passez votre permis bateau.",
     subtitleLine2:
       "Pas encore de permis ? Vous partez avec un skipper professionnel, ou avec le titulín vous pilotez vous-même.",
     subtitleMobile: "Bateaux avec permis depuis Blanes. Cap libre jusqu'\u00E0 Tossa de Mar.",
@@ -96,7 +97,7 @@ export const fr: Translations = {
   },
 
   fleet: {
-    title: "Choisissez votre sortie en mer",
+    title: "Choisissez votre expérience en mer",
     subtitle:
       "Selon la taille de votre groupe et l'expérience souhaitée. Assurance et équipement de sécurité inclus.",
     helpText: "Vous hésitez ? On vous aide en moins de 5 minutes",
@@ -6686,7 +6687,7 @@ export const fr: Translations = {
       {
         name: "École nautique",
         status: "Bientôt au port de Blanes\nPas encore d'inscription ni de places ouvertes",
-        cta: "Voir le titulín",
+        cta: "Voir l'école",
         imageAlt: "Mains sur la barre d'un bateau en navigation",
       },
     ],

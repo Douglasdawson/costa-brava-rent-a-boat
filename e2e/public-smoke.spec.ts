@@ -9,7 +9,7 @@ test("home ES: fleet heading + jet ski card, no crash", async ({ page }) => {
 
   await page.goto("/es/");
   await expect(
-    page.getByRole("heading", { name: "Elige tu plan en el mar" }),
+    page.getByRole("heading", { name: "Elige tu experiencia en el mar" }),
   ).toBeVisible();
   // Jet ski now appears in the fleet grid.
   await expect(page.getByText("Circuito en Jet Ski").first()).toBeVisible();

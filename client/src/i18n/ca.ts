@@ -39,6 +39,7 @@ export const ca: Translations = {
       "Lloga una llanxa al port de Blanes i pilota-la tu mateix: fins a 115 CV, 7 places i rumb lliure fins a Tossa de Mar. N'hi ha prou amb la Llicència de Navegació o un títol estranger equivalent, que verifiquem en línia abans que reservis. Encara no tens títol? Surts amb patró professional.",
     subtitleLine1:
       "Lloga un vaixell, uneix-te al nostre Boat Club o treu-te la llicència de navegació.",
+    subtitleShort: "Lloga un vaixell, uneix-te al Boat Club\no treu-te la llicència de navegació.",
     subtitleLine2: "Encara sense títol? Surts amb patró professional, o amb el titulí pilotes tu.",
     subtitleMobile: "Llanxes amb titulaci\u00F3 des de Blanes. Rumb lliure fins a Tossa de Mar.",
     specsLine: "Fins a 115 CV \u00B7 7 places \u00B7 Rumb lliure fins a Tossa de Mar i m\u00E9s enll\u00E0",
@@ -94,7 +95,7 @@ export const ca: Translations = {
   },
 
   fleet: {
-    title: "Tria el teu pla al mar",
+    title: "Tria la teva experiència al mar",
     subtitle:
       "Segons la mida del teu grup i l'experiència que busques. Assegurança i equip de seguretat inclosos.",
     helpText: "No saps quin triar? T'ajudem en menys de 5 minuts",
@@ -6667,7 +6668,7 @@ export const ca: Translations = {
       {
         name: "Escola nàutica",
         status: "Aviat al port de Blanes\nEncara no hi ha matrícula ni places obertes",
-        cta: "Veure el titulí",
+        cta: "Veure l'escola",
         imageAlt: "Mans al timó d'un vaixell navegant",
       },
     ],

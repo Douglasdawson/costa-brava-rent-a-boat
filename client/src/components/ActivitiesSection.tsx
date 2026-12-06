@@ -58,7 +58,7 @@ export default function ActivitiesSection() {
   });
   // Jet ski leads; the eFoil closes the row (full width at tablet, third column on desktop).
   const ordered = [...cards.filter(c => !c.isEfoil), ...cards.filter(c => c.isEfoil)];
-  const gallery = usePhoneGallery(ordered.length);
+  const gallery = usePhoneGallery(ordered.length, 3000);
 
   return (
     <Sheet tone="muted" next="navy" id="activities" aria-labelledby="activities-title" contained>
@@ -153,6 +153,8 @@ export default function ActivitiesSection() {
         labels={ordered.map(c => c.title)}
         active={gallery.active}
         onSelect={gallery.goTo}
+        progressMs={gallery.progressMs}
+        onAdvance={gallery.advance}
       />
     </Sheet>
   );

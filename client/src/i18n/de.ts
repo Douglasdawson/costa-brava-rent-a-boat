@@ -39,6 +39,7 @@ export const de: Translations = {
       "Mieten Sie ein Motorboot im Hafen von Blanes und steuern Sie es selbst: bis zu 115 PS, 7 Plätze und freie Fahrt bis Tossa de Mar. Die einfache Licencia de Navegación oder ein gleichwertiger ausländischer Schein genügt, und wir prüfen ihn online vor Ihrer Buchung. Noch keinen Schein? Dann fahren Sie mit einem professionellen Skipper.",
     subtitleLine1:
       "Miete ein Boot, werde Teil unseres Boat Clubs oder mach deinen Bootsführerschein.",
+    subtitleShort: "Miete ein Boot, werde Teil des Boat Clubs\noder mach den Bootsführerschein.",
     subtitleLine2:
       "Noch keinen Schein? Sie fahren mit Skipper, oder mit dem Titulín steuern Sie selbst.",
     subtitleMobile: "Motorboote mit Schein ab Blanes. Freie Fahrt bis Tossa de Mar.",
@@ -96,7 +97,7 @@ export const de: Translations = {
   },
 
   fleet: {
-    title: "Wähle deinen Tag auf dem Meer",
+    title: "Wähle dein Erlebnis auf dem Meer",
     subtitle:
       "Je nach Gruppengröße und gewünschtem Erlebnis. Versicherung und Sicherheitsausrüstung inklusive.",
     helpText: "Nicht sicher welches? Wir helfen dir in unter 5 Minuten",
@@ -6688,7 +6689,7 @@ export const de: Translations = {
       {
         name: "Nautikschule",
         status: "Demnächst im Hafen von Blanes\nNoch keine Anmeldung und keine offenen Plätze",
-        cta: "Titulín ansehen",
+        cta: "Schule ansehen",
         imageAlt: "Hände am Steuer eines fahrenden Boots",
       },
     ],

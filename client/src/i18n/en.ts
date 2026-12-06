@@ -40,6 +40,7 @@ export const en: Translations = {
     subtitle:
       "Rent a powerboat at the Port of Blanes and skipper it yourself: up to 115 HP, 7 seats and free rein all the way to Tossa de Mar. The basic Spanish Navigation Licence or an equivalent foreign title is enough, and we verify it online before you book. No licence yet? You sail with a professional skipper.",
     subtitleLine1: "Rent a boat, join our Boat Club or get your boating licence.",
+    subtitleShort: "Rent a boat, join our Boat Club\nor get your boating licence.",
     subtitleLine2:
       "No licence yet? Go out with a professional skipper, or take the helm yourself with the titulín.",
     subtitleMobile: "Licensed powerboats from Blanes. Free rein to Tossa de Mar.",
@@ -97,7 +98,7 @@ export const en: Translations = {
   },
 
   fleet: {
-    title: "Choose your day on the water",
+    title: "Choose your experience at sea",
     subtitle:
       "Based on your group size and the experience you want. All include insurance and safety equipment.",
     helpText: "Not sure which one? We'll help you in under 5 minutes",
@@ -6713,7 +6714,7 @@ export const en: Translations = {
       {
         name: "Nautical school",
         status: "Coming soon to Blanes harbour\nNo enrolment or open places yet",
-        cta: "See the titulín",
+        cta: "See the school",
         imageAlt: "Hands on the helm of a boat under way",
       },
     ],

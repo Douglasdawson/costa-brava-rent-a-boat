@@ -19,7 +19,7 @@ export default function Hero() {
   return (
     <div className="bg-background">
       <div
-        className="relative h-dvh min-h-[600px] overflow-hidden rounded-b-2xl squircle-b"
+        className="relative h-dvh overflow-hidden rounded-b-2xl squircle-b"
         id="home"
       >
         {/* Background Image - Responsive <picture>. Same files as v1: index.html preloads the AVIFs. */}
@@ -88,9 +88,23 @@ export default function Hero() {
 
             <p
               data-speakable
-              className="max-w-3xl text-lg font-normal leading-snug text-primary-foreground/95 text-balance sm:text-xl [text-shadow:0_1px_16px_rgba(0,0,0,0.4)]"
+              className="max-w-3xl text-lg font-normal leading-snug text-primary-foreground/95 text-balance max-sm:text-[clamp(14px,4.2vw,18px)] sm:text-xl [text-shadow:0_1px_16px_rgba(0,0,0,0.4)]"
             >
-              {t.hero.subtitleLine1}
+              {/* Phones: two short lines that never wrap, so it is always two lines (subtitleShort, per locale). */}
+              {t.hero.subtitleShort ? (
+                <>
+                  <span className="sm:hidden">
+                    {t.hero.subtitleShort.split("\n").map(line => (
+                      <span key={line} className="block whitespace-nowrap">
+                        {line}
+                      </span>
+                    ))}
+                  </span>
+                  <span className="max-sm:hidden">{t.hero.subtitleLine1}</span>
+                </>
+              ) : (
+                t.hero.subtitleLine1
+              )}
             </p>
 
             <div className="mt-6 flex flex-wrap items-center justify-center gap-2 sm:mt-8 sm:gap-3">

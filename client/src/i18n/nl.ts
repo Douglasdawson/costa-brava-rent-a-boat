@@ -38,6 +38,7 @@ export const nl: Translations = {
     subtitle:
       "Huur een motorboot in de haven van Blanes en vaar hem zelf: tot 115 pk, 7 plaatsen en vrije vaart tot Tossa de Mar. De basis Licencia de Navegación of een gelijkwaardig buitenlands vaarbewijs volstaat, en wij verifiëren het online voordat je boekt. Nog geen vaarbewijs? Dan vaar je met een professionele schipper.",
     subtitleLine1: "Huur een boot, word lid van onze Boat Club of haal je vaarbewijs.",
+    subtitleShort: "Huur een boot, word lid van de Boat Club\nof haal je vaarbewijs.",
     subtitleLine2:
       "Nog geen vaarbewijs? Je vaart met een schipper, of met de titulín stuur je zelf.",
     subtitleMobile: "Motorboten met vaarbewijs vanuit Blanes. Vrije vaart tot Tossa de Mar.",
@@ -94,7 +95,7 @@ export const nl: Translations = {
   },
 
   fleet: {
-    title: "Kies jouw dagje op zee",
+    title: "Kies jouw ervaring op zee",
     subtitle:
       "Op basis van je groepsgrootte en de ervaring die je zoekt. Verzekering en veiligheidsuitrusting inbegrepen.",
     helpText: "Twijfel je? We helpen je binnen 5 minuten",
@@ -6684,7 +6685,7 @@ export const nl: Translations = {
       {
         name: "Vaarschool",
         status: "Binnenkort in de haven van Blanes\nNog geen inschrijving en geen plekken open",
-        cta: "Bekijk de titulín",
+        cta: "Bekijk de school",
         imageAlt: "Handen aan het stuur van een varende boot",
       },
     ],

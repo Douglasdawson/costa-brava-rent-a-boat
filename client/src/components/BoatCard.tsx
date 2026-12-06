@@ -1,6 +1,6 @@
 import React, { lazy, memo, Suspense, useCallback, useRef, useState } from "react";
 import { Card } from "@/components/ui/card";
-import { Anchor, ChevronRight, Star, ThumbsUp } from "lucide-react";
+import { Anchor, Star, ThumbsUp } from "lucide-react";
 import { useTranslations } from "@/lib/translations";
 import { useLanguage } from "@/hooks/use-language";
 import { isCaptainedBoat } from "@shared/boatData";
@@ -282,15 +282,15 @@ function BoatCard({
             >
               {isJetSki ? t.jetski?.requestCta || t.boats.book : t.boats.book}
             </InteractiveHoverButton>
-            <a
+            <InteractiveHoverButton
+              tone="light"
               href={detailsHref}
               onClick={handleDetailsClick}
               onPointerEnter={preloadQuickView}
-              className="inline-flex min-h-11 items-center gap-0.5 text-sm font-medium text-cta hover:underline focus-visible:ring-2 focus-visible:ring-cta focus-visible:outline-none"
+              className="px-[18px]"
             >
               {t.boats.viewDetails}
-              <ChevronRight className="h-4 w-4" aria-hidden="true" />
-            </a>
+            </InteractiveHoverButton>
           </div>
         </div>
         {quickView}

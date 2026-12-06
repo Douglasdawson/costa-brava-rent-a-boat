@@ -6654,6 +6654,7 @@ export const nl: Translations = {
   activitiesSection: {
     title: "Meer dan een boot: jetski en eFoil",
     subtitle: "Neem het stuur van een jetski in Blanes of zweef boven het water op een eFoil. Zonder vaarbewijs en zonder ervaring: we leggen alles uit voordat je vertrekt.",
+    subtitleShort: "Jetski of eFoil in Blanes.\nZonder vaarbewijs of ervaring:\nwe leggen alles uit voor vertrek.",
     newBadge: "Nieuw",
   },
   titulinSection: {

@@ -6642,6 +6642,7 @@ export const ru: Translations = {
   activitiesSection: {
     title: "Не только лодки: гидроцикл и eFoil",
     subtitle: "Садитесь за руль гидроцикла в Бланесе или парите над водой на eFoil. Без прав и без опыта: мы всё объясним перед выходом.",
+    subtitleShort: "Гидроцикл или eFoil в Бланесе.\nБез прав и без опыта:\nвсё объясним перед выходом.",
     newBadge: "Новинка",
   },
   titulinSection: {

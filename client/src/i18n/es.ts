@@ -7052,6 +7052,7 @@ export const es: Translations = {
   activitiesSection: {
     title: "Más allá del barco: moto de agua y eFoil",
     subtitle: "Ponte a los mandos de una moto de agua en Blanes o vuela sobre el agua con el eFoil. Sin licencia y sin experiencia previa: te lo explicamos todo antes de salir.",
+    subtitleShort: "Moto de agua o eFoil en Blanes.\nSin licencia ni experiencia previa:\nte explicamos todo antes de salir.",
     newBadge: "Novedad",
   },
   titulinSection: {

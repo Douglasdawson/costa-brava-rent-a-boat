@@ -6656,6 +6656,7 @@ export const fr: Translations = {
   activitiesSection: {
     title: "Au-delà du bateau : jet ski et eFoil",
     subtitle: "Prenez les commandes d'un jet ski à Blanes ou volez au-dessus de l'eau en eFoil. Sans permis et sans expérience : on vous explique tout avant de partir.",
+    subtitleShort: "Jet ski ou eFoil à Blanes.\nSans permis ni expérience :\ntout est expliqué avant de partir.",
     newBadge: "Nouveau",
   },
   titulinSection: {

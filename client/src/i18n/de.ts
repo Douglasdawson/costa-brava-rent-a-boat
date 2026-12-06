@@ -6658,6 +6658,7 @@ export const de: Translations = {
   activitiesSection: {
     title: "Mehr als Boot: Jetski und eFoil",
     subtitle: "Steuern Sie einen Jetski in Blanes oder schweben Sie mit dem eFoil über das Wasser. Ohne Führerschein und ohne Vorkenntnisse: Wir erklären Ihnen vor dem Start alles.",
+    subtitleShort: "Jetski oder eFoil in Blanes.\nOhne Führerschein, ohne Erfahrung:\nwir erklären alles vor dem Start.",
     newBadge: "Neu",
   },
   titulinSection: {

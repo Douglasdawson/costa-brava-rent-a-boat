@@ -69,13 +69,25 @@ export default function ActivitiesSection() {
         >
           {s.title}
         </h2>
-        <p className="mt-3 text-base text-muted-foreground text-pretty sm:text-lg">
-          {/* One sentence per line from sm up; flows normally on a phone. Language-agnostic. */}
-          {s.subtitle.split(/(?<=\.)\s+/).map(sentence => (
-            <span key={sentence} className="sm:block">
-              {sentence}{" "}
+        <p className="mt-3 text-base text-muted-foreground text-pretty max-sm:text-[clamp(14px,4vw,16px)] sm:text-lg">
+          {/* Phones: three short lines that never wrap (copy per locale in subtitleShort), so it is always 3 lines. */}
+          {s.subtitleShort && (
+            <span className="sm:hidden">
+              {s.subtitleShort.split("\n").map(line => (
+                <span key={line} className="block whitespace-nowrap">
+                  {line}
+                </span>
+              ))}
             </span>
-          ))}
+          )}
+          {/* From sm up: one sentence per line; the long copy flows normally if there is no short one. */}
+          <span className={s.subtitleShort ? "max-sm:hidden" : undefined}>
+            {s.subtitle.split(/(?<=\.)\s+/).map(sentence => (
+              <span key={sentence} className="sm:block">
+                {sentence}{" "}
+              </span>
+            ))}
+          </span>
         </p>
       </div>
 

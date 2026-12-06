@@ -6683,6 +6683,7 @@ export const en: Translations = {
   activitiesSection: {
     title: "Beyond the boat: jet ski and eFoil",
     subtitle: "Take the controls of a jet ski in Blanes or fly above the water on an eFoil. No licence and no experience needed: we explain everything before you head out.",
+    subtitleShort: "Jet ski or eFoil in Blanes.\nNo licence or experience needed:\nwe explain it all before you go.",
     newBadge: "New",
   },
   titulinSection: {

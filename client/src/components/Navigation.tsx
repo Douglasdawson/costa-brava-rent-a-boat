@@ -634,7 +634,7 @@ export default function Navigation({ cartCount = 0, onCartClick }: NavigationPro
               aria-label={isOpen ? t.a11y.closeNavMenu : t.a11y.openNavMenu}
               aria-expanded={isOpen}
               aria-controls={panelId}
-              className={`flex size-11 cursor-pointer items-center justify-center rounded-full bg-foreground/[0.07] transition-colors duration-200 hover:bg-foreground/[0.12] motion-reduce:transition-none lg:hidden ${FOCUS_RING}`}
+              className={`flex size-11 cursor-pointer items-center justify-center rounded-[22px] bg-foreground/[0.07] transition-colors duration-200 hover:bg-foreground/[0.12] active:scale-[0.97] motion-reduce:transition-none lg:hidden ${FOCUS_RING}`}
             >
               <svg
                 viewBox="0 0 20 20"

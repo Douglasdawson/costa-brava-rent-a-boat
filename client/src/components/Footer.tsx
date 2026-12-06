@@ -451,7 +451,7 @@ export default function Footer() {
                 data-testid={testId}
                 aria-label={label}
               >
-                <Icon className="w-5 h-5" aria-hidden="true" />
+                <Icon className="h-[25px] w-[25px]" aria-hidden="true" />
               </a>
             ))}
           </div>

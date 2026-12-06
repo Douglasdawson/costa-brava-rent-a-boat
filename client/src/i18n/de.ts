@@ -5186,9 +5186,9 @@ export const de: Translations = {
     hero: {
       title: "Roller- und Motorradverleih in Lloret de Mar",
       subtitle:
-        "Erkunden Sie die Costa Brava auf der Straße mit Coast Rent: Roller, Motorräder und Fahrräder in Lloret de Mar ab 15€/Tag, mit Versicherung, Helm und unbegrenzten Kilometern inklusive.",
+        "Erkunden Sie die Costa Brava auf der Straße mit Coast Rent: Roller ab 45€/Tag, Motorräder ab 75€/Tag und Fahrräder ab 15€/Tag in Lloret de Mar, mit Versicherung, Helm und unbegrenzten Kilometern inklusive.",
     },
-    chips: ["Ab 15€/Tag", "Versicherung inklusive", "Buchung ohne Karte", "Kostenlose Stornierung"],
+    chips: ["Roller ab 45€/Tag", "Versicherung inklusive", "Buchung ohne Karte", "Kostenlose Stornierung"],
     intro:
       "Das Meer ist nicht der einzige Weg, die Costa Brava zu entdecken. Mit einem Motorrad oder Roller verbinden Sie Lloret de Mar, Tossa de Mar und die Kurvenstraßen entlang der Steilküste in Ihrem eigenen Tempo. Coast Rent in Lloret de Mar vermietet Roller, Motorräder und Fahrräder mit Übergabe in wenigen Minuten und kostenloser Stornierung.",
     vehiclesTitle: "Verfügbare Fahrzeuge",

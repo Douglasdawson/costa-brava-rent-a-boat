@@ -5179,9 +5179,9 @@ export const nl: Translations = {
     hero: {
       title: "Scooter- en motorverhuur in Lloret de Mar",
       subtitle:
-        "Verken de Costa Brava over de weg met Coast Rent: scooters, motoren en fietsen in Lloret de Mar vanaf 15€/dag, met verzekering, helm en onbeperkte kilometers inbegrepen.",
+        "Verken de Costa Brava over de weg met Coast Rent: scooters vanaf 45€/dag, motoren vanaf 75€/dag en fietsen vanaf 15€/dag in Lloret de Mar, met verzekering, helm en onbeperkte kilometers inbegrepen.",
     },
-    chips: ["Vanaf 15€/dag", "Verzekering inbegrepen", "Reserveren zonder kaart", "Gratis annuleren"],
+    chips: ["Scooters vanaf 45€/dag", "Verzekering inbegrepen", "Reserveren zonder kaart", "Gratis annuleren"],
     intro:
       "De zee is niet de enige manier om de Costa Brava te ontdekken. Met een motor of scooter verbind je Lloret de Mar, Tossa de Mar en de bochtige kustwegen langs de kliffen in je eigen tempo. Coast Rent in Lloret de Mar verhuurt scooters, motoren en fietsen met ophalen binnen enkele minuten en gratis annuleren.",
     vehiclesTitle: "Beschikbare voertuigen",

@@ -40,6 +40,7 @@ const VALID = {
   utmSource: "google",
   utmMedium: "organic",
   utmCampaign: "brand",
+  utmContent: "ad1",
 };
 
 function makeApp(limits: { visitorMax?: number; globalMax?: number } = {}) {
@@ -61,16 +62,16 @@ beforeEach(() => {
   fetchMock = vi.fn();
   vi.stubGlobal("fetch", fetchMock);
   process.env.ESCOLA_API_URL = SCHOOL;
-  delete process.env.ESCOLA_API_KEY;
+  delete process.env.CBRB_FORWARD_KEY;
 });
 afterEach(() => {
   vi.unstubAllGlobals();
   delete process.env.ESCOLA_API_URL;
-  delete process.env.ESCOLA_API_KEY;
+  delete process.env.CBRB_FORWARD_KEY;
 });
 
 describe("payload forwarded to the school", () => {
-  it("maps to the school's contract, with source and the cbrb attribution", () => {
+  it("maps to the school's contract: the visitor's own utm as it came, plus source", () => {
     const payload = buildSchoolPayload(schoolWaitlistSchema.parse(VALID));
     expect(payload).toEqual({
       name: "Marta Puig",
@@ -79,10 +80,28 @@ describe("payload forwarded to the school", () => {
       consent: true,
       idioma: "ca",
       ref: "AB12CD",
-      utmSource: "cbrb",
-      utmMedium: "referral",
-      utmCampaign: "hub",
-      utmContent: "ca",
+      utmSource: "google",
+      utmMedium: "organic",
+      utmCampaign: "brand",
+      utmContent: "ad1",
+      source: "cbrb-hub",
+    });
+  });
+
+  it("does not invent attribution: no utm in, no utm out (organic and referral visits stay unlabelled)", () => {
+    const payload = buildSchoolPayload(
+      schoolWaitlistSchema.parse({
+        name: VALID.name,
+        email: VALID.email,
+        consent: true,
+        language: "es",
+      })
+    );
+    expect(payload).toEqual({
+      name: "Marta Puig",
+      email: "marta@example.com",
+      consent: true,
+      idioma: "es",
       source: "cbrb-hub",
     });
   });
@@ -123,9 +142,8 @@ describe("POST /api/school-waitlist", () => {
     const res = await request(makeApp()).post("/api/school-waitlist").send(VALID);
 
     expect(res.status).toBe(201);
-    expect(res.body).toEqual({ success: true, refApplied: false });
-    // The school's own referral code is not handed to the browser.
-    expect(JSON.stringify(res.body)).not.toContain("ZZ99");
+    // The visitor's own invite code goes back to the browser (the success screen shows it).
+    expect(res.body).toEqual({ success: true, refApplied: false, code: "ZZ99" });
 
     expect(fetchMock).toHaveBeenCalledTimes(1);
     const [url, init] = fetchMock.mock.calls[0];
@@ -136,9 +154,10 @@ describe("POST /api/school-waitlist", () => {
       idioma: "ca",
       consent: true,
       source: "cbrb-hub",
-      utmSource: "cbrb",
+      utmSource: "google",
+      utmContent: "ad1",
     });
-    expect(init.headers).not.toHaveProperty("x-api-key");
+    expect(init.headers).not.toHaveProperty("x-cbrb-key");
 
     expect(mocks.ga4).toHaveBeenCalledTimes(1);
     const [event, params] = mocks.ga4.mock.calls[0];
@@ -155,13 +174,22 @@ describe("POST /api/school-waitlist", () => {
     expect(dump).not.toContain("600");
   });
 
-  it("sends x-api-key only when ESCOLA_API_KEY is configured", async () => {
-    process.env.ESCOLA_API_KEY = "test-key-not-real";
+  it("sends x-cbrb-key only when CBRB_FORWARD_KEY is configured (and never x-api-key)", async () => {
+    process.env.CBRB_FORWARD_KEY = "test-key-not-real";
     fetchMock.mockImplementation(() => reply(201, { ok: true }));
     const res = await request(makeApp()).post("/api/school-waitlist").send(VALID);
     expect(res.status).toBe(201);
     expect(res.body.refApplied).toBeNull();
-    expect(fetchMock.mock.calls[0][1].headers["x-api-key"]).toBe("test-key-not-real");
+    expect(res.body.code).toBeNull();
+    const headers = fetchMock.mock.calls[0][1].headers;
+    expect(headers["x-cbrb-key"]).toBe("test-key-not-real");
+    expect(headers).not.toHaveProperty("x-api-key");
+  });
+
+  it("drops a code that does not look like a code instead of passing it to the browser", async () => {
+    fetchMock.mockImplementation(() => reply(201, { ok: true, codigo: "<script>x</script>" }));
+    const res = await request(makeApp()).post("/api/school-waitlist").send(VALID);
+    expect(res.body.code).toBeNull();
   });
 
   it("rejects a body the school would reject, without calling it", async () => {

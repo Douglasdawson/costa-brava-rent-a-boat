@@ -4,11 +4,16 @@
  * `POST ${ESCOLA_API_URL}/api/waitlist`. The school keeps the list (it owns the consent record, the
  * referral code and the welcome e-mail); this site stores nothing.
  *
- * Contract of the school handler (insertWaitlistSchema in its repo): name 2..120, email, phone <= 30
- * (optional), consent === true, utmSource/utmMedium/utmCampaign/utmContent <= 100, ref <= 20, idioma
- * in its active languages. It answers 201 { ok, codigo, refAplicado }, 400 on a bad body and 429 from
- * a limiter of 20 per 15 minutes that is shared by EVERY visitor (they all arrive from this server's
- * IP), hence the global cap below: a flood here must not burn the quota real leads need.
+ * Contract of the school handler (agreed with its owner, 7-dic-2026): POST to the APEX domain (the www
+ * host answers 301 and the POST would turn into a GET), JSON with name 2..120, email, phone <= 30
+ * (optional), consent === true (never send consent_at: the school stamps it), idioma es|ca|en (it picks
+ * the language of the welcome e-mail), ref <= 20, utmSource/utmMedium/utmCampaign/utmContent <= 100 in
+ * camelCase (any other key is dropped), and `source: "cbrb-hub"`, which the school stores in its own
+ * `canal` column. It answers 201 { ok, codigo, refAplicado } ALWAYS (also for an e-mail already on the
+ * list: it reveals nothing), 400 on a bad body and 429 from a limiter of 20 per 15 minutes per IP.
+ * Every visitor arrives from this server's IP, so the optional header `x-cbrb-key` (env
+ * CBRB_FORWARD_KEY, same value in both apps, Coolify only) skips that limiter; without it the cap below
+ * keeps a flood here from burning the quota real leads need.
  *
  * Failure policy: a lead is never lost silently. A network error, a timeout or a 5xx is retried once;
  * if the school still does not answer the visitor gets a clear error (503, they know it was NOT saved
@@ -41,6 +46,7 @@ export const schoolWaitlistSchema = z.object({
   utmSource: z.string().max(100).optional(),
   utmMedium: z.string().max(100).optional(),
   utmCampaign: z.string().max(100).optional(),
+  utmContent: z.string().max(100).optional(),
 });
 
 export type SchoolWaitlistInput = z.infer<typeof schoolWaitlistSchema>;
@@ -53,17 +59,18 @@ export interface SchoolWaitlistPayload {
   consent: true;
   idioma: SchoolHubLang;
   ref?: string;
-  utmSource: string;
-  utmMedium: string;
-  utmCampaign: string;
-  utmContent: string;
+  utmSource?: string;
+  utmMedium?: string;
+  utmCampaign?: string;
+  utmContent?: string;
   source: "cbrb-hub";
 }
 
 /**
- * Attribution follows the convention every link from this site to the school already uses
- * (escolaNauticaUrl: utm_source=cbrb, utm_medium=referral, utm_campaign=<surface>, utm_content=<lang>),
- * so the school sees one consistent origin. The visitor's original campaign is on our GA4 event.
+ * The visitor's own attribution is forwarded as it came (the hub's URL carries the `ref` and `utm_*` of
+ * the invite links the school hands out), and only when present: the school's old landing is
+ * redirected here, so a default would mislabel organic and referral visits. `source: "cbrb-hub"` is
+ * what tells the school where the lead was taken.
  */
 export function buildSchoolPayload(data: SchoolWaitlistInput): SchoolWaitlistPayload {
   return {
@@ -73,10 +80,10 @@ export function buildSchoolPayload(data: SchoolWaitlistInput): SchoolWaitlistPay
     consent: true,
     idioma: data.language,
     ...(data.ref ? { ref: data.ref } : {}),
-    utmSource: "cbrb",
-    utmMedium: "referral",
-    utmCampaign: "hub",
-    utmContent: data.language,
+    ...(data.utmSource ? { utmSource: data.utmSource } : {}),
+    ...(data.utmMedium ? { utmMedium: data.utmMedium } : {}),
+    ...(data.utmCampaign ? { utmCampaign: data.utmCampaign } : {}),
+    ...(data.utmContent ? { utmContent: data.utmContent } : {}),
     source: "cbrb-hub",
   };
 }
@@ -94,7 +101,7 @@ export function schoolWaitlistUrl(base: string | undefined): string | null {
 }
 
 export type ForwardResult =
-  | { ok: true; refApplied: boolean | null }
+  | { ok: true; refApplied: boolean | null; code: string | null }
   | {
       ok: false;
       reason: "not_configured" | "rate_limited" | "rejected" | "unavailable";
@@ -118,8 +125,8 @@ export async function forwardToSchool(
   if (!url) return { ok: false, reason: "not_configured", attempts: 0 };
 
   const headers: Record<string, string> = { "Content-Type": "application/json" };
-  // Optional shared secret, same convention as CRM_API_KEY: only sent when configured.
-  if (process.env.ESCOLA_API_KEY) headers["x-api-key"] = process.env.ESCOLA_API_KEY;
+  // Optional shared secret that skips the school's per-IP limiter: only sent when configured.
+  if (process.env.CBRB_FORWARD_KEY) headers["x-cbrb-key"] = process.env.CBRB_FORWARD_KEY;
 
   let last: ForwardResult = { ok: false, reason: "unavailable", attempts: 0 };
   for (let attempt = 1; attempt <= 2; attempt++) {
@@ -131,10 +138,18 @@ export async function forwardToSchool(
         signal: AbortSignal.timeout(FORWARD_TIMEOUT_MS),
       });
       if (res.ok) {
-        const body = (await res.json().catch(() => ({}))) as { refAplicado?: boolean | null };
+        const body = (await res.json().catch(() => ({}))) as {
+          refAplicado?: boolean | null;
+          codigo?: unknown;
+        };
         return {
           ok: true,
           refApplied: typeof body.refAplicado === "boolean" ? body.refAplicado : null,
+          // The visitor's own invite code, shown on the success screen. Anything odd is dropped.
+          code:
+            typeof body.codigo === "string" && /^[\w-]{1,40}$/.test(body.codigo)
+              ? body.codigo
+              : null,
         };
       }
       // 4xx is a verdict, not an outage: retrying the same body gets the same answer.
@@ -166,10 +181,11 @@ export function registerSchoolWaitlistRoutes(
       code: "too_many",
     },
   });
-  // The school's own limiter is shared by everyone coming through this server: stay well under it.
+  // The school's own limiter is shared by everyone coming through this server: stay well under it
+  // (12 per 15 minutes) unless the shared key skips it, then this is only a flood guard.
   const global = rateLimit({
     windowMs: 15 * 60 * 1000,
-    max: opts.globalMax ?? 12,
+    max: opts.globalMax ?? (() => (process.env.CBRB_FORWARD_KEY ? 60 : 12)),
     standardHeaders: false,
     legacyHeaders: false,
     keyGenerator: () => "school-waitlist",
@@ -239,7 +255,9 @@ export function registerSchoolWaitlistRoutes(
         }
       );
 
-      return res.status(201).json({ success: true, refApplied: result.refApplied });
+      return res
+        .status(201)
+        .json({ success: true, refApplied: result.refApplied, code: result.code });
     } catch (error) {
       logger.error("School waitlist: unexpected error", {
         error: error instanceof Error ? error.message : "unknown",

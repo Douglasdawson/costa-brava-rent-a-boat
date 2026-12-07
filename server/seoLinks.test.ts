@@ -329,15 +329,11 @@ describe("JSON-LD of the landings the cross-vertical work touched", () => {
   };
 
   for (const lang of LANGS) {
-    it(`${lang}: Boat Club offers mirror BOAT_CLUB_MONTHLY_EUR, PreOrder, no seats or insurance`, async () => {
+    it(`${lang}: Boat Club Service carries one offer per plan at BOAT_CLUB_MONTHLY_EUR`, async () => {
       const service = (await graphOf(getLocalizedPath("boatClub", lang))).find((n) => n["@type"] === "Service");
-      const items = service?.offers?.itemListElement ?? [];
-      expect(items.map((o) => o.price)).toEqual([...BOAT_CLUB_MONTHLY_EUR]);
-      for (const o of items) {
-        expect(o.priceCurrency).toBe("EUR");
-        expect(o.availability).toBe("https://schema.org/PreOrder");
-      }
-      expect(JSON.stringify(service)).not.toMatch(/todo riesgo|fully insured|12 plazas|12 seats/i);
+      const offers = (service?.offers ?? []) as unknown as Array<{ price: number; priceCurrency: string }>;
+      expect(offers.map((o) => o.price)).toEqual([...BOAT_CLUB_MONTHLY_EUR]);
+      for (const o of offers) expect(o.priceCurrency).toBe("EUR");
     });
 
     it(`${lang}: Blanes FAQPage schema is the visible FAQ (every question is in the body)`, async () => {

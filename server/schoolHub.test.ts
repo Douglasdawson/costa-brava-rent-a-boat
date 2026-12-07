@@ -187,6 +187,21 @@ describe("hub: slug of another language inside es/ca/en", () => {
     expect(r2.headers.location).toBe(HUB.en);
   });
 
+  it("the 301s keep the whole query: the school's invite links carry ref and utm_*", async () => {
+    // The school redirects its web here with its query, and CBRB then redirects again if the slug is
+    // wrong. A hop that dropped the query would silently lose the referral code.
+    const q = "?ref=AB12CD&utm_source=whatsapp&utm_medium=invite";
+    for (const [from, to] of [
+      ["/es/nautical-school-blanes", HUB.es],
+      ["/en/escuela-nautica-blanes", HUB.en],
+      ["/ca/escuela-nautica-blanes", HUB.ca],
+    ] as const) {
+      const r = await crawler(`${from}${q}`);
+      expect(r.status, from).toBe(301);
+      expect(r.headers.location, from).toBe(`${to}${q}`);
+    }
+  });
+
   it("a third segment is not a page", async () => {
     expect(isValidSPARoute(`${HUB.es}/x`)).toBe(false);
   });

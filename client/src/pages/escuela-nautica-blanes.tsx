@@ -54,14 +54,12 @@ const PROSE = "text-base leading-relaxed text-muted-foreground text-pretty sm:te
 export default function EscuelaNauticaBlanesPage() {
   const { language, localizedPath } = useLanguage();
 
-  // Arriving from the pillar with #lista-de-espera: the lazy chunk mounts after the browser looked for
-  // the anchor, so scroll to it here (CSS scroll-behavior already honours prefers-reduced-motion).
+  // Arriving with an anchor (#lista-de-espera from the pillar, #trae-a-un-amigo or #condiciones from the
+  // school's old links): the lazy chunk mounts after the browser looked for it, so scroll here (CSS
+  // scroll-behavior already honours prefers-reduced-motion).
   useEffect(() => {
-    if (window.location.hash === `#${SCHOOL_HUB_WAITLIST_ANCHOR}`) {
-      requestAnimationFrame(() =>
-        document.getElementById(SCHOOL_HUB_WAITLIST_ANCHOR)?.scrollIntoView()
-      );
-    }
+    const id = decodeURIComponent(window.location.hash.slice(1));
+    if (id) requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView());
   }, []);
 
   const c = escolaNauticaHubCopy(language);
@@ -218,7 +216,7 @@ export default function EscuelaNauticaBlanesPage() {
         <div className="grid gap-8 lg:grid-cols-[5fr_7fr] lg:gap-16">
           <Rise>
             <h2 id="school-program-title" className={H2}>
-              <span className="block">{c.program.titleA}</span>
+              <span className="block">{c.program.titleA}</span>{" "}
               <span className="block">{c.program.titleB}</span>
             </h2>
             <p className={cn("mt-4 max-w-md", PROSE)}>{c.program.lead}</p>

@@ -96,12 +96,18 @@ describe.skipIf(!hay)("el programa de la escuela dentro del hub, palabra por pal
     it(lang, () => {
       // Un espacio duro puede estar escrito como caracter o como \\u00a0 en el fuente: se igualan.
       const norm = (x: string) => x.replaceAll("\u00a0", " ").replaceAll("\\u00a0", " ");
+      const crudo = leer(`shared/i18n/${lang}.ts`)
+        .replaceAll("{sitio}", "Costa Brava Rent a Boat")
+        .replaceAll("{tope}", "30")
+        .replaceAll(" \u2014 ", ", ");
+      // {enlace} es un enlace en su web (a la empresa hermana o a «seis horas en un dia»): aqui es el
+      // texto del enlace, asi que se prueban las dos lecturas.
+      const textoEnlace = crudo.match(/amigoEnlace:\s*"([^"]+)"/)?.[1] ?? "";
       const fuente = norm(
-        leer(`shared/i18n/${lang}.ts`)
-          .replaceAll("{sitio}", "Costa Brava Rent a Boat")
-          .replaceAll("{tope}", "30")
-          .replaceAll("{enlace}", "Costa Brava Rent a Boat")
-          .replaceAll(" \u2014 ", ", ")
+        [
+          crudo.replaceAll("{enlace}", "Costa Brava Rent a Boat"),
+          crudo.replaceAll("{enlace}", textoEnlace),
+        ].join("\n")
       );
       const p = SCHOOL_PROGRAM[lang];
       const enFuente = (texto: string) =>
@@ -114,6 +120,14 @@ describe.skipIf(!hay)("el programa de la escuela dentro del hub, palabra por pal
         p.yourCode,
         p.successEarlyBird,
         ...p.customer,
+        ...p.how,
+        ...p.split.flatMap(x => [x.title, x.desc]),
+        p.titleA,
+        p.titleB,
+        p.howTitle,
+        p.customerTitle,
+        p.conditionsTitle,
+        p.faqTitle,
         ...p.faq.flatMap(f => [f.q, f.a]),
       ]) {
         expect(

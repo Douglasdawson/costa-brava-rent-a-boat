@@ -63,9 +63,16 @@ const TIERS: BotTier[] = [
     limitPerMinute: 50,
   },
   {
+    // DuckDuckGo AI answers: one user-triggered burst of fetches per question, so a 429 here is a missing
+    // citation. 4 of its 19 visits in 60 days got one (audit 2026-12-06): same budget as the OpenAI family.
+    name: "duckassist",
+    uaPatterns: [/DuckAssistBot/i],
+    limitPerMinute: 100,
+  },
+  {
     // Mistral, Cohere, You.com — smaller engines, modest budget.
     name: "mid-tier-ai",
-    uaPatterns: [/MistralAI-User/i, /cohere-ai/i, /YouBot/i, /DuckAssistBot/i, /Meta-ExternalAgent/i],
+    uaPatterns: [/MistralAI-User/i, /cohere-ai/i, /YouBot/i, /Meta-ExternalAgent/i],
     limitPerMinute: 30,
   },
   {

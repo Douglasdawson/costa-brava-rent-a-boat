@@ -205,3 +205,53 @@ describe("Tossa de Mar", () => {
     expect(cfg.title).toMatch(/Tossa|Тосса/);
   });
 });
+
+describe("/precios OfferCatalog", () => {
+  // Audit 2026-12-06: the licensed Offer said price 150 per hour, a figure that never existed
+  // (the real card is the 2-hour block, 175 EUR in low season).
+  it("the licensed offer is the live low-season 2-hour block, not a per-hour literal", async () => {
+    const html = await render(getLocalizedPath("pricing", "es"));
+    const catalog = jsonLdNodes(html).find((n) => typesOf(n).includes("OfferCatalog"));
+    expect(catalog).toBeTruthy();
+    const offers = (catalog!.itemListElement ?? []) as Array<{ priceSpecification?: { price?: number; unitText?: string; referenceQuantity?: { value?: number; unitCode?: string } } }>;
+    const licensed = offers.find((o) => o.priceSpecification?.referenceQuantity);
+    expect(licensed, "licensed offer carries a referenceQuantity").toBeTruthy();
+    const licensedBoats = Object.values(BOAT_DATA).filter((b) => b.specifications && /licencia de navegaci/i.test(b.features.join(" ")) && !/excursion/i.test(b.id));
+    expect(licensed!.priceSpecification!.price).toBe(minPriceAcrossBoats(licensedBoats, "2h", "BAJA"));
+    expect(licensed!.priceSpecification!.referenceQuantity).toMatchObject({ value: 2, unitCode: "HUR" });
+    expect(licensed!.priceSpecification!.unitText).toBeUndefined();
+    expect(JSON.stringify(catalog)).not.toContain('"price":150');
+  });
+});
+
+describe("JSON-LD @id references resolve inside the page", () => {
+  const SITE = "https://www.costabravarentaboat.com";
+  const pages: PageKey[] = [
+    "home", "locationBlanes", "locationLloret", "locationTossa", "locationCostaBrava",
+    "categoryLicensed", "categoryCaptained", "navigationLicense", "pricing", "faq",
+    "activitySunset", "activityFishing", "activityFamilies", "activitySnorkel",
+  ];
+
+  /** @id values defined by a node (more than the bare reference) and @id values only referenced. */
+  function collect(value: unknown, defined: Set<string>, referenced: Set<string>): void {
+    if (Array.isArray(value)) return value.forEach((v) => collect(v, defined, referenced));
+    if (!value || typeof value !== "object") return;
+    const node = value as Record<string, unknown>;
+    const id = typeof node["@id"] === "string" ? (node["@id"] as string) : null;
+    // A node with only @id (and @type) is a pointer to another node, not a definition.
+    if (id) (Object.keys(node).some((k) => k !== "@id" && k !== "@type") ? defined : referenced).add(id);
+    for (const v of Object.values(node)) collect(v, defined, referenced);
+  }
+
+  it.each(pages)("%s: every same-origin @id reference is defined in the page", async (key) => {
+    // The real static shell (client/index.html) is part of every served document: use it, not the stub.
+    fs.writeFileSync(path.join(tmp, "index.html"), fs.readFileSync(path.resolve(__dirname, "../client/index.html"), "utf8"));
+    const html = await render(getLocalizedPath(key, "es"));
+    const defined = new Set<string>();
+    const referenced = new Set<string>();
+    // Blocks come from the server (resolveMeta) and from the static shell (client/index.html), one document.
+    for (const n of jsonLdNodes(html)) collect(n, defined, referenced);
+    const dangling = [...referenced].filter((id) => id.startsWith(SITE) && !defined.has(id));
+    expect(dangling, `${key}: undefined @id`).toEqual([]);
+  });
+});

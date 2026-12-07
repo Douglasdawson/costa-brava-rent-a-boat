@@ -39,6 +39,7 @@ import {
 } from "@/utils/analytics";
 import { useBookingModal } from "@/hooks/bookingModalContext";
 import type { BlogPost } from "@shared/schema";
+import { normalizeBlogHref } from "@shared/blogLinks";
 import { MobileStickyBar } from "@/components/MobileStickyBar";
 
 const LOCALE_MAP: Record<string, string> = {
@@ -570,7 +571,9 @@ export default function BlogDetailPage({ slug: slugProp }: { slug?: string }) {
   const markdownComponents = useMemo(
     () => ({
       a: ({ href, children, ...props }: React.AnchorHTMLAttributes<HTMLAnchorElement>) => {
-        const url = href || "";
+        // Same normaliser as the SSR body: legacy /barco/x, /barcos and /es/barcos land on real pages in this language.
+        const rawUrl = href || "";
+        const url = rawUrl.startsWith("/") ? (normalizeBlogHref(rawUrl, language) ?? rawUrl) : rawUrl;
         const isInternal = url.startsWith("/") || url.startsWith("#");
         if (isInternal) {
           const trackedUrl = addUtmToInternalUrl(url);
@@ -657,7 +660,7 @@ export default function BlogDetailPage({ slug: slugProp }: { slug?: string }) {
         </tr>
       ),
     }),
-    [addUtmToInternalUrl, setLocation, slug]
+    [addUtmToInternalUrl, language, setLocation, slug]
   );
 
   // Fetch the blog post

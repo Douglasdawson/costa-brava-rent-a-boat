@@ -14,6 +14,7 @@ import { JETSKI_PRODUCTS, isJetSkiProduct, type JetSkiProduct } from "../../shar
 import { getLocalizedPath, type PageKey } from "../../shared/i18n-routes";
 import { NAUTICAL_GLOSSARY_ES } from "../../shared/nauticalGlossary";
 import { getCurrentStats } from "../lib/businessStatsCache";
+import { LLMS_CONTENT_LASTMOD } from "../../shared/seoLastmod";
 import { getFleetStats } from "../lib/fleetStatsCache";
 import {
   BUSINESS_APPLE_MAPS_URL,
@@ -100,9 +101,9 @@ function boatDataToAiContext(data: BoatData): AiContextBoat {
  * based) plus Last-Modified, with proper 304 short-circuit on If-None-Match.
  * Used by every llms.txt-family endpoint so crawlers can revalidate cheaply.
  */
-function sendCachedText(req: Request, res: Response, body: string, language?: string): void {
+function sendCachedText(req: Request, res: Response, body: string, language?: string, modified: Date = new Date()): void {
   const etag = 'W/"' + crypto.createHash("sha1").update(body).digest("hex") + '"';
-  const lastModified = new Date().toUTCString();
+  const lastModified = modified.toUTCString();
   res.setHeader("Content-Type", "text/plain; charset=utf-8");
   if (language) res.setHeader("Content-Language", language);
   res.setHeader("Cache-Control", "public, max-age=86400, stale-while-revalidate=604800");
@@ -117,6 +118,18 @@ function sendCachedText(req: Request, res: Response, body: string, language?: st
     return;
   }
   res.send(body);
+}
+
+/**
+ * Real freshness of the llms files: the later of the hand-bumped date of their content (LLMS_CONTENT_LASTMOD) and
+ * the last GBP sync (rating and reviews are injected live). It used to be "today" on every request, claiming a
+ * daily edit that never happened (Seer 2026: ChatGPT weighs freshness, so an inflated date is a signal we cannot
+ * back up). The files' mtime is no use: git does not keep it, so it is the deploy date.
+ */
+function llmsFreshness(): Date {
+  const content = new Date(`${LLMS_CONTENT_LASTMOD}T00:00:00Z`).getTime();
+  const synced = getCurrentStats().lastSyncedAt;
+  return new Date(synced ? Math.max(content, synced.getTime()) : content);
 }
 
 /**
@@ -481,11 +494,11 @@ export function applyEraBlocks(raw: string, now: Date = new Date()): string {
  * Shared by /llms.txt and /llms-full.txt handlers so any future placeholder
  * has a single integration point.
  */
-function injectDynamicLlmsData(raw: string): string {
+function injectDynamicLlmsData(raw: string, updated: Date): string {
   let content = applyEraBlocks(raw);
 
-  // 1) Inject/replace date
-  const today = new Date().toISOString().split("T")[0];
+  // 1) Inject/replace date (real last edit, see llmsFreshness)
+  const today = updated.toISOString().split("T")[0];
   if (/> Last updated: \d{4}-\d{2}-\d{2}/.test(content)) {
     content = content.replace(
       /> Last updated: \d{4}-\d{2}-\d{2}/,
@@ -674,8 +687,9 @@ export function registerRobotsRoutes(app: Express): void {
     try {
       const llmsPath = path.resolve(process.cwd(), "client/public/llms.txt");
       const raw = fs.readFileSync(llmsPath, "utf-8");
-      const content = injectDynamicLlmsData(raw);
-      sendCachedText(req, res, content, "en");
+      const updated = llmsFreshness();
+      const content = injectDynamicLlmsData(raw, updated);
+      sendCachedText(req, res, content, "en", updated);
       return;
     } catch (error) {
       logger.warn("[robots] Failed to read static llms.txt, falling back to dynamic generation", {
@@ -895,11 +909,13 @@ export function registerRobotsRoutes(app: Express): void {
     app.get(`/${lang}/llms.txt`, (req, res) => {
       try {
         const localized = path.resolve(process.cwd(), `client/public/${lang}/llms.txt`);
+        const canonical = path.resolve(process.cwd(), "client/public/llms.txt");
         const raw = fs.existsSync(localized)
           ? fs.readFileSync(localized, "utf-8")
-          : fs.readFileSync(path.resolve(process.cwd(), "client/public/llms.txt"), "utf-8");
-        const content = injectDynamicLlmsData(raw);
-        sendCachedText(req, res, content, lang);
+          : fs.readFileSync(canonical, "utf-8");
+        const updated = llmsFreshness();
+        const content = injectDynamicLlmsData(raw, updated);
+        sendCachedText(req, res, content, lang, updated);
         return;
       } catch (error) {
         logger.warn(`[robots] Failed to serve /${lang}/llms.txt`, {
@@ -915,8 +931,9 @@ export function registerRobotsRoutes(app: Express): void {
     try {
       const llmsFullPath = path.resolve(process.cwd(), "client/public/llms-full.txt");
       const raw = fs.readFileSync(llmsFullPath, "utf-8");
-      const content = injectDynamicLlmsData(raw);
-      sendCachedText(req, res, content, "en");
+      const updated = llmsFreshness();
+      const content = injectDynamicLlmsData(raw, updated);
+      sendCachedText(req, res, content, "en", updated);
       return;
     } catch (error) {
       logger.warn("[robots] Failed to read static llms-full.txt", {

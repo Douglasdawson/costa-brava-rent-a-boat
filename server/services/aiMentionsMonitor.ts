@@ -67,10 +67,10 @@ function detectCitations(text: string, citations: string[] | undefined): {
       }
     }
   }
-  // Fallback: brand-name substring in the answer body. Less reliable but
-  // catches engines that don't surface citations explicitly (or surface them
-  // hidden inside footnotes the SDK doesn't expose).
-  if (!citedUs) {
+  // Fallback: brand-name substring in the answer body, ONLY when the engine surfaced no citations at all
+  // (or hid them in footnotes the SDK doesn't expose). If it returned sources and ours is not among them, a
+  // brand mention in the text is not a citation: it was counting "X is not related to Costa Brava Rent a Boat".
+  if (!citedUs && (!citations || citations.length === 0)) {
     for (const alias of OUR_BRAND_ALIASES) {
       if (lower.includes(alias)) {
         citedUs = true;

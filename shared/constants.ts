@@ -38,6 +38,14 @@ export function eraCopy<T>(pre: T, post: T, now: Date = new Date()): T {
   return isLicenseFreeEraActive(now) ? pre : post;
 }
 
+// Native-language bodies of Lloret, Costa Brava and the satellite towns (server/seoInjector.ts). They change what
+// Google reads on the landings whose home/landing split the GSC readings of 2026-12-08 and 2026-12-22 are measuring,
+// so they stay off until the day after the first reading. The SSR cache lives 5 minutes: no redeploy needed.
+export const TOWN_BODIES_FROM = "2026-12-09";
+export function townBodiesLive(now: Date = new Date()): boolean {
+  return now.toLocaleDateString("sv-SE", { timeZone: "Europe/Madrid" }) >= TOWN_BODIES_FROM;
+}
+
 // Normalize customer-typed names ("Raul RIVELLES GARCIA" -> "Raul Rivelles Garcia").
 // Capitalizes after space, hyphen and apostrophe; caseless scripts (Chinese) pass through.
 export function formatPersonName(raw: string): string {

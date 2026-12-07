@@ -7,11 +7,11 @@ import { SEO_CONFIG } from "../config";
 const GEO_QUERIES = [
   // ES - core intent
   "dónde alquilar un barco en la Costa Brava",
-  "alquiler barco sin licencia Blanes",
+  "alquiler barco con licencia o con patrón Blanes",
   "alquilar barco Lloret de Mar",
   "excursión en barco Costa Brava precios",
   "alquiler embarcación Blanes precio",
-  "qué hacer en Costa Brava sin licencia náutica",
+  "excursión en barco con patrón en la Costa Brava sin saber navegar",
   "alquilar barco grupo grande Costa Brava",
   "barco con patrón Tossa de Mar",
   "calas accesibles desde Blanes en barco",
@@ -20,12 +20,12 @@ const GEO_QUERIES = [
   "rent a boat Blanes Spain",
   "best boat rental Costa Brava",
   "boat rental Blanes family with kids",
-  "license free boat rental Spain Mediterranean",
+  "boat rental Spain Mediterranean with skipper or license",
   // DE/FR/NL/IT - core EU markets
-  "Bootsverleih Costa Brava ohne Führerschein",
-  "location bateau Costa Brava sans permis",
-  "boot huren Blanes zonder vaarbewijs",
-  "noleggio barca Costa Brava senza patente",
+  "Bootsverleih Costa Brava mit Skipper oder Bootsführerschein",
+  "location bateau Costa Brava avec skipper ou permis",
+  "boot huren Blanes met schipper of vaarbewijs",
+  "noleggio barca Costa Brava con skipper o patente",
   // Long-tail comparison
   "Blanes vs Lloret de Mar boat rental which is cheaper",
   "private boat tour Costa Brava with skipper price",

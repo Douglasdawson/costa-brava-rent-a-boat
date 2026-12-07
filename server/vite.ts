@@ -151,6 +151,11 @@ export function serveStatic(app: Express) {
   app.use(express.static(distPath, {
     etag: true,
     lastModified: true,
+    // /index.html is the PWA app shell (the service worker precaches it and uses it as navigateFallback),
+    // so it cannot redirect; but it must not be indexed as a duplicate of the home (bots asked for it 600+ times/month).
+    setHeaders: (res, filePath) => {
+      if (path.basename(filePath) === "index.html") res.setHeader("X-Robots-Tag", "noindex, follow");
+    },
   }));
 
   // fall through to index.html with SSR-lite SEO meta injection

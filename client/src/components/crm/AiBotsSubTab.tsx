@@ -31,6 +31,7 @@ type WindowDays = 7 | 30 | 90;
 interface BotCount {
   botName: string;
   visits: number;
+  isToken?: boolean;
 }
 
 interface PathCount {
@@ -254,7 +255,14 @@ export function AiBotsSubTab() {
                 return (
                   <div key={row.botName} className="space-y-1">
                     <div className="flex items-center justify-between text-sm">
-                      <span className="font-medium">{row.botName}</span>
+                      <span className="font-medium">
+                        {row.botName}
+                        {row.isToken && (
+                          <span className="ml-2 text-xs font-normal text-muted-foreground">
+                            token de robots.txt: nadie lo envía como User-Agent, UA suplantado
+                          </span>
+                        )}
+                      </span>
                       <span className="tabular-nums text-muted-foreground">
                         {row.visits.toLocaleString("es-ES")}{" "}
                         <span className="text-xs">({pct.toFixed(1)}%)</span>

@@ -168,6 +168,8 @@ export const HARDCODED_REDIRECTS: Readonly<Record<string, string>> = Object.from
     // (HTTP 200 + React Redirect). Googlebot indexaba el HTML antes del
     // JS redirect. 301 server-side la saca del índice y consolida en /es/.
     "/barcos": "/es/barcos-sin-licencia",
+    // Bots probe the Yoast/WordPress sitemap name (24 AI-bot + Bing/Google hits in 60 days, all 404).
+    "/sitemap_index.xml": "/sitemap.xml",
     ...TOSSA_DUPLICATE_REDIRECTS,
     ...JETSKI_REDIRECTS,
     ...CAPTAINED_REDIRECTS,

@@ -10,3 +10,6 @@ export const LICENSED_LANDING_LASTMOD = "2026-11-24";
 export const CAPTAINED_LANDING_LASTMOD = "2026-11-24";
 export const TITULIN_PILLAR_LASTMOD = "2026-11-24";
 export const TOSSA_LANDING_LASTMOD = "2026-11-24";
+
+/** Fecha de la última edición real del contenido de llms.txt / llms-full.txt (8 idiomas): subir a mano al cambiarlos. */
+export const LLMS_CONTENT_LASTMOD = "2026-12-04";

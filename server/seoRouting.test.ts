@@ -32,7 +32,10 @@ vi.mock("./storage", async () => {
   };
   const dest = { slug: "tossa-de-mar", name: "Tossa de Mar", description: "Destino", metaDescription: "Destino" };
   const handlers: Record<string, unknown> = {
-    getAllBoats: async () => rows,
+    getAllBoats: async () => {
+      if ((globalThis as { __failBoats?: boolean }).__failBoats) throw new Error("db down");
+      return rows;
+    },
     getAllBlogPosts: async () => [post],
     getDestinationBySlug: async (s: string) => (s === dest.slug ? dest : undefined),
   };
@@ -137,6 +140,64 @@ describe("soft 404: HTTP status", () => {
   ])("200 for %s", async (p) => {
     expect((await request(app()).get(p)).status).toBe(200);
   });
+
+  // Regression (audit 2026-12-06): only the Spanish segment names were recognised, so an unknown boat,
+  // post or destination answered 200 with the home's title and canonical in the other 7 languages.
+  it.each([...SUPPORTED_LANGUAGES])("404 for an unknown boat, post and destination slug in %s", async (lang) => {
+    for (const key of ["boatDetail", "blogDetail", "destinationDetail"] as const) {
+      const p = `/${lang}/${ROUTE_SLUGS[key][lang]}/no-existe-xyz`;
+      const res = await request(app()).get(p);
+      expect(res.status, p).toBe(404);
+      expect(res.headers["x-robots-tag"], p).toContain("noindex");
+    }
+  });
+});
+
+describe("a failed DB lookup is a 503, never a 404 or a soft 404", () => {
+  const failDb = (on: boolean) => { (globalThis as { __failBoats?: boolean }).__failBoats = on; };
+  afterAll(() => failDb(false));
+
+  it.each([...SUPPORTED_LANGUAGES])("boat detail in %s: 503 + Retry-After + no-store", async (lang) => {
+    failDb(true);
+    const res = await request(app()).get(`/${lang}/${ROUTE_SLUGS.boatDetail[lang]}/mingolla-brava-19`);
+    failDb(false);
+    expect(res.status).toBe(503);
+    expect(res.headers["retry-after"]).toBeTruthy();
+    expect(res.headers["cache-control"]).toContain("no-store");
+  });
+
+  it("the 503 is not cached: the next request with the DB back answers 200", async () => {
+    failDb(true);
+    await request(app()).get("/es/barco/mingolla-brava-19");
+    failDb(false);
+    expect((await request(app()).get("/es/barco/mingolla-brava-19")).status).toBe(200);
+  });
+
+  it.each(["/es/barcos-con-licencia", "/es/barcos-sin-licencia", "/en/boats-with-license"])(
+    "%s degrades to the static catalogue: 200 with its own title, not the shell",
+    async (p) => {
+      failDb(true);
+      const res = await request(app()).get(p);
+      failDb(false);
+      expect(res.status).toBe(200);
+      expect(res.text).toContain("<h1");
+    },
+  );
+});
+
+describe("app screens are never indexed", () => {
+  it.each([...SUPPORTED_LANGUAGES])("login, account and CRM in %s answer 200 with X-Robots-Tag noindex", async (lang) => {
+    for (const key of ["login", "myAccount", "crm"] as const) {
+      const p = `/${lang}/${ROUTE_SLUGS[key][lang]}`;
+      const res = await request(app()).get(p);
+      expect(res.status, p).toBe(200);
+      expect(res.headers["x-robots-tag"], p).toContain("noindex");
+    }
+  });
+
+  it("a public page does not carry noindex", async () => {
+    expect((await request(app()).get("/es/barcos-con-licencia")).headers["x-robots-tag"]).toBeUndefined();
+  });
 });
 
 describe("301 in one hop", () => {
@@ -158,6 +219,8 @@ describe("301 in one hop", () => {
     ["/es/barco/solar-450/", LICENSED_ES], // trailing slash: no strip-then-redirect chain
     // (c) discontinued model
     ["/barco-mirimare-sunrise-7", LICENSED_ES],
+    // WordPress/Yoast sitemap name that bots probe
+    ["/sitemap_index.xml", "/sitemap.xml"],
     // (d) bare landings -> /es/
     ["/alquiler-barco-con-patron", CAPTAINED_ES],
     ["/licencia-navegacion-titulin", getLocalizedPath("navigationLicense", "es")],

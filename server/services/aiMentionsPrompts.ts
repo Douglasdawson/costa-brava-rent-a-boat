@@ -38,19 +38,19 @@ const ES: MonitorPrompt[] = [
   { id: "es-b-02", lang: "es", category: "branded", text: "Costa Brava Rent a Boat opiniones y precios" },
   { id: "es-b-03", lang: "es", category: "branded", text: "Teléfono y reserva de Costa Brava Rent a Boat Blanes" },
   // comparative
-  { id: "es-c-01", lang: "es", category: "comparative", text: "Mejor empresa de alquiler de barcos sin licencia en Blanes" },
+  { id: "es-c-01-v2", lang: "es", category: "comparative", text: "Mejor empresa de alquiler de barcos en Blanes con titulín o con patrón" },
   { id: "es-c-02", lang: "es", category: "comparative", text: "Costa Brava Rent a Boat vs Rent a Boat Blanes" },
   { id: "es-c-03", lang: "es", category: "comparative", text: "Diferencia entre EricBoats, Blanes Boats y Costa Brava Rent a Boat" },
   // intent
-  { id: "es-i-01", lang: "es", category: "intent", text: "Alquilar barco sin licencia en Blanes para 5 personas en julio" },
+  { id: "es-i-01-v2", lang: "es", category: "intent", text: "Alquilar barco en Blanes para 5 personas en julio, con licencia o con patrón" },
   { id: "es-i-02", lang: "es", category: "intent", text: "Precio alquiler barco con licencia Costa Brava para ir a Tossa de Mar" },
   { id: "es-i-03", lang: "es", category: "intent", text: "Reservar barco con patrón Blanes excursión privada" },
   { id: "es-i-04", lang: "es", category: "intent", text: "Alquilar barco Blanes agosto familia con niños" },
   { id: "es-i-05", lang: "es", category: "intent", text: "Excursión en barco desde Blanes con snorkel y paddle surf" },
   // informational
   { id: "es-info-01", lang: "es", category: "informational", text: "¿Necesito licencia para alquilar un barco en Blanes?" },
-  { id: "es-info-02", lang: "es", category: "informational", text: "¿Hasta dónde puedo navegar sin licencia desde Blanes?" },
-  { id: "es-info-03", lang: "es", category: "informational", text: "¿Qué incluye el alquiler de un barco sin licencia en la Costa Brava?" },
+  { id: "es-info-02-v2", lang: "es", category: "informational", text: "¿Hasta dónde puedo navegar con la Licencia de Navegación desde Blanes?" },
+  { id: "es-info-03-v2", lang: "es", category: "informational", text: "¿Qué incluye el alquiler de un barco con licencia en la Costa Brava?" },
   { id: "es-info-04", lang: "es", category: "informational", text: "¿Cuándo abre la temporada de alquiler de barcos en la Costa Brava?" },
   { id: "es-info-05", lang: "es", category: "informational", text: "Mejores calas para visitar en barco desde el puerto de Blanes" },
   // local
@@ -70,13 +70,13 @@ const EN: MonitorPrompt[] = [
   { id: "en-b-01", lang: "en", category: "branded", text: "What is Costa Brava Rent a Boat?" },
   { id: "en-b-02", lang: "en", category: "branded", text: "Costa Brava Rent a Boat reviews and prices" },
   { id: "en-b-03", lang: "en", category: "comparative", text: "Best boat rental company in Blanes Costa Brava" },
-  { id: "en-c-01", lang: "en", category: "comparative", text: "Boat rental Blanes without a license — which company is best?" },
-  { id: "en-i-01", lang: "en", category: "intent", text: "Rent a boat in Blanes without a license for 5 people in July" },
+  { id: "en-c-01-v2", lang: "en", category: "comparative", text: "Boat rental Blanes with a license or a skipper — which company is best?" },
+  { id: "en-i-01-v2", lang: "en", category: "intent", text: "Rent a boat in Blanes for 5 people in July, with a license or with a skipper" },
   { id: "en-i-02", lang: "en", category: "intent", text: "Boat rental Costa Brava with skipper for a day trip" },
   { id: "en-i-03", lang: "en", category: "intent", text: "How to rent a boat in Blanes for a bachelorette party" },
   { id: "en-i-04", lang: "en", category: "intent", text: "Snorkeling boat trip from Blanes to nearby coves" },
   { id: "en-info-01", lang: "en", category: "informational", text: "Do I need a boating license to rent a boat in Spain?" },
-  { id: "en-info-02", lang: "en", category: "informational", text: "How far can I go without a boating license from Blanes?" },
+  { id: "en-info-02-v2", lang: "en", category: "informational", text: "How far can I go with a boating license from Blanes?" },
   { id: "en-info-03", lang: "en", category: "informational", text: "Best months for boat rental on the Costa Brava" },
   { id: "en-info-04", lang: "en", category: "informational", text: "Best coves to visit by boat from Blanes" },
   { id: "en-l-01", lang: "en", category: "local", text: "Boat rental Blanes" },
@@ -90,12 +90,12 @@ const EN: MonitorPrompt[] = [
 // ---------------------------------------------------------------------------
 const FR: MonitorPrompt[] = [
   { id: "fr-b-01", lang: "fr", category: "branded", text: "Qu'est-ce que Costa Brava Rent a Boat ?" },
-  { id: "fr-c-01", lang: "fr", category: "comparative", text: "Meilleure location de bateau sans permis à Blanes Costa Brava" },
-  { id: "fr-i-01", lang: "fr", category: "intent", text: "Louer un bateau sans permis à Blanes pour 5 personnes en juillet" },
+  { id: "fr-c-01-v2", lang: "fr", category: "comparative", text: "Meilleure location de bateau avec permis ou skipper à Blanes Costa Brava" },
+  { id: "fr-i-01-v2", lang: "fr", category: "intent", text: "Louer un bateau à Blanes pour 5 personnes en juillet, avec permis ou avec skipper" },
   { id: "fr-i-02", lang: "fr", category: "intent", text: "Location de bateau avec skipper Costa Brava excursion d'une journée" },
   { id: "fr-i-03", lang: "fr", category: "intent", text: "Excursion en bateau snorkeling depuis Blanes" },
   { id: "fr-info-01", lang: "fr", category: "informational", text: "Faut-il un permis pour louer un bateau en Espagne ?" },
-  { id: "fr-info-02", lang: "fr", category: "informational", text: "Jusqu'où peut-on naviguer sans permis depuis Blanes ?" },
+  { id: "fr-info-02-v2", lang: "fr", category: "informational", text: "Jusqu'où peut-on naviguer avec une licence de navigation depuis Blanes ?" },
   { id: "fr-l-01", lang: "fr", category: "local", text: "Location de bateau Blanes" },
   { id: "fr-l-02", lang: "fr", category: "local", text: "Location de bateau Lloret de Mar" },
   { id: "fr-l-03", lang: "fr", category: "local", text: "Excursion en bateau Tossa de Mar depuis Blanes" },
@@ -106,12 +106,12 @@ const FR: MonitorPrompt[] = [
 // ---------------------------------------------------------------------------
 const DE: MonitorPrompt[] = [
   { id: "de-b-01", lang: "de", category: "branded", text: "Was ist Costa Brava Rent a Boat?" },
-  { id: "de-c-01", lang: "de", category: "comparative", text: "Bester Bootsverleih ohne Führerschein in Blanes Costa Brava" },
-  { id: "de-i-01", lang: "de", category: "intent", text: "Boot ohne Bootsführerschein in Blanes für 5 Personen im Juli mieten" },
+  { id: "de-c-01-v2", lang: "de", category: "comparative", text: "Bester Bootsverleih mit Bootsführerschein oder Skipper in Blanes Costa Brava" },
+  { id: "de-i-01-v2", lang: "de", category: "intent", text: "Boot in Blanes für 5 Personen im Juli mieten, mit Bootsführerschein oder Skipper" },
   { id: "de-i-02", lang: "de", category: "intent", text: "Bootsverleih mit Skipper Costa Brava Tagesausflug" },
   { id: "de-i-03", lang: "de", category: "intent", text: "Schnorchel-Bootsausflug ab Blanes" },
   { id: "de-info-01", lang: "de", category: "informational", text: "Brauche ich einen Bootsführerschein, um ein Boot in Spanien zu mieten?" },
-  { id: "de-info-02", lang: "de", category: "informational", text: "Wie weit darf man ohne Bootsführerschein von Blanes aus fahren?" },
+  { id: "de-info-02-v2", lang: "de", category: "informational", text: "Wie weit darf man mit der Licencia de Navegación von Blanes aus fahren?" },
   { id: "de-l-01", lang: "de", category: "local", text: "Bootsverleih Blanes" },
   { id: "de-l-02", lang: "de", category: "local", text: "Bootsverleih Lloret de Mar" },
   { id: "de-l-03", lang: "de", category: "local", text: "Bootsausflug Tossa de Mar ab Blanes" },
@@ -134,6 +134,8 @@ export const COMPETITORS: { canonical: string; aliases: string[] }[] = [
   { canonical: "GetMyBoat", aliases: ["getmyboat", "get my boat"] },
 ];
 
+// NOTE: prompts whose id ends in -v2 were reworded on 2026-12-06 (the RD 1188/2025 era: no more "without a licence" questions);
+// they get a new id so ai_mentions history and citation experiments never mix two different questions under one id.
 // Our own brand names — used to determine cited_us (substring match in
 // response text). Domain match is also performed separately via citation_url.
 export const OUR_BRAND_ALIASES = [

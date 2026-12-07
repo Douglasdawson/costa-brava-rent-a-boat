@@ -6,7 +6,12 @@ import { db } from "./db";
 import { seoMeta } from "../shared/schema";
 import { eq, and } from "drizzle-orm";
 import { SUPPORTED_LANGUAGES, HREFLANG_CODES, type LangCode } from "../shared/seoConstants";
-import { isValidLang, resolveSlug, getSlugForPage, getLocalizedPath, switchLanguagePath, isForeignLanguageSlug, DYNAMIC_PAGE_KEYS, DETAIL_ONLY_PAGE_KEYS, type PageKey } from "../shared/i18n-routes";
+import { isValidLang, resolveSlug, getSlugForPage, getLocalizedPath, switchLanguagePath, isForeignLanguageSlug, isDynamicContentPath, isAppPagePath, DYNAMIC_PAGE_KEYS, DETAIL_ONLY_PAGE_KEYS, type PageKey } from "../shared/i18n-routes";
+import { logger } from "./lib/logger";
+import { boatRoutes } from "../shared/routesData";
+import { aboutCopy, aboutCopyPostEra } from "../client/src/data/aboutCopy";
+import { normalizeBlogHref } from "../shared/blogLinks";
+import { retiredBoatTarget } from "./seo/redirects";
 import { resolveBoatImagePath, BOAT_IMAGE_WIDTH, BOAT_IMAGE_HEIGHT } from "../shared/boatImages";
 import { resolveMediaPath } from "../shared/mediaUrl";
 import { translateBoatText, translateBoatSpec } from "../shared/boatTextTranslations";
@@ -14,7 +19,7 @@ import { boatFaqPricing, boatFromPriceLabel, boatIncludedItems, buildBoatOffer, 
 import { buildBoatFaqItems, buildBoatFaqTitle, type BoatFaqText } from "../shared/boatFaqBuilder";
 import { isAICrawler as isAICrawlerShared } from "./seo/constants";
 import { authorToPersonSchema, DEFAULT_AUTHOR, AUTHORS } from "../shared/authors";
-import { BUSINESS_RATING_STR, BUSINESS_REVIEW_COUNT_STR, BUSINESS_STREET, CANCELLATION_POLICY_ES, GBP_PROFILE_URL } from "../shared/businessProfile";
+import { BUSINESS_RATING_STR, BUSINESS_REVIEW_COUNT_STR, BUSINESS_STREET, CANCELLATION_POLICY_ES, CANCELLATION_TERMS_BULLETS_ES, COMMERCIAL_GUARANTEE_DISCLAIMER_ES, GBP_PROFILE_URL, INSURANCE_SCOPE_ES, INSURANCE_SEATS_LIMIT_ES } from "../shared/businessProfile";
 import { buildCoreFacts } from "../shared/aiCitationFacts";
 import { computeFaqVars, substituteFaqVars, type FaqVars } from "../shared/faqVars";
 import { BOAT_DATA, BASELINE_INACTIVE_BOAT_IDS, CAPTAINED_BOAT_IDS, applyFleetStatsToText, boatDataRequiresLicense, boatIncludesFuel, isCaptainedBoat, isPubliclyListed } from "../shared/boatData";
@@ -25,7 +30,7 @@ import { getShopStats } from "./lib/shopStatsCache";
 import { ACTIVITATUM_PICKS, activitatumPicksBySlot, activitatumTopicUrl, activitatumUrl } from "../shared/activitatumLinks";
 import { CARABELA, COASTRENT_DOMAIN, COASTRENT_ORG_ID, carabelaOpen, carabelaPosJsonLd, coastrentUrl, type CoastrentSurface } from "../shared/coastrentLinks";
 import { ESCOLA_NAUTICA_DOMAIN, escolaNauticaHandoff } from "../shared/escolaNauticaLinks";
-import { SEASON_YEAR, eraCopy, isLicenseFreeEraActive } from "../shared/constants";
+import { SEASON_YEAR, eraCopy, isLicenseFreeEraActive, townBodiesLive } from "../shared/constants";
 import { postEraMeta } from "../shared/postEraMeta";
 import { SHOP_PRODUCTS } from "../shared/shopData";
 import { NAUTICAL_GLOSSARY_ES } from "../shared/nauticalGlossary";
@@ -419,8 +424,9 @@ function buildAdiosPedroStaticMeta(): Partial<Record<LangCode, SEOMeta>> {
   return out;
 }
 
-/** Static pages that are never indexable in any language (campaign landings). Keyed by STATIC_META key. */
-const NOINDEX_STATIC_PATHS = new Set<string>(["/adios-pedro"]);
+/** Static pages that are never indexable in any language (campaign and past-event landings). Keyed by STATIC_META key. */
+// /fuegos-blanes: the fireworks trip it sells (25-26 July) has passed and it is out of the sitemaps.
+const NOINDEX_STATIC_PATHS = new Set<string>(["/adios-pedro", "/fuegos-blanes"]);
 
 // Optional coverages page (weather guarantee + reduced deposit). Its titles
 // already live in SEO_CONFIGS for the client <SEO>, so read them instead of
@@ -2608,11 +2614,26 @@ function localizedAlternatePath(pathname: string, targetLang: LangCode): string 
   return switchLanguagePath(pathname, targetLang);
 }
 
-// Light Markdown to HTML for the destination sheets (their content only uses #/##/### headings,
-// bullet and numbered lists, bold and plain paragraphs). Every "#" becomes an <h2>: the page
-// already has its own <h1> (the destination name), so the body never carries a second one.
-function destinationMarkdownToHtml(md: string): string {
-  const inline = (t: string) => esc(t).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+// Light Markdown to HTML for the destination sheets and the blog posts (their content only uses #/##/###
+// headings, bullet and numbered lists, bold, [text](url) links and plain paragraphs). Every "#" becomes an <h2>:
+// the page already has its own <h1> (the destination or post title), so the body never carries a second one.
+// `linkHref` maps a Markdown link target to the href to emit (null = keep only the text); without it links are
+// rendered as plain text, which is how the destination sheets (no links in their content) have always behaved.
+function markdownToHtml(md: string, linkHref?: (href: string) => string | null): string {
+  const emphasis = (t: string) =>
+    esc(t).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>").replace(/(^|[\s(])\*([^*\s][^*]*?)\*(?=[\s).,;:!?]|$)/g, "$1<em>$2</em>");
+  const inline = (t: string): string => {
+    if (!linkHref) return emphasis(t.replace(/\[([^\]]+)\]\(([^)\s]+)(?:\s+"[^"]*")?\)/g, "$1"));
+    let html = "";
+    let last = 0;
+    for (const m of t.matchAll(/\[([^\]]+)\]\(([^)\s]+)(?:\s+"[^"]*")?\)/g)) {
+      html += emphasis(t.slice(last, m.index));
+      const href = linkHref(m[2]);
+      html += href ? `<a href="${esc(href)}">${emphasis(m[1])}</a>` : emphasis(m[1]);
+      last = (m.index ?? 0) + m[0].length;
+    }
+    return html + emphasis(t.slice(last));
+  };
   const out: string[] = [];
   let list: "ul" | "ol" | null = null;
   const close = () => {
@@ -2622,11 +2643,12 @@ function destinationMarkdownToHtml(md: string): string {
   for (const raw of md.split("\n")) {
     const line = raw.trim();
     if (!line) { close(); continue; }
-    const heading = line.match(/^(#{1,3})\s+(.*)$/);
+    if (/^(-{3,}|\*{3,}|_{3,})$/.test(line)) { close(); continue; }
+    const heading = line.match(/^(#{1,4})\s+(.*)$/);
     const item = line.match(/^(?:[-*]\s+|(\d+)\.\s+)(.*)$/);
     if (heading) {
       close();
-      const tag = heading[1].length === 3 ? "h3" : "h2";
+      const tag = heading[1].length >= 3 ? "h3" : "h2";
       out.push(`<${tag}>${inline(heading[2])}</${tag}>`);
     } else if (item) {
       const kind = item[1] ? "ol" : "ul";
@@ -2634,11 +2656,291 @@ function destinationMarkdownToHtml(md: string): string {
       out.push(`<li>${inline(item[2])}</li>`);
     } else {
       close();
-      out.push(`<p>${inline(line)}</p>`);
+      out.push(`<p>${inline(line.replace(/^>\s?/, ""))}</p>`);
     }
   }
   close();
   return out.join("\n");
+}
+const destinationMarkdownToHtml = (md: string): string => markdownToHtml(md);
+
+const bulletsHtml = (items: readonly string[]): string =>
+  items.length ? `<ul>\n${items.map((i) => `  <li>${esc(i)}</li>`).join("\n")}\n</ul>` : "";
+
+// ---------------------------------------------------------------------------
+// SSR bodies of static pages whose copy already lives in i18n (or client/src/data). Production has no prerender,
+// so these are the only text a crawler without JS reads; they use ONLY the keys the page itself renders, so the
+// 8 languages come for free and SSR cannot drift from what hydration shows.
+// ---------------------------------------------------------------------------
+
+/** /rutas, and /destinos (the same component): intro, the 5 routes, the sea guide and the links. */
+function routesBodyHtml(lang: LangCode): string {
+  const rt = (I18N_BY_LANG[lang] ?? i18nEs).routes;
+  const g = rt.guide ?? i18nEs.routes.guide!;
+  const cards = boatRoutes.map((r) => {
+    const d = r.descriptions[lang] ?? r.descriptions.es;
+    return [`<h2>${esc(d.name)}</h2>`, `<p>${esc(d.description)} (${esc(r.distance)}, ${esc(r.estimatedTime)})</p>`, bulletsHtml(d.highlights)]
+      .filter(Boolean)
+      .join("\n");
+  });
+  const guide = (
+    [[g.geographyTitle, g.geographyBody], [g.seaTitle, g.seaBody], [g.calasTitle, g.calasBody], [g.seasonTitle, g.seasonBody]] as Array<[string, string]>
+  ).map(([title, body]) => `<h3>${esc(title)}</h3>\n${markdownToHtml(body)}`);
+  const more = (
+    [["locationLloret", rt.lloretTitle, rt.lloretDesc], ["locationTossa", rt.tossaTitle, rt.tossaDesc], ["pricing", rt.pricesTitle, rt.pricesDesc]] as Array<[PageKey, string, string]>
+  ).map(([key, title, desc]) => `  <li><a href="${esc(getLocalizedPath(key, lang))}">${esc(title)}</a>: ${esc(desc)}</li>`);
+  return [
+    `<h1>${esc(rt.title)}</h1>`,
+    `<p>${esc(rt.subtitle)}</p>`,
+    `<p>${esc(rt.introText)} <a href="${esc(getLocalizedPath("home", lang))}#fleet">${esc(rt.introFleetLink)}</a> ${esc(rt.introSuffix)}</p>`,
+    ...cards,
+    `<h2>${esc(g.heading)}</h2>`,
+    ...guide,
+    `<ul>\n${more.join("\n")}\n</ul>`,
+  ].join("\n");
+}
+
+/** /sobre-nosotros: the page's own dictionary (client/src/data/aboutCopy.ts), post-era copy once the era is over. */
+function aboutBodyHtml(lang: LangCode): string {
+  const txt = isLicenseFreeEraActive() ? aboutCopy[lang] : { ...aboutCopy[lang], ...aboutCopyPostEra[lang] };
+  const why: Array<[string, string]> = [
+    [txt.whySafety, txt.whySafetyDesc],
+    [txt.whyLanguages, txt.whyLanguagesDesc],
+    [txt.whyTransparency, txt.whyTransparencyDesc],
+    [txt.whyExperience, txt.whyExperienceDesc],
+    [txt.whyReviews, txt.whyReviewsDesc],
+    [txt.whyLocal, txt.whyLocalDesc],
+  ];
+  const fleet: Array<[string, string]> = [
+    [txt.fleetLicenseFree, txt.fleetLicenseFreeDesc],
+    [txt.fleetLicensed, txt.fleetLicensedDesc],
+    [txt.fleetExcursion, txt.fleetExcursionDesc],
+  ];
+  return [
+    `<h1>${esc(txt.heroHeading)}</h1>`,
+    `<p>${esc(txt.heroSubheading)}</p>`,
+    `<h2>${esc(txt.whoWeAreTitle)}</h2>`,
+    `<p>${esc(txt.whoWeAreP1)}</p>`,
+    `<p>${esc(txt.whoWeAreP2)}</p>`,
+    `<p>${esc(txt.whoWeAreP3)}</p>`,
+    `<h2>${esc(txt.fleetTitle)}</h2>`,
+    `<p>${esc(txt.fleetIntro)}</p>`,
+    ...fleet.map(([title, desc]) => `<h3>${esc(title)}</h3>\n<p>${esc(desc)}</p>`),
+    `<p>${esc(txt.fleetIncluded)}</p>`,
+    `<h2>${esc(txt.whyTitle)}</h2>`,
+    ...why.map(([title, desc]) => `<h3>${esc(title)}</h3>\n<p>${esc(desc)}</p>`),
+    `<h2>${esc(txt.locationTitle)}</h2>`,
+    `<p>${esc(txt.locationP1)}</p>`,
+    `<p>${esc(txt.locationP2)}</p>`,
+    bulletsHtml([txt.locationAddress, txt.locationCoords, txt.locationSeason, txt.locationHours]),
+    `<h2>${esc(txt.contactTitle)}</h2>`,
+    `<p>${esc(txt.contactP1)}</p>`,
+    `<p><a href="tel:+34611500372">+34 611 500 372</a> · <a href="https://wa.me/34611500372">${esc(txt.ctaWhatsApp)}</a></p>`,
+    `<h2>${esc(txt.ctaHeading)}</h2>`,
+    `<p>${esc(txt.ctaText)}</p>`,
+    internalLinksHtml(lang, ["home", "licensed", "captained", "pricing", "blanes"]),
+  ].filter(Boolean).join("\n");
+}
+
+
+// ---------------------------------------------------------------------------
+// Full native body of a locality landing (Lloret, Costa Brava, satellite towns): every block of the page, its FAQ
+// and the money links, from the same t.locationPages.<town> keys the page renders ({var} resolved like Blanes).
+// ---------------------------------------------------------------------------
+type TownPair = [string | undefined, string | undefined];
+interface TownBlock {
+  title?: string;
+  intro?: Array<string | undefined>;
+  pairs?: TownPair[];
+  list?: Array<string | undefined>;
+}
+interface TownBodySpec {
+  heading: string;
+  summary: string;
+  blocks: TownBlock[];
+  faqItems?: Array<{ question: string; answer: string }>;
+  cta?: string;
+  links: InternalLinkKey[];
+}
+
+function townFullBodyHtml(lang: LangCode, vars: FaqVars, spec: TownBodySpec): string {
+  const sub = (txt: string | undefined): string => (txt ? substituteFaqVars(txt, vars).replace(/<[^>]+>/g, "") : "");
+  const blocks = spec.blocks
+    .map((b) => {
+      const parts = [
+        ...(b.intro ?? []).map(sub).filter((x) => x && x !== sub(spec.summary)).map((x) => `<p>${esc(x)}</p>`),
+        ...(b.pairs ?? [])
+          .map(([title, desc]): string => (title && desc ? `<h3>${esc(sub(title))}</h3>\n<p>${esc(sub(desc))}</p>` : ""))
+          .filter(Boolean),
+      ];
+      const list = (b.list ?? []).map(sub).filter(Boolean);
+      if (list.length) parts.push(bulletsHtml(list));
+      if (!parts.length) return "";
+      return b.title ? `<h2>${esc(sub(b.title))}</h2>\n${parts.join("\n")}` : parts.join("\n");
+    })
+    .filter(Boolean);
+  const faqTitle = (I18N_BY_LANG[lang] ?? i18nEs).faq?.title;
+  const faq = spec.faqItems?.length
+    ? [`<h2>${esc(faqTitle ?? "")}</h2>`, ...spec.faqItems.map((f) => `<h3>${esc(sub(f.question))}</h3>\n<p>${esc(sub(f.answer))}</p>`)].join("\n")
+    : "";
+  return [
+    `<h1>${esc(sub(spec.heading))}</h1>`,
+    `<p>${esc(sub(spec.summary))}</p>`,
+    internalLinksHtml(lang, spec.links),
+    ...blocks,
+    faq,
+    spec.cta ? `<p><a href="https://wa.me/34611500372">${esc(sub(spec.cta))}</a></p>` : "",
+  ]
+    .filter(Boolean)
+    .join("\n");
+}
+
+// Money links of a locality landing (Tossa last, never the retired licence-free category).
+const TOWN_LINKS: InternalLinkKey[] = ["licensed", "captained", "titulin", "pricing", "blanes", "lloret", "tossa"];
+
+type TownSections = Record<string, string | undefined>;
+const pairsOf = (s: TownSections, keys: string[], descSuffix = "Desc"): TownPair[] => keys.map((k) => [s[k], s[`${k}${descSuffix}`]]);
+
+/** Malgrat / Santa Susanna / Calella: the older satellite template. */
+const townBlocksA = (s: TownSections): TownBlock[] => [
+  { title: s.whyRentTitle, pairs: pairsOf(s, ["closestPort", "varietyBoats", "fuelIncluded", "noExperience"]) },
+  { title: s.townAttractionsTitle, pairs: pairsOf(s, ["attraction1", "attraction2", "attraction3"]) },
+  { title: s.howToGetTitle, pairs: pairsOf(s, ["byCar", "byTaxi", "byPublicTransport", "parkingAtBlanes"]) },
+  { title: s.boatDestinationsTitle, intro: [s.boatDestinationsDesc] },
+  { title: s.ctaTitle, intro: [s.ctaDescription] },
+];
+
+/** Tordera / Palafolls / Pineda: the newer satellite template (cards with their own Title/Desc keys). */
+const townBlocksB = (s: TownSections): TownBlock[] => [
+  { title: s.whyTitle, pairs: [1, 2, 3, 4].map((n): TownPair => [s[`whyCard${n}Title`], s[`whyCard${n}Desc`]]) },
+  { title: s.townTitle, intro: [s.townIntro], pairs: [1, 2, 3].map((n): TownPair => [s[`townCard${n}Title`], s[`townCard${n}Desc`]]) },
+  {
+    title: s.howTitle,
+    pairs: ["howCar", "howTaxi", "howTransport", "howParking"].map((k): TownPair => [s[`${k}Title`], s[`${k}Desc`]]),
+  },
+  { title: s.destsTitle, intro: [s.destsIntro], list: [s.destLloret, s.destTossa, s.destBlanes] },
+  {
+    title: s.pricingTitle,
+    intro: [s.pricingIntro],
+    pairs: [
+      [s.pricingNoLicTitle, [s.pricingNoLicFrom, s.pricingNoLicCapacity].filter(Boolean).join(". ")],
+      [s.pricingLicTitle, [s.pricingLicFrom, s.pricingLicEngines, s.pricingLicCapacity].filter(Boolean).join(". ")],
+    ],
+  },
+  { title: s.ctaTitle, intro: [s.ctaDesc] },
+];
+
+const lloretBlocks = (s: TownSections): TownBlock[] => [
+  { title: s.whyLloretTitle, pairs: pairsOf(s, ["uniquePerspective", "spectacularBeaches", "vibrantAtmosphere", "easyAccess"]) },
+  {
+    title: s.beachesTitle,
+    pairs: ["playaLloret", "calaBoadella", "santaCristina"].map((k): TownPair => [s[k] && s[`${k}Sub`] ? `${s[k]} (${s[`${k}Sub`]})` : s[k], s[`${k}Desc`]]),
+  },
+  { title: s.whatToDoTitle, list: [s.entertainment, s.nightlife, s.restaurantsSea, s.waterSports] },
+  { title: s.pointsOfInterest, list: [s.santaClotildeMirador, s.mujerMarinera, s.castilloSantJoan, s.jardinesSantaClotilde, s.sportsMarina] },
+  { title: s.navigationTipsTitle, pairs: pairsOf(s, ["recommendedRoute", "bestTimes", "whereToAnchor", "safety"]) },
+  { title: s.ctaTitle, intro: [s.ctaDescription] },
+];
+
+const costaBravaBlocks = (s: TownSections): TownBlock[] => [
+  { intro: [s.introP1, s.introP2, s.introP3] },
+  { title: s.whyChooseTitle, pairs: [["covesTitle", "covesDesc"], ["calmWatersTitle", "calmWatersDesc"], ["accessibleTitle", "accessibleDesc"], ["allLevelsTitle", "allLevelsDesc"]].map(([a, b]): TownPair => [s[a], s[b]]) },
+  { title: s.navigationGuideTitle, pairs: pairsOf(s, ["routeBlanesLloret", "routeBlanesTossa", "routeBlaneSantFeliu", "routeBlaneCalaBrava"]) },
+  {
+    title: s.boatTypesTitle,
+    pairs: [
+      [s.noLicenseTitle, [s.noLicensePower, s.noLicenseCapacity, s.noLicenseNavigation, s.noLicenseFuel, s.noLicensePrice, s.noLicenseDesc].filter(Boolean).join(". ")],
+      [s.licensedTitle, [s.licensedPower, s.licensedCapacity, s.licensedNavigation, s.licensedFuel, s.licensedPrice, s.licensedDesc].filter(Boolean).join(". ")],
+    ],
+  },
+  {
+    title: s.bestCovesTitle,
+    pairs: ["calaBrava", "calaSantFrancesc", "calaTreumal", "calaBBoadella", "platjaPalomera"].map((k): TownPair => [s[`${k}Name`], s[`${k}Desc`]]),
+  },
+  { title: s.ctaTitle, intro: [s.ctaDescription] },
+];
+
+/** /garantias: t.garantiasPage as the page renders it (weather, criteria, reduced deposit, not an insurance). */
+function garantiasBodyHtml(lang: LangCode): string {
+  const g = (I18N_BY_LANG[lang] ?? i18nEs).garantiasPage ?? i18nEs.garantiasPage!;
+  return [
+    `<h1>${esc(g.heroTitle)}</h1>`,
+    `<p>${esc(g.heroSubtitle)}</p>`,
+    `<h2>${esc(g.weatherTitle)}</h2>`,
+    `<h3>${esc(g.withoutLabel)}</h3>\n<p>${esc(g.withoutBody)}</p>`,
+    `<h3>${esc(g.withLabel)}</h3>\n<p>${esc(g.withBody)}</p>`,
+    `<h2>${esc(g.criteriaTitle)}</h2>`,
+    bulletsHtml(g.criteria),
+    `<h2>${esc(g.depositTitle)}</h2>`,
+    `<p>${esc(g.depositBody)}</p>`,
+    `<p>${esc(g.notInsurance)}</p>`,
+    `<h2>${esc(g.ctaTitle)}</h2>`,
+    `<p><a href="${esc(getLocalizedPath("condicionesGenerales", lang))}">${esc(g.conditionsLink)}</a></p>`,
+    internalLinksHtml(lang, ["home", "licensed", "captained", "pricing", "blanes"]),
+  ]
+    .filter(Boolean)
+    .join("\n");
+}
+
+type LegalKey = "privacy" | "terms" | "cookies" | "legalNotice" | "accessibility";
+// STATIC_META key -> t.legalPages key. condiciones-generales is not here: its text is not in i18n.
+const LEGAL_PAGE_KEYS: Readonly<Record<string, LegalKey>> = {
+  "/politica-privacidad": "privacy",
+  "/terminos-condiciones": "terms",
+  "/politica-cookies": "cookies",
+  "/aviso-legal": "legalNotice",
+  "/accesibilidad": "accessibility",
+};
+
+/** The five legal texts live in t.legalPages.<key>.sections; LegalPageLayout renders them as h2 + paragraphs/bullets. */
+function legalBodyHtml(lang: LangCode, key: LegalKey): string {
+  const lp = ((I18N_BY_LANG[lang] ?? i18nEs).legalPages ?? i18nEs.legalPages!)[key];
+  return [
+    `<h1>${esc(lp.heroTitle)}</h1>`,
+    `<p>${esc(lp.lastUpdated)}</p>`,
+    ...lp.sections.map((sec: { title: string; body: string }) => `<h2>${esc(sec.title)}</h2>\n${markdownToHtml(sec.body)}`),
+  ].join("\n");
+}
+
+/**
+ * A DB lookup for a boat, post or destination FAILED (as opposed to "not found"). serveWithSEO answers 503 +
+ * Retry-After: a transient DB error must not turn a live URL into a 404 (de-indexes it) or into the SPA shell
+ * with the home's title (a soft 404 with a wrong canonical).
+ */
+export class SeoLookupError extends Error {}
+
+// Minimal boat shape the two category landings read. The DB row satisfies it; with the DB down the same shape
+// is built from the static catalogue, so the page degrades like home and Blanes (static figures) instead of
+// serving a blank shell with the home's title.
+interface LandingBoat {
+  id: string;
+  name: string;
+  capacity: number;
+  isActive: boolean;
+  requiresLicense: boolean;
+  pricing: { [season: string]: { prices?: { [duration: string]: number } } } | null;
+}
+
+function catalogLandingBoats(): LandingBoat[] {
+  return Object.values(BOAT_DATA)
+    .filter((b) => !BASELINE_INACTIVE_BOAT_IDS.includes(b.id))
+    .map((b) => ({
+      id: b.id,
+      name: b.name,
+      capacity: parseInt(b.specifications.capacity, 10) || 0,
+      isActive: true,
+      requiresLicense: boatDataRequiresLicense(b),
+      pricing: b.pricing,
+    }));
+}
+
+async function loadLandingBoats(): Promise<LandingBoat[]> {
+  try {
+    return await storage.getAllBoats();
+  } catch (err) {
+    logger.warn("seo: getAllBoats failed, category landing uses the static catalogue", { error: err instanceof Error ? err.message : String(err) });
+    return catalogLandingBoats();
+  }
 }
 
 async function resolveMeta(pathname: string, lang: LangCode): Promise<ResolvedPage | null> {
@@ -2653,7 +2955,11 @@ async function resolveMeta(pathname: string, lang: LangCode): Promise<ResolvedPa
     // RD 1188/2025: from 2026-10-01 the titles that promised "sin licencia" tell the truth.
     // Same map as the client's seo-config, so SSR and hydration never diverge.
     const meta = postEraMeta(metaKey, lang, baseMeta);
-    const availableLanguages = Object.keys(pageMeta) as LangCode[];
+    // hreflang only for the locales that are indexable (same rule as computeTranslationIndex and the sitemaps):
+    // pointing alternates at noindex pages whose canonical is the Spanish URL is a contradiction Google ignores.
+    const availableLanguages = (Object.keys(pageMeta) as LangCode[]).filter(
+      (l) => metaKey === "/" || l === "es" || hasStaticTranslation(metaKey, l),
+    );
 
     // Helper: build a BreadcrumbList schema for any page (with @id for entity linking)
     const buildBreadcrumb = (items: Array<{ name: string; url: string }>) => ({
@@ -2705,6 +3011,27 @@ ${internalLinksHtml(lang, ["licensed", "captained", "pricing", "blanes"])}
     const olHtml = (items: string[]): string => `<ol>\n${items.map((i) => `  <li>${esc(i)}</li>`).join("\n")}\n</ol>`;
     const faqSectionHtml = (title: string, pairs: Array<[string, string]>): string =>
       `<h2>${esc(title)}</h2>\n${pairs.map(([q, a]) => `<h3>${esc(q)}</h3>\n<p>${esc(a)}</p>`).join("\n")}`;
+
+    // Activity/occasion landings: the 4 benefit blocks the page shows + its FAQ as h2/h3 + the money links, so a
+    // crawler without JS reads the answers that the FAQPage JSON-LD already declares.
+    const activityBody = (
+      heading: string,
+      summary: string,
+      bullets: string[],
+      ctaLabel: string,
+      faqTitle: string | undefined,
+      faqItems: Array<{ question: string; answer: string }> | undefined,
+    ): string =>
+      [
+        buildLocationBodyFallback(heading, summary, bullets, ctaLabel, internalLinksHtml(lang, ["licensed", "captained", "pricing", "blanes"])),
+        faqItems?.length ? faqSectionHtml(faqTitle ?? "", faqItems.map((f): [string, string] => [f.question, f.answer])) : "",
+      ]
+        .filter(Boolean)
+        .join("\n");
+
+    // Locality landings: the full native body once townBodiesLive() (shared/constants.ts), the short one before.
+    const townBody = async (spec: TownBodySpec, legacy: string): Promise<string> =>
+      townBodiesLive() ? townFullBodyHtml(lang, await loadFaqVars(), spec) : legacy;
 
     // Live FAQ/price variables ({licBaja2h}...) for SSR copy; static catalog figures when the DB is down.
     const loadFaqVars = async (): Promise<FaqVars> => {
@@ -3163,10 +3490,35 @@ ${placeLinksHtml}
         homeCrumb,
         { name: sp.navLabel, url: `${BASE_URL}${getLocalizedPath("tienda", lang)}` },
       ]);
+      const shopBody = [
+        `<h1>${esc(sp.hero.title)}</h1>`,
+        `<p>${esc(sp.hero.subtitle)}</p>`,
+        `<p>${esc(sp.hero.limitedNote)}</p>`,
+        `<h2>${esc(sp.products.tee.name)}</h2>`,
+        `<p>${esc(sp.products.tee.description)}</p>`,
+        `<h2>${esc(sp.products.tote.name)}</h2>`,
+        `<p>${esc(sp.products.tote.description)}</p>`,
+        `<p>${esc(sp.fitNote)}</p>`,
+        bulletsHtml([sp.trust.pickup, sp.trust.shipping, sp.trust.payment]),
+        `<h2>${esc(sp.pack.title)}</h2>`,
+        `<p>${esc(sp.pack.text)}</p>`,
+        `<h2>${esc(sp.designer.title)}</h2>`,
+        `<p>${esc(sp.designer.text)}</p>`,
+        `<h2>${esc(sp.delivery.title)}</h2>`,
+        `<h3>${esc(sp.delivery.pickupTitle)}</h3>\n<p>${esc(sp.delivery.pickupText)}</p>`,
+        `<h3>${esc(sp.delivery.pickupLauraTitle)}</h3>\n<p>${esc(sp.delivery.pickupLauraText)}</p>`,
+        `<h3>${esc(sp.delivery.shippingTitle)}</h3>\n<p>${esc(sp.delivery.shippingText)}</p>`,
+        `<h2>${esc(sp.faqTitle)}</h2>`,
+        ...sp.faq.map((f) => `<h3>${esc(f.q)}</h3>\n<p>${esc(f.a)}</p>`),
+        `<h2>${esc(sp.boatCta.title)}</h2>`,
+        `<p>${esc(sp.boatCta.text)}</p>`,
+        internalLinksHtml(lang, ["home", "licensed", "captained", "pricing", "blanes"]),
+      ].join("\n");
       return {
         meta,
         jsonLd: { "@context": "https://schema.org", "@graph": [...products, shopFaq, breadcrumb] },
         availableLanguages,
+        bodyFallback: shopBody,
       };
     }
 
@@ -3426,7 +3778,7 @@ ${renderList(activitatumPicksBySlot("rainyDay") as (keyof typeof ACTIVITATUM_PIC
       return { meta, jsonLd: { "@context": "https://schema.org", "@graph": [{ ...faqPage, speakable }, breadcrumb] }, availableLanguages, bodyFallback: faqBodyFallback };
     }
 
-    // /testimonios - LocalBusiness with AggregateRating + individual Reviews
+    // /testimonios - LocalBusiness with AggregateRating only; the real GBP reviews go in the body
     else if (metaKey === "/testimonios") {
       const aggregateRating = buildAggregateRating();
       const localBusiness: Record<string, unknown> = {
@@ -3446,35 +3798,41 @@ ${renderList(activitatumPicksBySlot("rainyDay") as (keyof typeof ACTIVITATUM_PIC
         aggregateRating,
         image: `${BASE_URL}/og-image.webp`,
       };
-      // Fetch individual reviews from DB for rich Review schema
-      const reviews: Array<Record<string, unknown>> = [];
-      try {
-        const testimonialsData = await storage.getTestimonials();
-        if (testimonialsData && testimonialsData.length > 0) {
-          const topReviews = testimonialsData.slice(0, 10); // Top 10 reviews for schema
-          topReviews.forEach((t: Record<string, unknown>) => {
-            reviews.push({
-              "@type": "Review",
-              reviewRating: {
-                "@type": "Rating",
-                ratingValue: String((t.rating as number) || 5),
-                bestRating: "5",
-                worstRating: "1",
-              },
-              author: { "@type": "Person", name: (t.name as string) || "Cliente" },
-              reviewBody: (t.text as string) || (t.comment as string) || "",
-              datePublished: t.createdAt ? new Date(t.createdAt as string).toISOString().split("T")[0] : `${SEASON_YEAR}-01-01`,
-              publisher: { "@type": "Organization", name: "Costa Brava Rent a Boat" },
-              itemReviewed: { "@type": "LocalBusiness", "@id": `${BASE_URL}/#organization` },
-            });
-          });
-          localBusiness.review = reviews;
-        }
-      } catch {
-        // Fall back to aggregate only
-      }
+      // No individual Review entries in the JSON-LD: Google's review-snippet guidelines exclude reviews a business
+      // publishes about itself (embedded GBP widgets included), and the client page already emits aggregate only.
+      // The reviews themselves go in the body, attributed to Google, from the SAME source as the client page
+      // (the GBP sync behind /api/business-stats). They used to come from the `testimonials` table (seed rows) and
+      // were read with the wrong field names, so every Review had the author "Cliente".
       const breadcrumb = buildBreadcrumb([homeCrumb, { name: isEn ? "Reviews" : "Opiniones", url: `${BASE_URL}/testimonios` }]);
-      return { meta, jsonLd: { "@context": "https://schema.org", "@graph": [localBusiness, breadcrumb] }, availableLanguages };
+      const tp = (I18N_BY_LANG[lang] ?? i18nEs).testimonios ?? i18nEs.testimonios!;
+      const gbp = getCurrentStats();
+      const gbpReviews = gbp.reviews.filter((r) => r.text && r.text.trim().length > 0);
+      const reviewDate = (r: { publishTime: string | null; relativeTime?: string | null }): string => {
+        if (r.publishTime) {
+          try {
+            return new Date(r.publishTime).toLocaleDateString(lang, { month: "long", year: "numeric", timeZone: "Europe/Madrid" });
+          } catch {
+            /* fall through to the relative text */
+          }
+        }
+        return r.relativeTime ?? "";
+      };
+      const reviewsT = (I18N_BY_LANG[lang] ?? i18nEs).reviews;
+      const summaryLine = `${BUSINESS_RATING_STR} · ${BUSINESS_REVIEW_COUNT_STR} ${reviewsT?.opinions ?? ""} ${reviewsT?.googleReviews ?? ""}`.replace(/\s+/g, " ").trim();
+      const bodyFallback = [
+        `<h1>${esc(tp.hero.title)}</h1>`,
+        `<p>${esc(tp.hero.subtitle)}</p>`,
+        `<p><a href="${esc(GBP_PROFILE_URL)}">${esc(summaryLine)}</a></p>`,
+        `<h2>${esc(tp.intro.title)}</h2>`,
+        `<p>${esc(tp.intro.paragraph1)}</p>`,
+        `<p>${esc(tp.intro.paragraph2)}</p>`,
+        ...gbpReviews.map(
+          (r) =>
+            `<figure>\n<blockquote cite="${esc(GBP_PROFILE_URL)}">${esc(r.text)}</blockquote>\n<figcaption>${esc(r.author || "Google")}${reviewDate(r) ? `, ${esc(reviewDate(r))}` : ""}, ${r.rating}/5</figcaption>\n</figure>`,
+        ),
+        internalLinksHtml(lang, ["home", "licensed", "captained", "blanes", "pricing"]),
+      ].filter(Boolean).join("\n");
+      return { meta, jsonLd: { "@context": "https://schema.org", "@graph": [localBusiness, breadcrumb] }, availableLanguages, bodyFallback };
     }
 
     // /alquiler-barcos-blanes - TouristDestination + FAQPage for Blanes
@@ -3669,7 +4027,7 @@ ${renderList(activitatumPicksBySlot("rainyDay") as (keyof typeof ACTIVITATUM_PIC
           : "Navega desde Blanes hasta Lloret de Mar. Con la Licencia de Navegación (curso de 1 día) nuestras lanchas llegan a Santa Cristina en 25 min y recorren toda la costa de Lloret; sin título, sales con patrón. Desde 175€ por 2 horas, hasta 7 personas."),
         getSegmentPriceRange("fleet"),
       );
-      const lloretBodyFallback = buildLocationBodyFallback(
+      const lloretLegacyBody = buildLocationBodyFallback(
         eraCopy(isEn ? "Boat Rental in Lloret de Mar (license-free, from Blanes)" : "Alquiler de Barcos en Lloret de Mar (sin licencia, desde Blanes)", isEn ? "Boat Rental in Lloret de Mar (from Blanes, licence in 1 day or skipper)" : "Alquiler de Barcos en Lloret de Mar (desde Blanes, con titulín o patrón)"),
         eraCopy(isEn
           ? "Sail from Blanes to Lloret de Mar in 25 minutes with a license-free boat (2-mile zone reaches Fenals Beach). Licensed boats explore the full Lloret coastline including Cala Banys and Santa Cristina. Rentals from 70€/hour, up to 7 people, fuel included on license-free boats."
@@ -3692,6 +4050,18 @@ ${renderList(activitatumPicksBySlot("rainyDay") as (keyof typeof ACTIVITATUM_PIC
               "Cala Sa Forcanera — paraíso del snorkel en la ruta",
             ],
         isEn ? "Book via WhatsApp +34 611 500 372" : "Reserva por WhatsApp +34 611 500 372",
+      );
+      const lpLloret = (I18N_BY_LANG[lang] ?? i18nEs).locationPages.lloret;
+      const lloretBodyFallback = await townBody(
+        {
+          heading: lpLloret.hero.title,
+          summary: lpLloret.hero.subtitle,
+          blocks: lloretBlocks(lpLloret.sections ?? {}),
+          faqItems: lpLloret.faqItems,
+          cta: lpLloret.sections?.ctaButton,
+          links: TOWN_LINKS.filter((k) => k !== "lloret"),
+        },
+        lloretLegacyBody,
       );
       // La oficina de Carabela también para los crawlers: es la página que responde a
       // "alquiler barco Lloret" y la IA tiene que leer que se reserva en Lloret y se sale de Blanes.
@@ -3847,7 +4217,7 @@ ${renderList(activitatumPicksBySlot("rainyDay") as (keyof typeof ACTIVITATUM_PIC
       const breadcrumb = buildBreadcrumb([homeCrumb, { name: isEn ? "Boats near Malgrat de Mar" : "Barcos cerca de Malgrat de Mar", url: `${BASE_URL}/alquiler-barcos-malgrat-de-mar` }]);
       const lpMalgrat = (I18N_BY_LANG[lang] ?? i18nEs).locationPages.malgrat;
       const secMalgrat = lpMalgrat?.sections;
-      const bodyFallback = buildTownBody(
+      const legacyBody = buildTownBody(
         lpMalgrat?.hero?.title ?? destination.name,
         lpMalgrat?.hero?.subtitle ?? destination.description,
         ([
@@ -3858,6 +4228,7 @@ ${renderList(activitatumPicksBySlot("rainyDay") as (keyof typeof ACTIVITATUM_PIC
         ] as Array<[string | undefined, string | undefined]>),
         secMalgrat?.ctaButton ?? (isEn ? "Book via WhatsApp" : "Reserva por WhatsApp"),
       );
+      const bodyFallback = await townBody({ heading: lpMalgrat?.hero?.title ?? destination.name, summary: lpMalgrat?.hero?.subtitle ?? destination.description, blocks: townBlocksA(secMalgrat ?? {}), faqItems: lpMalgrat?.faqItems, cta: secMalgrat?.ctaButton, links: TOWN_LINKS }, legacyBody);
       return { meta, jsonLd: { "@context": "https://schema.org", "@graph": [service, destination, faq, breadcrumb] }, availableLanguages, bodyFallback };
     }
 
@@ -3922,7 +4293,7 @@ ${renderList(activitatumPicksBySlot("rainyDay") as (keyof typeof ACTIVITATUM_PIC
       const breadcrumb = buildBreadcrumb([homeCrumb, { name: isEn ? "Boats near Santa Susanna" : "Barcos cerca de Santa Susanna", url: `${BASE_URL}/alquiler-barcos-santa-susanna` }]);
       const lpSanta = (I18N_BY_LANG[lang] ?? i18nEs).locationPages.santaSusanna;
       const secSanta = lpSanta?.sections;
-      const bodyFallback = buildTownBody(
+      const legacyBody = buildTownBody(
         lpSanta?.hero?.title ?? destination.name,
         lpSanta?.hero?.subtitle ?? destination.description,
         ([
@@ -3933,6 +4304,7 @@ ${renderList(activitatumPicksBySlot("rainyDay") as (keyof typeof ACTIVITATUM_PIC
         ] as Array<[string | undefined, string | undefined]>),
         secSanta?.ctaButton ?? (isEn ? "Book via WhatsApp" : "Reserva por WhatsApp"),
       );
+      const bodyFallback = await townBody({ heading: lpSanta?.hero?.title ?? destination.name, summary: lpSanta?.hero?.subtitle ?? destination.description, blocks: townBlocksA(secSanta ?? {}), faqItems: lpSanta?.faqItems, cta: secSanta?.ctaButton, links: TOWN_LINKS }, legacyBody);
       return { meta, jsonLd: { "@context": "https://schema.org", "@graph": [service, destination, faq, breadcrumb] }, availableLanguages, bodyFallback };
     }
 
@@ -4008,7 +4380,7 @@ ${renderList(activitatumPicksBySlot("rainyDay") as (keyof typeof ACTIVITATUM_PIC
       const breadcrumb = buildBreadcrumb([homeCrumb, { name: isEn ? "Boats near Calella" : "Barcos cerca de Calella", url: `${BASE_URL}/alquiler-barcos-calella` }]);
       const lpCalella = (I18N_BY_LANG[lang] ?? i18nEs).locationPages.calella;
       const secCalella = lpCalella?.sections;
-      const bodyFallback = buildTownBody(
+      const legacyBody = buildTownBody(
         lpCalella?.hero?.title ?? destination.name,
         lpCalella?.hero?.subtitle ?? destination.description,
         ([
@@ -4019,12 +4391,13 @@ ${renderList(activitatumPicksBySlot("rainyDay") as (keyof typeof ACTIVITATUM_PIC
         ] as Array<[string | undefined, string | undefined]>),
         secCalella?.ctaButton ?? (isEn ? "Book via WhatsApp" : "Reserva por WhatsApp"),
       );
+      const bodyFallback = await townBody({ heading: lpCalella?.hero?.title ?? destination.name, summary: lpCalella?.hero?.subtitle ?? destination.description, blocks: townBlocksA(secCalella ?? {}), faqItems: lpCalella?.faqItems, cta: secCalella?.ctaButton, links: TOWN_LINKS }, legacyBody);
       return { meta, jsonLd: { "@context": "https://schema.org", "@graph": [service, destination, faq, breadcrumb] }, availableLanguages, bodyFallback };
     }
 
     // /barcos-sin-licencia - ItemList of license-free boats (dynamic from DB)
     else if (metaKey === "/barcos-sin-licencia") {
-      const allBoats = await storage.getAllBoats();
+      const allBoats = await loadLandingBoats();
       const noLicenseBoats = allBoats
         // The captained excursion and the jet ski / eFoil rows also carry
         // requiresLicense=false in the DB: they are not self-drive licence-free boats.
@@ -4161,7 +4534,7 @@ ${schoolSmall ? `<p><a href="${esc(schoolSmall.url)}" rel="noopener">${esc(schoo
     // HowTo are built FROM the same i18n keys the page renders, so schema and
     // visible content cannot drift.
     else if (metaKey === "/barcos-con-licencia") {
-      const allBoatsLic = await storage.getAllBoats();
+      const allBoatsLic = await loadLandingBoats();
       // The captained excursion also stores requiresLicense (the captain's, not
       // the client's) — keep it out of the self-drive list.
       const licensedBoats = allBoatsLic
@@ -4446,7 +4819,7 @@ ${nl.boatClub ? `<p>${esc(nl.boatClub.text)} <a href="${esc(getLocalizedPath("bo
         })),
       };
       const breadcrumb = buildBreadcrumb([homeCrumb, { name: heading, url: `${BASE_URL}${metaKey}` }]);
-      const sunsetBodyFallback = buildLocationBodyFallback(
+      const sunsetBodyFallback = activityBody(
         heading,
         summary,
         [
@@ -4456,6 +4829,8 @@ ${nl.boatClub ? `<p>${esc(nl.boatClub.text)} <a href="${esc(getLocalizedPath("bo
           `${su.whyTemperatureTitle} — ${su.whyTemperatureDesc}`,
         ],
         su.ctaWhatsApp ?? heading,
+        su.faqTitle,
+        su.faqItems,
       );
       return { meta, jsonLd: { "@context": "https://schema.org", "@graph": [service, faq, breadcrumb] }, availableLanguages, bodyFallback: sunsetBodyFallback };
     }
@@ -4476,7 +4851,7 @@ ${nl.boatClub ? `<p>${esc(nl.boatClub.text)} <a href="${esc(getLocalizedPath("bo
         })),
       };
       const breadcrumb = buildBreadcrumb([homeCrumb, { name: heading, url: `${BASE_URL}${metaKey}` }]);
-      const fishingBodyFallback = buildLocationBodyFallback(
+      const fishingBodyFallback = activityBody(
         heading,
         summary,
         [
@@ -4486,6 +4861,8 @@ ${nl.boatClub ? `<p>${esc(nl.boatClub.text)} <a href="${esc(getLocalizedPath("bo
           `${fsh.whySeasonTitle} — ${fsh.whySeasonDesc}`,
         ],
         fsh.ctaWhatsApp ?? heading,
+        fsh.faqTitle,
+        fsh.faqItems,
       );
       return { meta, jsonLd: { "@context": "https://schema.org", "@graph": [service, faq, breadcrumb] }, availableLanguages, bodyFallback: fishingBodyFallback };
     }
@@ -4506,7 +4883,7 @@ ${nl.boatClub ? `<p>${esc(nl.boatClub.text)} <a href="${esc(getLocalizedPath("bo
         })),
       };
       const breadcrumb = buildBreadcrumb([homeCrumb, { name: heading, url: `${BASE_URL}${metaKey}` }]);
-      const familiesBodyFallback = buildLocationBodyFallback(
+      const familiesBodyFallback = activityBody(
         heading,
         summary,
         [
@@ -4516,6 +4893,8 @@ ${nl.boatClub ? `<p>${esc(nl.boatClub.text)} <a href="${esc(getLocalizedPath("bo
           `${fa.whyFlexTitle} — ${fa.whyFlexDesc}`,
         ],
         fa.ctaWhatsApp ?? heading,
+        fa.faqTitle,
+        fa.faqItems,
       );
       return { meta, jsonLd: { "@context": "https://schema.org", "@graph": [service, faq, breadcrumb] }, availableLanguages, bodyFallback: familiesBodyFallback };
     }
@@ -4536,7 +4915,7 @@ ${nl.boatClub ? `<p>${esc(nl.boatClub.text)} <a href="${esc(getLocalizedPath("bo
         })),
       };
       const breadcrumb = buildBreadcrumb([homeCrumb, { name: heading, url: `${BASE_URL}${metaKey}` }]);
-      const snorkelBodyFallback = buildLocationBodyFallback(
+      const snorkelBodyFallback = activityBody(
         heading,
         summary,
         [
@@ -4546,6 +4925,8 @@ ${nl.boatClub ? `<p>${esc(nl.boatClub.text)} <a href="${esc(getLocalizedPath("bo
           `${sn.whyNoExpTitle} — ${sn.whyNoExpDesc}`,
         ],
         sn.ctaWhatsApp ?? heading,
+        sn.faqTitle,
+        sn.faqItems,
       );
       return { meta, jsonLd: { "@context": "https://schema.org", "@graph": [service, faq, breadcrumb] }, availableLanguages, bodyFallback: snorkelBodyFallback };
     }
@@ -4704,7 +5085,7 @@ ${nl.boatClub ? `<p>${esc(nl.boatClub.text)} <a href="${esc(getLocalizedPath("bo
         [sec?.whyCard3Title, sec?.whyCard3Desc],
         [sec?.whyCard4Title, sec?.whyCard4Desc],
       ] as Array<[string | undefined, string | undefined]>);
-      const body = buildTownBody(heading, summary, bullets, sec?.ctaButton ?? heading);
+      const body = await townBody({ heading, summary, blocks: townBlocksB(sec ?? {}), faqItems: (I18N_BY_LANG[lang] ?? i18nEs).locationPages.tordera?.faqItems, cta: sec?.ctaButton, links: TOWN_LINKS }, buildTownBody(heading, summary, bullets, sec?.ctaButton ?? heading));
       return { meta, jsonLd: { "@context": "https://schema.org", "@graph": [service, breadcrumb] }, availableLanguages, bodyFallback: body };
     }
 
@@ -4719,7 +5100,7 @@ ${nl.boatClub ? `<p>${esc(nl.boatClub.text)} <a href="${esc(getLocalizedPath("bo
         [sec?.whyCard3Title, sec?.whyCard3Desc],
         [sec?.whyCard4Title, sec?.whyCard4Desc],
       ] as Array<[string | undefined, string | undefined]>);
-      const body = buildTownBody(heading, summary, bullets, sec?.ctaButton ?? heading);
+      const body = await townBody({ heading, summary, blocks: townBlocksB(sec ?? {}), faqItems: (I18N_BY_LANG[lang] ?? i18nEs).locationPages.palafolls?.faqItems, cta: sec?.ctaButton, links: TOWN_LINKS }, buildTownBody(heading, summary, bullets, sec?.ctaButton ?? heading));
       return { meta, jsonLd: { "@context": "https://schema.org", "@graph": [service, breadcrumb] }, availableLanguages, bodyFallback: body };
     }
 
@@ -4787,7 +5168,7 @@ ${nl.boatClub ? `<p>${esc(nl.boatClub.text)} <a href="${esc(getLocalizedPath("bo
         [sec?.whyCard3Title, sec?.whyCard3Desc],
         [sec?.whyCard4Title, sec?.whyCard4Desc],
       ] as Array<[string | undefined, string | undefined]>);
-      const body = buildTownBody(heading, summary, bullets, sec?.ctaButton ?? heading);
+      const body = await townBody({ heading, summary, blocks: townBlocksB(sec ?? {}), faqItems: (I18N_BY_LANG[lang] ?? i18nEs).locationPages.pineda?.faqItems, cta: sec?.ctaButton, links: TOWN_LINKS }, buildTownBody(heading, summary, bullets, sec?.ctaButton ?? heading));
       return { meta, jsonLd: { "@context": "https://schema.org", "@graph": [service, destination, faq, breadcrumb] }, availableLanguages, bodyFallback: body };
     }
 
@@ -4833,23 +5214,13 @@ ${nl.boatClub ? `<p>${esc(nl.boatClub.text)} <a href="${esc(getLocalizedPath("bo
         "@type": "SpeakableSpecification",
         cssSelector: ["h1", "h2", "h3", "[data-speakable]"],
       };
-      return { meta, jsonLd: { "@context": "https://schema.org", "@graph": [itemList, howTo, breadcrumb, speakable] }, availableLanguages };
+      return { meta, jsonLd: { "@context": "https://schema.org", "@graph": [itemList, howTo, breadcrumb, speakable] }, availableLanguages, bodyFallback: routesBodyHtml(lang) };
     }
 
     // /sobre-nosotros y /glosario: meta propia + h1 y texto para crawlers sin JS. Sin JSON-LD
     // propio a propósito (el cliente lo emite al hidratar; fuera del alcance de esta pasada).
     else if (metaKey === "/sobre-nosotros") {
-      const bodyFallback = `
-<h1>Sobre Costa Brava Rent a Boat</h1>
-<p>Costa Brava Rent a Boat es una empresa familiar de alquiler de barcos con base en el Puerto de Blanes (Girona). Alquilamos lanchas con titulación y organizamos excursiones con patrón por la Costa Brava.</p>
-<p>
-  <a href="${BASE_URL}${getLocalizedPath("home", "es")}">Inicio</a> ·
-  <a href="${BASE_URL}${getLocalizedPath("categoryLicensed", "es")}">Barcos con licencia</a> ·
-  <a href="${BASE_URL}${getLocalizedPath("categoryCaptained", "es")}">Barco con patrón</a> ·
-  <a href="${BASE_URL}${getLocalizedPath("pricing", "es")}">Precios</a>
-</p>
-      `.trim();
-      return { meta, availableLanguages, bodyFallback };
+      return { meta, availableLanguages, bodyFallback: aboutBodyHtml(lang) };
     }
 
     else if (metaKey === "/glosario") {
@@ -4879,7 +5250,10 @@ ${NAUTICAL_GLOSSARY_ES.map((t) => `  <li>${esc(t.term)}: ${esc(t.definition)}</l
         about: { "@type": "LocalBusiness", "@id": `${BASE_URL}/#organization` },
       };
       const breadcrumb = buildBreadcrumb([homeCrumb, { name: isEn ? "Gallery" : "Galeria", url: `${BASE_URL}/galeria` }]);
-      return { meta, jsonLd: { "@context": "https://schema.org", "@graph": [gallery, breadcrumb] }, availableLanguages };
+      // The page is a photo wall (photos come from /api/gallery): its text is the title and subtitle.
+      const galleryT = (I18N_BY_LANG[lang] ?? i18nEs).gallery;
+      const galleryBody = [`<h1>${esc(galleryT.title)}</h1>`, `<p>${esc(galleryT.subtitle)}</p>`, internalLinksHtml(lang, ["home", "licensed", "captained", "pricing", "blanes"])].join("\n");
+      return { meta, jsonLd: { "@context": "https://schema.org", "@graph": [gallery, breadcrumb] }, availableLanguages, bodyFallback: galleryBody };
     }
 
     // /tarjetas-regalo - Product schema for gift cards
@@ -4903,7 +5277,21 @@ ${NAUTICAL_GLOSSARY_ES.map((t) => `  <li>${esc(t.term)}: ${esc(t.definition)}</l
         image: `${BASE_URL}/og-image.webp`,
       };
       const breadcrumb = buildBreadcrumb([homeCrumb, { name: isEn ? "Gift Cards" : "Tarjetas Regalo", url: `${BASE_URL}/tarjetas-regalo` }]);
-      return { meta, jsonLd: { "@context": "https://schema.org", "@graph": [product, breadcrumb] }, availableLanguages };
+      const gc = (I18N_BY_LANG[lang] ?? i18nEs).giftCards;
+      const giftBody = [
+        `<h1>${esc(gc.title)}</h1>`,
+        `<p>${esc(gc.subtitle)}</p>`,
+        `<h2>${esc(gc.whyTitle)}</h2>`,
+        `<p>${esc(gc.whyP1)}</p>`,
+        `<p>${esc((gc.whyP2 ?? "").replace("{count}", String((await loadFaqVars()).fleetCount)))}</p>`,
+        `<p>${esc(gc.whyP3)}</p>`,
+        `<h2>${esc(gc.faqTitle)}</h2>`,
+        ...(gc.faqItems ?? []).map((f: { question: string; answer: string }) => `<h3>${esc(f.question)}</h3>\n<p>${esc(f.answer)}</p>`),
+        `<h2>${esc(gc.ctaTitle)}</h2>`,
+        `<p>${esc(gc.ctaSubtitle)}</p>`,
+        internalLinksHtml(lang, ["home", "licensed", "captained", "pricing", "blanes"]),
+      ].join("\n");
+      return { meta, jsonLd: { "@context": "https://schema.org", "@graph": [product, breadcrumb] }, availableLanguages, bodyFallback: giftBody };
     }
 
     // /precios - FAQPage + OfferCatalog for pricing page
@@ -4973,10 +5361,12 @@ ${NAUTICAL_GLOSSARY_ES.map((t) => `  <li>${esc(t.term)}: ${esc(t.definition)}</l
             priceCurrency: "EUR",
             priceSpecification: {
               "@type": "UnitPriceSpecification",
-              price: 150,
+              // Live low-season price of the 2-hour block (loadFaqVars: DB, static catalogue if the DB is down).
+              // It used to say 150 EUR per hour, a figure that never existed.
+              price: (await loadFaqVars()).licBaja2h,
               priceCurrency: "EUR",
-              unitText: "hour",
-              description: isEn ? "Low season starting price" : "Precio desde temporada baja",
+              referenceQuantity: { "@type": "QuantitativeValue", value: 2, unitCode: "HUR" },
+              description: isEn ? "Low season starting price for a 2-hour block" : "Precio desde temporada baja, bloque de 2 horas",
             },
             availability: "https://schema.org/InStock",
           },
@@ -5203,7 +5593,7 @@ ${internalLinksHtml(lang, ["licensed", "captained", "pricing", "blanes"])}
         intro,
         getSegmentPriceRange("fleet"),
       );
-      const costaBravaBodyFallback = buildLocationBodyFallback(
+      const costaBravaLegacyBody = buildLocationBodyFallback(
         heroTitle,
         intro,
         [
@@ -5214,6 +5604,19 @@ ${internalLinksHtml(lang, ["licensed", "captained", "pricing", "blanes"])}
           `${cb.sections.calaBravaName} — ${firstSentence(cb.sections.calaBravaDesc)}`,
         ],
         cb.sections.ctaButton,
+      );
+      const costaBravaBodyFallback = await townBody(
+        {
+          heading: heroTitle,
+          summary: intro,
+          blocks: costaBravaBlocks(cb.sections),
+          faqItems: (["experience", "distance", "weather", "pets"] as const)
+            .map((k) => ({ question: cb.faq?.[`${k}Q`] ?? "", answer: cb.faq?.[`${k}A`] ?? "" }))
+            .filter((f) => f.question && f.answer),
+          cta: cb.sections.ctaButton,
+          links: TOWN_LINKS,
+        },
+        costaBravaLegacyBody,
       );
       return { meta, jsonLd: { "@context": "https://schema.org", "@graph": [service, destination, faq, breadcrumb] }, availableLanguages, bodyFallback: costaBravaBodyFallback };
     }
@@ -5246,7 +5649,28 @@ ${internalLinksHtml(lang, ["licensed", "captained", "pricing", "blanes"])}
         publisher: { "@type": "Organization", name: "Costa Brava Rent a Boat" },
       };
       const breadcrumb = buildBreadcrumb([homeCrumb, { name: "Blog", url: `${BASE_URL}${getLocalizedPath("blog", lang)}` }]);
-      return { meta, jsonLd: { "@context": "https://schema.org", "@graph": [collectionPage, breadcrumb] }, availableLanguages };
+      // Index of the posts: the links are what lets a crawler without JS reach the articles, and the excerpts
+      // are the citable text. The client paginates 8 per page; the shell lists the 30 most recent in one go.
+      const bp = (I18N_BY_LANG[lang] ?? i18nEs).blogPage ?? i18nEs.blogPage!;
+      let postItems = "";
+      try {
+        const allPosts = await storage.getAllBlogPosts();
+        const recent = allPosts
+          .filter((post) => post.isPublished)
+          .sort((a, b) => new Date(b.publishedAt ?? 0).getTime() - new Date(a.publishedAt ?? 0).getTime())
+          .slice(0, 30);
+        postItems = `<ul>\n${recent
+          .map((post) => {
+            const title = ((post.titleByLang ?? {}) as Record<string, string>)[lang] || post.title;
+            const excerpt = ((post.excerptByLang ?? {}) as Record<string, string>)[lang] || post.excerpt || "";
+            return `  <li><a href="${esc(getLocalizedPath("blogDetail", lang, { slug: post.slug }))}">${esc(title)}</a>${excerpt ? `: ${esc(excerpt)}` : ""}</li>`;
+          })
+          .join("\n")}\n</ul>`;
+      } catch (err) {
+        logger.warn("seo: blog index without post list (getAllBlogPosts failed)", { error: err instanceof Error ? err.message : String(err) });
+      }
+      const blogBody = [`<h1>${esc(bp.title)}</h1>`, `<p>${esc(bp.subtitle)}</p>`, postItems, internalLinksHtml(lang, ["home", "licensed", "captained", "pricing", "blanes"])].filter(Boolean).join("\n");
+      return { meta, jsonLd: { "@context": "https://schema.org", "@graph": [collectionPage, breadcrumb] }, availableLanguages, bodyFallback: blogBody };
     }
 
     // Social Boat landing — FAQPage + body fallback from t.sharedSailing so
@@ -5271,6 +5695,11 @@ ${internalLinksHtml(lang, ["licensed", "captained", "pricing", "blanes"])}
 <ul>
 ${ss.chips.map((c: string) => `  <li>${esc(c)}</li>`).join("\n")}
 </ul>
+<p>${esc(ss.hero.scarcity)}</p>
+<h2>${esc(ss.form.title)}</h2>
+<p>${esc(ss.form.subtitle)}</p>
+<h2>${esc(ss.faqTitle)}</h2>
+${ss.faq.map((f: { q: string; a: string }) => `<h3>${esc(f.q)}</h3>\n<p>${esc(f.a)}</p>`).join("\n")}
 <p><a href="https://wa.me/34611500372">${esc(ss.hero.cta)}</a></p>
       `.trim();
       return { meta, jsonLd: { "@context": "https://schema.org", "@graph": [breadcrumb, faqSchema] }, availableLanguages, bodyFallback };
@@ -5387,6 +5816,35 @@ ${internalLinksHtml(lang, [`activity:${matrixCombo.occasion.routeKey}`, MATRIX_L
         };
       }
       return { meta, availableLanguages };
+    }
+
+    // Legal texts (t.legalPages) and the /destinos index (it renders the routes page): body only, no own JSON-LD.
+    const legalKey = LEGAL_PAGE_KEYS[metaKey];
+    if (legalKey) return { meta, availableLanguages, bodyFallback: legalBodyHtml(lang, legalKey) };
+    if (metaKey === "/garantias") return { meta, availableLanguages, bodyFallback: garantiasBodyHtml(lang) };
+    if (metaKey === "/destinos") {
+      const dests = await storage.getAllDestinations().catch(() => []);
+      const destList = dests.length
+        ? `<nav aria-label="${esc((I18N_BY_LANG[lang] ?? i18nEs).footer?.destinations ?? "")}">\n<ul>\n${dests
+            .map((d) => `<li><a href="${esc(getLocalizedPath("destinationDetail", lang, { slug: d.slug }))}">${esc(d.name)}</a></li>`)
+            .join("\n")}\n</ul>\n</nav>`
+        : "";
+      return { meta, availableLanguages, bodyFallback: [routesBodyHtml(lang), destList].filter(Boolean).join("\n") };
+    }
+    if (metaKey === "/condiciones-generales") {
+      // The page is Spanish for every language (hardcoded JSX): the shared constants it renders (cancellation bullets,
+      // guarantee disclaimer, insurance scope) are its quotable core. Mirror only what CondicionesGenerales.tsx renders.
+      const cgBody = [
+        "<h1>Condiciones Generales del Alquiler</h1>",
+        "<h2>Cancelaciones y cambios</h2>",
+        bulletsHtml(CANCELLATION_TERMS_BULLETS_ES),
+        `<p>${esc(COMMERCIAL_GUARANTEE_DISCLAIMER_ES)}</p>`,
+        "<h2>Seguro</h2>",
+        `<p>${esc(INSURANCE_SCOPE_ES)}</p>`,
+        `<p>${esc(INSURANCE_SEATS_LIMIT_ES)}</p>`,
+        `<p><a href="${esc(getLocalizedPath("termsConditions", "es"))}">${esc(i18nEs.legalPages!.terms.heroTitle)}</a></p>`,
+      ].join("\n");
+      return { meta, availableLanguages, bodyFallback: cgBody };
     }
 
     return { meta, availableLanguages };
@@ -5599,8 +6057,8 @@ ${bd.whatToBringItems.map((i) => `  <li>${esc(i)}</li>`).join("\n")}
 
         return { meta, jsonLd, lcpPreload, hasTranslation: true, bodyFallback };
       }
-    } catch {
-      // fall through
+    } catch (err) {
+      throw new SeoLookupError(`boat ${boatId}: ${err instanceof Error ? err.message : String(err)}`);
     }
   }
 
@@ -5691,33 +6149,34 @@ ${bd.whatToBringItems.map((i) => `  <li>${esc(i)}</li>`).join("\n")}
         const lcpPreload: LcpPreload | undefined = post.featuredImage
           ? { href: post.featuredImage }
           : undefined;
-        // SSR body fallback for AI crawlers — emit headline + excerpt + first
-        // ~250 words of content stripped of markdown so non-JS crawlers receive
-        // the citable text. React hydration replaces this on load.
-        const stripMd = (s: string) =>
-          s
-            .replace(/```[\s\S]*?```/g, " ")
-            .replace(/`([^`]+)`/g, "$1")
-            .replace(/!\[[^\]]*\]\([^)]+\)/g, "")
-            .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
-            .replace(/[#*_>~]/g, " ")
-            .replace(/\s+/g, " ")
-            .trim();
-        const plainContent = stripMd(localizedContent || "");
-        const firstWords = plainContent.split(" ").slice(0, 250).join(" ");
+        // SSR body for crawlers without JS (prod has no prerender, so this IS what GPTBot, ClaudeBot and
+        // PerplexityBot read): the WHOLE post as HTML, with h2/h3, lists and links. It used to be the first 250
+        // words stripped of markdown (20 % of a 1,467-word post, cut mid-sentence) while the JSON-LD declared
+        // wordCount 1467. Links go through the same normaliser as blog-detail.tsx.
+        const blogLinkHref = (href: string): string | null => {
+          const normalized = normalizeBlogHref(href, lang);
+          return normalized ? (retiredBoatTarget(normalized) ?? normalized) : null;
+        };
         const excerptText = localizedExcerpt ? esc(localizedExcerpt) : "";
+        const updatedAt = post.updatedAt || post.publishedAt;
+        const updatedLabel = ((I18N_BY_LANG[lang] ?? i18nEs).lastUpdated ?? i18nEs.lastUpdated)?.label ?? "";
+        const updatedHtml = updatedAt
+          ? `<p>${esc(updatedLabel)}: <time datetime="${esc(new Date(updatedAt).toISOString().slice(0, 10))}">${esc(new Date(updatedAt).toLocaleDateString(lang, { year: "numeric", month: "long", day: "numeric", timeZone: "Europe/Madrid" }))}</time></p>`
+          : "";
         const bodyFallback = `
 <article>
   <h1>${esc(localizedTitle)}</h1>
   ${excerptText ? `<p><strong>${excerptText}</strong></p>` : ""}
-  <p>${esc(firstWords)}…</p>
+  ${updatedHtml}
+${markdownToHtml(localizedContent || "", blogLinkHref)}
+  ${internalLinksHtml(lang, ["home", "licensed", "captained", "pricing", "blanes"])}
   <p><a href="https://wa.me/34611500372">+34 611 500 372</a></p>
 </article>
         `.trim();
         return { meta, jsonLd, hasTranslation: hasBlogTranslation, nativeOverride, lcpPreload, bodyFallback };
       }
-    } catch {
-      // fall through
+    } catch (err) {
+      throw new SeoLookupError(`blog post: ${err instanceof Error ? err.message : String(err)}`);
     }
   }
 
@@ -5790,8 +6249,8 @@ ${internalLinksHtml(lang, ["destinations", "licensed", "captained", "blanes", "p
 
         return { meta, jsonLd: { "@context": "https://schema.org", "@graph": [touristAttraction, breadcrumb] }, bodyFallback };
       }
-    } catch {
-      // fall through
+    } catch (err) {
+      throw new SeoLookupError(`destination ${slug}: ${err instanceof Error ? err.message : String(err)}`);
     }
   }
 
@@ -6031,9 +6490,29 @@ export async function serveWithSEO(
     } else {
       // Dynamic content routes that resolveMeta couldn't match
       // are genuinely non-existent — return 404 to avoid soft 404 indexing issues.
-      // Match both new /:lang/(blog|barco|destinos)/:slug and legacy /(blog|barco|destinos)/:slug
-      const isDynamicContentRoute = /^(\/[a-z]{2})?\/(blog|barco|destinos)\/[\w-]+$/.test(pathname);
+      // Any language: /es/barco/x, /en/boat/x, /fr/bateau/x, /de/boot/x... and legacy /(blog|barco|destinos)/x.
+      const isDynamicContentRoute = isDynamicContentPath(pathname);
       const status = isDynamicContentRoute ? 404 : (isValidSPARoute(pathname) ? 200 : 404);
+
+      // App screens (login, account, CRM, booking, cancel link): valid for the SPA but never search results.
+      // Same shell, robots=noindex both in the meta and in the header.
+      if (status === 200 && isAppPagePath(pathname)) {
+        try {
+          const appHtml = (await getBaseHtml(distPath))
+            .replace(/<html lang="[^"]*">/, `<html lang="${esc(lang)}">`)
+            .replace(/<meta name="robots" content="[^"]*">/, `<meta name="robots" content="noindex, nofollow">`)
+            .replace(/<link rel="canonical" href="[^"]*">/, "");
+          res.status(200);
+          res.set("Content-Type", "text/html; charset=utf-8");
+          res.set("Content-Language", lang);
+          res.set("Cache-Control", "no-cache");
+          res.set("X-Robots-Tag", "noindex, nofollow");
+          res.send(appHtml);
+          return;
+        } catch {
+          // Fall through to the raw shell below.
+        }
+      }
 
       // On 404, inject lang-aware meta + noindex so crawlers don't index the
       // soft-404 under the Spanish homepage title (which was the old behaviour
@@ -6064,8 +6543,19 @@ export async function serveWithSEO(
 
       res.status(status).sendFile(path.resolve(distPath, "index.html"));
     }
-  } catch {
+  } catch (err) {
     const parsedUrl = new URL(req.originalUrl, "http://localhost");
+    // A failed lookup on a boat, post or destination URL is a TEMPORARY error: 503 + Retry-After, never cached.
+    // (404 would de-index a live URL; the raw shell at 200 would be a soft 404 with the home's title.)
+    if (err instanceof SeoLookupError || isDynamicContentPath(parsedUrl.pathname)) {
+      logger.error("seo: content lookup failed, answering 503", { path: parsedUrl.pathname, error: err instanceof Error ? err.message : String(err) });
+      res.status(503);
+      res.set("Retry-After", "120");
+      res.set("Cache-Control", "no-store");
+      res.set("X-Robots-Tag", "noindex");
+      res.sendFile(path.resolve(distPath, "index.html"), { cacheControl: false });
+      return;
+    }
     const status = isValidSPARoute(parsedUrl.pathname) ? 200 : 404;
     res.status(status).sendFile(path.resolve(distPath, "index.html"));
   }

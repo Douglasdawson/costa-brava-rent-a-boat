@@ -239,6 +239,36 @@ export function isValidLang(lang: string): lang is LangCode {
 // Keys whose slugs are data (blog posts, destinations) or app screens: never "foreign".
 const FOREIGN_SLUG_EXEMPT_KEYS: readonly PageKey[] = ["crm", "blog", "blogDetail", "destinations", "destinationDetail"];
 
+// Keys whose /:lang/:slug/:param URL is CONTENT read from the DB (a boat, a post, a destination).
+// "blog" and "destinations" are listed because resolveSlug() returns them before the detail keys.
+const CONTENT_DETAIL_KEYS: readonly PageKey[] = ["boatDetail", "blogDetail", "blog", "destinationDetail", "destinations"];
+
+/**
+ * True for /:lang/:contentSlug/:param in ANY language (/en/boat/x, /fr/bateau/x, /de/boot/x...) and for the
+ * legacy unprefixed /(blog|barco|destinos)/:param. When the server cannot resolve one of these it is a real
+ * 404: answering 200 with the SPA shell is a soft 404 carrying the home's title and canonical.
+ */
+export function isDynamicContentPath(pathname: string): boolean {
+  const segments = pathname.split("/").filter(Boolean);
+  const rest = segments.length > 0 && isValidLang(segments[0]) ? segments.slice(1) : segments;
+  if (rest.length !== 2) return false;
+  return !!getReverseMap().get(rest[0])?.some((e) => CONTENT_DETAIL_KEYS.includes(e.pageKey));
+}
+
+// Screens of the app (account, CRM, booking, cancel link): never search results.
+const APP_PAGE_KEYS: readonly PageKey[] = ["login", "crm", "myAccount", "clientDashboard", "booking", "onboarding", "cancel"];
+const LEGACY_APP_SEGMENTS: readonly string[] = ["login", "crm", "mi-cuenta", "client", "booking", "onboarding", "cancel"];
+
+/** True for /:lang/login|mi-cuenta|crm|booking|onboarding|cancel[/...] in any language and their unprefixed legacy forms. */
+export function isAppPagePath(pathname: string): boolean {
+  const segments = pathname.split("/").filter(Boolean);
+  const prefixed = segments.length > 0 && isValidLang(segments[0]);
+  const first = (prefixed ? segments[1] : segments[0]) ?? "";
+  if (!first) return false;
+  if (!prefixed) return LEGACY_APP_SEGMENTS.includes(first);
+  return !!getReverseMap().get(first)?.some((e) => APP_PAGE_KEYS.includes(e.pageKey));
+}
+
 /**
  * True when /:lang/:slug[/param] uses a slug that exists ONLY in other languages
  * (/fr/alquiler-barcos-tossa-de-mar, /de/barco/excursion-privada): the same content

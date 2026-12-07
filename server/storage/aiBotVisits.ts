@@ -68,9 +68,20 @@ export async function selfTestAiBotVisits(): Promise<{ ok: boolean; error?: stri
   }
 }
 
+// The panel measures how bots crawl OUR content. Scanners that probe /.env, /wp-login... with a spoofed bot
+// User-Agent were inflating every number, so reads count only content paths (language routes, home, llms*,
+// robots, index.html, sitemaps, ai-context, .well-known). The raw export below keeps every row.
+const CONTENT_PATH_RE = "^/($|(es|en|ca|fr|de|nl|it|ru)(/|$)|llms|robots\\.txt|index\\.html|sitemap|api/ai-context|\\.well-known/)";
+const contentPath = sql`${aiBotVisits.path} ~ ${CONTENT_PATH_RE}`;
+
+/** robots.txt control tokens: no crawler sends them as a User-Agent, so a hit with this name is a spoofed UA. */
+export const ROBOTS_CONTROL_TOKENS: readonly string[] = ["Google-Extended", "Applebot-Extended"];
+
 export interface MonthlyBotCount {
   botName: string;
   visits: number;
+  /** True for robots.txt control tokens (Google-Extended, Applebot-Extended): not a real crawler. */
+  isToken: boolean;
 }
 
 /**
@@ -85,10 +96,10 @@ export async function getBotVisitsByBot(days = 30): Promise<MonthlyBotCount[]> {
       visits: visitCount,
     })
     .from(aiBotVisits)
-    .where(gte(aiBotVisits.timestamp, since))
+    .where(and(gte(aiBotVisits.timestamp, since), contentPath))
     .groupBy(aiBotVisits.botName)
     .orderBy(desc(visitCount));
-  return rows;
+  return rows.map((r) => ({ ...r, isToken: ROBOTS_CONTROL_TOKENS.includes(r.botName) }));
 }
 
 export interface TopPath {
@@ -108,7 +119,7 @@ export async function getTopBotPaths(days = 30, limit = 20): Promise<TopPath[]> 
       visits: visitCount,
     })
     .from(aiBotVisits)
-    .where(gte(aiBotVisits.timestamp, since))
+    .where(and(gte(aiBotVisits.timestamp, since), contentPath))
     .groupBy(aiBotVisits.path)
     .orderBy(desc(visitCount))
     .limit(limit);
@@ -204,7 +215,7 @@ export async function getBotLanguageDistribution(days = 30): Promise<LangShare[]
       visits: visitCount,
     })
     .from(aiBotVisits)
-    .where(gte(aiBotVisits.timestamp, since))
+    .where(and(gte(aiBotVisits.timestamp, since), contentPath))
     .groupBy(aiBotVisits.botName, aiBotVisits.lang)
     .orderBy(desc(visitCount));
   return rows;
@@ -234,6 +245,7 @@ export async function getBotLastSeen(): Promise<BotLastSeen[]> {
       visits7d: sql<number>`count(*) filter (where ${aiBotVisits.timestamp} >= ${since7})::int`.as("visits7d"),
     })
     .from(aiBotVisits)
+    .where(contentPath)
     .groupBy(aiBotVisits.botName);
   return rows;
 }

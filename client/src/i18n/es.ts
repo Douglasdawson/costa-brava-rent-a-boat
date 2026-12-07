@@ -1848,6 +1848,7 @@ export const es: Translations = {
         subtitle:
           "Alquiler de barcos directo en el Puerto de Blanes. Desde el 1 de octubre de 2026 alquilas con la Licencia de Navegación (se saca en 1 día, sin examen) o sales con patrón: barcos para 6-7 personas y excursión privada para hasta 6. Parking gratuito a 100 m del amarre. Desde aquí navegas a Sa Palomera (5 min), Cala Sant Francesc (8 min), Cala Treumal (15 min), Lloret de Mar (15-25 min) y Tossa de Mar (30-45 min).",
         badgePort: "Puerto de Blanes",
+        priceFrom: "Desde",
         badgeCapacity: "Hasta 7 personas",
         badgeDuration: "2h-8h duración",
         imageAlt: "Cala de aguas turquesas cerca del Puerto de Blanes, punto de salida de la flota",
@@ -2476,6 +2477,7 @@ export const es: Translations = {
         subtitle:
           "Descubre las mejores calas y playas de la Costa Brava a bordo de nuestros barcos. Salidas desde el Puerto de Blanes, en el corazón de la costa catalana. Desde el 1 de octubre de 2026 alquilas con la Licencia de Navegación (se saca en 1 día, sin examen) o sales con patrón.",
         badgePort: "Puerto de Blanes",
+        priceFrom: "Desde",
         badgeCapacity: "Hasta 7 personas",
         badgeLicense: "Con titulín o con patrón",
       },
@@ -6514,9 +6516,10 @@ export const es: Translations = {
   boatClubPage: {
     seoTitle: "Boat Club en Blanes (Costa Brava): navega con cuota mensual",
     seoDescription:
-      "Club de navegación en el Puerto de Blanes con cuota mensual. Navega por la Costa Brava con amarre y mantenimiento incluidos. Lista de espera gratuita.",
+      "Club de barcos por suscripción en el Puerto de Blanes: cuota mensual desde 220 €, amarre y mantenimiento incluidos. Lista de espera gratuita.",
     navLabel: "Boat Club",
     hero: {
+      priceFrom: "Desde",
       eyebrow: "Puerto de Blanes · Costa Brava",
         title: "Boat Club en Blanes. ¡Navega sin comprar barco!",
         subtitle:

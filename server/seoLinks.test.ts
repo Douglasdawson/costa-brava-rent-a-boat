@@ -43,8 +43,11 @@ import express from "express";
 import request from "supertest";
 import { serveWithSEO, LICENSED_BOAT_IDS, CAPTAINED_BOAT_ID } from "./seoInjector";
 import { redirectMiddleware } from "./seo/redirects";
-import { getLocalizedPath } from "../shared/i18n-routes";
+import { getLocalizedPath, getSchoolHubPath } from "../shared/i18n-routes";
 import { INSURANCE_SCOPE_ES } from "../shared/businessProfile";
+import { BOAT_CLUB_MONTHLY_EUR } from "../shared/boatClubPricing";
+import { SCHOOL_GUIDES, schoolGuideLinks } from "../shared/schoolGuides";
+import { schoolBlogPosts } from "./seeds/blogSchoolSeed";
 import { es } from "../client/src/i18n/es";
 import { en } from "../client/src/i18n/en";
 import { ca } from "../client/src/i18n/ca";
@@ -159,7 +162,11 @@ describe("internal links in the SSR body (8 languages)", () => {
     }
     expect(targets.size).toBeGreaterThan(40);
     const bad: string[] = [];
+    // The school guides are blog rows in the DB (seeded after deploy): they cannot answer 200 in this
+    // DB-less run. Their links are asserted in "the school guides moved to the blog" and checked on prod.
+    const dbOnly = new Set(["es", "ca", "en"].flatMap((l) => schoolGuideLinks(l).map((g) => g.href)));
     for (const t of targets) {
+      if (dbOnly.has(t)) continue;
       const r = await get(t);
       if (r.status !== 200) bad.push(`${t} -> ${r.status}`);
     }
@@ -276,5 +283,99 @@ describe("boat pages: 300+ words and localised insurance/fuel text", () => {
     expect(s).toMatch(/accidentes para los ocupantes/);
     expect(s).toMatch(/plazas homologado/);
     expect(s).not.toMatch(/todo riesgo/i);
+  });
+});
+
+// The three verticals (rental, Boat Club, Escola Nàutica) and Costa Brava used to be islands for the
+// JS-less crawler: the home linked neither the school hub nor Costa Brava, the hub only the pillar and
+// the home, and the club linked no hub. The hub exists only in es/ca/en (404 elsewhere, so no link there).
+describe("cross-vertical links in the SSR body", () => {
+  const HUB_LANGS: LangCode[] = ["es", "ca", "en"];
+  const linksOf = async (path: string) => internalPaths(fallbackOf((await get(path)).text));
+  for (const lang of LANGS) {
+    const hub = getSchoolHubPath(lang);
+    it(`${lang}: home, Blanes and the club link Costa Brava${hub ? " and the school hub" : ", no hub link"}`, async () => {
+      const cb = getLocalizedPath("locationCostaBrava", lang);
+      for (const page of ["home", "locationBlanes", "boatClub"] as const) {
+        const links = await linksOf(getLocalizedPath(page, lang));
+        expect(links, `${page} -> costaBrava`).toContain(cb);
+        if (hub) expect(links, `${page} -> hub`).toContain(hub);
+        else for (const l of links) expect(l, `${page} must not link a missing hub`).not.toMatch(/escuela-nautica|escola-nautica|nautical-school/);
+      }
+      expect(await linksOf(getLocalizedPath("locationBlanes", lang))).toContain(getLocalizedPath("boatClub", lang));
+    });
+  }
+  for (const lang of HUB_LANGS) {
+    it(`${lang}: the school hub links the rental landings and the club`, async () => {
+      const links = await linksOf(getSchoolHubPath(lang) as string);
+      for (const key of ["home", "navigationLicense", "categoryLicensed", "locationBlanes", "locationLloret", "locationCostaBrava", "boatClub"] as const) {
+        expect(links, key).toContain(getLocalizedPath(key, lang));
+      }
+    });
+  }
+});
+
+describe("JSON-LD of the landings the cross-vertical work touched", () => {
+  interface LdNode {
+    "@type"?: string;
+    url?: string;
+    offers?: { itemListElement: Array<{ price: number; priceCurrency: string; availability: string }> };
+    itemListElement?: Array<{ item?: string }>;
+  }
+  const graphOf = async (path: string): Promise<LdNode[]> => {
+    const html = (await get(path)).text;
+    const blocks = [...html.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
+    return blocks.flatMap((b) => (Array.isArray(b["@graph"]) ? b["@graph"] : [b])) as LdNode[];
+  };
+
+  for (const lang of LANGS) {
+    it(`${lang}: Boat Club Service carries one offer per plan at BOAT_CLUB_MONTHLY_EUR`, async () => {
+      const service = (await graphOf(getLocalizedPath("boatClub", lang))).find((n) => n["@type"] === "Service");
+      const offers = (service?.offers ?? []) as unknown as Array<{ price: number; priceCurrency: string }>;
+      expect(offers.map((o) => o.price)).toEqual([...BOAT_CLUB_MONTHLY_EUR]);
+      for (const o of offers) expect(o.priceCurrency).toBe("EUR");
+    });
+
+    it(`${lang}: Blanes FAQPage schema is the visible FAQ (every question is in the body)`, async () => {
+      const path = getLocalizedPath("locationBlanes", lang);
+      const html = (await get(path)).text;
+      const body = html.replace(/<script type="application\/ld\+json"[\s\S]*?<\/script>/g, "").replace(/&amp;/g, "&").replace(/&#39;|&#x27;/g, "'").replace(/&quot;/g, '"');
+      const faq = (await graphOf(path)).find((n) => n["@type"] === "FAQPage") as unknown as { mainEntity: Array<{ name: string }> };
+      expect(faq.mainEntity.length).toBeGreaterThan(3);
+      for (const q of faq.mainEntity) expect(body, `${lang}: ${q.name}`).toContain(q.name);
+    });
+
+    it(`${lang}: Blanes and Costa Brava schema URLs carry the language prefix (no 301 hop)`, async () => {
+      for (const key of ["locationBlanes", "locationCostaBrava"] as const) {
+        const path = getLocalizedPath(key, lang);
+        const nodes = await graphOf(path);
+        const urls = nodes.flatMap((n) => [n.url, ...(n.itemListElement ?? []).map((i) => i.item)]).filter((u): u is string => typeof u === "string" && /alquiler-barcos-(blanes|costa-brava)$/.test(u));
+        for (const u of urls) expect(u, `${key} ${lang}`).toBe(`https://www.costabravarentaboat.com${path}`);
+      }
+    });
+  }
+});
+
+describe("the school guides moved to the blog", () => {
+  for (const lang of ["es", "ca", "en"] as const) {
+    it(`${lang}: the hub body links every guide and each guide links back to the hub`, async () => {
+      const html = (await get(getSchoolHubPath(lang))).text;
+      for (const g of schoolGuideLinks(lang)) expect(html, g.href).toContain(`href="${g.href}"`);
+      const pillar = (await get(getLocalizedPath("navigationLicense", lang))).text;
+      for (const g of schoolGuideLinks(lang)) expect(pillar, `pillar ${g.href}`).toContain(`href="${g.href}"`);
+      const hub = getSchoolHubPath(lang);
+      for (const post of schoolBlogPosts) {
+        const content = (post.contentByLang as Record<string, string>)[lang];
+        expect(content, `${post.slug} ${lang}`).toContain(`](${hub})`);
+      }
+    });
+  }
+
+  it("seed and shared list agree on slugs and es titles", () => {
+    expect(schoolBlogPosts.map((p) => p.slug)).toEqual(SCHOOL_GUIDES.map((g) => g.slug));
+    for (const g of SCHOOL_GUIDES) {
+      const post = schoolBlogPosts.find((p) => p.slug === g.slug);
+      expect(post?.title).toBe(g.title.es);
+    }
   });
 });

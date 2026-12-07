@@ -5267,9 +5267,10 @@ export const fr: Translations = {
   boatClubPage: {
     seoTitle: "Boat Club à Blanes (Costa Brava) : cotisation mensuelle",
     seoDescription:
-      "Club nautique dans le port de Blanes avec cotisation mensuelle. Naviguez sur la Costa Brava, amarrage et entretien inclus. Liste d'attente gratuite.",
+      "Club de bateaux par abonnement au port de Blanes : cotisation mensuelle dès 220 €, amarrage et entretien inclus. Liste d'attente gratuite.",
     navLabel: "Boat Club",
     hero: {
+      priceFrom: "Dès",
       eyebrow: "Port de Blanes · Costa Brava",
         title: "Boat Club à Blanes. Naviguez sans acheter de bateau !",
         subtitle:
@@ -5883,6 +5884,7 @@ export const fr: Translations = {
         title: 'Location de Bateaux à Blanes',
         subtitle: "Location de bateaux directement au port de Blanes. Depuis le 1er octobre 2026, vous louez avec la Licencia de Navegación (s'obtient en 1 jour, sans examen) ou partez avec un skipper : bateaux pour 6-7 personnes et excursion privée jusqu'à 6. Parking gratuit à 100 m de l'amarrage. D'ici vous naviguez vers Sa Palomera (5 min), Cala Sant Francesc (8 min), Cala Treumal (15 min), Lloret de Mar (15-25 min) et Tossa de Mar (30-45 min).",
         badgePort: 'Port de Blanes',
+        priceFrom: 'À partir de',
         badgeCapacity: 'Jusqu\'à 7 personnes',
         badgeDuration: 'Durée 2h-8h',
         imageAlt: 'Crique aux eaux turquoise près du Port de Blanes, point de départ de la flotte',
@@ -6378,6 +6380,7 @@ export const fr: Translations = {
         title: 'Location de Bateaux sur la Costa Brava',
         subtitle: "Découvrez les plus belles criques et plages de la Costa Brava à bord de nos bateaux. Départs du port de Blanes, au cœur de la côte catalane. Depuis le 1er octobre 2026, vous louez avec la Licencia de Navegación (s'obtient en 1 jour, sans examen) ou partez avec un skipper.",
         badgePort: 'Port de Blanes',
+        priceFrom: 'À partir de',
         badgeCapacity: 'Jusqu\'à 7 personnes',
         badgeLicense: 'Avec titulín ou skipper',
       },

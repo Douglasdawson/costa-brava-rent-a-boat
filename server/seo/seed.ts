@@ -88,6 +88,23 @@ const TRACKED_KEYWORDS: Array<{
   { keyword: "alquiler barco con titulin", language: "es", cluster: "titulin", intent: "transactional" },
   { keyword: "alquiler lancha blanes titulin", language: "es", cluster: "titulin", intent: "transactional" },
   { keyword: "bootsführerschein spanien", language: "de", cluster: "titulin", intent: "informational" },
+  // Boat Club cluster (2026-12-07): the club went live on 2026-12-03 and had no keyword measuring it.
+  // "club nautico" is another entity (a marina), so it is left out on purpose.
+  { keyword: "boat club blanes", language: "es", cluster: "boat-club", intent: "commercial" },
+  { keyword: "boat club costa brava", language: "es", cluster: "boat-club", intent: "commercial" },
+  { keyword: "club de barcos costa brava", language: "es", cluster: "boat-club", intent: "commercial" },
+  { keyword: "navegar sin comprar barco", language: "es", cluster: "boat-club", intent: "informational" },
+  { keyword: "alquiler de barco por suscripcion", language: "es", cluster: "boat-club", intent: "commercial" },
+  { keyword: "boat club girona", language: "es", cluster: "boat-club", intent: "commercial" },
+  { keyword: "boat club spain", language: "en", cluster: "boat-club", intent: "commercial" },
+  // School cluster (2026-12-07): the six guides now live in the blog and the hub is the course page.
+  { keyword: "curso licencia de navegacion blanes", language: "es", cluster: "escuela", intent: "transactional" },
+  { keyword: "curso titulin blanes", language: "es", cluster: "escuela", intent: "transactional" },
+  { keyword: "licencia de navegacion con 16 años", language: "es", cluster: "escuela", intent: "informational" },
+  { keyword: "reconocimiento psicofisico nautico", language: "es", cluster: "escuela", intent: "informational" },
+  { keyword: "licencia pnb o per", language: "es", cluster: "escuela", intent: "informational" },
+  { keyword: "licencia de navegacion sin examen", language: "es", cluster: "escuela", intent: "informational" },
+  { keyword: "quien puede dar las practicas de la licencia de navegacion", language: "es", cluster: "escuela", intent: "informational" },
 ];
 
 export async function seedTrackedKeywords(): Promise<void> {

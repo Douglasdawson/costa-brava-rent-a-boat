@@ -7,7 +7,7 @@ import { SEO } from "@/components/SEO";
 import RelatedContent from "@/components/RelatedContent";
 import { PlansComparison } from "@/components/boat-club/PlansComparison";
 import { CostPerOuting } from "@/components/boat-club/CostPerOuting";
-import { boatClubOffersJsonLd } from "@shared/boatClubPricing";
+import { BOAT_CLUB_MONTHLY_EUR, boatClubOffersJsonLd } from "@shared/boatClubPricing";
 import { BUSINESS_RATING_STR, BUSINESS_REVIEW_COUNT_STR, GBP_PROFILE_URL } from "@shared/businessProfile";
 import BoatClubWaitlistModal from "@/components/BoatClubWaitlistModal";
 import { MobileStickyBar } from "@/components/MobileStickyBar";
@@ -209,6 +209,12 @@ export default function BoatClubPage() {
                   {s.ctaWhatsapp}
                 </button>
               </div>
+              <p className="mt-4 max-w-[46ch] text-sm text-primary-foreground/90 text-pretty dark:text-foreground/90 sm:text-base lg:text-primary-foreground/80 lg:dark:text-foreground/80">
+                <span className="font-semibold">
+                  {s.hero.priceFrom} {BOAT_CLUB_MONTHLY_EUR[0]} € {s.plans[0]?.per}
+                </span>
+                {s.ctaNote ? `. ${s.ctaNote}` : null}
+              </p>
             </div>
           </div>
         </section>

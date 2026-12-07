@@ -5265,9 +5265,10 @@ export const nl: Translations = {
   boatClubPage: {
     seoTitle: "Boat Club in Blanes (Costa Brava): varen met maandbijdrage",
     seoDescription:
-      "Vaarclub in de haven van Blanes met maandbijdrage. Vaar langs de Costa Brava, ligplaats en onderhoud inbegrepen. Gratis wachtlijst.",
+      "Boot-club met abonnement in de haven van Blanes: maandbijdrage vanaf 220 €, ligplaats en onderhoud inbegrepen. Gratis wachtlijst.",
     navLabel: "Boat Club",
     hero: {
+      priceFrom: "Vanaf",
       eyebrow: "Haven van Blanes · Costa Brava",
         title: "Boat Club in Blanes. Varen zonder een boot te kopen!",
         subtitle:
@@ -5881,6 +5882,7 @@ export const nl: Translations = {
         title: 'Bootverhuur in Blanes',
         subtitle: "Bootverhuur direct in de haven van Blanes. Sinds 1 oktober 2026 huur je met de Licencia de Navegación (te halen in 1 dag, zonder examen) of vaar je met een schipper: boten voor 6-7 personen en een privétocht voor maximaal 6. Gratis parkeren op 100 m van de ligplaats. Vanaf hier vaar je naar Sa Palomera (5 min), Cala Sant Francesc (8 min), Cala Treumal (15 min), Lloret de Mar (15-25 min) en Tossa de Mar (30-45 min).",
         badgePort: 'Haven van Blanes',
+        priceFrom: 'Vanaf',
         badgeCapacity: 'Tot 7 personen',
         badgeDuration: '2-8 uur',
         imageAlt: 'Baai met turquoise water bij de haven van Blanes, vertrekpunt van de vloot',
@@ -6376,6 +6378,7 @@ export const nl: Translations = {
         title: 'Bootverhuur aan de Costa Brava',
         subtitle: "Ontdek de mooiste baaien en stranden van de Costa Brava aan boord van onze boten. Vertrek vanuit de haven van Blanes, in het hart van de Catalaanse kust. Sinds 1 oktober 2026 huur je met de Licencia de Navegación (te halen in 1 dag, zonder examen) of vaar je met een schipper.",
         badgePort: 'Haven van Blanes',
+        priceFrom: 'Vanaf',
         badgeCapacity: 'Tot 7 personen',
         badgeLicense: 'Met titulín of schipper',
       },

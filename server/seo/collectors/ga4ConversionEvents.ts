@@ -27,6 +27,9 @@ const TRACKED_EVENTS = [
   "whatsapp_click",
   "phone_click",
   "generate_lead",
+  // Waitlists of the other two verticals: their own events so they never count as rental leads.
+  "boat_club_waitlist_lead",
+  "school_waitlist_signup",
   // Wizard funnel: the client has been pushing these to the dataLayer for a
   // while, but they only ever lived in GA4 (whose GTM config is outside this
   // repo and can't be verified from here). Landing them in our own table is

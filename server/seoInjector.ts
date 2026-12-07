@@ -30,6 +30,7 @@ import { getFleetStats, getSegmentPriceRange } from "./lib/fleetStatsCache";
 import { getShopStats } from "./lib/shopStatsCache";
 import { ACTIVITATUM_PICKS, activitatumPicksBySlot, activitatumTopicUrl, activitatumUrl } from "../shared/activitatumLinks";
 import { CARABELA, COASTRENT_DOMAIN, COASTRENT_ORG_ID, carabelaOpen, carabelaPosJsonLd, coastrentUrl, type CoastrentSurface } from "../shared/coastrentLinks";
+import { SCHOOL_GUIDES_HEADING, isSchoolGuideLang, schoolGuideLinks } from "../shared/schoolGuides";
 import { ESCOLA_NAUTICA_DOMAIN, SCHOOL_MAILBOX, escolaNauticaHandoff, escolaNauticaHubLinks } from "../shared/escolaNauticaLinks";
 import { ESCOLA_NAUTICA_HUB_LANGS, escolaNauticaHubCopy, schoolHubJsonLd } from "../shared/escolaNauticaHub";
 import { SEASON_YEAR, eraCopy, isLicenseFreeEraActive, townBodiesLive } from "../shared/constants";
@@ -214,7 +215,7 @@ function jetskiProductLabel(product: JetSkiProduct, lang: LangCode): string {
 // (that goes through escolaNauticaHandoff, only es/ca/en).
 // ---------------------------------------------------------------------------
 export type InternalLinkKey =
-  | "home" | "destinations" | "licensed" | "captained" | "titulin" | "boatClub" | "pricing" | "blanes" | "lloret" | "tossa" | "costaBrava"
+  | "home" | "destinations" | "licensed" | "captained" | "titulin" | "boatClub" | "school" | "pricing" | "blanes" | "lloret" | "tossa" | "costaBrava"
   | `boat:${string}`
   | `activity:${"activitySnorkel" | "activityFamilies" | "activitySunset" | "activityFishing"}`;
 
@@ -238,6 +239,8 @@ function internalLink(lang: LangCode, key: InternalLinkKey): { href: string; lab
     case "lloret": return { href: getLocalizedPath("locationLloret", lang), label: t.locationPages?.lloret?.hero?.title ?? "" };
     case "costaBrava": return { href: getLocalizedPath("locationCostaBrava", lang), label: t.locationPages?.costaBrava?.hero?.title ?? "" };
     case "tossa": return { href: getLocalizedPath("locationTossa", lang), label: t.categoryLicensed?.linksTossa ?? "" };
+    // Escola Nàutica hub: only es/ca/en have one (escolaNauticaHubLinks is null elsewhere, so the label is empty and the link is dropped).
+    case "school": { const hub = escolaNauticaHubLinks(lang); return { href: hub?.url ?? "", label: hub ? (escolaNauticaHubCopy(lang)?.crumbHub ?? "") : "" }; }
     default: {
       if (key.startsWith("activity:")) {
         const page = key.slice("activity:".length) as "activitySnorkel" | "activityFamilies" | "activitySunset" | "activityFishing";
@@ -361,7 +364,15 @@ function buildBoatClubStaticMeta(): Partial<Record<LangCode, SEOMeta>> {
   const out: Partial<Record<LangCode, SEOMeta>> = {};
   for (const lang of Object.keys(I18N_BY_LANG) as LangCode[]) {
     const sp = (I18N_BY_LANG[lang] ?? i18nEs).boatClubPage;
-    out[lang] = { title: sp.seoTitle, description: sp.seoDescription };
+    // ogImage mirrors OG_IMAGE of client/src/pages/boat-club.tsx (1920x1071): without it the SSR shell
+    // kept the site default and link previews of the club page showed a generic picture.
+    out[lang] = {
+      title: sp.seoTitle,
+      description: sp.seoDescription,
+      ogImage: "/images/boat-club/boat-club-blanes-hero.webp",
+      ogImageWidth: 1920,
+      ogImageHeight: 1071,
+    };
   }
   return out;
 }
@@ -2819,7 +2830,7 @@ function townFullBodyHtml(lang: LangCode, vars: FaqVars, spec: TownBodySpec): st
 }
 
 // Money links of a locality landing (Tossa last, never the retired licence-free category).
-const TOWN_LINKS: InternalLinkKey[] = ["licensed", "captained", "titulin", "pricing", "blanes", "lloret", "tossa"];
+const TOWN_LINKS: InternalLinkKey[] = ["licensed", "captained", "titulin", "pricing", "blanes", "lloret", "tossa", "costaBrava", "boatClub", "school"];
 
 type TownSections = Record<string, string | undefined>;
 const pairsOf = (s: TownSections, keys: string[], descSuffix = "Desc"): TownPair[] => keys.map((k) => [s[k], s[`${k}${descSuffix}`]]);
@@ -3381,6 +3392,9 @@ ${internalLinksHtml(lang, ["licensed", "captained", "pricing", "blanes"])}
         { href: `${BASE_URL}${getLocalizedPath("locationBlanes", lang)}`, label: lpHome?.blanes?.hero?.title },
         { href: `${BASE_URL}${getLocalizedPath("locationLloret", lang)}`, label: lpHome?.lloret?.hero?.title },
         { href: `${BASE_URL}${getLocalizedPath("locationTossa", lang)}`, label: lpHome?.tossa?.hero?.title },
+        { href: `${BASE_URL}${getLocalizedPath("locationCostaBrava", lang)}`, label: lpHome?.costaBrava?.hero?.title },
+        // The school hub (es/ca/en): the tile and the footer point at the titulín pillar, so the hub had no inbound link from the home.
+        { href: `${BASE_URL}${escolaNauticaHubLinks(lang)?.url ?? ""}`, label: escolaNauticaHubLinks(lang) ? escolaNauticaHubCopy(lang)?.crumbHub : undefined },
         { href: `${BASE_URL}${getLocalizedPath("routes", lang)}`, label: tHome.breadcrumbs?.routes },
         { href: `${BASE_URL}${getLocalizedPath("blog", lang)}`, label: tHome.breadcrumbs?.blog },
       ];
@@ -3634,6 +3648,7 @@ ${(sp.faq ?? []).map((f) => `<h3>${esc(f.q)}</h3>\n<p>${linkMarked(f.a, licenseH
 <p>
 ${(["locationBlanes", "categoryLicensed", "categoryCaptained", "navigationLicense"] as const).map((key, i) => `  <a href="${BASE_URL}${getLocalizedPath(key, lang)}">${esc(t.relatedContent?.items?.boatClub?.[i]?.title ?? "")}</a>`).join(" ·\n")}
 </p>
+${internalLinksHtml(lang, ["costaBrava", "school"])}
       `.trim();
 
       return {
@@ -3890,7 +3905,7 @@ ${renderList(activitatumPicksBySlot("rainyDay") as (keyof typeof ACTIVITATUM_PIC
         description: isEn
           ? eraCopy("Rent boats in Blanes Port, the gateway to Costa Brava. 9 boats available with and without license. Explore coves, beaches, and the Mediterranean coast.", "Rent boats in Blanes Port, the gateway to Costa Brava. 9 boats available: powerboats with the Licencia de Navegacion (1-day course) and a private excursion with skipper. Explore coves, beaches, and the Mediterranean coast.")
           : eraCopy("Alquila barcos en el Puerto de Blanes, la puerta de la Costa Brava. 9 embarcaciones disponibles con y sin licencia. Explora calas, playas y la costa mediterránea.", "Alquila barcos en el Puerto de Blanes, la puerta de la Costa Brava. 9 embarcaciones disponibles: lanchas con Licencia de Navegación (curso de 1 día) y excursión privada con patrón. Explora calas, playas y la costa mediterránea."),
-        url: `${BASE_URL}/alquiler-barcos-blanes`,
+        url: `${BASE_URL}${getLocalizedPath("locationBlanes", lang)}`,
         touristType: [
           { "@type": "Audience", audienceType: isEn ? "Nautical tourists" : "Turistas náuticos" },
           { "@type": "Audience", audienceType: isEn ? "Families with children" : "Familias con ninos" },
@@ -3905,33 +3920,7 @@ ${renderList(activitatumPicksBySlot("rainyDay") as (keyof typeof ACTIVITATUM_PIC
           { "@type": "TouristAttraction", name: "Jardin Botanico Marimurtra", sameAs: "https://en.wikipedia.org/wiki/Marimurtra" },
         ],
       };
-      const faq = {
-        "@type": "FAQPage",
-        mainEntity: [
-          {
-            "@type": "Question",
-            name: isEn ? "Where is the boat rental point in Blanes?" : "Donde esta el punto de alquiler de barcos en Blanes?",
-            acceptedAnswer: { "@type": "Answer", text: isEn
-              ? "Our boats depart from Puerto de Blanes (Blanes Port), located at the end of the promenade near Sa Palomera rock."
-              : "Nuestros barcos salen del Puerto de Blanes, ubicado al final del paseo maritimo junto a la roca de Sa Palomera." },
-          },
-          {
-            "@type": "Question",
-            name: isEn ? "What can I see by boat from Blanes?" : "Que puedo ver en barco desde Blanes?",
-            acceptedAnswer: { "@type": "Answer", text: isEn
-              ? "From Blanes you can explore Sa Palomera, Cala Sant Francesc, Fenals Beach, Lloret de Mar coves, and even reach Tossa de Mar with a licensed boat."
-              : "Desde Blanes puedes explorar Sa Palomera, Cala Sant Francesc, Playa de Fenals, las calas de Lloret de Mar, e incluso llegar a Tossa de Mar con barco con licencia." },
-          },
-          {
-            "@type": "Question",
-            name: isEn ? "Is Blanes a good place to rent a boat?" : "Es Blanes un buen lugar para alquilar un barco?",
-            acceptedAnswer: { "@type": "Answer", text: isEn
-              ? "Yes! Blanes is the gateway to Costa Brava, with calm waters, sheltered port, and proximity to the best coves. Perfect for beginners and experienced sailors."
-              : "Si! Blanes es la puerta de la Costa Brava, con aguas tranquilas, puerto abrigado y proximidad a las mejores calas. Perfecto para principiantes y navegantes experimentados." },
-          },
-        ],
-      };
-      const breadcrumb = buildBreadcrumb([homeCrumb, { name: isEn ? "Boat Rental in Blanes" : "Alquiler Barcos Blanes", url: `${BASE_URL}/alquiler-barcos-blanes` }]);
+      const breadcrumb = buildBreadcrumb([homeCrumb, { name: isEn ? "Boat Rental in Blanes" : "Alquiler Barcos Blanes", url: `${BASE_URL}${getLocalizedPath("locationBlanes", lang)}` }]);
       const service = buildLandingService(
         isEn ? "Boat Rental in Blanes, Costa Brava" : "Alquiler de Barcos en Blanes, Costa Brava",
         isEn
@@ -3960,10 +3949,20 @@ ${renderList(activitatumPicksBySlot("rainyDay") as (keyof typeof ACTIVITATUM_PIC
       const blFaqHtml = (bl.faqItems ?? [])
         .map((item) => `<h3>${esc(blSub(item.question))}</h3>\n<p>${esc(blSub(item.answer))}</p>`)
         .join("\n");
+      // FAQPage = the visible questions (same i18n items and substitution as the body), never a
+      // separate hand-typed trio: the schema used to carry 3 fixed ES/EN items against 9 on the page.
+      const faq = {
+        "@type": "FAQPage",
+        mainEntity: (bl.faqItems ?? []).map((item) => ({
+          "@type": "Question",
+          name: blSub(item.question),
+          acceptedAnswer: { "@type": "Answer", text: blSub(item.answer) },
+        })),
+      };
       const blanesBodyFallback = [
         `<h1>${esc(bl.hero.title)}</h1>`,
         `<p>${esc(blSub(bl.hero.subtitle))}</p>`,
-        internalLinksHtml(lang, ["licensed", "captained", "titulin", "pricing", ...LICENSED_BOAT_IDS.map((id): InternalLinkKey => `boat:${id}`), "lloret", "tossa", "home"]),
+        internalLinksHtml(lang, ["licensed", "captained", "titulin", "pricing", ...LICENSED_BOAT_IDS.map((id): InternalLinkKey => `boat:${id}`), "lloret", "tossa", "costaBrava", "boatClub", "school", "home"]),
         blBlock(bs.whyBlanesTitle, [
           `${bs.strategicLocation}: ${bs.strategicLocationDesc}`,
           `${bs.safePorts}: ${bs.safePortsDesc}`,
@@ -4847,6 +4846,7 @@ ${school && schoolHub ? `<p>${esc(school.body)} <a href="${esc(schoolHub.url)}">
 ${nl.faq.map((f) => `<h3>${esc(f.q)}</h3>\n<p>${esc(f.a)}</p>`).join("\n")}
 ${nl.boatClub ? `<p>${esc(nl.boatClub.text)} <a href="${esc(getLocalizedPath("boatClub", lang))}">${esc(nl.boatClub.cta)}</a></p>` : ""}
 <p><a href="https://wa.me/34611500372">${esc(nl.ctaButton ?? nl.hero.title)}</a></p>
+${isSchoolGuideLang(lang) ? `<h2>${esc(SCHOOL_GUIDES_HEADING[lang])}</h2>\n<ul>\n${schoolGuideLinks(lang).map((g) => `  <li><a href="${esc(g.href)}">${esc(g.title)}</a></li>`).join("\n")}\n</ul>` : ""}
       `.trim();
       return { meta, jsonLd: { "@context": "https://schema.org", "@graph": [faqLicense, breadcrumbLicense] }, availableLanguages, bodyFallback: licenseBodyFallback };
     }
@@ -4866,7 +4866,7 @@ ${nl.boatClub ? `<p>${esc(nl.boatClub.text)} <a href="${esc(getLocalizedPath("bo
 <h2>${esc(c.status.title)}</h2>
 <p>${esc(c.status.callout)}</p>
 <p>${esc(c.status.body)}</p>
-${internalLinksHtml(lang, ["titulin", "home"])}
+${internalLinksHtml(lang, ["titulin", "home", "licensed", "blanes", "lloret", "costaBrava", "boatClub"])}
 <h2>${esc(c.course.title)}</h2>
 <p>${esc(c.course.intro)}</p>
 <ol>
@@ -4898,6 +4898,10 @@ ${c.program.conditions.map((x) => `  <li>${esc(x)}</li>`).join("\n")}
 ${faqHtml(c.program.faq, "h4")}
 <h2>${esc(c.faqTitle)}</h2>
 ${faqHtml(c.faq, "h3")}
+<h2>${isSchoolGuideLang(lang) ? esc(SCHOOL_GUIDES_HEADING[lang]) : ""}</h2>
+<ul>
+${schoolGuideLinks(lang).map((g) => `  <li><a href="${esc(g.href)}">${esc(g.title)}</a></li>`).join("\n")}
+</ul>
 <h2 id="lista-de-espera">${esc(c.form.title)}</h2>
 <p>${esc(c.form.intro)}</p>
 <p>${esc(c.program.earlyBird)}</p>
@@ -5623,7 +5627,7 @@ ${internalLinksHtml(lang, ["licensed", "captained", "pricing", "blanes"])}
         "@type": "TouristDestination",
         name: heroTitle,
         description: heroSubtitle,
-        url: `${BASE_URL}/alquiler-barcos-costa-brava`,
+        url: `${BASE_URL}${getLocalizedPath("locationCostaBrava", lang)}`,
         touristType: [
           { "@type": "Audience", audienceType: aud1 },
           { "@type": "Audience", audienceType: aud2 },
@@ -5692,7 +5696,7 @@ ${internalLinksHtml(lang, ["licensed", "captained", "pricing", "blanes"])}
       };
       const breadcrumb = buildBreadcrumb([
         homeCrumb,
-        { name: breadcrumbLabels[lang] ?? breadcrumbLabels.es, url: `${BASE_URL}/alquiler-barcos-costa-brava` },
+        { name: breadcrumbLabels[lang] ?? breadcrumbLabels.es, url: `${BASE_URL}${getLocalizedPath("locationCostaBrava", lang)}` },
       ]);
       const service = buildLandingService(
         `${heroTitle} ${SEASON_YEAR}`,
@@ -5720,7 +5724,7 @@ ${internalLinksHtml(lang, ["licensed", "captained", "pricing", "blanes"])}
             .map((k) => ({ question: cb.faq?.[`${k}Q`] ?? "", answer: cb.faq?.[`${k}A`] ?? "" }))
             .filter((f) => f.question && f.answer),
           cta: cb.sections.ctaButton,
-          links: TOWN_LINKS,
+          links: TOWN_LINKS.filter((k) => k !== "costaBrava"),
         },
         costaBravaLegacyBody,
       );

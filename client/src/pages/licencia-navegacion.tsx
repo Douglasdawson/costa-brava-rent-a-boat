@@ -22,6 +22,7 @@ import { generateHreflangLinks, generateCanonicalUrl, BASE_DOMAIN } from "@/util
 import { generateBreadcrumbSchema, generateFAQSchema } from "@/utils/seo-schemas";
 import { getLocalizedPath } from "@shared/i18n-routes";
 import { escolaNauticaHandoff, escolaNauticaHubLinks } from "@shared/escolaNauticaLinks";
+import { SCHOOL_GUIDES_HEADING, isSchoolGuideLang, schoolGuideLinks } from "@shared/schoolGuides";
 
 const WHATSAPP_NUMBER = "34611500372";
 
@@ -343,6 +344,26 @@ export default function NavigationLicensePage() {
               </Link>
             )}
           </div>
+          {isSchoolGuideLang(language) && (
+            <nav aria-labelledby="titulin-guides-title" className="mx-auto mt-12 max-w-2xl text-left">
+              <h3 id="titulin-guides-title" className="font-heading text-lg font-semibold text-foreground">
+                {SCHOOL_GUIDES_HEADING[language]}
+              </h3>
+              <ul className="mt-3 divide-y divide-border border-y border-border">
+                {schoolGuideLinks(language).map(g => (
+                  <li key={g.slug}>
+                    <Link
+                      href={g.href}
+                      className="block min-h-11 py-3 text-base text-foreground underline-offset-4 hover:underline"
+                      data-testid={`link-titulin-guide-${g.slug}`}
+                    >
+                      {g.title}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          )}
         </Rise>
       </Sheet>
     </PageShell>

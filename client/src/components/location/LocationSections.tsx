@@ -17,6 +17,7 @@ export function LocationHero({
   imageAlt,
   title,
   subtitle,
+  priceLine,
   facts,
   bookLabel,
   onBook,
@@ -26,6 +27,8 @@ export function LocationHero({
   imageAlt?: string;
   title?: string;
   subtitle?: string;
+  /** "From 175 € / 2 h": the price a visitor needs before deciding to press Book. */
+  priceLine?: string;
   facts: Array<string | undefined>;
   bookLabel: string;
   onBook: () => void;
@@ -40,10 +43,19 @@ export function LocationHero({
       media={basePath ? <HeroImage basePath={basePath} alt={imageAlt ?? title ?? ""} /> : undefined}
       title={title}
       subtitle={subtitle}
+      subtitleClassName="max-sm:line-clamp-3 max-sm:text-base"
       facts={facts}
       next={next}
       actions={
         <>
+          {priceLine && (
+            <p
+              className="text-lg font-semibold text-white [text-shadow:0_1px_12px_rgba(0,0,0,0.5)]"
+              data-testid="text-location-hero-price"
+            >
+              {priceLine}
+            </p>
+          )}
           <InteractiveHoverButton
             tone="dark"
             onClick={onBook}

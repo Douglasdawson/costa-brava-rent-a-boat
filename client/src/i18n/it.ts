@@ -5260,9 +5260,10 @@ export const it: Translations = {
   boatClubPage: {
     seoTitle: "Boat Club a Blanes (Costa Brava): naviga con quota mensile",
     seoDescription:
-      "Club nautico nel porto di Blanes con quota mensile. Naviga lungo la Costa Brava con ormeggio e manutenzione inclusi. Lista d'attesa gratuita.",
+      "Club di barche in abbonamento nel porto di Blanes: quota mensile da 220 €, ormeggio e manutenzione inclusi. Lista d'attesa gratuita.",
     navLabel: "Boat Club",
     hero: {
+      priceFrom: "Da",
       eyebrow: "Porto di Blanes · Costa Brava",
         title: "Boat Club a Blanes. Naviga senza comprare una barca!",
         subtitle:
@@ -5875,6 +5876,7 @@ export const it: Translations = {
         title: 'Noleggio Barche a Blanes',
         subtitle: "Noleggio barche direttamente nel porto di Blanes. Dal 1 ottobre 2026 noleggi con la Licencia de Navegación (si ottiene in 1 giorno, senza esame) o esci con uno skipper: barche per 6-7 persone ed escursione privata fino a 6. Parcheggio gratuito a 100 m dall'ormeggio. Da qui navighi verso Sa Palomera (5 min), Cala Sant Francesc (8 min), Cala Treumal (15 min), Lloret de Mar (15-25 min) e Tossa de Mar (30-45 min).",
         badgePort: 'Porto di Blanes',
+        priceFrom: 'Da',
         badgeCapacity: 'Fino a 7 persone',
         badgeDuration: 'Durata 2-8 ore',
         imageAlt: 'Caletta dalle acque turchesi vicino al Porto di Blanes, punto di partenza della flotta',
@@ -6370,6 +6372,7 @@ export const it: Translations = {
         title: 'Noleggio Barche sulla Costa Brava',
         subtitle: "Scopri le cale e le spiagge più belle della Costa Brava a bordo delle nostre barche. Partenze dal porto di Blanes, nel cuore della costa catalana. Dal 1 ottobre 2026 noleggi con la Licencia de Navegación (si ottiene in 1 giorno, senza esame) o esci con uno skipper.",
         badgePort: 'Porto di Blanes',
+        priceFrom: 'Da',
         badgeCapacity: 'Fino a 7 persone',
         badgeLicense: 'Con titulín o skipper',
       },

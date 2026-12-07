@@ -10,9 +10,14 @@ export const LICENSED_LANDING_LASTMOD = "2026-11-24";
 export const CAPTAINED_LANDING_LASTMOD = "2026-11-24";
 export const TITULIN_PILLAR_LASTMOD = "2026-11-24";
 export const TOSSA_LANDING_LASTMOD = "2026-11-24";
+/** Blanes and Costa Brava landings (hero price line, cross-vertical links, FAQ schema): bump by hand on content edits. */
+export const BLANES_LANDING_LASTMOD = "2026-12-08";
+export const COSTA_BRAVA_LANDING_LASTMOD = "2026-12-08";
+/** Boat Club landing (meta, hero price, waitlist form, offers schema). */
+export const BOAT_CLUB_LASTMOD = "2026-12-08";
 
 /** Fecha de la última edición real del contenido de llms.txt / llms-full.txt (8 idiomas): subir a mano al cambiarlos. */
 export const LLMS_CONTENT_LASTMOD = "2026-12-04";
 
 /** Hub de Escola Nàutica Blanes (es/ca/en): subir a mano al cambiar su copy en shared/escolaNauticaHub.ts. */
-export const SCHOOL_HUB_LASTMOD = "2026-12-07";
+export const SCHOOL_HUB_LASTMOD = "2026-12-08";

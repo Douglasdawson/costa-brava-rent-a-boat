@@ -9,6 +9,9 @@ import {
   CAPTAINED_LANDING_LASTMOD,
   TITULIN_PILLAR_LASTMOD,
   TOSSA_LANDING_LASTMOD,
+  BLANES_LANDING_LASTMOD,
+  COSTA_BRAVA_LANDING_LASTMOD,
+  BOAT_CLUB_LASTMOD,
   SCHOOL_HUB_LASTMOD,
 } from "../../shared/seoLastmod";
 import { isJetSkiProduct } from "../../shared/jetskiProducts";
@@ -321,7 +324,7 @@ export function registerSitemapRoutes(app: Express) {
       // from that file fall back to ES-only.
 
       // Location pages
-      sitemap += generateUrlEntry(baseUrl, "locationBlanes", "0.7", null, "monthly");
+      sitemap += generateUrlEntry(baseUrl, "locationBlanes", "0.9", BLANES_LANDING_LASTMOD, "monthly");
       sitemap += generateUrlEntry(baseUrl, "locationLloret", "0.7", null, "monthly");
       sitemap += generateUrlEntry(baseUrl, "locationTossa", "0.7", TOSSA_LANDING_LASTMOD, "monthly");
       sitemap += generateUrlEntry(baseUrl, "locationMalgrat", "0.7", null, "monthly");
@@ -331,7 +334,7 @@ export function registerSitemapRoutes(app: Express) {
       sitemap += generateUrlEntry(baseUrl, "locationPalafolls", "0.7", null, "monthly");
       sitemap += generateUrlEntry(baseUrl, "locationTordera", "0.7", null, "monthly");
       sitemap += generateUrlEntry(baseUrl, "locationBarcelona", "0.7", null, "monthly");
-      sitemap += generateUrlEntry(baseUrl, "locationCostaBrava", "0.9", null, "monthly");
+      sitemap += generateUrlEntry(baseUrl, "locationCostaBrava", "0.8", COSTA_BRAVA_LANDING_LASTMOD, "monthly");
 
       // Content pages
       sitemap += generateUrlEntry(baseUrl, "gallery", "0.6", null, "monthly");
@@ -348,7 +351,7 @@ export function registerSitemapRoutes(app: Express) {
       sitemap += generateUrlEntry(baseUrl, "jetskiExcursion", "0.7", null, "monthly");
       sitemap += generateUrlEntry(baseUrl, "efoilBlanes", "0.7", null, "monthly");
       sitemap += generateUrlEntry(baseUrl, "scooters", "0.6", null, "monthly");
-      sitemap += generateUrlEntry(baseUrl, "boatClub", "0.7", null, "monthly");
+      sitemap += generateUrlEntry(baseUrl, "boatClub", "0.8", BOAT_CLUB_LASTMOD, "monthly");
       sitemap += generateUrlEntry(baseUrl, "activities", "0.6", null, "monthly");
       sitemap += generateUrlEntry(baseUrl, "categoryCaptained", "0.8", CAPTAINED_LANDING_LASTMOD, "monthly");
       sitemap += generateUrlEntry(baseUrl, "navigationLicense", "0.8", TITULIN_PILLAR_LASTMOD, "weekly");

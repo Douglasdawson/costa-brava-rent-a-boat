@@ -5299,9 +5299,10 @@ export const en: Translations = {
   boatClubPage: {
     seoTitle: "Boat Club in Blanes (Costa Brava): sail for a monthly fee",
     seoDescription:
-      "Boat club at the Port of Blanes with a monthly fee. Sail the Costa Brava with mooring and maintenance included. Free waitlist, no commitment.",
+      "Boat club by subscription at the Port of Blanes: monthly fee from 220 €, mooring and maintenance included. Free waitlist, no commitment.",
     navLabel: "Boat Club",
     hero: {
+      priceFrom: "From",
       eyebrow: "Port of Blanes · Costa Brava",
         title: "Boat Club in Blanes. Sail without buying a boat!",
         subtitle:
@@ -5910,6 +5911,7 @@ export const en: Translations = {
         title: 'Boat Rentals in Blanes',
         subtitle: "Boat rental directly in Blanes Port. From 1 October 2026 you rent with the Licencia de Navegación (obtained in 1 day, no exam) or sail with a skipper: boats for 6-7 people and a private excursion for up to 6. Free parking 100 m from the mooring. From here you sail to Sa Palomera (5 min), Cala Sant Francesc (8 min), Cala Treumal (15 min), Lloret de Mar (15-25 min) and Tossa de Mar (30-45 min).",
         badgePort: 'Blanes Harbour',
+        priceFrom: 'From',
         badgeCapacity: 'Up to 7 people',
         badgeDuration: '2h-8h duration',
         imageAlt: 'Turquoise water cove near Blanes Harbour, departure point for our fleet',
@@ -6405,6 +6407,7 @@ export const en: Translations = {
         title: 'Boat Rental on the Costa Brava',
         subtitle: "Discover the best coves and beaches of the Costa Brava aboard our boats. Departures from Blanes Port, in the heart of the Catalan coast. From 1 October 2026 you rent with the Licencia de Navegación (obtained in 1 day, no exam) or sail with a skipper.",
         badgePort: 'Port of Blanes',
+        priceFrom: 'From',
         badgeCapacity: 'Up to 7 people',
         badgeLicense: 'With titulín or skipper',
       },

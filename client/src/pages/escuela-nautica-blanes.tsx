@@ -29,6 +29,7 @@ import {
   ESCOLA_NAUTICA_HUB_LANGS,
 } from "@shared/escolaNauticaHub";
 import { SCHOOL_HUB_WAITLIST_ANCHOR } from "@shared/escolaNauticaLinks";
+import { SCHOOL_GUIDES_HEADING, isSchoolGuideLang, schoolGuideLinks } from "@shared/schoolGuides";
 import { getLocalizedPath, getSchoolHubPath, isSchoolHubLang } from "@shared/i18n-routes";
 import { HREFLANG_CODES } from "@shared/seoConstants";
 
@@ -278,8 +279,34 @@ export default function EscuelaNauticaBlanesPage() {
         idPrefix="school"
         title={c.faqTitle}
         tone="background"
-        next="navy"
+        next="muted"
       />
+
+      {/* THE GUIDES: the school's six articles live in the blog; this is where the course page hands off to them */}
+      <Sheet tone="muted" next="navy" contained aria-labelledby="school-guides-title">
+        <div className="grid gap-8 lg:grid-cols-[5fr_7fr] lg:gap-16">
+          <Rise>
+            <h2 id="school-guides-title" className={H2}>
+              {isSchoolGuideLang(language) ? SCHOOL_GUIDES_HEADING[language] : ""}
+            </h2>
+          </Rise>
+          <Rise>
+            <ul className="divide-y divide-border border-y border-border">
+              {schoolGuideLinks(language).map(g => (
+                <li key={g.slug}>
+                  <Link
+                    href={g.href}
+                    className="block py-4 font-heading text-lg font-semibold leading-snug text-foreground text-balance underline-offset-4 hover:underline"
+                    data-testid={`link-school-guide-${g.slug}`}
+                  >
+                    {g.title}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </Rise>
+        </div>
+      </Sheet>
 
       {/* THE ONLY ACTION: the waiting list. Nothing is sold, so there is no price, no seat and no payment. */}
       <Sheet

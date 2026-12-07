@@ -139,8 +139,9 @@ export const POST_ERA_META: Record<string, LangMap> = {
   },
   "/alquiler-barcos-blanes": {
     es: {
-      title: "Alquiler Barcos Puerto Blanes | Con Titulín o Patrón",
-      description: `Alquila barcos en el Puerto de Blanes (Costa Brava): lanchas con Licencia de Navegación o excursión con patrón. Hasta 115 CV y 7 plazas. ★${R} Google.`,
+      // Ola 2: vuelve el verbo en singular ("alquiler de barco en Blanes"), la query que la landing debe ganar a la home.
+      title: `Alquiler de Barco en Blanes | Puerto, Titulín o Patrón | ★${R}`,
+      description: `Alquiler de barco en el Puerto de Blanes (Costa Brava): lanchas con Licencia de Navegación (titulín) o excursión con patrón. Hasta 115 CV y 7 plazas, parking gratis. ★${R} Google.`,
     },
     en: {
       title: "Boat Rental Blanes Port | Licence or Skipper",
@@ -212,38 +213,41 @@ export const POST_ERA_META: Record<string, LangMap> = {
   "/alquiler-barcos-palafolls": town("Palafolls", 12),
   "/alquiler-barcos-tordera": town("Tordera", 15),
   "/alquiler-barcos-cerca-barcelona": town("Barcelona", 70),
+  // Ola 2 (decidido por Ivan el 7-dic-2026): Costa Brava deja la query generica a la home y se queda con
+  // rutas/calas ("rutas barco costa brava"). Misma idea que seo-config.ts (descanibalizacion de mayo), con el
+  // titulin/patron en la descripcion para que el mapa siga diciendo la verdad.
   "/alquiler-barcos-costa-brava": {
     es: {
-      title: `Alquiler Barcos Costa Brava | Titulín en 1 Día o Patrón | ★${R}`,
-      description: `Alquiler de barcos en la Costa Brava desde Blanes: lanchas con Licencia de Navegación (titulín) o excursión con patrón hasta Tossa de Mar. ★${R} Google.`,
+      title: "Rutas en Barco por la Costa Brava: 7 Calas y Tossa desde Blanes",
+      description: `Rutas en barco desde el Puerto de Blanes: calas vírgenes hasta Lloret y Tossa de Mar, con distancias y tiempos. Navega con la Licencia de Navegación (titulín) o con patrón. ★${R} Google.`,
     },
     en: {
-      title: `Boat Rental Costa Brava | Licence or Skipper | ★${R}`,
-      description: `Rent a boat on the Costa Brava from Blanes Port. From 1 October 2026 with the Licencia de Navegación (obtained in 1 day, no exam) or with a skipper. ★${R} Google.`,
+      title: "Costa Brava Boat Routes: Coves and Tossa de Mar from Blanes",
+      description: `Boat routes on the Costa Brava from Blanes Port: hidden coves up to Lloret and Tossa de Mar, with distances and times. Sail with the Licencia de Navegación (obtained in 1 day, no exam) or with a skipper. ★${R} Google.`,
     },
     ca: {
-      title: `Lloguer Barques Costa Brava | Titulí en 1 Dia o Patró | ★${R}`,
-      description: `Lloga barca a la Costa Brava des del Port de Blanes. Des de l'1 d'octubre de 2026 amb la Llicència de Navegació (es treu en 1 dia, sense examen) o amb patró. ★${R} Google.`,
+      title: "Rutes en Barca per la Costa Brava: Cales i Tossa des de Blanes",
+      description: `Rutes en barca des del Port de Blanes: cales verges fins a Lloret i Tossa de Mar, amb distàncies i temps. Navega amb la Llicència de Navegació (titulí) o amb patró. ★${R} Google.`,
     },
     fr: {
-      title: `Location Bateaux Costa Brava | Permis ou Skipper | ★${R}`,
-      description: `Louez un bateau sur la Costa Brava depuis le port de Blanes. Depuis le 1er octobre 2026 avec la Licencia de Navegación (s'obtient en 1 jour, sans examen) ou avec skipper. ★${R} Google.`,
+      title: "Itinéraires en Bateau Costa Brava : Criques et Tossa depuis Blanes",
+      description: `Itinéraires en bateau depuis le port de Blanes : criques sauvages jusqu'à Lloret et Tossa de Mar, distances et durées. Naviguez avec la Licencia de Navegación (s'obtient en 1 jour, sans examen) ou avec skipper. ★${R} Google.`,
     },
     de: {
-      title: `Bootsverleih Costa Brava | Schein oder Skipper | ★${R}`,
-      description: `Boot mieten an der Costa Brava ab Hafen Blanes. Seit dem 1. Oktober 2026 mit der Licencia de Navegación (an 1 Tag erhältlich, ohne Prüfung) oder mit Skipper. ★${R} Google.`,
+      title: "Bootstouren Costa Brava: Buchten und Tossa de Mar ab Blanes",
+      description: `Bootsrouten ab Hafen Blanes: einsame Buchten bis Lloret und Tossa de Mar mit Entfernungen und Zeiten. Fahren Sie mit der Licencia de Navegación (an 1 Tag erhältlich, ohne Prüfung) oder mit Skipper. ★${R} Google.`,
     },
     nl: {
-      title: `Bootverhuur Costa Brava | Vaarbewijs of Schipper | ★${R}`,
-      description: `Huur een boot aan de Costa Brava vanuit de haven van Blanes. Sinds 1 oktober 2026 met de Licencia de Navegación (te halen in 1 dag, zonder examen) of met schipper. ★${R} Google.`,
+      title: "Boottochten Costa Brava: Baaien en Tossa de Mar vanaf Blanes",
+      description: `Vaarroutes vanaf de haven van Blanes: verborgen baaien tot Lloret en Tossa de Mar, met afstanden en tijden. Vaar met de Licencia de Navegación (te halen in 1 dag, zonder examen) of met een schipper. ★${R} Google.`,
     },
     it: {
-      title: `Noleggio Barche Costa Brava | Patente o Skipper | ★${R}`,
-      description: `Noleggia una barca sulla Costa Brava dal porto di Blanes. Dal 1 ottobre 2026 con la Licencia de Navegación (si ottiene in 1 giorno, senza esame) o con skipper. ★${R} Google.`,
+      title: "Rotte in Barca Costa Brava: Calette e Tossa de Mar da Blanes",
+      description: `Rotte in barca dal porto di Blanes: calette selvagge fino a Lloret e Tossa de Mar, con distanze e tempi. Naviga con la Licencia de Navegación (si ottiene in 1 giorno, senza esame) o con skipper. ★${R} Google.`,
     },
     ru: {
-      title: `Аренда Лодок Коста-Брава | Права или Капитан | ★${R}`,
-      description: `Аренда лодки на Коста-Браве из порта Бланеса. С 1 октября 2026 года с Licencia de Navegación (получают за 1 день, без экзамена) или с капитаном. ★${R} Google.`,
+      title: "Морские маршруты Коста-Брава: бухты и Тосса-де-Мар из Бланеса",
+      description: `Маршруты на лодке из порта Бланес: уединённые бухты до Льорета и Тосса-де-Мар, расстояния и время. Управляйте сами с Licencia de Navegación (получают за 1 день, без экзамена) или с капитаном. ★${R} Google.`,
     },
   },
   "/precios": {

@@ -3,6 +3,7 @@ import { useLanguage } from "@/hooks/use-language";
 import { getSEOConfig, generateHreflangLinks, generateCanonicalUrl, generateBreadcrumbSchema } from "@/utils/seo-config";
 import { useTranslations } from "@/lib/translations";
 import { LegalPageLayout } from "@/components/LegalPageLayout";
+import { SCHOOL_MAILBOX } from "@shared/escolaNauticaLinks";
 
 export default function PrivacyPolicyPage() {
   const { language } = useLanguage();
@@ -30,7 +31,8 @@ export default function PrivacyPolicyPage() {
       <LegalPageLayout
         heroTitle={page?.heroTitle ?? "Política de Privacidad"}
         lastUpdated={page?.lastUpdated ?? "Última actualización: febrero de 2026"}
-        sections={page?.sections ?? []}
+        // The waiting-list section names the school's mailbox without writing the domain in the copy.
+        sections={(page?.sections ?? []).map(s => ({ ...s, body: s.body.replaceAll("{schoolEmail}", SCHOOL_MAILBOX) }))}
       />
     </>
   );

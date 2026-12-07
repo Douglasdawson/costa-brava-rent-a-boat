@@ -20,7 +20,7 @@
  * Never write the school's domain or e-mail in this file: the domain test allows it only in the
  * link module.
  */
-import { ESCOLA_NAUTICA_DOMAIN } from "./escolaNauticaLinks";
+import { SCHOOL_MAILBOX } from "./escolaNauticaLinks";
 import { SCHOOL_PROGRAM, type SchoolProgramCopy } from "./escolaNauticaHubProgram";
 import { getSchoolHubPath, type SchoolHubLang } from "./i18n-routes";
 
@@ -810,11 +810,7 @@ const RAW_COPY: Record<SchoolHubLang, SchoolHubCopy> = {
   },
 };
 
-/**
- * The school's mailbox, written ONLY here and derived from the link module so the domain literal never
- * appears in a copy file. It fills the `{email}` placeholder of the program text and of the data notice.
- */
-export const SCHOOL_MAILBOX = `info@${new URL(ESCOLA_NAUTICA_DOMAIN).hostname}`;
+export { SCHOOL_MAILBOX };
 
 function fillMailbox<T>(value: T): T {
   if (typeof value === "string") return value.replaceAll("{email}", SCHOOL_MAILBOX) as T;

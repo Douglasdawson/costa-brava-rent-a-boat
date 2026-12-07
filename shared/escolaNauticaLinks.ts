@@ -28,6 +28,12 @@ import { getSchoolHubPath } from "./i18n-routes";
 /** Sin www: su canonical es el apex, y el www responde 200 sin redirigir. */
 export const ESCOLA_NAUTICA_DOMAIN = "https://escolanauticablanes.com";
 
+/**
+ * The school's mailbox, derived from the domain so the literal is written ONLY in this module. It fills the
+ * `{email}` placeholder of the hub copy and the `{schoolEmail}` placeholder of the privacy policy.
+ */
+export const SCHOOL_MAILBOX = `info@${new URL(ESCOLA_NAUTICA_DOMAIN).hostname}`;
+
 /** Id of the waiting-list form of the hub (same in the three languages). */
 export const SCHOOL_HUB_WAITLIST_ANCHOR = "lista-de-espera";
 

@@ -186,8 +186,8 @@ describe("boat club bodyFallback is complete in 8 languages", () => {
         expect(text, `missing "${s.slice(0, 40)}"`).toContain(s);
       }
       // one h3 per question plus what the fee includes, the requirements, the weekend and sign-up rules,
-      // the cost per outing and the social proof, same hierarchy as the page
-      expect(body.match(/<h3>/g)).toHaveLength(sp.faq.length + 6);
+      // the cost per outing, the off-season plan and the social proof, same hierarchy as the page
+      expect(body.match(/<h3>/g)).toHaveLength(sp.faq.length + 7);
       expect(body).toContain(`<h3>${sp.weekendTitle}</h3>`);
       expect(body).toContain(`<h3>${sp.outing.title}</h3>`);
       // the rating is filled from shared/businessProfile.ts and no placeholder reaches the crawler

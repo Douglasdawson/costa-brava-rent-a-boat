@@ -13,13 +13,17 @@ export const BOAT_CLUB_SIGNUP_EUR = 250;
 /** Cuota mensual por plan, en el orden de `boatClubPage.plans` (Entre Semana, Semana Completa, Duo). */
 export const BOAT_CLUB_MONTHLY_EUR = [220, 350, 490] as const;
 
+/** Plan Primavera y Otoño (decision del dueno 2026-12-07): abril, mayo, septiembre y octubre, sin verano. */
+export const BOAT_CLUB_OFFSEASON_MONTHLY_EUR = 230;
+export const BOAT_CLUB_OFFSEASON_MONTHS = 4;
+
 /** Salidas por temporada que muestra la tabla de coste por salida (modelo-temporada-cbrbc.md, 7.3). */
 export const BOAT_CLUB_OUTING_TRIPS = [12, 17, 25] as const;
 /** Indice del plan Duo (cuota que cubre a dos socios) en `BOAT_CLUB_MONTHLY_EUR`. */
 export const BOAT_CLUB_DUO_INDEX = 2;
 
 /**
- * Coste de una salida (franja de unas 3 h) con las cuotas de la temporada y sin el alta.
+ * Coste de una salida (franja de 4 h) con las cuotas de la temporada y sin el alta.
  * `partners`: 2 para el Duo, cuya cuota cubre a dos socios que salen `trips` veces cada uno.
  */
 export function boatClubCostPerOuting(monthlyEur: number, trips: number, partners = 1) {

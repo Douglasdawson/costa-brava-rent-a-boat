@@ -7,6 +7,7 @@ import { SEO } from "@/components/SEO";
 import RelatedContent from "@/components/RelatedContent";
 import { PlansComparison } from "@/components/boat-club/PlansComparison";
 import { CostPerOuting } from "@/components/boat-club/CostPerOuting";
+import { OffSeasonPlan } from "@/components/boat-club/OffSeasonPlan";
 import { boatClubOffersJsonLd } from "@shared/boatClubPricing";
 import { BUSINESS_RATING_STR, BUSINESS_REVIEW_COUNT_STR, GBP_PROFILE_URL } from "@shared/businessProfile";
 import BoatClubWaitlistModal from "@/components/BoatClubWaitlistModal";
@@ -263,6 +264,7 @@ export default function BoatClubPage() {
               {s.plansIntro}
             </p>
             <PlansComparison plans={s.plans} copy={s.pricing} lang={language} />
+            <OffSeasonPlan copy={s.offSeason} lang={language} />
             <p className="mx-auto mt-5 max-w-2xl text-center text-sm text-muted-foreground text-pretty">
               {s.plansFootnote}
             </p>

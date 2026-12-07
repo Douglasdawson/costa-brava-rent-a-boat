@@ -3372,6 +3372,7 @@ export interface Translations {
     plansTitle: string;
     plansIntro: string;
     plans: { name: string; price: string; per: string; summary: string; features: string[] }[];
+    offSeason: { name: string; price: string; per: string; summary: string; totalLine: string; features: string[]; note: string };
     plansFootnote: string;
     weekendTitle: string;
     weekendNote: string;

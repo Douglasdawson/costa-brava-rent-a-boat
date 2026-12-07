@@ -5288,7 +5288,7 @@ export const fr: Translations = {
       },
       {
         title: "Vous réservez votre créneau",
-        text: "Dans le calendrier du club, vous choisissez le jour et le créneau : en saison, matin, midi ou après-midi. Le calendrier vous indique ce qui est libre.",
+        text: "Dans le calendrier du club, vous choisissez le jour et le créneau : le matin ou l'après-midi, de 4 heures chacun, ou la journée entière en réunissant les deux. Le calendrier vous indique ce qui est libre.",
       },
       {
         title: "Vous montez à bord et partez naviguer",
@@ -5300,7 +5300,8 @@ export const fr: Translations = {
       "Amarrage au port de Blanes, entretien et révisions du bateau",
       "Calendrier de réservations du club, avec les mêmes règles pour tous les membres",
       "Last Call : créneaux libres dans les 48 heures qui précèdent, sans utiliser une réservation active",
-      "Première sortie accompagnée par l'équipe, pour découvrir le bateau avant de sortir seul",
+      "Première sortie accompagnée de 1 heure avec l'équipe, pour découvrir le bateau avant de sortir seul",
+      "20 % de remise sur la location des autres bateaux de Costa Brava Rent a Boat",
       "Jusqu'à 7 personnes à bord, vous compris",
     ],
     plansTitle: "Formules et prix prévus du Boat Club",
@@ -5314,7 +5315,7 @@ export const fr: Translations = {
         summary: "Pour naviguer du lundi au vendredi.",
         features: [
           "2 réservations actives du lundi au vendredi",
-          "Réservation jusqu'à 14 jours à l'avance",
+          "Réservation jusqu'à 30 jours à l'avance",
         ],
       },
       {
@@ -5323,9 +5324,9 @@ export const fr: Translations = {
         per: "par mois",
         summary: "En semaine et le week-end.",
         features: [
-          "2 réservations actives du lundi au vendredi",
-          "1 réservation active le week-end",
-          "Réservation jusqu'à 14 jours à l'avance",
+          "3 réservations actives du lundi au vendredi",
+          "1 créneau chaque week-end, garanti",
+          "Réservation jusqu'à 30 jours à l'avance",
         ],
       },
       {
@@ -5335,24 +5336,37 @@ export const fr: Translations = {
         summary: "Pour deux membres qui partagent la formule.",
         features: [
           "3 réservations actives du lundi au vendredi",
-          "2 réservations actives le week-end",
-          "Réservation jusqu'à 28 jours à l'avance",
+          "1 créneau chaque week-end pour les deux, garanti",
+          "Réservation jusqu'à 30 jours à l'avance",
           "Second membre inclus",
         ],
       },
     ],
     plansFootnote:
       "Tarifs prévus pour le lancement, TVA incluse, plus des frais d'inscription uniques de 250 € qui ne bénéficient pas de la remise. Le contrat porte sur une saison, d'avril à octobre (7 mensualités). Nous vous confirmons tout par écrit avant que vous ne payiez quoi que ce soit.",
-    weekendTitle: "Les week-ends, sans petites lignes",
+    offSeason: {
+      name: "Printemps et Automne",
+      price: "230 €",
+      per: "par mois",
+      summary: "Pour naviguer quand il y a moins de monde, sans l'été.",
+      totalLine: "4 mensualités : avril, mai, septembre et octobre. {total} la saison",
+      features: [
+        "Réservations en semaine",
+        "Jusqu'à 2 sorties par mois le week-end",
+        "Réservation jusqu'à 30 jours à l'avance",
+      ],
+      note: "Jusqu'à 4 places, en plus des 12 membres d'été. Ne comprend ni juin, ni juillet, ni août.",
+    },
+    weekendTitle: "Les week-ends : seulement 4 places, sans petites lignes",
     weekendNote:
-      "Au maximum 12 membres par bateau et seulement 6 avec une formule week-end. D'avril à mai et de septembre à octobre, vos réservations de week-end sont confirmées, sauf mauvais temps ou panne. En juin, juillet et août, la location de bateaux est prioritaire et elles sont confirmées selon les disponibilités.",
-    signupTitle: "Inscription offerte si vous avez déjà navigué avec nous",
+      "Le club compte au maximum 12 membres en été et seulement 4 avec une formule week-end (Semaine complète et Duo). Chacune a 1 créneau garanti chaque week-end, y compris en juin, juillet et août, et peut occuper l'autre créneau de la journée s'il est libre. On réserve au moins 24 heures à l'avance : passé ce délai, le créneau resté libre est ouvert à la location. Sauf mauvais temps ou panne.",
+    signupTitle: "Inscription offerte et première mensualité à moitié prix si vous avez déjà navigué avec nous",
     signupNote:
-      "Vous ne payez pas les frais d'inscription de 250 € si vous avez déjà loué un bateau chez nous ou si vous devenez membre fondateur, en formalisant votre place avant le 1er avril 2027. Les fondateurs conservent pour leur deuxième saison la cotisation de la première. Les exonérations des frais d'inscription ne se cumulent pas.",
+      "Vous ne payez pas les frais d'inscription de 250 € si vous avez déjà loué un bateau chez nous ou si vous devenez membre fondateur, en formalisant votre place avant le 1er avril 2027. Si vous avez en plus loué chez nous en 2025 ou 2026, votre première mensualité est à moitié prix (non cumulable avec la remise du paiement unique). Les fondateurs conservent pour leur deuxième saison la cotisation de la première. Les exonérations des frais d'inscription ne se cumulent pas.",
     outing: {
       title: "Combien coûte chaque sortie ?",
       intro:
-        "Plus vous sortez, moins vous payez par sortie. Les calculs portent sur une sortie d'environ 3 heures avec les cotisations de la saison, hors frais d'inscription.",
+        "Plus vous sortez, moins vous payez par sortie. Les calculs portent sur une sortie d'un créneau de 4 heures avec les cotisations de la saison, hors frais d'inscription.",
       planCol: "Formule",
       trips: "{n} sorties",
       perPartner: "par membre",
@@ -5414,11 +5428,11 @@ export const fr: Translations = {
       },
       {
         q: "Combien de membres y aura-t-il par bateau ?",
-        a: "Au maximum 12 par bateau, et seulement 6 d'entre eux avec une formule week-end, pour que réserver reste facile.",
+        a: "Au maximum 12 en été, et seulement 4 d'entre eux avec une formule week-end, pour que réserver reste facile. En plus, il y a jusqu'à 4 places de la formule Printemps et Automne, sans juin, juillet ni août.",
       },
       {
         q: "Combien coûte le Boat Club à Blanes ?",
-        a: "Les formules prévues vont de 220 à 490 euros par mois sur la saison d'avril à octobre (7 mensualités), TVA incluse, plus des frais d'inscription uniques de 250 euros. Vous pouvez payer mois par mois ou en un seul paiement avec 10 % de remise sur les mensualités. Tout est confirmé par écrit avant de payer.",
+        a: "Les formules prévues vont de 220 à 490 euros par mois sur la saison d'avril à octobre (7 mensualités), TVA incluse, plus des frais d'inscription uniques de 250 euros. Vous pouvez payer mois par mois ou en un seul paiement avec 10 % de remise sur les mensualités. Pour le printemps et l'automne, il existe une formule à part de 230 euros par mois (4 mensualités). Tout est confirmé par écrit avant de payer.",
       },
       {
         q: "Qu'est-ce que je dois fournir ?",
@@ -5434,15 +5448,19 @@ export const fr: Translations = {
       },
       {
         q: "Comment fonctionnent les réservations de week-end ?",
-        a: "Le club compte au maximum 12 membres par bateau et seulement 6 avec une formule week-end. D'avril à mai et de septembre à octobre, vos réservations de week-end sont confirmées, sauf mauvais temps ou panne. En juin, juillet et août, la location de bateaux est prioritaire et elles sont confirmées selon les disponibilités.",
+        a: "Seulement 4 places ont une formule week-end (Semaine complète et Duo), sur un maximum de 12 membres en été. Chacune a 1 créneau garanti chaque week-end, y compris en juin, juillet et août. On réserve au moins 24 heures à l'avance : passé ce délai, le créneau resté libre est ouvert à la location. Sauf mauvais temps ou panne.",
       },
       {
         q: "Qu'est-ce que la première sortie accompagnée et le Last Call ?",
-        a: "Avant de sortir seul, vous faites une première sortie avec notre équipe pour découvrir le bateau. Le Last Call vous permet de réserver les créneaux restés libres dans les 48 heures qui précèdent, sans utiliser l'une de vos réservations actives.",
+        a: "Avant de sortir seul, vous faites une première sortie de 1 heure avec notre équipe pour découvrir le bateau. Le Last Call vous permet de réserver les créneaux restés libres dans les 48 heures qui précèdent, sans utiliser l'une de vos réservations actives.",
       },
       {
         q: "Et si mon titre de navigation n'est pas espagnol ?",
         a: "Écrivez-nous avec les informations de votre titre et nous le vérifions avant de vous inscrire. Les titres d'autres pays sont examinés un par un.",
+      },
+      {
+        q: "Existe-t-il une formule uniquement pour le printemps et l'automne ?",
+        a: "Oui : Printemps et Automne, 230 euros par mois en 4 mensualités (avril, mai, septembre et octobre), avec des réservations en semaine et jusqu'à 2 sorties par mois le week-end. Il y a jusqu'à 4 places, en plus des 12 membres d'été, et la formule ne comprend ni juin, ni juillet, ni août.",
       },
     ],
     waitlist: {

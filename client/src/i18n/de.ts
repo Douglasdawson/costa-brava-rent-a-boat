@@ -5293,7 +5293,7 @@ export const de: Translations = {
       },
       {
         title: "Sie buchen Ihr Zeitfenster",
-        text: "Im Club-Kalender wählen Sie Tag und Zeitfenster: in der Saison vormittags, mittags oder nachmittags. Der Kalender zeigt Ihnen, was frei ist.",
+        text: "Im Club-Kalender wählen Sie Tag und Zeitfenster: vormittags oder nachmittags, jeweils 4 Stunden, oder den ganzen Tag, indem Sie beide verbinden. Der Kalender zeigt Ihnen, was frei ist.",
       },
       {
         title: "Sie steigen ein und legen ab",
@@ -5305,7 +5305,8 @@ export const de: Translations = {
       "Liegeplatz im Hafen von Blanes, Wartung und Inspektionen des Boots",
       "Reservierungskalender des Clubs, mit denselben Regeln für alle Mitglieder",
       "Last Call: freie Zeitfenster in den letzten 48 Stunden vorher, ohne eine aktive Buchung zu verbrauchen",
-      "Erste Ausfahrt in Begleitung unseres Teams, damit Sie das Boot kennenlernen, bevor Sie allein ablegen",
+      "Erste begleitete Ausfahrt von 1 Stunde mit unserem Team, damit Sie das Boot kennenlernen, bevor Sie allein ablegen",
+      "20 % Rabatt auf die Miete der übrigen Boote von Costa Brava Rent a Boat",
       "Bis zu 7 Personen an Bord, Sie eingeschlossen",
     ],
     plansTitle: "Geplante Tarife und Preise des Boat Club",
@@ -5317,7 +5318,7 @@ export const de: Translations = {
         price: "220 €",
         per: "pro Monat",
         summary: "Zum Fahren von Montag bis Freitag.",
-        features: ["2 aktive Buchungen von Montag bis Freitag", "Buchung bis zu 14 Tage im Voraus"],
+        features: ["2 aktive Buchungen von Montag bis Freitag", "Buchung bis zu 30 Tage im Voraus"],
       },
       {
         name: "Ganze Woche",
@@ -5325,9 +5326,9 @@ export const de: Translations = {
         per: "pro Monat",
         summary: "Unter der Woche und am Wochenende.",
         features: [
-          "2 aktive Buchungen von Montag bis Freitag",
-          "1 aktive Buchung am Wochenende",
-          "Buchung bis zu 14 Tage im Voraus",
+          "3 aktive Buchungen von Montag bis Freitag",
+          "Jedes Wochenende 1 garantiertes Zeitfenster",
+          "Buchung bis zu 30 Tage im Voraus",
         ],
       },
       {
@@ -5337,24 +5338,37 @@ export const de: Translations = {
         summary: "Für zwei Mitglieder, die sich den Tarif teilen.",
         features: [
           "3 aktive Buchungen von Montag bis Freitag",
-          "2 aktive Buchungen am Wochenende",
-          "Buchung bis zu 28 Tage im Voraus",
+          "Jedes Wochenende 1 garantiertes Zeitfenster für beide",
+          "Buchung bis zu 30 Tage im Voraus",
           "Zweites Mitglied inklusive",
         ],
       },
     ],
     plansFootnote:
       "Für den Start geplante Preise, inklusive MwSt., zuzüglich einer einmaligen Aufnahmegebühr von 250 €, auf die der Rabatt nicht gilt. Der Vertrag gilt für eine Saison von April bis Oktober (7 Monatsbeiträge). Wir bestätigen Ihnen alles schriftlich, bevor Sie etwas zahlen.",
-    weekendTitle: "Wochenenden, ohne Kleingedrucktes",
+    offSeason: {
+      name: "Frühling und Herbst",
+      price: "230 €",
+      per: "pro Monat",
+      summary: "Zum Fahren, wenn weniger los ist, ohne Sommer.",
+      totalLine: "4 Monatsbeiträge: April, Mai, September und Oktober. {total} pro Saison",
+      features: [
+        "Buchungen unter der Woche",
+        "Bis zu 2 Ausfahrten pro Monat am Wochenende",
+        "Buchung bis zu 30 Tage im Voraus",
+      ],
+      note: "Bis zu 4 Plätze, zusätzlich zu den 12 Sommermitgliedern. Juni, Juli und August sind nicht enthalten.",
+    },
+    weekendTitle: "Wochenenden: nur 4 Plätze, ohne Kleingedrucktes",
     weekendNote:
-      "Höchstens 12 Mitglieder pro Boot und nur 6 mit Wochenendtarif. Von April bis Mai und von September bis Oktober werden Ihre Wochenendbuchungen bestätigt, außer bei schlechtem Wetter oder Panne. Im Juni, Juli und August hat die Bootsvermietung Vorrang, und die Buchungen werden nach Verfügbarkeit bestätigt.",
-    signupTitle: "Keine Aufnahmegebühr, wenn Sie schon mit uns gefahren sind",
+      "Der Club hat im Sommer höchstens 12 Mitglieder und nur 4 mit Wochenendtarif (Ganze Woche und Duo). Jedes davon hat jedes Wochenende 1 garantiertes Zeitfenster, auch im Juni, Juli und August, und kann das andere Zeitfenster des Tages belegen, wenn es frei ist. Gebucht wird mit mindestens 24 Stunden Vorlauf: Danach wird das Zeitfenster, das noch frei ist, für die Vermietung geöffnet. Außer bei schlechtem Wetter oder Panne.",
+    signupTitle: "Keine Aufnahmegebühr und der erste Beitrag zum halben Preis, wenn Sie schon mit uns gefahren sind",
     signupNote:
-      "Sie zahlen die Aufnahmegebühr von 250 € nicht, wenn Sie bereits ein Boot bei uns gemietet haben oder Gründungsmitglied werden, indem Sie Ihren Platz vor dem 1. April 2027 verbindlich sichern. Gründungsmitglieder behalten in ihrer zweiten Saison den Beitrag der ersten. Die Befreiungen von der Aufnahmegebühr lassen sich nicht kombinieren.",
+      "Sie zahlen die Aufnahmegebühr von 250 € nicht, wenn Sie bereits ein Boot bei uns gemietet haben oder Gründungsmitglied werden, indem Sie Ihren Platz vor dem 1. April 2027 verbindlich sichern. Wenn Sie außerdem 2025 oder 2026 bei uns gemietet haben, gilt Ihr erster Beitrag zum halben Preis (nicht kombinierbar mit dem Rabatt bei Einmalzahlung). Gründungsmitglieder behalten in ihrer zweiten Saison den Beitrag der ersten. Die Befreiungen von der Aufnahmegebühr lassen sich nicht kombinieren.",
     outing: {
       title: "Was kostet jede Ausfahrt?",
       intro:
-        "Je öfter Sie rausfahren, desto weniger zahlen Sie pro Ausfahrt. Gerechnet wird mit einer Ausfahrt von etwa 3 Stunden zu den Beiträgen der Saison, ohne Aufnahmegebühr.",
+        "Je öfter Sie rausfahren, desto weniger zahlen Sie pro Ausfahrt. Gerechnet wird mit einer Ausfahrt von einem Zeitfenster von 4 Stunden zu den Beiträgen der Saison, ohne Aufnahmegebühr.",
       planCol: "Tarif",
       trips: "{n} Ausfahrten",
       perPartner: "pro Mitglied",
@@ -5416,11 +5430,11 @@ export const de: Translations = {
       },
       {
         q: "Wie viele Mitglieder gibt es pro Boot?",
-        a: "Höchstens 12 pro Boot, und nur 6 davon mit Wochenendtarif, damit das Buchen einfach bleibt.",
+        a: "Höchstens 12 im Sommer, und nur 4 davon mit Wochenendtarif, damit das Buchen einfach bleibt. Dazu kommen bis zu 4 Plätze im Tarif Frühling und Herbst, ohne Juni, Juli und August.",
       },
       {
         q: "Was kostet der Boat Club in Blanes?",
-        a: "Die geplanten Tarife reichen von 220 bis 490 Euro pro Monat über die Saison von April bis Oktober (7 Monatsbeiträge), inklusive MwSt., zuzüglich einer einmaligen Aufnahmegebühr von 250 Euro. Sie können Monat für Monat zahlen oder einmalig mit 10 % Rabatt auf die Beiträge. Alles wird schriftlich bestätigt, bevor Sie zahlen.",
+        a: "Die geplanten Tarife reichen von 220 bis 490 Euro pro Monat über die Saison von April bis Oktober (7 Monatsbeiträge), inklusive MwSt., zuzüglich einer einmaligen Aufnahmegebühr von 250 Euro. Sie können Monat für Monat zahlen oder einmalig mit 10 % Rabatt auf die Beiträge. Für Frühling und Herbst gibt es einen eigenen Tarif für 230 Euro pro Monat (4 Monatsbeiträge). Alles wird schriftlich bestätigt, bevor Sie zahlen.",
       },
       {
         q: "Was muss ich selbst beisteuern?",
@@ -5436,15 +5450,19 @@ export const de: Translations = {
       },
       {
         q: "Wie funktionieren die Wochenendbuchungen?",
-        a: "Der Club hat höchstens 12 Mitglieder pro Boot und nur 6 mit Wochenendtarif. Von April bis Mai und von September bis Oktober werden Ihre Wochenendbuchungen bestätigt, außer bei schlechtem Wetter oder Panne. Im Juni, Juli und August hat die Bootsvermietung Vorrang, und die Buchungen werden nach Verfügbarkeit bestätigt.",
+        a: "Nur 4 Plätze haben einen Wochenendtarif (Ganze Woche und Duo), bei höchstens 12 Mitgliedern im Sommer. Jeder hat jedes Wochenende 1 garantiertes Zeitfenster, auch im Juni, Juli und August. Gebucht wird mit mindestens 24 Stunden Vorlauf: Danach wird das Zeitfenster, das noch frei ist, für die Vermietung geöffnet. Außer bei schlechtem Wetter oder Panne.",
       },
       {
         q: "Was sind die begleitete erste Ausfahrt und Last Call?",
-        a: "Bevor Sie allein ablegen, machen Sie eine erste Ausfahrt mit unserem Team, um das Boot kennenzulernen. Mit Last Call können Sie die Zeitfenster buchen, die in den letzten 48 Stunden vorher noch frei sind, ohne eine Ihrer aktiven Buchungen zu verbrauchen.",
+        a: "Bevor Sie allein ablegen, machen Sie eine erste Ausfahrt von 1 Stunde mit unserem Team, um das Boot kennenzulernen. Mit Last Call können Sie die Zeitfenster buchen, die in den letzten 48 Stunden vorher noch frei sind, ohne eine Ihrer aktiven Buchungen zu verbrauchen.",
       },
       {
         q: "Und wenn mein Bootsführerschein nicht spanisch ist?",
         a: "Schreiben Sie uns mit den Daten Ihres Führerscheins, und wir prüfen ihn, bevor wir Sie eintragen. Führerscheine aus anderen Ländern werden einzeln geprüft.",
+      },
+      {
+        q: "Gibt es einen Tarif nur für Frühling und Herbst?",
+        a: "Ja: Frühling und Herbst, 230 Euro pro Monat in 4 Monatsbeiträgen (April, Mai, September und Oktober), mit Buchungen unter der Woche und bis zu 2 Ausfahrten pro Monat am Wochenende. Es gibt bis zu 4 Plätze, zusätzlich zu den 12 Sommermitgliedern, und Juni, Juli und August sind nicht enthalten.",
       },
     ],
     waitlist: {

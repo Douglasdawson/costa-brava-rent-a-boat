@@ -5272,7 +5272,7 @@ export const ca: Translations = {
       },
       {
         title: "Reserves la teva franja",
-        text: "Al calendari del club tries dia i franja: en temporada, matí, migdia o tarda. El calendari et diu què hi ha lliure.",
+        text: "Al calendari del club tries dia i franja: matí o tarda, de 4 hores cadascuna, o el dia sencer ajuntant-les. El calendari et diu què hi ha lliure.",
       },
       {
         title: "Puges i surts a navegar",
@@ -5284,7 +5284,8 @@ export const ca: Translations = {
       "Amarratge al Port de Blanes, manteniment i revisions del vaixell",
       "Calendari de reserves del club, amb les mateixes normes per a tots els socis",
       "Last Call: franges lliures en les 48 hores prèvies, sense gastar una reserva activa",
-      "Primera sortida acompanyada per l'equip, per conèixer el vaixell abans de sortir pel teu compte",
+      "Primera sortida acompanyada d'1 hora amb l'equip, per conèixer el vaixell abans de sortir pel teu compte",
+      "20 % de descompte en el lloguer dels altres vaixells de Costa Brava Rent a Boat",
       "Fins a 7 persones a bord, tu inclòs",
     ],
     plansTitle: "Plans i preus previstos del Boat Club",
@@ -5298,7 +5299,7 @@ export const ca: Translations = {
         summary: "Per navegar de dilluns a divendres.",
         features: [
           "2 reserves actives de dilluns a divendres",
-          "Reserva amb fins a 14 dies d'antelació",
+          "Reserva amb fins a 30 dies d'antelació",
         ],
       },
       {
@@ -5307,9 +5308,9 @@ export const ca: Translations = {
         per: "al mes",
         summary: "Entre setmana i caps de setmana.",
         features: [
-          "2 reserves actives de dilluns a divendres",
-          "1 reserva activa en cap de setmana",
-          "Reserva amb fins a 14 dies d'antelació",
+          "3 reserves actives de dilluns a divendres",
+          "1 franja cada cap de setmana, garantida",
+          "Reserva amb fins a 30 dies d'antelació",
         ],
       },
       {
@@ -5319,24 +5320,37 @@ export const ca: Translations = {
         summary: "Per a dos socis que comparteixen el pla.",
         features: [
           "3 reserves actives de dilluns a divendres",
-          "2 reserves actives en cap de setmana",
-          "Reserva amb fins a 28 dies d'antelació",
+          "1 franja cada cap de setmana per als dos, garantida",
+          "Reserva amb fins a 30 dies d'antelació",
           "Segon soci inclòs",
         ],
       },
     ],
     plansFootnote:
       "Preus previstos per al llançament, IVA inclòs, més una alta única de 250 € que no entra en el descompte. El contracte és per temporada, d'abril a octubre (7 quotes). T'ho confirmem tot per escrit abans que paguis res.",
-    weekendTitle: "Caps de setmana, sense lletra petita",
+    offSeason: {
+      name: "Primavera i Tardor",
+      price: "230 €",
+      per: "al mes",
+      summary: "Per navegar quan hi ha menys gent, sense estiu.",
+      totalLine: "4 quotes: abril, maig, setembre i octubre. {total} la temporada",
+      features: [
+        "Reserves entre setmana",
+        "Fins a 2 sortides al mes en cap de setmana",
+        "Reserva amb fins a 30 dies d'antelació",
+      ],
+      note: "Fins a 4 places, a part dels 12 socis d'estiu. No inclou juny, juliol ni agost.",
+    },
+    weekendTitle: "Caps de setmana: només 4 places, sense lletra petita",
     weekendNote:
-      "Com a màxim 12 socis per vaixell i només 6 amb pla de cap de setmana. D'abril a maig i de setembre a octubre, les teves reserves de cap de setmana es confirmen, tret de mal temps o avaria. Al juny, juliol i agost té prioritat el lloguer de vaixells i es confirmen segons disponibilitat.",
-    signupTitle: "Alta gratuïta si ja has navegat amb nosaltres",
+      "El club té com a màxim 12 socis a l'estiu i només 4 amb pla de cap de setmana (Setmana Completa i Duo). Cadascuna té 1 franja garantida cada cap de setmana, també al juny, juliol i agost, i pot ocupar l'altra franja del dia si és lliure. Es reserva amb almenys 24 hores d'antelació: passat aquest termini, la franja que continuï lliure s'obre al lloguer. Tret de mal temps o avaria.",
+    signupTitle: "Alta gratuïta i primera quota a meitat de preu si ja has navegat amb nosaltres",
     signupNote:
-      "No pagues l'alta de 250 € si ja has llogat un vaixell amb nosaltres o si et fas soci fundador, formalitzant la teva plaça abans de l'1 d'abril de 2027. Els fundadors mantenen a la segona temporada la quota de la primera. Les exempcions de l'alta no se sumen entre elles.",
+      "No pagues l'alta de 250 € si ja has llogat un vaixell amb nosaltres o si et fas soci fundador, formalitzant la teva plaça abans de l'1 d'abril de 2027. Si a més vas llogar amb nosaltres el 2025 o el 2026, la teva primera quota va a meitat de preu (no se suma al descompte del pagament únic). Els fundadors mantenen a la segona temporada la quota de la primera. Les exempcions de l'alta no se sumen entre elles.",
     outing: {
       title: "Quant costa cada sortida?",
       intro:
-        "Com més vegades surts, menys pagues per sortida. Els càlculs són per a una sortida d'unes 3 hores amb les quotes de la temporada, sense l'alta.",
+        "Com més vegades surts, menys pagues per sortida. Els càlculs són per a una sortida d'una franja de 4 hores amb les quotes de la temporada, sense l'alta.",
       planCol: "Pla",
       trips: "{n} sortides",
       perPartner: "per soci",
@@ -5398,11 +5412,11 @@ export const ca: Translations = {
       },
       {
         q: "Quants socis hi haurà per vaixell?",
-        a: "Com a màxim 12 per vaixell, i només 6 d'ells amb pla de cap de setmana, perquè reservar continuï sent fàcil.",
+        a: "Com a màxim 12 a l'estiu, i només 4 d'ells amb pla de cap de setmana, perquè reservar continuï sent fàcil. A part hi ha fins a 4 places del pla Primavera i Tardor, sense juny, juliol ni agost.",
       },
       {
         q: "Quant costa el Boat Club a Blanes?",
-        a: "Els plans previstos van de 220 a 490 euros al mes durant la temporada d'abril a octubre (7 quotes), IVA inclòs, més una alta única de 250 euros. Pots pagar mes a mes o en un sol pagament amb un 10 % de descompte sobre les quotes. Tot es confirma per escrit abans de pagar.",
+        a: "Els plans previstos van de 220 a 490 euros al mes durant la temporada d'abril a octubre (7 quotes), IVA inclòs, més una alta única de 250 euros. Pots pagar mes a mes o en un sol pagament amb un 10 % de descompte sobre les quotes. Per a primavera i tardor hi ha un pla a part de 230 euros al mes (4 quotes). Tot es confirma per escrit abans de pagar.",
       },
       {
         q: "Què hi he de posar jo?",
@@ -5418,15 +5432,19 @@ export const ca: Translations = {
       },
       {
         q: "Com funcionen les reserves de cap de setmana?",
-        a: "El club té com a màxim 12 socis per vaixell i només 6 amb pla de cap de setmana. D'abril a maig i de setembre a octubre, les teves reserves de cap de setmana es confirmen, tret de mal temps o avaria. Al juny, juliol i agost té prioritat el lloguer de vaixells i es confirmen segons disponibilitat.",
+        a: "Només 4 places tenen pla de cap de setmana (Setmana Completa i Duo), d'un màxim de 12 socis a l'estiu. Cadascuna té 1 franja garantida cada cap de setmana, també al juny, juliol i agost. Es reserva amb almenys 24 hores d'antelació: passat aquest termini, la franja que continuï lliure s'obre al lloguer. Tret de mal temps o avaria.",
       },
       {
         q: "Què és la primera sortida acompanyada i el Last Call?",
-        a: "Abans de sortir pel teu compte fas una primera sortida amb el nostre equip per conèixer el vaixell. El Last Call et deixa reservar les franges que continuen lliures en les 48 hores prèvies sense gastar una de les teves reserves actives.",
+        a: "Abans de sortir pel teu compte fas una primera sortida d'1 hora amb el nostre equip per conèixer el vaixell. El Last Call et deixa reservar les franges que continuen lliures en les 48 hores prèvies sense gastar una de les teves reserves actives.",
       },
       {
         q: "I si el meu títol nàutic no és espanyol?",
         a: "Escriu-nos amb les dades del teu títol i ho comprovem abans d'apuntar-te. Els títols d'altres països es revisen un a un.",
+      },
+      {
+        q: "Hi ha un pla només per a primavera i tardor?",
+        a: "Sí: Primavera i Tardor, 230 euros al mes en 4 quotes (abril, maig, setembre i octubre), amb reserves entre setmana i fins a 2 sortides al mes en cap de setmana. Hi ha fins a 4 places, a part dels 12 socis d'estiu, i no inclou juny, juliol ni agost.",
       },
     ],
     waitlist: {

@@ -24,7 +24,7 @@ import { buildCoreFacts } from "../shared/aiCitationFacts";
 import { computeFaqVars, substituteFaqVars, type FaqVars } from "../shared/faqVars";
 import { BOAT_DATA, BASELINE_INACTIVE_BOAT_IDS, CAPTAINED_BOAT_IDS, applyFleetStatsToText, boatDataRequiresLicense, boatIncludesFuel, isCaptainedBoat, isPubliclyListed } from "../shared/boatData";
 import { filterActivePrices, getMaximumDuration } from "../shared/pricing";
-import { BOAT_CLUB_DUO_INDEX, BOAT_CLUB_MONTHLY_EUR, BOAT_CLUB_OUTING_TRIPS, boatClubCostPerOuting, boatClubOffersJsonLd } from "../shared/boatClubPricing";
+import { BOAT_CLUB_DUO_INDEX, BOAT_CLUB_MONTHLY_EUR, BOAT_CLUB_OFFSEASON_MONTHLY_EUR, BOAT_CLUB_OFFSEASON_MONTHS, BOAT_CLUB_OUTING_TRIPS, boatClubCostPerOuting, boatClubOffersJsonLd } from "../shared/boatClubPricing";
 import { isJetSkiProduct, JETSKI_PRODUCTS, type JetSkiProduct } from "../shared/jetskiProducts";
 import { getFleetStats, getSegmentPriceRange } from "./lib/fleetStatsCache";
 import { getShopStats } from "./lib/shopStatsCache";
@@ -3607,6 +3607,8 @@ ${(sp.includes ?? []).map((i) => `  <li>${esc(i)}</li>`).join("\n")}
 ${(sp.plans ?? []).map((pl) => `  <li>${esc(pl.name)}, ${esc(pl.price)} ${esc(pl.per)}: ${esc(pl.summary)} ${esc((pl.features ?? []).join("; "))}</li>`).join("\n")}
 </ul>
 <p>${esc(sp.pricing.payLabel)}: ${esc(sp.pricing.payMonthly)}; ${esc(sp.pricing.payUpfront)}.</p>
+<h3>${esc(sp.offSeason.name)}</h3>
+<p>${esc(sp.offSeason.price)} ${esc(sp.offSeason.per)}: ${esc(sp.offSeason.summary)} ${esc(sp.offSeason.totalLine.replace("{total}", `${BOAT_CLUB_OFFSEASON_MONTHLY_EUR * BOAT_CLUB_OFFSEASON_MONTHS} €`))} ${esc(sp.offSeason.features.join("; "))}. ${esc(sp.offSeason.note)}</p>
 <p>${esc(sp.plansFootnote)}</p>
 <h3>${esc(sp.weekendTitle)}</h3>
 <p>${esc(sp.weekendNote)}</p>

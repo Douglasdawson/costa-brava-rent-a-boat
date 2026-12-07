@@ -5281,7 +5281,7 @@ export const it: Translations = {
       },
       {
         title: "Prenoti la tua fascia",
-        text: "Nel calendario del club scegli giorno e fascia: in stagione, mattina, mezzogiorno o pomeriggio. Il calendario ti mostra cosa è libero.",
+        text: "Nel calendario del club scegli giorno e fascia: mattina o pomeriggio, di 4 ore ciascuna, oppure l'intera giornata unendo le due. Il calendario ti mostra cosa è libero.",
       },
       {
         title: "Sali a bordo e parti",
@@ -5293,7 +5293,8 @@ export const it: Translations = {
       "Ormeggio nel Porto di Blanes, manutenzione e revisioni della barca",
       "Calendario di prenotazioni del club, con le stesse regole per tutti i soci",
       "Last Call: fasce libere nelle 48 ore precedenti, senza usare una prenotazione attiva",
-      "Prima uscita accompagnata dal team, per conoscere la barca prima di uscire da solo",
+      "Prima uscita accompagnata di 1 ora con il team, per conoscere la barca prima di uscire da solo",
+      "20 % di sconto sul noleggio delle altre barche di Costa Brava Rent a Boat",
       "Fino a 7 persone a bordo, te compreso",
     ],
     plansTitle: "Piani e prezzi previsti del Boat Club",
@@ -5307,7 +5308,7 @@ export const it: Translations = {
         summary: "Per navigare dal lunedì al venerdì.",
         features: [
           "2 prenotazioni attive dal lunedì al venerdì",
-          "Prenotazione fino a 14 giorni prima",
+          "Prenotazione fino a 30 giorni prima",
         ],
       },
       {
@@ -5316,9 +5317,9 @@ export const it: Translations = {
         per: "al mese",
         summary: "Nei giorni feriali e nel weekend.",
         features: [
-          "2 prenotazioni attive dal lunedì al venerdì",
-          "1 prenotazione attiva nel fine settimana",
-          "Prenotazione fino a 14 giorni prima",
+          "3 prenotazioni attive dal lunedì al venerdì",
+          "1 fascia ogni fine settimana, garantita",
+          "Prenotazione fino a 30 giorni prima",
         ],
       },
       {
@@ -5328,24 +5329,37 @@ export const it: Translations = {
         summary: "Per due soci che condividono il piano.",
         features: [
           "3 prenotazioni attive dal lunedì al venerdì",
-          "2 prenotazioni attive nel fine settimana",
-          "Prenotazione fino a 28 giorni prima",
+          "1 fascia ogni fine settimana per entrambi, garantita",
+          "Prenotazione fino a 30 giorni prima",
           "Secondo socio incluso",
         ],
       },
     ],
     plansFootnote:
       "Prezzi previsti per il lancio, IVA inclusa, più una quota di iscrizione unica di 250 € a cui non si applica lo sconto. Il contratto vale per una stagione, da aprile a ottobre (7 quote). Ti confermiamo tutto per iscritto prima che tu paghi qualsiasi cosa.",
-    weekendTitle: "Fine settimana, senza clausole nascoste",
+    offSeason: {
+      name: "Primavera e Autunno",
+      price: "230 €",
+      per: "al mese",
+      summary: "Per navigare quando c'è meno gente, senza l'estate.",
+      totalLine: "4 quote: aprile, maggio, settembre e ottobre. {total} a stagione",
+      features: [
+        "Prenotazioni nei giorni feriali",
+        "Fino a 2 uscite al mese nel fine settimana",
+        "Prenotazione fino a 30 giorni prima",
+      ],
+      note: "Fino a 4 posti, a parte i 12 soci dell'estate. Non include giugno, luglio e agosto.",
+    },
+    weekendTitle: "Fine settimana: solo 4 posti, senza clausole nascoste",
     weekendNote:
-      "Al massimo 12 soci per barca e solo 6 con il piano weekend. Da aprile a maggio e da settembre a ottobre le tue prenotazioni del fine settimana sono confermate, salvo maltempo o guasto. A giugno, luglio e agosto ha la precedenza il noleggio di barche e le prenotazioni sono confermate in base alla disponibilità.",
-    signupTitle: "Iscrizione gratuita se hai già navigato con noi",
+      "Il club ha al massimo 12 soci in estate e solo 4 con il piano weekend (Settimana intera e Duo). Ognuno ha 1 fascia garantita ogni fine settimana, anche a giugno, luglio e agosto, e può occupare l'altra fascia della giornata se è libera. Si prenota con almeno 24 ore di anticipo: scaduto quel termine, la fascia ancora libera si apre al noleggio. Salvo maltempo o guasto.",
+    signupTitle: "Iscrizione gratuita e prima quota a metà prezzo se hai già navigato con noi",
     signupNote:
-      "Non paghi la quota di iscrizione di 250 € se hai già noleggiato una barca con noi o se diventi socio fondatore, formalizzando il tuo posto entro il 1° aprile 2027. I soci fondatori mantengono nella seconda stagione la quota della prima. Le esenzioni dalla quota di iscrizione non si sommano.",
+      "Non paghi la quota di iscrizione di 250 € se hai già noleggiato una barca con noi o se diventi socio fondatore, formalizzando il tuo posto entro il 1° aprile 2027. Se inoltre hai noleggiato con noi nel 2025 o nel 2026, la tua prima quota è a metà prezzo (non si somma allo sconto del pagamento unico). I soci fondatori mantengono nella seconda stagione la quota della prima. Le esenzioni dalla quota di iscrizione non si sommano.",
     outing: {
       title: "Quanto costa ogni uscita?",
       intro:
-        "Più esci, meno paghi per uscita. I conti sono per un'uscita di circa 3 ore con le quote della stagione, senza la quota di iscrizione.",
+        "Più esci, meno paghi per uscita. I conti sono per un'uscita di una fascia di 4 ore con le quote della stagione, senza la quota di iscrizione.",
       planCol: "Piano",
       trips: "{n} uscite",
       perPartner: "per socio",
@@ -5407,11 +5421,11 @@ export const it: Translations = {
       },
       {
         q: "Quanti soci ci saranno per barca?",
-        a: "Al massimo 12 per barca, e solo 6 di loro con il piano weekend, perché prenotare resti facile.",
+        a: "Al massimo 12 in estate, e solo 4 di loro con il piano weekend, perché prenotare resti facile. A parte ci sono fino a 4 posti del piano Primavera e Autunno, senza giugno, luglio e agosto.",
       },
       {
         q: "Quanto costa il Boat Club a Blanes?",
-        a: "I piani previsti vanno da 220 a 490 euro al mese nella stagione da aprile a ottobre (7 quote), IVA inclusa, più una quota di iscrizione unica di 250 euro. Puoi pagare mese per mese o in un'unica soluzione con il 10 % di sconto sulle quote. Tutto viene confermato per iscritto prima di pagare.",
+        a: "I piani previsti vanno da 220 a 490 euro al mese nella stagione da aprile a ottobre (7 quote), IVA inclusa, più una quota di iscrizione unica di 250 euro. Puoi pagare mese per mese o in un'unica soluzione con il 10 % di sconto sulle quote. Per primavera e autunno c'è un piano a parte da 230 euro al mese (4 quote). Tutto viene confermato per iscritto prima di pagare.",
       },
       {
         q: "Cosa devo metterci io?",
@@ -5427,15 +5441,19 @@ export const it: Translations = {
       },
       {
         q: "Come funzionano le prenotazioni del fine settimana?",
-        a: "Il club ha al massimo 12 soci per barca e solo 6 con il piano weekend. Da aprile a maggio e da settembre a ottobre le tue prenotazioni del fine settimana sono confermate, salvo maltempo o guasto. A giugno, luglio e agosto ha la precedenza il noleggio di barche e le prenotazioni sono confermate in base alla disponibilità.",
+        a: "Solo 4 posti hanno il piano weekend (Settimana intera e Duo), su un massimo di 12 soci in estate. Ognuno ha 1 fascia garantita ogni fine settimana, anche a giugno, luglio e agosto. Si prenota con almeno 24 ore di anticipo: scaduto quel termine, la fascia ancora libera si apre al noleggio. Salvo maltempo o guasto.",
       },
       {
         q: "Cos'è la prima uscita accompagnata e il Last Call?",
-        a: "Prima di uscire da solo fai una prima uscita con il nostro team per conoscere la barca. Il Last Call ti permette di prenotare le fasce ancora libere nelle 48 ore precedenti senza usare una delle tue prenotazioni attive.",
+        a: "Prima di uscire da solo fai una prima uscita di 1 ora con il nostro team per conoscere la barca. Il Last Call ti permette di prenotare le fasce ancora libere nelle 48 ore precedenti senza usare una delle tue prenotazioni attive.",
       },
       {
         q: "E se il mio titolo nautico non è spagnolo?",
         a: "Scrivici con i dati del tuo titolo e lo verifichiamo prima di iscriverti. I titoli di altri paesi si esaminano uno per uno.",
+      },
+      {
+        q: "C'è un piano solo per primavera e autunno?",
+        a: "Sì: Primavera e Autunno, 230 euro al mese in 4 quote (aprile, maggio, settembre e ottobre), con prenotazioni nei giorni feriali e fino a 2 uscite al mese nel fine settimana. Ci sono fino a 4 posti, a parte i 12 soci dell'estate, e non include giugno, luglio e agosto.",
       },
     ],
     waitlist: {

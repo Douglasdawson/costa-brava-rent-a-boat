@@ -5320,7 +5320,7 @@ export const en: Translations = {
       },
       {
         title: "You book your slot",
-        text: "In the club calendar you pick a day and a slot: in season, morning, midday or afternoon. The calendar shows you what is free.",
+        text: "In the club calendar you pick a day and a slot: morning or afternoon, 4 hours each, or the whole day by combining both. The calendar shows you what is free.",
       },
       {
         title: "You step aboard and sail",
@@ -5332,7 +5332,8 @@ export const en: Translations = {
       "Mooring in Blanes Harbour, plus maintenance and servicing of the boat",
       "Club booking calendar, with the same rules for all members",
       "Last Call: free slots in the 48 hours beforehand, without using up an active booking",
-      "A first outing accompanied by the team, to get to know the boat before going out on your own",
+      "A first outing of 1 hour accompanied by the team, to get to know the boat before going out on your own",
+      "20% off renting the other Costa Brava Rent a Boat boats",
       "Up to 7 people on board, yourself included",
     ],
     plansTitle: "Planned Boat Club membership and prices",
@@ -5344,7 +5345,7 @@ export const en: Translations = {
         price: "€220",
         per: "per month",
         summary: "For sailing Monday to Friday.",
-        features: ["2 active bookings Monday to Friday", "Book up to 14 days ahead"],
+        features: ["2 active bookings Monday to Friday", "Book up to 30 days ahead"],
       },
       {
         name: "Full Week",
@@ -5352,9 +5353,9 @@ export const en: Translations = {
         per: "per month",
         summary: "Weekdays and weekends.",
         features: [
-          "2 active bookings Monday to Friday",
-          "1 active weekend booking",
-          "Book up to 14 days ahead",
+          "3 active bookings Monday to Friday",
+          "1 slot every weekend, guaranteed",
+          "Book up to 30 days ahead",
         ],
       },
       {
@@ -5364,24 +5365,37 @@ export const en: Translations = {
         summary: "For two members sharing the plan.",
         features: [
           "3 active bookings Monday to Friday",
-          "2 active weekend bookings",
-          "Book up to 28 days ahead",
+          "1 slot every weekend for both of you, guaranteed",
+          "Book up to 30 days ahead",
           "Second member included",
         ],
       },
     ],
     plansFootnote:
       "Prices planned for launch, VAT included, plus a one-off joining fee of €250 that is not part of the discount. The contract covers one season, April to October (7 monthly payments). We confirm everything in writing before you pay anything.",
-    weekendTitle: "Weekends, no small print",
+    offSeason: {
+      name: "Spring and Autumn",
+      price: "€230",
+      per: "per month",
+      summary: "For sailing when it is quieter, without the summer.",
+      totalLine: "4 payments: April, May, September and October. {total} for the season",
+      features: [
+        "Weekday bookings",
+        "Up to 2 weekend outings a month",
+        "Book up to 30 days ahead",
+      ],
+      note: "Up to 4 places, on top of the 12 summer members. Does not include June, July or August.",
+    },
+    weekendTitle: "Weekends: only 4 places, no small print",
     weekendNote:
-      "At most 12 members per boat and only 6 with a weekend plan. From April to May and from September to October your weekend bookings are confirmed, except in bad weather or breakdown. In June, July and August boat rentals take priority and bookings are confirmed subject to availability.",
-    signupTitle: "Free joining fee if you have already sailed with us",
+      "The club has at most 12 members in summer and only 4 with a weekend plan (Full Week and Duo). Each one has 1 guaranteed slot every weekend, also in June, July and August, and can take the other slot of the day if it is free. Bookings need at least 24 hours' notice: after that, any slot still free is opened to rental. Except in bad weather or breakdown.",
+    signupTitle: "Free joining fee and half-price first fee if you have already sailed with us",
     signupNote:
-      "You do not pay the €250 joining fee if you have already rented a boat with us or if you become a founding member by securing your place before 1 April 2027. Founding members keep their first-season fee in their second season. Joining fee exemptions cannot be combined.",
+      "You do not pay the €250 joining fee if you have already rented a boat with us or if you become a founding member by securing your place before 1 April 2027. If you also rented with us in 2025 or 2026, your first fee is half price (it cannot be combined with the pay-once discount). Founding members keep their first-season fee in their second season. Joining fee exemptions cannot be combined.",
     outing: {
       title: "How much does each outing cost?",
       intro:
-        "The more you go out, the less you pay per outing. The figures are for an outing of about 3 hours at the season's fees, without the joining fee.",
+        "The more you go out, the less you pay per outing. The figures are for an outing of one 4-hour slot at the season's fees, without the joining fee.",
       planCol: "Plan",
       trips: "{n} outings",
       perPartner: "per member",
@@ -5443,11 +5457,11 @@ export const en: Translations = {
       },
       {
         q: "How many members will there be per boat?",
-        a: "At most 12 per boat, and only 6 of them with a weekend plan, so that booking stays easy.",
+        a: "At most 12 in summer, and only 4 of them with a weekend plan, so that booking stays easy. On top of that there are up to 4 places on the Spring and Autumn plan, without June, July or August.",
       },
       {
         q: "How much does the Boat Club in Blanes cost?",
-        a: "The planned membership plans cost €220 to €490 a month over the April to October season (7 monthly payments), VAT included, plus a one-off joining fee of €250. You can pay month by month or in one payment with a 10% discount on the fees. Everything is confirmed in writing before you pay.",
+        a: "The planned membership plans cost €220 to €490 a month over the April to October season (7 monthly payments), VAT included, plus a one-off joining fee of €250. You can pay month by month or in one payment with a 10% discount on the fees. There is a separate plan for spring and autumn at €230 a month (4 monthly payments). Everything is confirmed in writing before you pay.",
       },
       {
         q: "What do I have to put in?",
@@ -5463,15 +5477,19 @@ export const en: Translations = {
       },
       {
         q: "How do weekend bookings work?",
-        a: "The club has at most 12 members per boat and only 6 with a weekend plan. From April to May and from September to October your weekend bookings are confirmed, except in bad weather or breakdown. In June, July and August boat rentals take priority and bookings are confirmed subject to availability.",
+        a: "Only 4 places have a weekend plan (Full Week and Duo), out of a maximum of 12 members in summer. Each one has 1 guaranteed slot every weekend, also in June, July and August. Bookings need at least 24 hours' notice: after that, any slot still free is opened to rental. Except in bad weather or breakdown.",
       },
       {
         q: "What are the accompanied first outing and Last Call?",
-        a: "Before going out on your own you make a first outing with our team to get to know the boat. Last Call lets you book the slots that are still free in the 48 hours beforehand without using up one of your active bookings.",
+        a: "Before going out on your own you make a first 1-hour outing with our team to get to know the boat. Last Call lets you book the slots that are still free in the 48 hours beforehand without using up one of your active bookings.",
       },
       {
         q: "What if my boating licence is not Spanish?",
         a: "Write to us with your licence details and we will check it before signing you up. Licences from other countries are reviewed one by one.",
+      },
+      {
+        q: "Is there a plan just for spring and autumn?",
+        a: "Yes: Spring and Autumn, €230 a month in 4 monthly payments (April, May, September and October), with weekday bookings and up to 2 weekend outings a month. There are up to 4 places, on top of the 12 summer members, and it does not include June, July or August.",
       },
     ],
     waitlist: {

@@ -9,6 +9,7 @@ import { nl } from "@/i18n/nl";
 import { ru } from "@/i18n/ru";
 import {
   BOAT_CLUB_MONTHLY_EUR,
+  BOAT_CLUB_OFFSEASON_MONTHLY_EUR,
   BOAT_CLUB_SEASON_MONTHS,
   BOAT_CLUB_SIGNUP_EUR,
   boatClubCostPerOuting,
@@ -64,6 +65,10 @@ describe("boatClubPage", () => {
         expect(page.requirements).toHaveLength(base.requirements.length);
         expect(page.faq).toHaveLength(base.faq.length);
         expect(page.plans.map(p => p.features.length)).toEqual(base.plans.map(p => p.features.length));
+        expect(Object.keys(page.offSeason).sort()).toEqual(Object.keys(base.offSeason).sort());
+        expect(page.offSeason.features).toHaveLength(base.offSeason.features.length);
+        expect(page.offSeason.price.replace(/\D/g, "")).toBe(String(BOAT_CLUB_OFFSEASON_MONTHLY_EUR));
+        expect(page.offSeason.totalLine).toContain("{total}");
         expect(Object.keys(page.waitlist).sort()).toEqual(Object.keys(base.waitlist).sort());
       });
 
@@ -71,7 +76,8 @@ describe("boatClubPage", () => {
         expect(Object.keys(page.outing).sort()).toEqual(Object.keys(base.outing).sort());
         expect(Object.keys(page.proof).sort()).toEqual(Object.keys(base.proof).sort());
         expect(page.weekendNote).toMatch(/\b12\b/);
-        expect(page.weekendNote).toMatch(/\b6\b/);
+        expect(page.weekendNote).toMatch(/\b4\b/);
+        expect(page.weekendNote).toMatch(/\b24\b/);
         expect(page.signupNote).toMatch(new RegExp(String(BOAT_CLUB_SIGNUP_EUR)));
         expect(page.waitlist.privacyLink.length).toBeGreaterThan(3);
         // Los marcadores {x} de outing y proof son los de es.ts, o se pintarian en pantalla.

@@ -5286,7 +5286,7 @@ export const nl: Translations = {
       },
       {
         title: "Je reserveert je tijdslot",
-        text: "In de agenda van de club kies je dag en tijdslot: in het seizoen ochtend, middag of namiddag. De agenda laat zien wat vrij is.",
+        text: "In de agenda van de club kies je dag en tijdslot: ochtend of middag, elk van 4 uur, of de hele dag door beide te combineren. De agenda laat zien wat vrij is.",
       },
       {
         title: "Je stapt aan boord en vaart uit",
@@ -5298,7 +5298,8 @@ export const nl: Translations = {
       "Ligplaats in de haven van Blanes, onderhoud en controles van de boot",
       "Reserveringsagenda van de club, met dezelfde regels voor alle leden",
       "Last Call: vrije tijdsloten in de laatste 48 uur ervoor, zonder een actieve reservering te gebruiken",
-      "Eerste tocht onder begeleiding van het team, om de boot te leren kennen voordat je zelf uitvaart",
+      "Eerste begeleide tocht van 1 uur met het team, om de boot te leren kennen voordat je zelf uitvaart",
+      "20 % korting op het huren van de andere boten van Costa Brava Rent a Boat",
       "Tot 7 personen aan boord, jijzelf inbegrepen",
     ],
     plansTitle: "Geplande abonnementen en prijzen van de Boat Club",
@@ -5312,7 +5313,7 @@ export const nl: Translations = {
         summary: "Om van maandag tot vrijdag te varen.",
         features: [
           "2 actieve reserveringen van maandag tot vrijdag",
-          "Reserveren tot 14 dagen vooruit",
+          "Reserveren tot 30 dagen vooruit",
         ],
       },
       {
@@ -5321,9 +5322,9 @@ export const nl: Translations = {
         per: "per maand",
         summary: "Doordeweeks en in het weekend.",
         features: [
-          "2 actieve reserveringen van maandag tot vrijdag",
-          "1 actieve reservering in het weekend",
-          "Reserveren tot 14 dagen vooruit",
+          "3 actieve reserveringen van maandag tot vrijdag",
+          "Elk weekend 1 tijdslot, gegarandeerd",
+          "Reserveren tot 30 dagen vooruit",
         ],
       },
       {
@@ -5333,24 +5334,37 @@ export const nl: Translations = {
         summary: "Voor twee leden die het plan delen.",
         features: [
           "3 actieve reserveringen van maandag tot vrijdag",
-          "2 actieve reserveringen in het weekend",
-          "Reserveren tot 28 dagen vooruit",
+          "Elk weekend 1 tijdslot voor jullie samen, gegarandeerd",
+          "Reserveren tot 30 dagen vooruit",
           "Tweede lid inbegrepen",
         ],
       },
     ],
     plansFootnote:
       "Prijzen gepland voor de lancering, inclusief btw, plus een eenmalig inschrijfgeld van 250 € waarop de korting niet geldt. Het contract geldt voor één seizoen, van april tot oktober (7 maandbijdragen). We bevestigen alles schriftelijk voordat je iets betaalt.",
-    weekendTitle: "Weekenden, zonder kleine lettertjes",
+    offSeason: {
+      name: "Lente en Herfst",
+      price: "230 €",
+      per: "per maand",
+      summary: "Om te varen als het rustiger is, zonder zomer.",
+      totalLine: "4 maandbijdragen: april, mei, september en oktober. {total} per seizoen",
+      features: [
+        "Reserveringen doordeweeks",
+        "Tot 2 tochten per maand in het weekend",
+        "Reserveren tot 30 dagen vooruit",
+      ],
+      note: "Tot 4 plekken, naast de 12 zomerleden. Juni, juli en augustus zijn niet inbegrepen.",
+    },
+    weekendTitle: "Weekenden: slechts 4 plekken, zonder kleine lettertjes",
     weekendNote:
-      "Maximaal 12 leden per boot en slechts 6 met weekendplan. Van april tot mei en van september tot oktober worden je weekendreserveringen bevestigd, behalve bij slecht weer of pech. In juni, juli en augustus heeft de bootverhuur voorrang en worden ze bevestigd op basis van beschikbaarheid.",
-    signupTitle: "Geen inschrijfgeld als je al met ons hebt gevaren",
+      "De club heeft in de zomer maximaal 12 leden en slechts 4 met weekendplan (Volledige week en Duo). Elk van hen heeft elk weekend 1 gegarandeerd tijdslot, ook in juni, juli en augustus, en mag het andere tijdslot van die dag gebruiken als het vrij is. Je reserveert minstens 24 uur van tevoren: daarna wordt het tijdslot dat nog vrij is opengesteld voor verhuur. Behalve bij slecht weer of pech.",
+    signupTitle: "Geen inschrijfgeld en de eerste bijdrage voor de helft als je al met ons hebt gevaren",
     signupNote:
-      "Je betaalt het inschrijfgeld van 250 € niet als je al eerder een boot bij ons hebt gehuurd of als je oprichtend lid wordt door je plek vóór 1 april 2027 vast te leggen. Oprichters behouden in hun tweede seizoen de bijdrage van het eerste. De vrijstellingen van het inschrijfgeld zijn niet te combineren.",
+      "Je betaalt het inschrijfgeld van 250 € niet als je al eerder een boot bij ons hebt gehuurd of als je oprichtend lid wordt door je plek vóór 1 april 2027 vast te leggen. Heb je daarnaast in 2025 of 2026 bij ons gehuurd, dan is je eerste bijdrage de helft (dit combineert niet met de korting bij eenmalig betalen). Oprichters behouden in hun tweede seizoen de bijdrage van het eerste. De vrijstellingen van het inschrijfgeld zijn niet te combineren.",
     outing: {
       title: "Wat kost elke tocht?",
       intro:
-        "Hoe vaker je uitvaart, hoe minder je per tocht betaalt. We rekenen met een tocht van ongeveer 3 uur tegen de bijdragen van het seizoen, zonder inschrijfgeld.",
+        "Hoe vaker je uitvaart, hoe minder je per tocht betaalt. We rekenen met een tocht van een tijdslot van 4 uur tegen de bijdragen van het seizoen, zonder inschrijfgeld.",
       planCol: "Plan",
       trips: "{n} tochten",
       perPartner: "per lid",
@@ -5412,11 +5426,11 @@ export const nl: Translations = {
       },
       {
         q: "Hoeveel leden komen er per boot?",
-        a: "Maximaal 12 per boot, en slechts 6 daarvan met weekendplan, zodat reserveren makkelijk blijft.",
+        a: "Maximaal 12 in de zomer, en slechts 4 daarvan met weekendplan, zodat reserveren makkelijk blijft. Daarnaast zijn er tot 4 plekken van het plan Lente en Herfst, zonder juni, juli en augustus.",
       },
       {
         q: "Wat kost de Boat Club in Blanes?",
-        a: "De geplande plannen lopen van 220 tot 490 euro per maand over het seizoen van april tot oktober (7 maandbijdragen), inclusief btw, plus een eenmalig inschrijfgeld van 250 euro. Je kunt maand voor maand betalen of eenmalig met 10 % korting op de bijdragen. Alles wordt schriftelijk bevestigd voordat je betaalt.",
+        a: "De geplande plannen lopen van 220 tot 490 euro per maand over het seizoen van april tot oktober (7 maandbijdragen), inclusief btw, plus een eenmalig inschrijfgeld van 250 euro. Je kunt maand voor maand betalen of eenmalig met 10 % korting op de bijdragen. Voor lente en herfst is er een apart plan van 230 euro per maand (4 maandbijdragen). Alles wordt schriftelijk bevestigd voordat je betaalt.",
       },
       {
         q: "Wat moet ik zelf doen?",
@@ -5432,15 +5446,19 @@ export const nl: Translations = {
       },
       {
         q: "Hoe werken weekendreserveringen?",
-        a: "De club heeft maximaal 12 leden per boot en slechts 6 met weekendplan. Van april tot mei en van september tot oktober worden je weekendreserveringen bevestigd, behalve bij slecht weer of pech. In juni, juli en augustus heeft de bootverhuur voorrang en worden ze bevestigd op basis van beschikbaarheid.",
+        a: "Slechts 4 plekken hebben een weekendplan (Volledige week en Duo), van maximaal 12 leden in de zomer. Elk van hen heeft elk weekend 1 gegarandeerd tijdslot, ook in juni, juli en augustus. Je reserveert minstens 24 uur van tevoren: daarna wordt het tijdslot dat nog vrij is opengesteld voor verhuur. Behalve bij slecht weer of pech.",
       },
       {
         q: "Wat is de eerste begeleide tocht en de Last Call?",
-        a: "Voordat je zelf uitvaart, maak je een eerste tocht met ons team om de boot te leren kennen. Met Last Call kun je de tijdsloten reserveren die in de laatste 48 uur ervoor nog vrij zijn, zonder een van je actieve reserveringen te gebruiken.",
+        a: "Voordat je zelf uitvaart, maak je een eerste tocht van 1 uur met ons team om de boot te leren kennen. Met Last Call kun je de tijdsloten reserveren die in de laatste 48 uur ervoor nog vrij zijn, zonder een van je actieve reserveringen te gebruiken.",
       },
       {
         q: "En als mijn vaarbewijs niet Spaans is?",
         a: "Schrijf ons met de gegevens van je vaarbewijs en we controleren het voordat we je inschrijven. Vaarbewijzen uit andere landen worden stuk voor stuk bekeken.",
+      },
+      {
+        q: "Is er een plan alleen voor lente en herfst?",
+        a: "Ja: Lente en Herfst, 230 euro per maand in 4 maandbijdragen (april, mei, september en oktober), met reserveringen doordeweeks en tot 2 tochten per maand in het weekend. Er zijn tot 4 plekken, naast de 12 zomerleden, en juni, juli en augustus zijn niet inbegrepen.",
       },
     ],
     waitlist: {

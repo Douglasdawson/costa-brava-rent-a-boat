@@ -157,8 +157,12 @@ describe("hub de la escuela: JSON-LD", () => {
   it("FAQPage refleja las preguntas de la pagina y el breadcrumb apunta a su propia URL", () => {
     for (const lang of HUB_LANGS) {
       const c = escolaNauticaHubCopy(lang)!;
-      const [web, faq, crumbs] = schoolHubJsonLd(lang, BASE) as Array<Record<string, any>>;
-      expect(faq.mainEntity.map((q: { name: string }) => q.name)).toEqual(c.faq.map((f) => f.q));
+      const [web, faq, crumbs] = schoolHubJsonLd(lang, BASE) as unknown as [
+        { url: string },
+        { mainEntity: Array<{ name: string }> },
+        { itemListElement: Array<{ item: string }> },
+      ];
+      expect(faq.mainEntity.map((q) => q.name)).toEqual(c.faq.map((f) => f.q));
       expect(web.url).toBe(`${BASE}${getSchoolHubPath(lang)}`);
       expect(crumbs.itemListElement[1].item).toBe(`${BASE}${getSchoolHubPath(lang)}`);
     }

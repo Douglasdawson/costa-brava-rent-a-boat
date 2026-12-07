@@ -11,6 +11,8 @@ import {
   BOAT_CLUB_MONTHLY_EUR,
   BOAT_CLUB_SEASON_MONTHS,
   BOAT_CLUB_SIGNUP_EUR,
+  boatClubCostPerOuting,
+  boatClubOffersJsonLd,
   boatClubSeasonTotals,
 } from "./boatClubPricing";
 
@@ -26,7 +28,9 @@ const FORBIDDEN: Array<[string, RegExp]> = [
   ["navegacion ilimitada", /ilimitad|unlimited|illimit|unbegrenzt|onbeperkt|sense l[ií]mit|безлимит|неограничен/i],
   // El alta (250 EUR) es legitima; lo prohibido es valorar la LNB en euros dentro de la misma frase.
   ["LNB incluida valorada en euros", /(lnb|licen[cs]\w*|lizenz|licentie|лицензи\w*)[^"]{0,80}\b250\s?(€|eur)|\b250\s?(€|eur)[^"]{0,80}(lnb|licen[cs]\w*|lizenz|licentie|лицензи\w*)/i],
-  ["cifra de plazas", /\b(8|9|12|15)\s+(plazas|spots|places|pla[cç]es|pl[aä]tze|plekken|posti|мест)\b/i],
+  // El cupo (12 socios por barco, 6 con fin de semana) es canonico desde 2026-12-03 y se publica como
+  // "socios"; lo que sigue vetado es hablar de otras cifras de "plazas".
+  ["cifra de plazas", /\b(8|9|15)\s+(plazas|spots|places|pla[cç]es|pl[aä]tze|plekken|posti|мест)\b/i],
   ["em/en dash", /[–—]/],
   ["competidor", /blanes boats|skipperi|click\s?&\s?boat/i],
 ];
@@ -61,6 +65,25 @@ describe("boatClubPage", () => {
         expect(page.faq).toHaveLength(base.faq.length);
         expect(page.plans.map(p => p.features.length)).toEqual(base.plans.map(p => p.features.length));
         expect(Object.keys(page.waitlist).sort()).toEqual(Object.keys(base.waitlist).sort());
+      });
+
+      it("lleva las reglas de fin de semana y alta, el coste por salida y la prueba social", () => {
+        expect(Object.keys(page.outing).sort()).toEqual(Object.keys(base.outing).sort());
+        expect(Object.keys(page.proof).sort()).toEqual(Object.keys(base.proof).sort());
+        expect(page.weekendNote).toMatch(/\b12\b/);
+        expect(page.weekendNote).toMatch(/\b6\b/);
+        expect(page.signupNote).toMatch(new RegExp(String(BOAT_CLUB_SIGNUP_EUR)));
+        expect(page.waitlist.privacyLink.length).toBeGreaterThan(3);
+        // Los marcadores {x} de outing y proof son los de es.ts, o se pintarian en pantalla.
+        const marks = (o: unknown) => (JSON.stringify(o).match(/\{\w+\}/g) ?? []).sort();
+        expect(marks(page.outing)).toEqual(marks(base.outing));
+        expect(marks(page.proof)).toEqual(marks(base.proof));
+        expect(page.proof.text).toContain("{rating}");
+        expect(page.proof.text).toContain("{count}");
+      });
+
+      it("no vuelve a prometer una app que no esta desplegada", () => {
+        expect(JSON.stringify(page.steps) + JSON.stringify(page.includes)).not.toMatch(/\bapp\b/i);
       });
 
       it("el bento de la home tiene la misma forma que es.ts", () => {
@@ -122,6 +145,13 @@ describe("boatClubPage", () => {
         expect(page.pricing.monthlyLine).toContain("{total}");
         expect(page.pricing.upfrontLine).toContain("{total}");
         expect(boatClubSeasonTotals(220)).toEqual({ monthlyTotal: 1540, upfrontTotal: 1386 });
+        // Coste por salida (modelo-temporada-cbrbc.md 7.3): EW 12 = 128, SC 17 = 144, Duo por socio 12 = 143.
+        expect(boatClubCostPerOuting(220, 12)).toBe(128);
+        expect(boatClubCostPerOuting(350, 17)).toBe(144);
+        expect(boatClubCostPerOuting(490, 12, 2)).toBe(143);
+        const offers = boatClubOffersJsonLd(page.plans.map(p => p.name), "https://example.com/");
+        expect(offers.map(o => o.price)).toEqual([...BOAT_CLUB_MONTHLY_EUR]);
+        expect(offers.map(o => o.name)).toEqual(page.plans.map(p => p.name));
       });
 
       it("no promete lo que no puede cumplir", () => {

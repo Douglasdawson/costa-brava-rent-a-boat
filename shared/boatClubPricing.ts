@@ -13,6 +13,41 @@ export const BOAT_CLUB_SIGNUP_EUR = 250;
 /** Cuota mensual por plan, en el orden de `boatClubPage.plans` (Entre Semana, Semana Completa, Duo). */
 export const BOAT_CLUB_MONTHLY_EUR = [220, 350, 490] as const;
 
+/** Salidas por temporada que muestra la tabla de coste por salida (modelo-temporada-cbrbc.md, 7.3). */
+export const BOAT_CLUB_OUTING_TRIPS = [12, 17, 25] as const;
+/** Indice del plan Duo (cuota que cubre a dos socios) en `BOAT_CLUB_MONTHLY_EUR`. */
+export const BOAT_CLUB_DUO_INDEX = 2;
+
+/**
+ * Coste de una salida (franja de unas 3 h) con las cuotas de la temporada y sin el alta.
+ * `partners`: 2 para el Duo, cuya cuota cubre a dos socios que salen `trips` veces cada uno.
+ */
+export function boatClubCostPerOuting(monthlyEur: number, trips: number, partners = 1) {
+  return Math.round((monthlyEur * BOAT_CLUB_SEASON_MONTHS) / (trips * partners));
+}
+
+/**
+ * Offers del JSON-LD del Service (cliente y SSR): una por plan, con la cuota mensual de las
+ * constantes de arriba. `planNames` viene del i18n, en el orden de `BOAT_CLUB_MONTHLY_EUR`.
+ */
+export function boatClubOffersJsonLd(planNames: readonly string[], url: string) {
+  return BOAT_CLUB_MONTHLY_EUR.map((price, i) => ({
+    "@type": "Offer",
+    name: planNames[i],
+    url,
+    priceCurrency: "EUR",
+    price,
+    priceSpecification: {
+      "@type": "UnitPriceSpecification",
+      price,
+      priceCurrency: "EUR",
+      unitText: "MONTH",
+      valueAddedTaxIncluded: true,
+    },
+    availability: "https://schema.org/LimitedAvailability",
+  }));
+}
+
 /** Totales de temporada de una cuota mensual: mes a mes y en pago unico. */
 export function boatClubSeasonTotals(monthlyEur: number) {
   const monthlyTotal = monthlyEur * BOAT_CLUB_SEASON_MONTHS;

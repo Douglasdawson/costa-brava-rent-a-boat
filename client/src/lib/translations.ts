@@ -3373,6 +3373,20 @@ export interface Translations {
     plansIntro: string;
     plans: { name: string; price: string; per: string; summary: string; features: string[] }[];
     plansFootnote: string;
+    weekendTitle: string;
+    weekendNote: string;
+    signupTitle: string;
+    signupNote: string;
+    outing: {
+      title: string;
+      intro: string;
+      planCol: string;
+      trips: string;
+      perPartner: string;
+      rentalRef: string;
+      fuelNote: string;
+    };
+    proof: { title: string; text: string; link: string };
     pricing: {
       payLabel: string;
       payMonthly: string;
@@ -3405,6 +3419,7 @@ export interface Translations {
       successText: string;
       error: string;
       privacy: string;
+      privacyLink: string;
       close: string;
     };
   };

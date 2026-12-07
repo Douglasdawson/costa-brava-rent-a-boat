@@ -3138,7 +3138,11 @@ export const de: Translations = {
           body: "Wenn Sie sich auf die Warteliste von Escola Nàutica Blanes eintragen, erklärt dieser Abschnitt, was wir mit Ihren Daten tun. Es ist derselbe Text, den Sie neben dem Formular sehen.\n\n- Daten: Vor- und Nachname, E-Mail-Adresse, Telefonnummer (optional), Sprache, Code der Person, die Sie eingeladen hat (optional), und die Herkunft des Besuchs (die Kampagne oder Website, über die Sie zu uns gekommen sind).\n- Verantwortlicher: DAMAR COSTA BRAVA S.L., Inhaberin von Costa Brava Rent a Boat und von Escola Nàutica Blanes.\n- Zweck: Sie per E-Mail zu informieren, sobald die Schule ihren ersten Kurstermin hat, und Ihnen Ihren Einladungscode zu geben; wenn Sie uns Ihre Telefonnummer geben, auch Ihren Kundenrabatt zu prüfen. Keine Werbung Dritter und kein Datenverkauf.\n- Rechtsgrundlage: Ihre Einwilligung (Art. 6 Abs. 1 lit. a DSGVO), die Sie durch Ankreuzen des Kästchens erteilen. Wir speichern Datum und Uhrzeit der Einwilligung. Sie können sie jederzeit widerrufen; die frühere Verarbeitung bleibt davon unberührt.\n- Speicherdauer: Bis wir Sie über die Eröffnung informiert haben und Sie entscheiden, ob Sie interessiert sind, oder bis Sie die Löschung verlangen. Kommt das Schulprojekt nicht zustande, werden die Daten ebenfalls gelöscht.\n- Empfänger: Niemand sonst, außer den technischen Dienstleistern, die für den Betrieb der Website nötig sind (Hosting von Server und Datenbank) und als Auftragsverarbeiter handeln. Die Warteliste wird im eigenen System der Schule geführt. Google Analytics erhält nur die Information, dass sich jemand eingetragen hat, ohne Name, E-Mail oder Telefonnummer.\n- Ihre Rechte: Sie können Auskunft über Ihre Daten, Berichtigung, Löschung, Einschränkung der Verarbeitung und Datenübertragbarkeit verlangen sowie der Verarbeitung widersprechen. Schreiben Sie an {schoolEmail}, wir kümmern uns darum. Wenn Sie ein Konto haben, können Sie Ihre Daten selbst einsehen und löschen. Wenn Sie meinen, dass wir Ihr Anliegen nicht richtig bearbeitet haben, können Sie sich bei der spanischen Datenschutzbehörde (aepd.es) beschweren.",
         },
         {
-          title: "10. Änderungen dieser Richtlinie",
+          title: "10. Warteliste des Boat Club",
+          body: "Wenn Sie sich auf die Warteliste des Boat Club eintragen, erklärt dieser Abschnitt, was wir mit Ihren Daten tun.\n\n- Daten: Vor- und Nachname, Telefonnummer, E-Mail-Adresse (optional), Sprache, ob Sie die Basislizenz für die Navigation besitzen, der Tarif, der Sie interessiert, und die Herkunft des Besuchs (die Kampagne oder Website, über die Sie zu uns gekommen sind).\n- Verantwortlicher: DAMAR COSTA BRAVA S.L., Inhaberin von Costa Brava Rent a Boat und des Boat Club.\n- Zweck: Sie zu informieren, sobald wir Plätze öffnen, und Ihnen die Tarife zu erklären. Keine Werbung Dritter und kein Datenverkauf.\n- Rechtsgrundlage: Ihre Einwilligung (Art. 6 Abs. 1 lit. a DSGVO), die Sie durch das Absenden des Formulars erteilen. Sie können sie jederzeit widerrufen; die frühere Verarbeitung bleibt davon unberührt.\n- Speicherdauer: Bis wir Plätze öffnen und Sie entscheiden, ob Sie interessiert sind, oder bis Sie die Löschung verlangen.\n- Empfänger: Niemand sonst, außer den technischen Dienstleistern, die für den Betrieb der Website nötig sind (Hosting von Server und Datenbank) und als Auftragsverarbeiter handeln.\n- Messung: Wir zählen in Google Analytics, dass sich jemand eingetragen hat, ohne Name, E-Mail oder Telefonnummer. Wenn Sie die Marketing-Cookies akzeptieren, melden wir es außerdem mit Ihrer verschlüsselten E-Mail-Adresse und Telefonnummer an Meta, um unsere Anzeigen zu messen.\n- Ihre Rechte: Sie können Auskunft über Ihre Daten, Berichtigung, Löschung, Einschränkung der Verarbeitung und Datenübertragbarkeit verlangen sowie der Verarbeitung widersprechen. Schreiben Sie an costabravarentaboat@gmail.com, wir kümmern uns darum. Wenn Sie meinen, dass wir Ihr Anliegen nicht richtig bearbeitet haben, können Sie sich bei der spanischen Datenschutzbehörde (aepd.es) beschweren.",
+        },
+        {
+          title: "11. Änderungen dieser Richtlinie",
           body: "Wir können diese Datenschutzerklärung aktualisieren, um rechtliche Änderungen oder Änderungen an unseren Diensten widerzuspiegeln. Wir informieren Sie über wesentliche Änderungen durch einen Hinweis auf der Website. Das Datum der letzten Aktualisierung wird stets am Anfang dieses Dokuments angezeigt.",
         },
       ],
@@ -5289,7 +5293,7 @@ export const de: Translations = {
       },
       {
         title: "Sie buchen Ihr Zeitfenster",
-        text: "In der Club-App wählen Sie Tag und Zeitfenster: in der Saison vormittags, mittags oder nachmittags. Der Kalender zeigt Ihnen, was frei ist.",
+        text: "Im Club-Kalender wählen Sie Tag und Zeitfenster: in der Saison vormittags, mittags oder nachmittags. Der Kalender zeigt Ihnen, was frei ist.",
       },
       {
         title: "Sie steigen ein und legen ab",
@@ -5298,10 +5302,11 @@ export const de: Translations = {
     ],
     includesTitle: "Was der Monatsbeitrag enthält",
     includes: [
-      "Liegeplatz des Boots im Hafen von Blanes",
-      "Wartung und Verwaltung des Boots",
-      "Buchungen über die Club-App, mit Kalender",
-      "Ein Boot, das Sie kennen, mit denselben Regeln für alle Mitglieder",
+      "Liegeplatz im Hafen von Blanes, Wartung und Inspektionen des Boots",
+      "Reservierungskalender des Clubs, mit denselben Regeln für alle Mitglieder",
+      "Last Call: freie Zeitfenster in den letzten 48 Stunden vorher, ohne eine aktive Buchung zu verbrauchen",
+      "Erste Ausfahrt in Begleitung unseres Teams, damit Sie das Boot kennenlernen, bevor Sie allein ablegen",
+      "Bis zu 7 Personen an Bord, Sie eingeschlossen",
     ],
     plansTitle: "Geplante Tarife und Preise des Boat Club",
     plansIntro:
@@ -5318,10 +5323,10 @@ export const de: Translations = {
         name: "Ganze Woche",
         price: "350 €",
         per: "pro Monat",
-        summary: "Unter der Woche und am Wochenende nach Verfügbarkeit.",
+        summary: "Unter der Woche und am Wochenende.",
         features: [
           "2 aktive Buchungen von Montag bis Freitag",
-          "1 aktive Buchung am Wochenende, nach Verfügbarkeit",
+          "1 aktive Buchung am Wochenende",
           "Buchung bis zu 14 Tage im Voraus",
         ],
       },
@@ -5332,14 +5337,36 @@ export const de: Translations = {
         summary: "Für zwei Mitglieder, die sich den Tarif teilen.",
         features: [
           "3 aktive Buchungen von Montag bis Freitag",
-          "2 aktive Buchungen am Wochenende, nach Verfügbarkeit",
+          "2 aktive Buchungen am Wochenende",
           "Buchung bis zu 28 Tage im Voraus",
           "Zweites Mitglied inklusive",
         ],
       },
     ],
     plansFootnote:
-      "Für den Start geplante Preise, inklusive MwSt., zuzüglich einer einmaligen Aufnahmegebühr von 250 €, auf die der Rabatt nicht gilt. Der Vertrag gilt für eine Saison von April bis Oktober (7 Monatsbeiträge). Wir bestätigen Ihnen alles schriftlich, bevor Sie etwas zahlen. Wochenendbuchungen werden nach Verfügbarkeit bestätigt: an Tagen mit hoher Nachfrage hat die Bootsvermietung Vorrang.",
+      "Für den Start geplante Preise, inklusive MwSt., zuzüglich einer einmaligen Aufnahmegebühr von 250 €, auf die der Rabatt nicht gilt. Der Vertrag gilt für eine Saison von April bis Oktober (7 Monatsbeiträge). Wir bestätigen Ihnen alles schriftlich, bevor Sie etwas zahlen.",
+    weekendTitle: "Wochenenden, ohne Kleingedrucktes",
+    weekendNote:
+      "Höchstens 12 Mitglieder pro Boot und nur 6 mit Wochenendtarif. Von April bis Mai und von September bis Oktober werden Ihre Wochenendbuchungen bestätigt, außer bei schlechtem Wetter oder Panne. Im Juni, Juli und August hat die Bootsvermietung Vorrang, und die Buchungen werden nach Verfügbarkeit bestätigt.",
+    signupTitle: "Keine Aufnahmegebühr, wenn Sie schon mit uns gefahren sind",
+    signupNote:
+      "Sie zahlen die Aufnahmegebühr von 250 € nicht, wenn Sie bereits ein Boot bei uns gemietet haben oder Gründungsmitglied werden, indem Sie Ihren Platz vor dem 1. April 2027 verbindlich sichern. Gründungsmitglieder behalten in ihrer zweiten Saison den Beitrag der ersten. Die Befreiungen von der Aufnahmegebühr lassen sich nicht kombinieren.",
+    outing: {
+      title: "Was kostet jede Ausfahrt?",
+      intro:
+        "Je öfter Sie rausfahren, desto weniger zahlen Sie pro Ausfahrt. Gerechnet wird mit einer Ausfahrt von etwa 3 Stunden zu den Beiträgen der Saison, ohne Aufnahmegebühr.",
+      planCol: "Tarif",
+      trips: "{n} Ausfahrten",
+      perPartner: "pro Mitglied",
+      rentalRef:
+        "Dasselbe Boot 2 Stunden zu mieten kostet ab {price}, ohne Treibstoff: Bei wenigen Ausfahrten ist Mieten weiterhin günstiger.",
+      fuelNote: "Der Treibstoff kommt bei beiden Optionen dazu.",
+    },
+    proof: {
+      title: "Betrieben von dem Team, das bereits die Boote im Hafen betreibt",
+      text: "Costa Brava Rent a Boat vermietet Boote im Hafen von Blanes und hat {rating} von 5 Sternen bei {count} Google-Bewertungen. Den Club führt dasselbe Team.",
+      link: "Bewertungen bei Google ansehen",
+    },
     pricing: {
       payLabel: "Zahlungsweise",
       payMonthly: "Monatlich zahlen",
@@ -5389,7 +5416,7 @@ export const de: Translations = {
       },
       {
         q: "Wie viele Mitglieder gibt es pro Boot?",
-        a: "Die Plätze sind pro Boot begrenzt. Die genaue Zahl legen wir bei der Eröffnung fest, damit das Buchen einfach bleibt.",
+        a: "Höchstens 12 pro Boot, und nur 6 davon mit Wochenendtarif, damit das Buchen einfach bleibt.",
       },
       {
         q: "Was kostet der Boat Club in Blanes?",
@@ -5402,6 +5429,22 @@ export const de: Translations = {
       {
         q: "Ist das besser als Mieten?",
         a: "Das hängt davon ab, wie oft Sie rausfahren. Wenn Sie nur wenige Male im Jahr fahren, ist stundenweises Mieten meist günstiger, und das bieten wir weiterhin an. Der Club ist für alle, die regelmäßig rausfahren möchten.",
+      },
+      {
+        q: "Wie viele Personen können mitkommen?",
+        a: "Das Boot nimmt bis zu 7 Personen an Bord auf, Sie eingeschlossen. Das ist die Höchstzahl an Plätzen des Boots und sie darf nicht überschritten werden.",
+      },
+      {
+        q: "Wie funktionieren die Wochenendbuchungen?",
+        a: "Der Club hat höchstens 12 Mitglieder pro Boot und nur 6 mit Wochenendtarif. Von April bis Mai und von September bis Oktober werden Ihre Wochenendbuchungen bestätigt, außer bei schlechtem Wetter oder Panne. Im Juni, Juli und August hat die Bootsvermietung Vorrang, und die Buchungen werden nach Verfügbarkeit bestätigt.",
+      },
+      {
+        q: "Was sind die begleitete erste Ausfahrt und Last Call?",
+        a: "Bevor Sie allein ablegen, machen Sie eine erste Ausfahrt mit unserem Team, um das Boot kennenzulernen. Mit Last Call können Sie die Zeitfenster buchen, die in den letzten 48 Stunden vorher noch frei sind, ohne eine Ihrer aktiven Buchungen zu verbrauchen.",
+      },
+      {
+        q: "Und wenn mein Bootsführerschein nicht spanisch ist?",
+        a: "Schreiben Sie uns mit den Daten Ihres Führerscheins, und wir prüfen ihn, bevor wir Sie eintragen. Führerscheine aus anderen Ländern werden einzeln geprüft.",
       },
     ],
     waitlist: {
@@ -5425,6 +5468,7 @@ export const de: Translations = {
       error:
         "Wir konnten es nicht senden. Prüfen Sie Name und Telefonnummer oder schreiben Sie uns per WhatsApp.",
       privacy: "Wir verwenden Ihre Daten nur, um Sie über den Boat Club zu informieren.",
+      privacyLink: "Datenschutzerklärung",
       close: "Schließen",
     },
   },

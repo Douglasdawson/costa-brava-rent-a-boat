@@ -3131,7 +3131,11 @@ export const nl: Translations = {
           body: "Als u zich inschrijft op de wachtlijst van Escola Nàutica Blanes, legt dit onderdeel uit wat wij met uw gegevens doen. Het is dezelfde tekst als die naast het formulier.\n\n- Gegevens: voor- en achternaam, e-mailadres, telefoonnummer (optioneel), taal, code van degene die u uitnodigt (optioneel) en de herkomst van het bezoek (de campagne of website die u naar ons bracht).\n- Verwerkingsverantwoordelijke: DAMAR COSTA BRAVA S.L., eigenaar van Costa Brava Rent a Boat en van Escola Nàutica Blanes.\n- Doel: U per e-mail waarschuwen zodra de school haar eerste cursusdatum heeft en u uw uitnodigingscode geven; als u ons uw telefoonnummer geeft, ook uw klantenkorting controleren. Geen advertenties van derden en geen verkoop van gegevens.\n- Rechtsgrond: Uw toestemming (art. 6.1.a AVG), die u geeft door het vakje aan te vinken. Wij bewaren de datum en het tijdstip waarop u die gaf. U kunt haar op elk moment intrekken, zonder gevolgen voor de eerdere verwerking.\n- Bewaartermijn: Tot wij u over de opening hebben bericht en u beslist of u geïnteresseerd bent, of tot u om verwijdering vraagt. Als het schoolproject niet doorgaat, worden de gegevens hoe dan ook verwijderd.\n- Ontvangers: Niemand anders, behalve de technische dienstverleners die nodig zijn om de site te laten werken (hosting van server en database), die als verwerkers optreden. De wachtlijst wordt bewaard in het eigen systeem van de school. Google Analytics ontvangt alleen dat iemand zich heeft ingeschreven, zonder naam, e-mailadres of telefoonnummer.\n- Uw rechten: U kunt vragen om inzage in uw gegevens, rectificatie, wissing, beperking van de verwerking en overdraagbaarheid, en bezwaar maken tegen de verwerking. Schrijf naar {schoolEmail} en wij handelen het af. Als u een account hebt, ziet en verwijdert u uw gegevens zelf. Als u vindt dat wij het niet goed hebben afgehandeld, kunt u een klacht indienen bij de Spaanse gegevensbeschermingsautoriteit (aepd.es).",
         },
         {
-          title: "10. Wijzigingen in dit beleid",
+          title: "10. Wachtlijst van de Boat Club",
+          body: "Als u zich inschrijft op de wachtlijst van de Boat Club, legt dit onderdeel uit wat wij met uw gegevens doen.\n\n- Gegevens: voor- en achternaam, telefoonnummer, e-mailadres (optioneel), taal, of u het basisvaarbewijs hebt, het abonnement waarin u geïnteresseerd bent en de herkomst van het bezoek (de campagne of website die u naar ons bracht).\n- Verwerkingsverantwoordelijke: DAMAR COSTA BRAVA S.L., eigenaar van Costa Brava Rent a Boat en van de Boat Club.\n- Doel: U waarschuwen zodra wij plaatsen openen en u de abonnementen uitleggen. Geen advertenties van derden en geen verkoop van gegevens.\n- Rechtsgrond: Uw toestemming (art. 6.1.a AVG), die u geeft door het formulier te verzenden. U kunt haar op elk moment intrekken, zonder gevolgen voor de eerdere verwerking.\n- Bewaartermijn: Tot wij plaatsen openen en u beslist of u geïnteresseerd bent, of tot u om verwijdering vraagt.\n- Ontvangers: Niemand anders, behalve de technische dienstverleners die nodig zijn om de site te laten werken (hosting van server en database), die als verwerkers optreden.\n- Meting: Wij tellen in Google Analytics dat iemand zich heeft ingeschreven, zonder naam, e-mailadres of telefoonnummer. Als u de marketingcookies accepteert, melden wij het ook aan Meta, met uw e-mailadres en telefoonnummer versleuteld, om onze advertenties te meten.\n- Uw rechten: U kunt vragen om inzage in uw gegevens, rectificatie, wissing, beperking van de verwerking en overdraagbaarheid, en bezwaar maken tegen de verwerking. Schrijf naar costabravarentaboat@gmail.com en wij handelen het af. Als u vindt dat wij het niet goed hebben afgehandeld, kunt u een klacht indienen bij de Spaanse gegevensbeschermingsautoriteit (aepd.es).",
+        },
+        {
+          title: "11. Wijzigingen in dit beleid",
           body: "We kunnen dit privacybeleid bijwerken om wettelijke wijzigingen of veranderingen in onze diensten weer te geven. We informeren u over relevante wijzigingen via een bericht op de website. De datum van de laatste update wordt altijd aan het begin van dit document vermeld.",
         },
       ],
@@ -5282,7 +5286,7 @@ export const nl: Translations = {
       },
       {
         title: "Je reserveert je tijdslot",
-        text: "In de club-app kies je dag en tijdslot: in het seizoen ochtend, middag of namiddag. De agenda laat zien wat vrij is.",
+        text: "In de agenda van de club kies je dag en tijdslot: in het seizoen ochtend, middag of namiddag. De agenda laat zien wat vrij is.",
       },
       {
         title: "Je stapt aan boord en vaart uit",
@@ -5291,10 +5295,11 @@ export const nl: Translations = {
     ],
     includesTitle: "Wat de maandelijkse bijdrage omvat",
     includes: [
-      "Ligplaats van de boot in de haven van Blanes",
-      "Onderhoud en beheer van het vaartuig",
-      "Reserveren via de club-app, met agenda",
-      "Een boot die je kent, met dezelfde regels voor alle leden",
+      "Ligplaats in de haven van Blanes, onderhoud en controles van de boot",
+      "Reserveringsagenda van de club, met dezelfde regels voor alle leden",
+      "Last Call: vrije tijdsloten in de laatste 48 uur ervoor, zonder een actieve reservering te gebruiken",
+      "Eerste tocht onder begeleiding van het team, om de boot te leren kennen voordat je zelf uitvaart",
+      "Tot 7 personen aan boord, jijzelf inbegrepen",
     ],
     plansTitle: "Geplande abonnementen en prijzen van de Boat Club",
     plansIntro:
@@ -5314,10 +5319,10 @@ export const nl: Translations = {
         name: "Volledige week",
         price: "350 €",
         per: "per maand",
-        summary: "Doordeweeks en in het weekend afhankelijk van beschikbaarheid.",
+        summary: "Doordeweeks en in het weekend.",
         features: [
           "2 actieve reserveringen van maandag tot vrijdag",
-          "1 actieve reservering in het weekend, afhankelijk van beschikbaarheid",
+          "1 actieve reservering in het weekend",
           "Reserveren tot 14 dagen vooruit",
         ],
       },
@@ -5328,14 +5333,36 @@ export const nl: Translations = {
         summary: "Voor twee leden die het plan delen.",
         features: [
           "3 actieve reserveringen van maandag tot vrijdag",
-          "2 actieve reserveringen in het weekend, afhankelijk van beschikbaarheid",
+          "2 actieve reserveringen in het weekend",
           "Reserveren tot 28 dagen vooruit",
           "Tweede lid inbegrepen",
         ],
       },
     ],
     plansFootnote:
-      "Prijzen gepland voor de lancering, inclusief btw, plus een eenmalig inschrijfgeld van 250 € waarop de korting niet geldt. Het contract geldt voor één seizoen, van april tot oktober (7 maandbijdragen). We bevestigen alles schriftelijk voordat je iets betaalt. Weekendreserveringen worden bevestigd op basis van beschikbaarheid: op drukke dagen heeft de bootverhuur voorrang.",
+      "Prijzen gepland voor de lancering, inclusief btw, plus een eenmalig inschrijfgeld van 250 € waarop de korting niet geldt. Het contract geldt voor één seizoen, van april tot oktober (7 maandbijdragen). We bevestigen alles schriftelijk voordat je iets betaalt.",
+    weekendTitle: "Weekenden, zonder kleine lettertjes",
+    weekendNote:
+      "Maximaal 12 leden per boot en slechts 6 met weekendplan. Van april tot mei en van september tot oktober worden je weekendreserveringen bevestigd, behalve bij slecht weer of pech. In juni, juli en augustus heeft de bootverhuur voorrang en worden ze bevestigd op basis van beschikbaarheid.",
+    signupTitle: "Geen inschrijfgeld als je al met ons hebt gevaren",
+    signupNote:
+      "Je betaalt het inschrijfgeld van 250 € niet als je al eerder een boot bij ons hebt gehuurd of als je oprichtend lid wordt door je plek vóór 1 april 2027 vast te leggen. Oprichters behouden in hun tweede seizoen de bijdrage van het eerste. De vrijstellingen van het inschrijfgeld zijn niet te combineren.",
+    outing: {
+      title: "Wat kost elke tocht?",
+      intro:
+        "Hoe vaker je uitvaart, hoe minder je per tocht betaalt. We rekenen met een tocht van ongeveer 3 uur tegen de bijdragen van het seizoen, zonder inschrijfgeld.",
+      planCol: "Plan",
+      trips: "{n} tochten",
+      perPartner: "per lid",
+      rentalRef:
+        "Dezelfde boot 2 uur huren kost vanaf {price}, zonder brandstof: bij weinig tochten is huren nog steeds voordeliger.",
+      fuelNote: "De brandstof komt bij beide opties apart.",
+    },
+    proof: {
+      title: "Beheerd door het team dat al de boten in de haven beheert",
+      text: "Costa Brava Rent a Boat verhuurt boten in de haven van Blanes en heeft een {rating} op 5 met {count} beoordelingen op Google. De club wordt door hetzelfde team beheerd.",
+      link: "Bekijk de beoordelingen op Google",
+    },
     pricing: {
       payLabel: "Betaalwijze",
       payMonthly: "Maandelijks betalen",
@@ -5385,7 +5412,7 @@ export const nl: Translations = {
       },
       {
         q: "Hoeveel leden komen er per boot?",
-        a: "De plekken zijn per boot beperkt. Het exacte aantal bepalen we bij de opening, zodat reserveren makkelijk blijft.",
+        a: "Maximaal 12 per boot, en slechts 6 daarvan met weekendplan, zodat reserveren makkelijk blijft.",
       },
       {
         q: "Wat kost de Boat Club in Blanes?",
@@ -5398,6 +5425,22 @@ export const nl: Translations = {
       {
         q: "Is het beter dan huren?",
         a: "Dat hangt af van hoe vaak je uitvaart. Als je een paar keer per jaar vaart, is per uur huren meestal voordeliger, en dat blijven we doen. De club is voor wie regelmatig wil varen.",
+      },
+      {
+        q: "Hoeveel personen mogen er met me mee?",
+        a: "De boot biedt plaats aan maximaal 7 personen aan boord, jijzelf inbegrepen. Dat is het maximale aantal plekken van de boot en het mag niet worden overschreden.",
+      },
+      {
+        q: "Hoe werken weekendreserveringen?",
+        a: "De club heeft maximaal 12 leden per boot en slechts 6 met weekendplan. Van april tot mei en van september tot oktober worden je weekendreserveringen bevestigd, behalve bij slecht weer of pech. In juni, juli en augustus heeft de bootverhuur voorrang en worden ze bevestigd op basis van beschikbaarheid.",
+      },
+      {
+        q: "Wat is de eerste begeleide tocht en de Last Call?",
+        a: "Voordat je zelf uitvaart, maak je een eerste tocht met ons team om de boot te leren kennen. Met Last Call kun je de tijdsloten reserveren die in de laatste 48 uur ervoor nog vrij zijn, zonder een van je actieve reserveringen te gebruiken.",
+      },
+      {
+        q: "En als mijn vaarbewijs niet Spaans is?",
+        a: "Schrijf ons met de gegevens van je vaarbewijs en we controleren het voordat we je inschrijven. Vaarbewijzen uit andere landen worden stuk voor stuk bekeken.",
       },
     ],
     waitlist: {
@@ -5421,6 +5464,7 @@ export const nl: Translations = {
       error:
         "We konden het niet verzenden. Controleer naam en telefoonnummer, of schrijf ons via WhatsApp.",
       privacy: "We gebruiken je gegevens alleen om je over de Boat Club te informeren.",
+      privacyLink: "Privacybeleid",
       close: "Sluiten",
     },
   },

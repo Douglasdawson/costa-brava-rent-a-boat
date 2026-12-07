@@ -21,9 +21,16 @@ const WAITLIST_SECTION = 8; // indice del apartado "9."
 
 describe("politica de privacidad: lista de espera de la escuela", () => {
   for (const [lang, t] of Object.entries(LOCALES)) {
-    it(`${lang}: 10 apartados numerados, el 9 es la lista de espera con sus 7 puntos`, () => {
+    it(`${lang}: 11 apartados numerados, el 9 es la lista de espera con sus 7 puntos y el 10 la del Boat Club`, () => {
       const sections = t.legalPages?.privacy?.sections ?? [];
-      expect(sections, lang).toHaveLength(10);
+      expect(sections, lang).toHaveLength(11);
+      // Apartado 10: lista de espera del Boat Club (datos, responsable, finalidad, base, conservacion,
+      // destinatarios, medicion, derechos), con el buzon escrito, no el de la escuela.
+      const club = sections[9].body;
+      expect(club.match(/^- /gm), `${lang}: boat club`).toHaveLength(8);
+      expect(club, lang).toContain("DAMAR COSTA BRAVA S.L.");
+      expect(club, lang).toContain("costabravarentaboat@gmail.com");
+      expect(club, lang).toContain("aepd.es");
       sections.forEach((s, i) =>
         expect(s.title, `${lang} apartado ${i + 1}`).toMatch(new RegExp(`^${i + 1}\\. `))
       );

@@ -25,7 +25,7 @@ interface PricingCopy {
 
 type Mode = "monthly" | "upfront";
 
-function eur(lang: string, amount: number) {
+export function eur(lang: string, amount: number) {
   // "always": a 4-digit total reads 1.260 (not 1260) in every locale; the DOM lib types lag behind.
   return new Intl.NumberFormat(lang, {
     style: "currency",

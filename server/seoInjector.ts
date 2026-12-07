@@ -24,12 +24,13 @@ import { buildCoreFacts } from "../shared/aiCitationFacts";
 import { computeFaqVars, substituteFaqVars, type FaqVars } from "../shared/faqVars";
 import { BOAT_DATA, BASELINE_INACTIVE_BOAT_IDS, CAPTAINED_BOAT_IDS, applyFleetStatsToText, boatDataRequiresLicense, boatIncludesFuel, isCaptainedBoat, isPubliclyListed } from "../shared/boatData";
 import { filterActivePrices, getMaximumDuration } from "../shared/pricing";
+import { BOAT_CLUB_DUO_INDEX, BOAT_CLUB_MONTHLY_EUR, BOAT_CLUB_OUTING_TRIPS, boatClubCostPerOuting, boatClubOffersJsonLd } from "../shared/boatClubPricing";
 import { isJetSkiProduct, JETSKI_PRODUCTS, type JetSkiProduct } from "../shared/jetskiProducts";
 import { getFleetStats, getSegmentPriceRange } from "./lib/fleetStatsCache";
 import { getShopStats } from "./lib/shopStatsCache";
 import { ACTIVITATUM_PICKS, activitatumPicksBySlot, activitatumTopicUrl, activitatumUrl } from "../shared/activitatumLinks";
 import { CARABELA, COASTRENT_DOMAIN, COASTRENT_ORG_ID, carabelaOpen, carabelaPosJsonLd, coastrentUrl, type CoastrentSurface } from "../shared/coastrentLinks";
-import { ESCOLA_NAUTICA_DOMAIN, escolaNauticaHandoff, escolaNauticaHubLinks } from "../shared/escolaNauticaLinks";
+import { ESCOLA_NAUTICA_DOMAIN, SCHOOL_MAILBOX, escolaNauticaHandoff, escolaNauticaHubLinks } from "../shared/escolaNauticaLinks";
 import { ESCOLA_NAUTICA_HUB_LANGS, escolaNauticaHubCopy, schoolHubJsonLd } from "../shared/escolaNauticaHub";
 import { SEASON_YEAR, eraCopy, isLicenseFreeEraActive, townBodiesLive } from "../shared/constants";
 import { postEraMeta } from "../shared/postEraMeta";
@@ -2920,7 +2921,8 @@ function legalBodyHtml(lang: LangCode, key: LegalKey): string {
   return [
     `<h1>${esc(lp.heroTitle)}</h1>`,
     `<p>${esc(lp.lastUpdated)}</p>`,
-    ...lp.sections.map((sec: { title: string; body: string }) => `<h2>${esc(sec.title)}</h2>\n${markdownToHtml(sec.body)}`),
+    // {schoolEmail} is filled by privacy-policy.tsx on the client; the SSR body must carry the real address too.
+    ...lp.sections.map((sec: { title: string; body: string }) => `<h2>${esc(sec.title)}</h2>\n${markdownToHtml(sec.body.replaceAll("{schoolEmail}", SCHOOL_MAILBOX))}`),
   ].join("\n");
 }
 
@@ -3546,8 +3548,8 @@ ${placeLinksHtml}
 
     // /boat-club-blanes - landing del club de barcos por suscripcion (lista de espera, sin
     // cobros). El bodyFallback es lo unico que ven los bots sin JS (el prerender no corre en
-    // prod): lleva el contenido entero y enlaces internos. Sin Offer ni precios en el JSON-LD
-    // mientras el modelo comercial no este cerrado. Espejo del Service de boat-club.tsx.
+    // prod): lleva el contenido entero y enlaces internos. Los Offer salen de las mismas
+    // constantes que las tarjetas de planes (shared/boatClubPricing.ts). Espejo del Service de boat-club.tsx.
     else if (metaKey === "/boat-club-blanes") {
       const t = I18N_BY_LANG[lang] ?? i18nEs;
       const sp = t.boatClubPage;
@@ -3563,6 +3565,7 @@ ${placeLinksHtml}
         image: `${BASE_URL}/images/boat-club/boat-club-blanes-hero.webp`,
         provider: { "@type": "LocalBusiness", "@id": `${BASE_URL}/#organization` },
         areaServed: { "@type": "Place", name: "Blanes, Costa Brava" },
+        offers: boatClubOffersJsonLd((sp.plans ?? []).map((pl) => pl.name), pageUrl),
       };
       const faq = {
         "@type": "FAQPage",
@@ -3575,11 +3578,21 @@ ${placeLinksHtml}
       };
       const breadcrumb = buildBreadcrumb([homeCrumb, { name: sp.navLabel, url: pageUrl }]);
 
+      // Coste por salida (espejo de CostPerOuting.tsx): lista de texto con las cifras de las constantes.
+      const outingLines = BOAT_CLUB_MONTHLY_EUR.map((monthly, i) => {
+        const partners = i === BOAT_CLUB_DUO_INDEX ? 2 : 1;
+        const cells = BOAT_CLUB_OUTING_TRIPS.map((n) => `${sp.outing.trips.replace("{n}", String(n))} ${boatClubCostPerOuting(monthly, n, partners)} €`).join("; ");
+        return `  <li>${esc(sp.plans[i]?.name ?? "")}${partners > 1 ? ` (${esc(sp.outing.perPartner)})` : ""}: ${esc(cells)}</li>`;
+      }).join("\n");
+
+      // Misma referencia de alquiler que CostPerOuting.tsx (Pacific 625, temporada baja, 2 h).
+      const rentalRef = BOAT_DATA["pacific-craft-625"]?.pricing.BAJA.prices["2h"];
+      const outingNote = `${rentalRef ? `${sp.outing.rentalRef.replace("{price}", `${rentalRef} €`)} ` : ""}${sp.outing.fuelNote}`;
+
+      // La pagina ya no pinta eyebrow ni ctaNote: el cuerpo SSR tampoco los emite.
       const bodyFallback = `
-<p>${esc(sp.hero.eyebrow)}</p>
 <h1>${esc(sp.hero.title)}</h1>
 <p>${esc(sp.hero.subtitle)}</p>
-<p>${esc(sp.ctaNote)}</p>
 <h2>${esc(sp.howTitle)}</h2>
 <ol>
 ${(sp.steps ?? []).map((st) => `  <li>${esc(st.title)}: ${esc(st.text)}</li>`).join("\n")}
@@ -3595,15 +3608,27 @@ ${(sp.plans ?? []).map((pl) => `  <li>${esc(pl.name)}, ${esc(pl.price)} ${esc(pl
 </ul>
 <p>${esc(sp.pricing.payLabel)}: ${esc(sp.pricing.payMonthly)}; ${esc(sp.pricing.payUpfront)}.</p>
 <p>${esc(sp.plansFootnote)}</p>
+<h3>${esc(sp.weekendTitle)}</h3>
+<p>${esc(sp.weekendNote)}</p>
+<h3>${esc(sp.signupTitle)}</h3>
+<p>${esc(sp.signupNote)}</p>
 <h2>${esc(sp.compareTitle)}</h2>
 <p>${esc(sp.compareIntro)}</p>
 <ul>
 ${(sp.compare ?? []).map((c) => `  <li>${esc(c.title)}: ${esc(c.text)}</li>`).join("\n")}
 </ul>
+<h3>${esc(sp.outing.title)}</h3>
+<p>${esc(sp.outing.intro)}</p>
+<ul>
+${outingLines}
+</ul>
+<p>${esc(outingNote)}</p>
 <h3>${esc(sp.requirementsTitle)}</h3>
 <ul>
 ${(sp.requirements ?? []).map((r) => `  <li>${linkMarked(r, licenseHref)}</li>`).join("\n")}
 </ul>
+<h3>${esc(sp.proof.title)}</h3>
+<p>${esc(sp.proof.text.replace("{rating}", BUSINESS_RATING_STR).replace("{count}", BUSINESS_REVIEW_COUNT_STR))} <a href="${esc(GBP_PROFILE_URL)}">${esc(sp.proof.link)}</a></p>
 <h2>${esc(sp.faqTitle)}</h2>
 ${(sp.faq ?? []).map((f) => `<h3>${esc(f.q)}</h3>\n<p>${linkMarked(f.a, licenseHref)}</p>`).join("\n")}
 <p>

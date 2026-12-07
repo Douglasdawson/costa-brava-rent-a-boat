@@ -98,7 +98,6 @@ import { usePrefetchCriticalRoutes } from "@/hooks/usePrefetch";
 const WhatsAppFloatingButton = lazy(() => import("./components/WhatsAppFloatingButton"));
 const CookieBanner = lazy(() => import("./components/CookieBanner"));
 const ReturnVisitorBanner = lazy(() => import("./components/ReturnVisitorBanner").then(m => ({ default: m.ReturnVisitorBanner })));
-// const BoatClubModal = lazy(() => import("./components/BoatClubModal").then(m => ({ default: m.BoatClubModal })));
 
 const HomePageSEO = lazy(() => import("@/components/HomePageSEO"));
 
@@ -638,7 +637,6 @@ function App() {
               <RouteProgressBar />
               <Router />
               <Suspense fallback={null}>
-                {/* <BoatClubModal /> */}
                 <ReturnVisitorBanner />
                 <WhatsAppFloatingButton />
                 <CookieBanner />

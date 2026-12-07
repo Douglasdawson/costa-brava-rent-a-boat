@@ -6,6 +6,9 @@ import Footer from "@/components/Footer";
 import { SEO } from "@/components/SEO";
 import RelatedContent from "@/components/RelatedContent";
 import { PlansComparison } from "@/components/boat-club/PlansComparison";
+import { CostPerOuting } from "@/components/boat-club/CostPerOuting";
+import { boatClubOffersJsonLd } from "@shared/boatClubPricing";
+import { BUSINESS_RATING_STR, BUSINESS_REVIEW_COUNT_STR, GBP_PROFILE_URL } from "@shared/businessProfile";
 import BoatClubWaitlistModal from "@/components/BoatClubWaitlistModal";
 import { MobileStickyBar } from "@/components/MobileStickyBar";
 import TitulinFacts from "@/components/TitulinFacts";
@@ -14,7 +17,7 @@ import { useLanguage } from "@/hooks/use-language";
 import { useThrottledScroll } from "@/hooks/useThrottledScroll";
 import { useTranslations } from "@/lib/translations";
 import { openWhatsApp } from "@/utils/whatsapp";
-import { trackWhatsAppClick } from "@/utils/analytics";
+import { trackEvent, trackWhatsAppClick } from "@/utils/analytics";
 import { generateHreflangLinks, generateCanonicalUrl, BASE_DOMAIN } from "@/utils/seo-config";
 import { generateBreadcrumbSchema, generateFAQSchema } from "@/utils/seo-schemas";
 
@@ -97,7 +100,10 @@ export default function BoatClubPage() {
   const hreflangLinks = generateHreflangLinks("boatClub");
   const canonical = generateCanonicalUrl("boatClub", language);
 
-  const openWaitlist = () => setWaitlistOpen(true);
+  const openWaitlist = () => {
+    trackEvent("boat_club_waitlist_open");
+    setWaitlistOpen(true);
+  };
   const askWhatsApp = (source: string) => {
     trackWhatsAppClick(source);
     openWhatsApp(language === "es" ? WA_MESSAGE.es : WA_MESSAGE.en);
@@ -119,6 +125,10 @@ export default function BoatClubPage() {
       image: `${BASE_DOMAIN}${OG_IMAGE}`,
       provider: { "@type": "LocalBusiness", "@id": `${BASE_DOMAIN}/#organization` },
       areaServed: { "@type": "Place", name: "Blanes, Costa Brava" },
+      offers: boatClubOffersJsonLd(
+        s.plans.map(p => p.name),
+        canonical
+      ),
     },
     generateFAQSchema(
       s.faq.map(f => ({ question: f.q, answer: f.a.replace(/\[\[(.+?)\]\]/g, "$1") }))
@@ -256,6 +266,17 @@ export default function BoatClubPage() {
             <p className="mx-auto mt-5 max-w-2xl text-center text-sm text-muted-foreground text-pretty">
               {s.plansFootnote}
             </p>
+            {/* The two rules that decide the purchase, in plain sight: weekends and the sign-up fee. */}
+            <div className="mt-8 grid gap-6 border-t border-border pt-6 md:grid-cols-2 md:gap-10">
+              <div>
+                <h3 className="font-heading text-lg font-semibold text-foreground">{s.weekendTitle}</h3>
+                <p className="mt-2 leading-relaxed text-muted-foreground text-pretty">{s.weekendNote}</p>
+              </div>
+              <div>
+                <h3 className="font-heading text-lg font-semibold text-foreground">{s.signupTitle}</h3>
+                <p className="mt-2 leading-relaxed text-muted-foreground text-pretty">{s.signupNote}</p>
+              </div>
+            </div>
             <div className="mt-6 text-center">
               <button
                 type="button"
@@ -290,6 +311,8 @@ export default function BoatClubPage() {
               ))}
             </div>
 
+            <CostPerOuting planNames={s.plans.map(p => p.name)} copy={s.outing} lang={language} />
+
             <div className="mt-6 grid gap-3 rounded-2xl border border-border p-5 sm:mt-8 sm:p-6 lg:grid-cols-[16rem_1fr] lg:gap-10 lg:p-8">
               <h3 className="font-heading text-xl font-semibold text-foreground text-balance">
                 {s.requirementsTitle}
@@ -304,6 +327,24 @@ export default function BoatClubPage() {
                   </li>
                 ))}
               </ul>
+            </div>
+
+            {/* The only social proof that exists: the rental business's Google rating (shared/businessProfile.ts). */}
+            <div className="mt-6 sm:mt-8">
+              <h3 className="font-heading text-xl font-semibold text-foreground text-balance">{s.proof.title}</h3>
+              <p className="mt-2 max-w-2xl text-muted-foreground text-pretty">
+                {s.proof.text
+                  .replace("{rating}", BUSINESS_RATING_STR)
+                  .replace("{count}", BUSINESS_REVIEW_COUNT_STR)}{" "}
+                <a
+                  href={GBP_PROFILE_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-medium text-foreground underline underline-offset-4 hover:decoration-2 focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                >
+                  {s.proof.link}
+                </a>
+              </p>
             </div>
           </div>
         </section>

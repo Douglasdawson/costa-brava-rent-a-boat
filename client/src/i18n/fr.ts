@@ -3136,7 +3136,11 @@ export const fr: Translations = {
           body: "Si vous vous inscrivez sur la liste d'attente d'Escola Nàutica Blanes, cette section explique ce que nous faisons de vos données. C'est le même texte que celui affiché à côté du formulaire.\n\n- Données : nom et prénom, adresse e-mail, téléphone (facultatif), langue, code de la personne qui vous invite (facultatif) et origine de la visite (la campagne ou le site qui vous a amené chez nous).\n- Responsable du traitement : DAMAR COSTA BRAVA S.L., titulaire de Costa Brava Rent a Boat et d'Escola Nàutica Blanes.\n- Finalité : Vous prévenir par e-mail lorsque l'école aura sa première session et vous donner votre code d'invitation ; si vous nous donnez votre téléphone, vérifier aussi votre remise client. Aucune publicité de tiers ni vente de données.\n- Base juridique : Votre consentement (art. 6.1.a du RGPD), que vous donnez en cochant la case. Nous conservons la date et l'heure auxquelles vous l'avez donné. Vous pouvez le retirer à tout moment, sans effet sur le traitement antérieur.\n- Conservation : Jusqu'à ce que nous vous informions de l'ouverture et que vous décidiez si cela vous intéresse, ou jusqu'à ce que vous demandiez leur suppression. Si le projet d'école n'aboutit pas, elles sont supprimées de toute façon.\n- Destinataires : Personne d'autre, sauf les prestataires techniques nécessaires au fonctionnement du site (hébergement du serveur et de la base de données), qui agissent en tant que sous-traitants. La liste d'attente est conservée dans le système propre de l'école. Google Analytics reçoit seulement qu'une personne s'est inscrite, sans nom, e-mail ni téléphone.\n- Vos droits : Vous pouvez demander l'accès à vos données, leur rectification, leur effacement, la limitation du traitement, leur portabilité, et vous opposer au traitement. Écrivez à {schoolEmail} et nous nous en occupons. Si vous avez un compte, vous consultez et supprimez vos données vous-même. Si vous estimez que nous n'avons pas bien traité votre demande, vous pouvez déposer une réclamation auprès de l'Agence espagnole de protection des données (aepd.es).",
         },
         {
-          title: "10. Modifications de cette politique",
+          title: "10. Liste d'attente du Boat Club",
+          body: "Si vous vous inscrivez sur la liste d'attente du Boat Club, cette section explique ce que nous faisons de vos données.\n\n- Données : nom et prénom, téléphone, adresse e-mail (facultative), langue, si vous détenez la licence de navigation de base, le forfait qui vous intéresse et origine de la visite (la campagne ou le site qui vous a amené chez nous).\n- Responsable du traitement : DAMAR COSTA BRAVA S.L., titulaire de Costa Brava Rent a Boat et du Boat Club.\n- Finalité : Vous prévenir lorsque nous ouvrirons des places et vous présenter les formules. Aucune publicité de tiers ni vente de données.\n- Base juridique : Votre consentement (art. 6.1.a du RGPD), que vous donnez en envoyant le formulaire. Vous pouvez le retirer à tout moment, sans effet sur le traitement antérieur.\n- Conservation : Jusqu'à ce que nous ouvrions des places et que vous décidiez si cela vous intéresse, ou jusqu'à ce que vous demandiez leur suppression.\n- Destinataires : Personne d'autre, sauf les prestataires techniques nécessaires au fonctionnement du site (hébergement du serveur et de la base de données), qui agissent en tant que sous-traitants.\n- Mesure : Nous comptabilisons dans Google Analytics qu'une personne s'est inscrite, sans nom, e-mail ni téléphone. Si vous acceptez les cookies de marketing, nous le communiquons aussi à Meta avec votre e-mail et votre téléphone chiffrés, afin de mesurer nos publicités.\n- Vos droits : Vous pouvez demander l'accès à vos données, leur rectification, leur effacement, la limitation du traitement, leur portabilité, et vous opposer au traitement. Écrivez à costabravarentaboat@gmail.com et nous nous en occupons. Si vous estimez que nous n'avons pas bien traité votre demande, vous pouvez déposer une réclamation auprès de l'Agence espagnole de protection des données (aepd.es).",
+        },
+        {
+          title: "11. Modifications de cette politique",
           body: "Nous pouvons mettre à jour cette politique de confidentialité pour refléter des changements légaux ou dans nos services. Nous vous informerons des changements importants par un avis sur le site web. La date de dernière mise à jour apparaîtra toujours au début de ce document.",
         },
       ],
@@ -5284,7 +5288,7 @@ export const fr: Translations = {
       },
       {
         title: "Vous réservez votre créneau",
-        text: "Depuis l'appli du club, vous choisissez le jour et le créneau : en saison, matin, midi ou après-midi. Le calendrier vous indique ce qui est libre.",
+        text: "Dans le calendrier du club, vous choisissez le jour et le créneau : en saison, matin, midi ou après-midi. Le calendrier vous indique ce qui est libre.",
       },
       {
         title: "Vous montez à bord et partez naviguer",
@@ -5293,10 +5297,11 @@ export const fr: Translations = {
     ],
     includesTitle: "Ce que comprend la cotisation mensuelle",
     includes: [
-      "Amarrage du bateau au port de Blanes",
-      "Entretien et gestion de l'embarcation",
-      "Réservations depuis l'appli du club, avec calendrier",
-      "Un bateau que vous connaissez, avec les mêmes règles pour tous les membres",
+      "Amarrage au port de Blanes, entretien et révisions du bateau",
+      "Calendrier de réservations du club, avec les mêmes règles pour tous les membres",
+      "Last Call : créneaux libres dans les 48 heures qui précèdent, sans utiliser une réservation active",
+      "Première sortie accompagnée par l'équipe, pour découvrir le bateau avant de sortir seul",
+      "Jusqu'à 7 personnes à bord, vous compris",
     ],
     plansTitle: "Formules et prix prévus du Boat Club",
     plansIntro:
@@ -5316,10 +5321,10 @@ export const fr: Translations = {
         name: "Semaine complète",
         price: "350 €",
         per: "par mois",
-        summary: "En semaine, et le week-end selon les disponibilités.",
+        summary: "En semaine et le week-end.",
         features: [
           "2 réservations actives du lundi au vendredi",
-          "1 réservation active le week-end, selon disponibilité",
+          "1 réservation active le week-end",
           "Réservation jusqu'à 14 jours à l'avance",
         ],
       },
@@ -5330,14 +5335,36 @@ export const fr: Translations = {
         summary: "Pour deux membres qui partagent la formule.",
         features: [
           "3 réservations actives du lundi au vendredi",
-          "2 réservations actives le week-end, selon disponibilité",
+          "2 réservations actives le week-end",
           "Réservation jusqu'à 28 jours à l'avance",
           "Second membre inclus",
         ],
       },
     ],
     plansFootnote:
-      "Tarifs prévus pour le lancement, TVA incluse, plus des frais d'inscription uniques de 250 € qui ne bénéficient pas de la remise. Le contrat porte sur une saison, d'avril à octobre (7 mensualités). Nous vous confirmons tout par écrit avant que vous ne payiez quoi que ce soit. Les réservations de week-end sont confirmées selon les disponibilités : aux dates de forte demande, la location de bateaux est prioritaire.",
+      "Tarifs prévus pour le lancement, TVA incluse, plus des frais d'inscription uniques de 250 € qui ne bénéficient pas de la remise. Le contrat porte sur une saison, d'avril à octobre (7 mensualités). Nous vous confirmons tout par écrit avant que vous ne payiez quoi que ce soit.",
+    weekendTitle: "Les week-ends, sans petites lignes",
+    weekendNote:
+      "Au maximum 12 membres par bateau et seulement 6 avec une formule week-end. D'avril à mai et de septembre à octobre, vos réservations de week-end sont confirmées, sauf mauvais temps ou panne. En juin, juillet et août, la location de bateaux est prioritaire et elles sont confirmées selon les disponibilités.",
+    signupTitle: "Inscription offerte si vous avez déjà navigué avec nous",
+    signupNote:
+      "Vous ne payez pas les frais d'inscription de 250 € si vous avez déjà loué un bateau chez nous ou si vous devenez membre fondateur, en formalisant votre place avant le 1er avril 2027. Les fondateurs conservent pour leur deuxième saison la cotisation de la première. Les exonérations des frais d'inscription ne se cumulent pas.",
+    outing: {
+      title: "Combien coûte chaque sortie ?",
+      intro:
+        "Plus vous sortez, moins vous payez par sortie. Les calculs portent sur une sortie d'environ 3 heures avec les cotisations de la saison, hors frais d'inscription.",
+      planCol: "Formule",
+      trips: "{n} sorties",
+      perPartner: "par membre",
+      rentalRef:
+        "Louer ce même bateau 2 heures coûte à partir de {price}, carburant non compris : avec peu de sorties, louer reste plus avantageux.",
+      fuelNote: "Le carburant est en sus dans les deux cas.",
+    },
+    proof: {
+      title: "C'est l'équipe qui s'occupe déjà des bateaux du port qui le gère",
+      text: "Costa Brava Rent a Boat loue des bateaux dans le port de Blanes et affiche {rating} sur 5 avec {count} avis sur Google. Le club est géré par la même équipe.",
+      link: "Voir les avis sur Google",
+    },
     pricing: {
       payLabel: "Mode de paiement",
       payMonthly: "Paiement mensuel",
@@ -5387,7 +5414,7 @@ export const fr: Translations = {
       },
       {
         q: "Combien de membres y aura-t-il par bateau ?",
-        a: "Les places sont limitées par bateau. Le nombre exact sera fixé à l'ouverture, pour que réserver reste facile.",
+        a: "Au maximum 12 par bateau, et seulement 6 d'entre eux avec une formule week-end, pour que réserver reste facile.",
       },
       {
         q: "Combien coûte le Boat Club à Blanes ?",
@@ -5400,6 +5427,22 @@ export const fr: Translations = {
       {
         q: "Est-ce mieux que louer ?",
         a: "Cela dépend du nombre de sorties. Si vous naviguez peu dans l'année, louer à l'heure est généralement plus avantageux et nous continuons à le proposer. Le club s'adresse à ceux qui veulent sortir régulièrement.",
+      },
+      {
+        q: "Combien de personnes peuvent venir avec moi ?",
+        a: "Le bateau accueille jusqu'à 7 personnes à bord, vous compris. C'est la limite de places du bateau et elle ne peut pas être dépassée.",
+      },
+      {
+        q: "Comment fonctionnent les réservations de week-end ?",
+        a: "Le club compte au maximum 12 membres par bateau et seulement 6 avec une formule week-end. D'avril à mai et de septembre à octobre, vos réservations de week-end sont confirmées, sauf mauvais temps ou panne. En juin, juillet et août, la location de bateaux est prioritaire et elles sont confirmées selon les disponibilités.",
+      },
+      {
+        q: "Qu'est-ce que la première sortie accompagnée et le Last Call ?",
+        a: "Avant de sortir seul, vous faites une première sortie avec notre équipe pour découvrir le bateau. Le Last Call vous permet de réserver les créneaux restés libres dans les 48 heures qui précèdent, sans utiliser l'une de vos réservations actives.",
+      },
+      {
+        q: "Et si mon titre de navigation n'est pas espagnol ?",
+        a: "Écrivez-nous avec les informations de votre titre et nous le vérifions avant de vous inscrire. Les titres d'autres pays sont examinés un par un.",
       },
     ],
     waitlist: {
@@ -5423,6 +5466,7 @@ export const fr: Translations = {
       error:
         "Nous n'avons pas pu l'envoyer. Vérifiez votre nom et votre téléphone, ou écrivez-nous sur WhatsApp.",
       privacy: "Nous utilisons vos données uniquement pour vous informer du Boat Club.",
+      privacyLink: "Politique de confidentialité",
       close: "Fermer",
     },
   },

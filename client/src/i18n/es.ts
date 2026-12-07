@@ -4952,7 +4952,11 @@ export const es: Translations = {
           body: "Si te apuntas a la lista de espera de Escola Nàutica Blanes, este apartado explica qué hacemos con tus datos. Es el mismo texto que ves junto al formulario.\n\n- Datos: nombre y apellidos, correo electrónico, teléfono (opcional), idioma, código de quien te invita (opcional) y el origen de la visita (la campaña o web que te trajo).\n- Responsable: DAMAR COSTA BRAVA S.L., titular de Costa Brava Rent a Boat y de Escola Nàutica Blanes.\n- Finalidad: Avisarte por correo cuando la escuela tenga la primera convocatoria y darte tu código de invitación; si nos das el teléfono, también comprobar tu descuento de cliente. Nada de publicidad de terceros ni de venta de datos.\n- Base legal: Tu consentimiento (art. 6.1.a del RGPD), que das marcando la casilla. Guardamos la fecha y la hora en que lo diste. Puedes retirarlo cuando quieras y eso no afecta al tratamiento anterior.\n- Conservación: Hasta que te avisemos de la apertura y decidas si te interesa, o hasta que pidas que los borremos. Si el proyecto de escuela no sale adelante, se borran igualmente.\n- Destinatarios: Nadie más, salvo los proveedores técnicos necesarios para que el sitio funcione (alojamiento del servidor y de la base de datos), que actúan como encargados del tratamiento. La lista de espera la guarda el sistema propio de la escuela. A Google Analytics solo llega que alguien se ha apuntado, sin nombre, correo ni teléfono.\n- Tus derechos: Puedes pedir acceso a tus datos, su rectificación, su supresión, la limitación del tratamiento, su portabilidad, y oponerte al tratamiento. Escribe a {schoolEmail} y lo resolvemos. Si tienes cuenta, lo ves y lo borras tú mismo. Si crees que no lo hemos hecho bien, puedes reclamar ante la Agencia Española de Protección de Datos (aepd.es).",
         },
         {
-          title: "10. Cambios en esta política",
+          title: "10. Lista de espera del Boat Club",
+          body: "Si te apuntas a la lista de espera del Boat Club, este apartado explica qué hacemos con tus datos.\n\n- Datos: nombre y apellidos, teléfono, correo electrónico (opcional), idioma, si tienes la Licencia de Navegación Básica, el plan que te interesa y el origen de la visita (la campaña o web que te trajo).\n- Responsable: DAMAR COSTA BRAVA S.L., titular de Costa Brava Rent a Boat y del Boat Club.\n- Finalidad: Avisarte cuando abramos plazas y explicarte los planes. Nada de publicidad de terceros ni de venta de datos.\n- Base legal: Tu consentimiento (art. 6.1.a del RGPD), que das al enviar el formulario. Puedes retirarlo cuando quieras y eso no afecta al tratamiento anterior.\n- Conservación: Hasta que abramos plazas y decidas si te interesa, o hasta que pidas que los borremos.\n- Destinatarios: Nadie más, salvo los proveedores técnicos necesarios para que el sitio funcione (alojamiento del servidor y de la base de datos), que actúan como encargados del tratamiento.\n- Medición: Contamos en Google Analytics que alguien se ha apuntado, sin nombre, correo ni teléfono. Si aceptas las cookies de marketing, también se lo comunicamos a Meta con tu correo y tu teléfono cifrados, para medir nuestros anuncios.\n- Tus derechos: Puedes pedir acceso a tus datos, su rectificación, su supresión, la limitación del tratamiento, su portabilidad, y oponerte al tratamiento. Escribe a costabravarentaboat@gmail.com y lo resolvemos. Si crees que no lo hemos hecho bien, puedes reclamar ante la Agencia Española de Protección de Datos (aepd.es).",
+        },
+        {
+          title: "11. Cambios en esta política",
           body: "Podemos actualizar esta política de privacidad para reflejar cambios legales o en nuestros servicios. Te notificaremos los cambios relevantes mediante un aviso en la web. La fecha de última actualización siempre aparecerá al inicio de este documento.",
         },
       ],
@@ -6531,7 +6535,7 @@ export const es: Translations = {
       },
       {
         title: "Reservas tu franja",
-        text: "Desde la app del club eliges día y franja: en temporada, mañana, mediodía o tarde. El calendario te dice qué hay libre.",
+        text: "En el calendario del club eliges día y franja: en temporada, mañana, mediodía o tarde. El calendario te dice qué hay libre.",
       },
       {
         title: "Subes y sales a navegar",
@@ -6540,10 +6544,11 @@ export const es: Translations = {
     ],
     includesTitle: "Qué incluye la cuota mensual",
     includes: [
-      "Amarre del barco en el Puerto de Blanes",
-      "Mantenimiento y gestión de la embarcación",
-      "Reservas desde la app del club, con calendario",
-      "Un barco que conoces, con las mismas normas para todos los socios",
+      "Amarre en el Puerto de Blanes, mantenimiento y revisiones del barco",
+      "Calendario de reservas del club, con las mismas normas para todos los socios",
+      "Last Call: franjas libres en las 48 horas previas, sin gastar una reserva activa",
+      "Primera salida acompañada por el equipo, para conocer el barco antes de salir por tu cuenta",
+      "Hasta 7 personas a bordo, tú incluido",
     ],
     plansTitle: "Planes y precios previstos del Boat Club",
     plansIntro:
@@ -6560,10 +6565,10 @@ export const es: Translations = {
         name: "Semana Completa",
         price: "350 €",
         per: "al mes",
-        summary: "Entre semana y fines de semana según disponibilidad.",
+        summary: "Entre semana y fines de semana.",
         features: [
           "2 reservas activas de lunes a viernes",
-          "1 reserva activa en fin de semana, según disponibilidad",
+          "1 reserva activa en fin de semana",
           "Reserva con hasta 14 días de antelación",
         ],
       },
@@ -6574,14 +6579,36 @@ export const es: Translations = {
         summary: "Para dos socios que comparten el plan.",
         features: [
           "3 reservas activas de lunes a viernes",
-          "2 reservas activas en fin de semana, según disponibilidad",
+          "2 reservas activas en fin de semana",
           "Reserva con hasta 28 días de antelación",
           "Segundo socio incluido",
         ],
       },
     ],
     plansFootnote:
-      "Precios previstos para el lanzamiento, IVA incluido, más un alta única de 250 € que no entra en el descuento. El contrato es por temporada, de abril a octubre (7 cuotas). Te lo confirmamos todo por escrito antes de que pagues nada. Las reservas de fin de semana se confirman según disponibilidad: en fechas de alta demanda tiene prioridad el alquiler de barcos.",
+      "Precios previstos para el lanzamiento, IVA incluido, más un alta única de 250 € que no entra en el descuento. El contrato es por temporada, de abril a octubre (7 cuotas). Te lo confirmamos todo por escrito antes de que pagues nada.",
+    weekendTitle: "Fines de semana, sin letra pequeña",
+    weekendNote:
+      "Como máximo 12 socios por barco y solo 6 con plan de fin de semana. De abril a mayo y de septiembre a octubre tus reservas de fin de semana se confirman, salvo mal tiempo o avería. En junio, julio y agosto tiene prioridad el alquiler de barcos y se confirman según disponibilidad.",
+    signupTitle: "Alta gratis si ya has navegado con nosotros",
+    signupNote:
+      "No pagas el alta de 250 € si ya has alquilado un barco con nosotros o si te haces socio fundador, formalizando tu plaza antes del 1 de abril de 2027. Los fundadores mantienen en su segunda temporada la cuota de la primera. Las exenciones del alta no se suman entre sí.",
+    outing: {
+      title: "¿Cuánto cuesta cada salida?",
+      intro:
+        "Cuantas más veces sales, menos pagas por salida. Cuentas de una salida de unas 3 horas con las cuotas de la temporada, sin el alta.",
+      planCol: "Plan",
+      trips: "{n} salidas",
+      perPartner: "por socio",
+      rentalRef:
+        "Alquilar este mismo barco 2 horas cuesta desde {price}, sin combustible: con pocas salidas, alquilar sigue saliendo mejor.",
+      fuelNote: "El combustible va aparte en las dos opciones.",
+    },
+    proof: {
+      title: "Lo lleva el equipo que ya lleva los barcos del puerto",
+      text: "Costa Brava Rent a Boat alquila barcos en el Puerto de Blanes y tiene {rating} sobre 5 con {count} reseñas en Google. El club lo gestiona el mismo equipo.",
+      link: "Ver las reseñas en Google",
+    },
     pricing: {
       payLabel: "Forma de pago",
       payMonthly: "Pago mensual",
@@ -6631,7 +6658,7 @@ export const es: Translations = {
       },
       {
         q: "¿Cuántos socios habrá por barco?",
-        a: "Las plazas son limitadas por barco. El número exacto lo fijaremos al abrir, para que reservar siga siendo fácil.",
+        a: "Como máximo 12 por barco, y solo 6 de ellos con plan de fin de semana, para que reservar siga siendo fácil.",
       },
       {
         q: "¿Cuánto cuesta el Boat Club en Blanes?",
@@ -6644,6 +6671,22 @@ export const es: Translations = {
       {
         q: "¿Es mejor que alquilar?",
         a: "Depende de cuántas veces salgas. Si navegas pocas veces al año, alquilar por horas suele salir mejor y lo seguimos haciendo. El club es para quien quiere salir con regularidad.",
+      },
+      {
+        q: "¿Cuántas personas pueden venir conmigo?",
+        a: "El barco admite hasta 7 personas a bordo, tú incluido. Es el límite de plazas del barco y no se puede superar.",
+      },
+      {
+        q: "¿Cómo funcionan las reservas de fin de semana?",
+        a: "El club tiene como máximo 12 socios por barco y solo 6 con plan de fin de semana. De abril a mayo y de septiembre a octubre tus reservas de fin de semana se confirman, salvo mal tiempo o avería. En junio, julio y agosto tiene prioridad el alquiler de barcos y se confirman según disponibilidad.",
+      },
+      {
+        q: "¿Qué es la primera salida acompañada y el Last Call?",
+        a: "Antes de salir por tu cuenta haces una primera salida con nuestro equipo para conocer el barco. El Last Call te deja reservar las franjas que siguen libres en las 48 horas previas sin gastar una de tus reservas activas.",
+      },
+      {
+        q: "¿Y si mi título náutico no es español?",
+        a: "Escríbenos con los datos de tu título y lo comprobamos antes de apuntarte. Los títulos de otros países se revisan uno a uno.",
       },
     ],
     waitlist: {
@@ -6664,6 +6707,7 @@ export const es: Translations = {
       successText: "Te hemos apuntado. Te escribiremos por WhatsApp cuando abramos plazas.",
       error: "No hemos podido enviarlo. Revisa nombre y teléfono, o escríbenos por WhatsApp.",
       privacy: "Usamos tus datos solo para avisarte del Boat Club.",
+      privacyLink: "Política de privacidad",
       close: "Cerrar",
     },
   },

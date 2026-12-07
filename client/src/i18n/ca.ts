@@ -3120,7 +3120,11 @@ export const ca: Translations = {
           body: "Si t'apuntes a la llista d'espera d'Escola Nàutica Blanes, aquest apartat explica què fem amb les teves dades. És el mateix text que veus al costat del formulari.\n\n- Dades: nom i cognoms, correu electrònic, telèfon (opcional), idioma, codi de qui t'hi convida (opcional) i l'origen de la visita (la campanya o el web que t'hi va portar).\n- Responsable: DAMAR COSTA BRAVA S.L., titular de Costa Brava Rent a Boat i d'Escola Nàutica Blanes.\n- Finalitat: Avisar-te per correu quan l'escola tingui la primera convocatòria i donar-te el teu codi d'invitació; si ens dónes el telèfon, també comprovar el teu descompte de client. Res de publicitat de tercers ni de venda de dades.\n- Base legal: El teu consentiment (art. 6.1.a del RGPD), que dónes marcant la casella. Guardem la data i l'hora en què el vas donar. Pots retirar-lo quan vulguis i això no afecta el tractament anterior.\n- Conservació: Fins que t'avisem de l'obertura i decideixis si t'interessa, o fins que demanis que els esborrem. Si el projecte d'escola no tira endavant, s'esborren igualment.\n- Destinataris: Ningú més, tret dels proveïdors tècnics necessaris perquè el lloc funcioni (allotjament del servidor i de la base de dades), que actuen com a encarregats del tractament. La llista d'espera la guarda el sistema propi de l'escola. A Google Analytics només arriba que algú s'ha apuntat, sense nom, correu ni telèfon.\n- Els teus drets: Pots demanar l'accés a les teves dades, la rectificació, la supressió, la limitació del tractament, la portabilitat, i oposar-t'hi. Escriu a {schoolEmail} i ho resolem. Si tens compte, ho veus i ho esborres tu mateix. Si creus que no ho hem fet bé, pots reclamar davant l'Agència Espanyola de Protecció de Dades (aepd.es).",
         },
         {
-          title: "10. Canvis en aquesta política",
+          title: "10. Llista d'espera del Boat Club",
+          body: "Si t'apuntes a la llista d'espera del Boat Club, aquest apartat explica què fem amb les teves dades.\n\n- Dades: nom i cognoms, telèfon, correu electrònic (opcional), idioma, si tens la Llicència de Navegació Bàsica, el pla que t'interessa i l'origen de la visita (la campanya o el web que t'hi va portar).\n- Responsable: DAMAR COSTA BRAVA S.L., titular de Costa Brava Rent a Boat i del Boat Club.\n- Finalitat: Avisar-te quan obrim places i explicar-te els plans. Res de publicitat de tercers ni de venda de dades.\n- Base legal: El teu consentiment (art. 6.1.a del RGPD), que dónes en enviar el formulari. Pots retirar-lo quan vulguis i això no afecta el tractament anterior.\n- Conservació: Fins que obrim places i decideixis si t'interessa, o fins que demanis que els esborrem.\n- Destinataris: Ningú més, tret dels proveïdors tècnics necessaris perquè el lloc funcioni (allotjament del servidor i de la base de dades), que actuen com a encarregats del tractament.\n- Mesurament: Comptem a Google Analytics que algú s'ha apuntat, sense nom, correu ni telèfon. Si acceptes les cookies de màrqueting, també ho comuniquem a Meta amb el teu correu i el teu telèfon xifrats, per mesurar els nostres anuncis.\n- Els teus drets: Pots demanar l'accés a les teves dades, la rectificació, la supressió, la limitació del tractament, la portabilitat, i oposar-t'hi. Escriu a costabravarentaboat@gmail.com i ho resolem. Si creus que no ho hem fet bé, pots reclamar davant l'Agència Espanyola de Protecció de Dades (aepd.es).",
+        },
+        {
+          title: "11. Canvis en aquesta política",
           body: "Podem actualitzar aquesta política de privadesa per reflectir canvis legals o en els nostres serveis. Et notificarem els canvis rellevants mitjançant un avís al web. La data de darrera actualització sempre apareixerà a l'inici d'aquest document.",
         },
       ],
@@ -5268,7 +5272,7 @@ export const ca: Translations = {
       },
       {
         title: "Reserves la teva franja",
-        text: "Des de l'app del club tries dia i franja: en temporada, matí, migdia o tarda. El calendari et diu què hi ha lliure.",
+        text: "Al calendari del club tries dia i franja: en temporada, matí, migdia o tarda. El calendari et diu què hi ha lliure.",
       },
       {
         title: "Puges i surts a navegar",
@@ -5277,10 +5281,11 @@ export const ca: Translations = {
     ],
     includesTitle: "Què inclou la quota mensual",
     includes: [
-      "Amarratge del vaixell al Port de Blanes",
-      "Manteniment i gestió de l'embarcació",
-      "Reserves des de l'app del club, amb calendari",
-      "Un vaixell que coneixes, amb les mateixes normes per a tots els socis",
+      "Amarratge al Port de Blanes, manteniment i revisions del vaixell",
+      "Calendari de reserves del club, amb les mateixes normes per a tots els socis",
+      "Last Call: franges lliures en les 48 hores prèvies, sense gastar una reserva activa",
+      "Primera sortida acompanyada per l'equip, per conèixer el vaixell abans de sortir pel teu compte",
+      "Fins a 7 persones a bord, tu inclòs",
     ],
     plansTitle: "Plans i preus previstos del Boat Club",
     plansIntro:
@@ -5300,10 +5305,10 @@ export const ca: Translations = {
         name: "Setmana Completa",
         price: "350 €",
         per: "al mes",
-        summary: "Entre setmana i caps de setmana segons disponibilitat.",
+        summary: "Entre setmana i caps de setmana.",
         features: [
           "2 reserves actives de dilluns a divendres",
-          "1 reserva activa en cap de setmana, segons disponibilitat",
+          "1 reserva activa en cap de setmana",
           "Reserva amb fins a 14 dies d'antelació",
         ],
       },
@@ -5314,14 +5319,36 @@ export const ca: Translations = {
         summary: "Per a dos socis que comparteixen el pla.",
         features: [
           "3 reserves actives de dilluns a divendres",
-          "2 reserves actives en cap de setmana, segons disponibilitat",
+          "2 reserves actives en cap de setmana",
           "Reserva amb fins a 28 dies d'antelació",
           "Segon soci inclòs",
         ],
       },
     ],
     plansFootnote:
-      "Preus previstos per al llançament, IVA inclòs, més una alta única de 250 € que no entra en el descompte. El contracte és per temporada, d'abril a octubre (7 quotes). T'ho confirmem tot per escrit abans que paguis res. Les reserves de cap de setmana es confirmen segons disponibilitat: en dates d'alta demanda té prioritat el lloguer de vaixells.",
+      "Preus previstos per al llançament, IVA inclòs, més una alta única de 250 € que no entra en el descompte. El contracte és per temporada, d'abril a octubre (7 quotes). T'ho confirmem tot per escrit abans que paguis res.",
+    weekendTitle: "Caps de setmana, sense lletra petita",
+    weekendNote:
+      "Com a màxim 12 socis per vaixell i només 6 amb pla de cap de setmana. D'abril a maig i de setembre a octubre, les teves reserves de cap de setmana es confirmen, tret de mal temps o avaria. Al juny, juliol i agost té prioritat el lloguer de vaixells i es confirmen segons disponibilitat.",
+    signupTitle: "Alta gratuïta si ja has navegat amb nosaltres",
+    signupNote:
+      "No pagues l'alta de 250 € si ja has llogat un vaixell amb nosaltres o si et fas soci fundador, formalitzant la teva plaça abans de l'1 d'abril de 2027. Els fundadors mantenen a la segona temporada la quota de la primera. Les exempcions de l'alta no se sumen entre elles.",
+    outing: {
+      title: "Quant costa cada sortida?",
+      intro:
+        "Com més vegades surts, menys pagues per sortida. Els càlculs són per a una sortida d'unes 3 hores amb les quotes de la temporada, sense l'alta.",
+      planCol: "Pla",
+      trips: "{n} sortides",
+      perPartner: "per soci",
+      rentalRef:
+        "Llogar aquest mateix vaixell 2 hores costa des de {price}, sense combustible: amb poques sortides, llogar continua sortint millor.",
+      fuelNote: "El combustible va a part en les dues opcions.",
+    },
+    proof: {
+      title: "El porta l'equip que ja porta els vaixells del port",
+      text: "Costa Brava Rent a Boat lloga vaixells al Port de Blanes i té {rating} sobre 5 amb {count} ressenyes a Google. El club el gestiona el mateix equip.",
+      link: "Veure les ressenyes a Google",
+    },
     pricing: {
       payLabel: "Forma de pagament",
       payMonthly: "Pagament mensual",
@@ -5371,7 +5398,7 @@ export const ca: Translations = {
       },
       {
         q: "Quants socis hi haurà per vaixell?",
-        a: "Les places són limitades per vaixell. El nombre exacte el fixarem en obrir, perquè reservar continuï sent fàcil.",
+        a: "Com a màxim 12 per vaixell, i només 6 d'ells amb pla de cap de setmana, perquè reservar continuï sent fàcil.",
       },
       {
         q: "Quant costa el Boat Club a Blanes?",
@@ -5384,6 +5411,22 @@ export const ca: Translations = {
       {
         q: "És millor que llogar?",
         a: "Depèn de quantes vegades surtis. Si navegues poques vegades a l'any, llogar per hores sol sortir millor i ho continuem fent. El club és per a qui vol sortir amb regularitat.",
+      },
+      {
+        q: "Quantes persones poden venir amb mi?",
+        a: "El vaixell admet fins a 7 persones a bord, tu inclòs. És el límit de places del vaixell i no es pot superar.",
+      },
+      {
+        q: "Com funcionen les reserves de cap de setmana?",
+        a: "El club té com a màxim 12 socis per vaixell i només 6 amb pla de cap de setmana. D'abril a maig i de setembre a octubre, les teves reserves de cap de setmana es confirmen, tret de mal temps o avaria. Al juny, juliol i agost té prioritat el lloguer de vaixells i es confirmen segons disponibilitat.",
+      },
+      {
+        q: "Què és la primera sortida acompanyada i el Last Call?",
+        a: "Abans de sortir pel teu compte fas una primera sortida amb el nostre equip per conèixer el vaixell. El Last Call et deixa reservar les franges que continuen lliures en les 48 hores prèvies sense gastar una de les teves reserves actives.",
+      },
+      {
+        q: "I si el meu títol nàutic no és espanyol?",
+        a: "Escriu-nos amb les dades del teu títol i ho comprovem abans d'apuntar-te. Els títols d'altres països es revisen un a un.",
       },
     ],
     waitlist: {
@@ -5404,6 +5447,7 @@ export const ca: Translations = {
       successText: "T'hem apuntat. T'escriurem per WhatsApp quan obrim places.",
       error: "No hem pogut enviar-ho. Revisa nom i telèfon, o escriu-nos per WhatsApp.",
       privacy: "Fem servir les teves dades només per avisar-te del Boat Club.",
+      privacyLink: "Política de privacitat",
       close: "Tancar",
     },
   },

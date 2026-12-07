@@ -52,6 +52,8 @@ import { nl } from "../client/src/i18n/nl";
 import { it as itLocale } from "../client/src/i18n/it";
 import { ru } from "../client/src/i18n/ru";
 import type { LangCode } from "../shared/seoConstants";
+import { BOAT_CLUB_MONTHLY_EUR } from "../shared/boatClubPricing";
+import { BUSINESS_RATING_STR } from "../shared/businessProfile";
 
 const LANGS: LangCode[] = ["es", "en", "ca", "fr", "de", "nl", "it", "ru"];
 const BUNDLES: Record<LangCode, typeof es> = { es, en, ca, fr, de, nl, it: itLocale, ru } as Record<LangCode, typeof es>;
@@ -179,11 +181,21 @@ describe("boat club bodyFallback is complete in 8 languages", () => {
       const sp = BUNDLES[lang].boatClubPage;
 
       expect(decode(body.match(/<h1>([\s\S]*?)<\/h1>/)![1])).toBe(sp.hero.title);
-      for (const s of [sp.hero.subtitle, sp.ctaNote, sp.plansFootnote, ...sp.steps.map((x) => x.title), ...sp.plans.map((p) => p.name), ...sp.faq.map((f) => f.q)]) {
+      // The page no longer paints the eyebrow or ctaNote, so the SSR body does not emit them either.
+      for (const s of [sp.hero.subtitle, sp.plansFootnote, sp.weekendNote, sp.signupNote, sp.outing.intro, sp.outing.fuelNote, ...sp.steps.map((x) => x.title), ...sp.plans.map((p) => p.name), ...sp.faq.map((f) => f.q)]) {
         expect(text, `missing "${s.slice(0, 40)}"`).toContain(s);
       }
-      // one h3 per question plus "what the fee includes" and the requirements, same hierarchy as the page
-      expect(body.match(/<h3>/g)).toHaveLength(sp.faq.length + 2);
+      // one h3 per question plus what the fee includes, the requirements, the weekend and sign-up rules,
+      // the cost per outing and the social proof, same hierarchy as the page
+      expect(body.match(/<h3>/g)).toHaveLength(sp.faq.length + 6);
+      expect(body).toContain(`<h3>${sp.weekendTitle}</h3>`);
+      expect(body).toContain(`<h3>${sp.outing.title}</h3>`);
+      // the rating is filled from shared/businessProfile.ts and no placeholder reaches the crawler
+      expect(text).toContain(BUSINESS_RATING_STR);
+      expect(body).not.toMatch(/\{(n|price|rating|count|months|total)\}/);
+      // one Offer per plan in the Service JSON-LD, priced from shared/boatClubPricing.ts
+      const ld = JSON.stringify(JSON.parse(r.text.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)![1]));
+      for (const price of BOAT_CLUB_MONTHLY_EUR) expect(ld, `Offer ${price}`).toContain(`"price":${price}`);
       expect(body).toContain(`<h3>${sp.requirementsTitle}</h3>`);
       expect(body).toMatch(new RegExp(`<li>[^<]*<a href="[^"]*${getLocalizedPath("navigationLicense", lang)}">`));
       expect(body).toContain(`<h3>${sp.includesTitle}</h3>`);

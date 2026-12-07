@@ -3129,7 +3129,11 @@ export const it: Translations = {
           body: "Se ti iscrivi alla lista d'attesa di Escola Nàutica Blanes, questa sezione spiega cosa facciamo con i tuoi dati. È lo stesso testo che vedi accanto al modulo.\n\n- Dati: nome e cognome, indirizzo e-mail, telefono (facoltativo), lingua, codice di chi ti invita (facoltativo) e origine della visita (la campagna o il sito che ti ha portato da noi).\n- Titolare del trattamento: DAMAR COSTA BRAVA S.L., proprietaria di Costa Brava Rent a Boat e di Escola Nàutica Blanes.\n- Finalità: Avvisarti per e-mail quando la scuola avrà la prima convocazione e darti il tuo codice d'invito; se ci dai il telefono, anche verificare il tuo sconto cliente. Nessuna pubblicità di terzi e nessuna vendita di dati.\n- Base giuridica: Il tuo consenso (art. 6.1.a del GDPR), che dai spuntando la casella. Conserviamo la data e l'ora in cui l'hai dato. Puoi revocarlo quando vuoi e ciò non pregiudica il trattamento precedente.\n- Conservazione: Fino a quando ti avviseremo dell'apertura e deciderai se ti interessa, o fino a quando chiederai di cancellarli. Se il progetto della scuola non va avanti, vengono cancellati comunque.\n- Destinatari: Nessun altro, salvo i fornitori tecnici necessari al funzionamento del sito (hosting del server e del database), che agiscono come responsabili del trattamento. La lista d'attesa è conservata nel sistema proprio della scuola. A Google Analytics arriva solo che qualcuno si è iscritto, senza nome, e-mail né telefono.\n- I tuoi diritti: Puoi chiedere l'accesso ai tuoi dati, la rettifica, la cancellazione, la limitazione del trattamento, la portabilità, e opporti al trattamento. Scrivi a {schoolEmail} e ce ne occupiamo. Se hai un account, vedi e cancelli i dati da solo. Se ritieni che non abbiamo gestito bene la richiesta, puoi presentare reclamo all'Agenzia spagnola per la protezione dei dati (aepd.es).",
         },
         {
-          title: "10. Modifiche a questa informativa",
+          title: "10. Lista d'attesa del Boat Club",
+          body: "Se ti iscrivi alla lista d'attesa del Boat Club, questa sezione spiega cosa facciamo con i tuoi dati.\n\n- Dati: nome e cognome, telefono, indirizzo e-mail (facoltativo), lingua, se hai la licenza di navigazione di base, il piano che ti interessa e origine della visita (la campagna o il sito che ti ha portato da noi).\n- Titolare del trattamento: DAMAR COSTA BRAVA S.L., proprietaria di Costa Brava Rent a Boat e del Boat Club.\n- Finalità: Avvisarti quando apriremo i posti e spiegarti i piani. Nessuna pubblicità di terzi e nessuna vendita di dati.\n- Base giuridica: Il tuo consenso (art. 6.1.a del GDPR), che dai inviando il modulo. Puoi revocarlo quando vuoi e ciò non pregiudica il trattamento precedente.\n- Conservazione: Fino a quando apriremo i posti e deciderai se ti interessa, o fino a quando chiederai di cancellarli.\n- Destinatari: Nessun altro, salvo i fornitori tecnici necessari al funzionamento del sito (hosting del server e del database), che agiscono come responsabili del trattamento.\n- Misurazione: Contiamo in Google Analytics che qualcuno si è iscritto, senza nome, e-mail né telefono. Se accetti i cookie di marketing, lo comunichiamo anche a Meta con la tua e-mail e il tuo telefono cifrati, per misurare i nostri annunci.\n- I tuoi diritti: Puoi chiedere l'accesso ai tuoi dati, la rettifica, la cancellazione, la limitazione del trattamento, la portabilità, e opporti al trattamento. Scrivi a costabravarentaboat@gmail.com e ce ne occupiamo. Se ritieni che non abbiamo gestito bene la richiesta, puoi presentare reclamo all'Agenzia spagnola per la protezione dei dati (aepd.es).",
+        },
+        {
+          title: "11. Modifiche a questa informativa",
           body: "Possiamo aggiornare questa informativa sulla privacy per riflettere modifiche legislative o ai nostri servizi. Ti informeremo delle modifiche rilevanti tramite un avviso sul sito web. La data dell'ultimo aggiornamento apparirà sempre all'inizio di questo documento.",
         },
       ],
@@ -5277,7 +5281,7 @@ export const it: Translations = {
       },
       {
         title: "Prenoti la tua fascia",
-        text: "Dall'app del club scegli giorno e fascia: in stagione, mattina, mezzogiorno o pomeriggio. Il calendario ti mostra cosa è libero.",
+        text: "Nel calendario del club scegli giorno e fascia: in stagione, mattina, mezzogiorno o pomeriggio. Il calendario ti mostra cosa è libero.",
       },
       {
         title: "Sali a bordo e parti",
@@ -5286,10 +5290,11 @@ export const it: Translations = {
     ],
     includesTitle: "Cosa include la quota mensile",
     includes: [
-      "Ormeggio della barca nel Porto di Blanes",
-      "Manutenzione e gestione dell'imbarcazione",
-      "Prenotazioni dall'app del club, con calendario",
-      "Una barca che conosci, con le stesse regole per tutti i soci",
+      "Ormeggio nel Porto di Blanes, manutenzione e revisioni della barca",
+      "Calendario di prenotazioni del club, con le stesse regole per tutti i soci",
+      "Last Call: fasce libere nelle 48 ore precedenti, senza usare una prenotazione attiva",
+      "Prima uscita accompagnata dal team, per conoscere la barca prima di uscire da solo",
+      "Fino a 7 persone a bordo, te compreso",
     ],
     plansTitle: "Piani e prezzi previsti del Boat Club",
     plansIntro:
@@ -5309,10 +5314,10 @@ export const it: Translations = {
         name: "Settimana intera",
         price: "350 €",
         per: "al mese",
-        summary: "Nei giorni feriali e nel weekend in base alla disponibilità.",
+        summary: "Nei giorni feriali e nel weekend.",
         features: [
           "2 prenotazioni attive dal lunedì al venerdì",
-          "1 prenotazione attiva nel fine settimana, in base alla disponibilità",
+          "1 prenotazione attiva nel fine settimana",
           "Prenotazione fino a 14 giorni prima",
         ],
       },
@@ -5323,14 +5328,36 @@ export const it: Translations = {
         summary: "Per due soci che condividono il piano.",
         features: [
           "3 prenotazioni attive dal lunedì al venerdì",
-          "2 prenotazioni attive nel fine settimana, in base alla disponibilità",
+          "2 prenotazioni attive nel fine settimana",
           "Prenotazione fino a 28 giorni prima",
           "Secondo socio incluso",
         ],
       },
     ],
     plansFootnote:
-      "Prezzi previsti per il lancio, IVA inclusa, più una quota di iscrizione unica di 250 € a cui non si applica lo sconto. Il contratto vale per una stagione, da aprile a ottobre (7 quote). Ti confermiamo tutto per iscritto prima che tu paghi qualsiasi cosa. Le prenotazioni del fine settimana sono confermate in base alla disponibilità: nelle date di forte richiesta ha la precedenza il noleggio di barche.",
+      "Prezzi previsti per il lancio, IVA inclusa, più una quota di iscrizione unica di 250 € a cui non si applica lo sconto. Il contratto vale per una stagione, da aprile a ottobre (7 quote). Ti confermiamo tutto per iscritto prima che tu paghi qualsiasi cosa.",
+    weekendTitle: "Fine settimana, senza clausole nascoste",
+    weekendNote:
+      "Al massimo 12 soci per barca e solo 6 con il piano weekend. Da aprile a maggio e da settembre a ottobre le tue prenotazioni del fine settimana sono confermate, salvo maltempo o guasto. A giugno, luglio e agosto ha la precedenza il noleggio di barche e le prenotazioni sono confermate in base alla disponibilità.",
+    signupTitle: "Iscrizione gratuita se hai già navigato con noi",
+    signupNote:
+      "Non paghi la quota di iscrizione di 250 € se hai già noleggiato una barca con noi o se diventi socio fondatore, formalizzando il tuo posto entro il 1° aprile 2027. I soci fondatori mantengono nella seconda stagione la quota della prima. Le esenzioni dalla quota di iscrizione non si sommano.",
+    outing: {
+      title: "Quanto costa ogni uscita?",
+      intro:
+        "Più esci, meno paghi per uscita. I conti sono per un'uscita di circa 3 ore con le quote della stagione, senza la quota di iscrizione.",
+      planCol: "Piano",
+      trips: "{n} uscite",
+      perPartner: "per socio",
+      rentalRef:
+        "Noleggiare questa stessa barca per 2 ore costa da {price}, carburante escluso: con poche uscite noleggiare resta più conveniente.",
+      fuelNote: "Il carburante è a parte in entrambe le opzioni.",
+    },
+    proof: {
+      title: "Lo gestisce il team che già gestisce le barche del porto",
+      text: "Costa Brava Rent a Boat noleggia barche nel Porto di Blanes e ha {rating} su 5 con {count} recensioni su Google. Il club lo gestisce lo stesso team.",
+      link: "Vedi le recensioni su Google",
+    },
     pricing: {
       payLabel: "Modalità di pagamento",
       payMonthly: "Pagamento mensile",
@@ -5380,7 +5407,7 @@ export const it: Translations = {
       },
       {
         q: "Quanti soci ci saranno per barca?",
-        a: "I posti sono limitati per barca. Il numero esatto lo fisseremo all'apertura, perché prenotare resti facile.",
+        a: "Al massimo 12 per barca, e solo 6 di loro con il piano weekend, perché prenotare resti facile.",
       },
       {
         q: "Quanto costa il Boat Club a Blanes?",
@@ -5393,6 +5420,22 @@ export const it: Translations = {
       {
         q: "È meglio che noleggiare?",
         a: "Dipende da quante volte esci. Se navighi poche volte all'anno, noleggiare a ore di solito conviene di più e continuiamo a farlo. Il club è per chi vuole uscire con regolarità.",
+      },
+      {
+        q: "Quante persone possono venire con me?",
+        a: "La barca ammette fino a 7 persone a bordo, te compreso. È il limite di posti della barca e non si può superare.",
+      },
+      {
+        q: "Come funzionano le prenotazioni del fine settimana?",
+        a: "Il club ha al massimo 12 soci per barca e solo 6 con il piano weekend. Da aprile a maggio e da settembre a ottobre le tue prenotazioni del fine settimana sono confermate, salvo maltempo o guasto. A giugno, luglio e agosto ha la precedenza il noleggio di barche e le prenotazioni sono confermate in base alla disponibilità.",
+      },
+      {
+        q: "Cos'è la prima uscita accompagnata e il Last Call?",
+        a: "Prima di uscire da solo fai una prima uscita con il nostro team per conoscere la barca. Il Last Call ti permette di prenotare le fasce ancora libere nelle 48 ore precedenti senza usare una delle tue prenotazioni attive.",
+      },
+      {
+        q: "E se il mio titolo nautico non è spagnolo?",
+        a: "Scrivici con i dati del tuo titolo e lo verifichiamo prima di iscriverti. I titoli di altri paesi si esaminano uno per uno.",
       },
     ],
     waitlist: {
@@ -5415,6 +5458,7 @@ export const it: Translations = {
       error:
         "Non siamo riusciti a inviarlo. Controlla nome e telefono, oppure scrivici su WhatsApp.",
       privacy: "Usiamo i tuoi dati solo per avvisarti del Boat Club.",
+      privacyLink: "Informativa sulla privacy",
       close: "Chiudi",
     },
   },

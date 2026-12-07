@@ -105,12 +105,15 @@ export function registerInquiryRoutes(app: Express) {
 
       // Server-side GA4 event — sobrevive a race conditions del cliente. Sin consentimiento
       // va anónimo (client_id aleatorio, sin user-agent).
+      // La lista de espera del Boat Club NO es un lead de alquiler: va con su propio nombre de
+      // evento para que no entre en el coste por lead ni en el ROAS (admin-ads cuenta generate_lead).
+      const isBoatClub = inquiry.boatId === "boat-club";
       void sendGA4Event(
-        "generate_lead",
+        isBoatClub ? "boat_club_waitlist_lead" : "generate_lead",
         {
           currency: "EUR",
           value: Number(inquiry.estimatedTotal) || 0,
-          source: "booking_inquiry_form",
+          source: isBoatClub ? "boat_club_waitlist" : "booking_inquiry_form",
           boat_id: inquiry.boatId,
           inquiry_id: inquiry.id,
           language: inquiry.language || "es",

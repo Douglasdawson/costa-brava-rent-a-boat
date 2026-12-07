@@ -3168,7 +3168,11 @@ export const en: Translations = {
           body: "If you join the Escola Nàutica Blanes waiting list, this section explains what we do with your data. It is the same text you see next to the form.\n\n- Data: full name, email, phone number (optional), language, the code of the person who invited you (optional) and the origin of the visit (the campaign or website that brought you to us).\n- Controller: DAMAR COSTA BRAVA S.L., the company behind Costa Brava Rent a Boat and Escola Nàutica Blanes.\n- Purpose: To email you when the school has its first course date and to give you your invitation code; if you give us your phone number, also to check your customer discount. No third-party advertising and no selling of data.\n- Legal basis: Your consent (art. 6.1.a GDPR), which you give by ticking the box. We keep the date and time you gave it. You can withdraw it whenever you like and that does not affect earlier processing.\n- Retention: Until we let you know the school is opening and you decide whether you are interested, or until you ask us to delete it. If the school project does not go ahead, it is deleted anyway.\n- Recipients: Nobody else, except the technical providers the site needs to work (server and database hosting), who act as processors. The waiting list is kept in the school's own system. Google Analytics only receives that someone signed up, with no name, email or phone number.\n- Your rights: You can ask for access to your data, rectification, erasure, restriction of processing, portability, and object to the processing. Write to {schoolEmail} and we will deal with it. If you have an account, you can see and delete your data yourself. If you think we have not handled it properly, you can complain to the Spanish Data Protection Agency (aepd.es).",
         },
         {
-          title: "10. Changes to This Policy",
+          title: "10. Boat Club Waiting List",
+          body: "If you join the Boat Club waiting list, this section explains what we do with your data.\n\n- Data: full name, phone number, email (optional), language, whether you hold the Basic Navigation Licence, the plan you are interested in and the origin of the visit (the campaign or website that brought you to us).\n- Controller: DAMAR COSTA BRAVA S.L., the company behind Costa Brava Rent a Boat and the Boat Club.\n- Purpose: To let you know when we open places and to explain the plans. No third-party advertising and no selling of data.\n- Legal basis: Your consent (art. 6.1.a GDPR), which you give by submitting the form. You can withdraw it whenever you like and that does not affect earlier processing.\n- Retention: Until we open places and you decide whether you are interested, or until you ask us to delete it.\n- Recipients: Nobody else, except the technical providers the site needs to work (server and database hosting), who act as processors.\n- Measurement: We count in Google Analytics that someone has signed up, with no name, email or phone number. If you accept marketing cookies, we also report it to Meta with your email and phone number encrypted, to measure our ads.\n- Your rights: You can ask for access to your data, rectification, erasure, restriction of processing, portability, and object to the processing. Write to costabravarentaboat@gmail.com and we will deal with it. If you think we have not handled it properly, you can complain to the Spanish Data Protection Agency (aepd.es).",
+        },
+        {
+          title: "11. Changes to This Policy",
           body: "We may update this privacy policy to reflect legal changes or changes to our services. We will notify you of relevant changes through a notice on the website. The date of last update will always appear at the beginning of this document.",
         },
       ],
@@ -5316,7 +5320,7 @@ export const en: Translations = {
       },
       {
         title: "You book your slot",
-        text: "From the club app you pick a day and a slot: in season, morning, midday or afternoon. The calendar shows you what is free.",
+        text: "In the club calendar you pick a day and a slot: in season, morning, midday or afternoon. The calendar shows you what is free.",
       },
       {
         title: "You step aboard and sail",
@@ -5325,10 +5329,11 @@ export const en: Translations = {
     ],
     includesTitle: "What the monthly fee includes",
     includes: [
-      "Mooring of the boat in Blanes Harbour",
-      "Maintenance and management of the vessel",
-      "Bookings from the club app, with a calendar",
-      "A boat you know, with the same rules for all members",
+      "Mooring in Blanes Harbour, plus maintenance and servicing of the boat",
+      "Club booking calendar, with the same rules for all members",
+      "Last Call: free slots in the 48 hours beforehand, without using up an active booking",
+      "A first outing accompanied by the team, to get to know the boat before going out on your own",
+      "Up to 7 people on board, yourself included",
     ],
     plansTitle: "Planned Boat Club membership and prices",
     plansIntro:
@@ -5345,10 +5350,10 @@ export const en: Translations = {
         name: "Full Week",
         price: "€350",
         per: "per month",
-        summary: "Weekdays, plus weekends subject to availability.",
+        summary: "Weekdays and weekends.",
         features: [
           "2 active bookings Monday to Friday",
-          "1 active weekend booking, subject to availability",
+          "1 active weekend booking",
           "Book up to 14 days ahead",
         ],
       },
@@ -5359,14 +5364,36 @@ export const en: Translations = {
         summary: "For two members sharing the plan.",
         features: [
           "3 active bookings Monday to Friday",
-          "2 active weekend bookings, subject to availability",
+          "2 active weekend bookings",
           "Book up to 28 days ahead",
           "Second member included",
         ],
       },
     ],
     plansFootnote:
-      "Prices planned for launch, VAT included, plus a one-off joining fee of €250 that is not part of the discount. The contract covers one season, April to October (7 monthly payments). We confirm everything in writing before you pay anything. Weekend bookings are confirmed subject to availability: on high-demand dates, boat rentals take priority.",
+      "Prices planned for launch, VAT included, plus a one-off joining fee of €250 that is not part of the discount. The contract covers one season, April to October (7 monthly payments). We confirm everything in writing before you pay anything.",
+    weekendTitle: "Weekends, no small print",
+    weekendNote:
+      "At most 12 members per boat and only 6 with a weekend plan. From April to May and from September to October your weekend bookings are confirmed, except in bad weather or breakdown. In June, July and August boat rentals take priority and bookings are confirmed subject to availability.",
+    signupTitle: "Free joining fee if you have already sailed with us",
+    signupNote:
+      "You do not pay the €250 joining fee if you have already rented a boat with us or if you become a founding member by securing your place before 1 April 2027. Founding members keep their first-season fee in their second season. Joining fee exemptions cannot be combined.",
+    outing: {
+      title: "How much does each outing cost?",
+      intro:
+        "The more you go out, the less you pay per outing. The figures are for an outing of about 3 hours at the season's fees, without the joining fee.",
+      planCol: "Plan",
+      trips: "{n} outings",
+      perPartner: "per member",
+      rentalRef:
+        "Renting this same boat for 2 hours costs from {price}, fuel not included: with few outings, renting still works out better.",
+      fuelNote: "Fuel is extra in both options.",
+    },
+    proof: {
+      title: "Run by the team that already runs the port's boats",
+      text: "Costa Brava Rent a Boat rents boats in Blanes Harbour and has {rating} out of 5 from {count} Google reviews. The same team runs the club.",
+      link: "See the reviews on Google",
+    },
     pricing: {
       payLabel: "Payment method",
       payMonthly: "Monthly",
@@ -5416,7 +5443,7 @@ export const en: Translations = {
       },
       {
         q: "How many members will there be per boat?",
-        a: "Places are limited per boat. We will set the exact number at launch, so that booking stays easy.",
+        a: "At most 12 per boat, and only 6 of them with a weekend plan, so that booking stays easy.",
       },
       {
         q: "How much does the Boat Club in Blanes cost?",
@@ -5429,6 +5456,22 @@ export const en: Translations = {
       {
         q: "Is it better than renting?",
         a: "It depends on how often you go out. If you sail a few times a year, renting by the hour usually works out better and we still do that. The club is for people who want to go out regularly.",
+      },
+      {
+        q: "How many people can come with me?",
+        a: "The boat takes up to 7 people on board, yourself included. That is the boat's seating limit and it cannot be exceeded.",
+      },
+      {
+        q: "How do weekend bookings work?",
+        a: "The club has at most 12 members per boat and only 6 with a weekend plan. From April to May and from September to October your weekend bookings are confirmed, except in bad weather or breakdown. In June, July and August boat rentals take priority and bookings are confirmed subject to availability.",
+      },
+      {
+        q: "What are the accompanied first outing and Last Call?",
+        a: "Before going out on your own you make a first outing with our team to get to know the boat. Last Call lets you book the slots that are still free in the 48 hours beforehand without using up one of your active bookings.",
+      },
+      {
+        q: "What if my boating licence is not Spanish?",
+        a: "Write to us with your licence details and we will check it before signing you up. Licences from other countries are reviewed one by one.",
       },
     ],
     waitlist: {
@@ -5450,6 +5493,7 @@ export const en: Translations = {
       successText: "We have added you. We will write to you on WhatsApp when we open places.",
       error: "We could not send it. Check your name and phone, or write to us on WhatsApp.",
       privacy: "We use your details only to let you know about the Boat Club.",
+      privacyLink: "Privacy policy",
       close: "Close",
     },
   },

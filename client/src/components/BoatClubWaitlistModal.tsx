@@ -10,6 +10,7 @@ import {
 import { useLanguage } from "@/hooks/use-language";
 import { useTranslations } from "@/lib/translations";
 import { getAttribution } from "@/utils/attribution";
+import { trackEvent } from "@/utils/analytics";
 import {
   PHONE_PREFIXES,
   flagEmojiToIso2,
@@ -36,7 +37,7 @@ const inputClass =
  * because the owner reads the CRM, not the visitor's language.
  */
 export default function BoatClubWaitlistModal({ open, onClose }: BoatClubWaitlistModalProps) {
-  const { language } = useLanguage();
+  const { language, localizedPath } = useLanguage();
   const t = useTranslations();
   const w = t.boatClubPage.waitlist;
   const plans = t.boatClubPage.plans;
@@ -83,6 +84,7 @@ export default function BoatClubWaitlistModal({ open, onClose }: BoatClubWaitlis
         }),
       });
       if (!res.ok) throw new Error("submit failed");
+      trackEvent("boat_club_waitlist_submit", { plan: planIndex >= 0 ? (plans[planIndex]?.name ?? "") : "none" });
       setStatus("success");
     } catch {
       setStatus("error");
@@ -261,7 +263,17 @@ export default function BoatClubWaitlistModal({ open, onClose }: BoatClubWaitlis
                 {status === "submitting" ? w.submitting : w.submit}
                 {status !== "submitting" && <ArrowRight className="h-5 w-5" />}
               </button>
-              <p className="text-center text-xs text-muted-foreground">{w.privacy}</p>
+              <p className="text-center text-xs text-muted-foreground">
+                {w.privacy}{" "}
+                <a
+                  href={localizedPath("privacyPolicy")}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline underline-offset-2 hover:text-foreground focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                >
+                  {w.privacyLink}
+                </a>
+              </p>
             </form>
           </>
         )}

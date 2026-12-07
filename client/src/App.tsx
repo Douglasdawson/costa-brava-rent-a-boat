@@ -10,7 +10,7 @@ import { BookingModalProvider } from "@/hooks/useBookingModal";
 import { useUtmCapture } from "@/hooks/useUtmCapture";
 import { trackJsError } from "@/utils/analytics";
 import { useJourneyState } from "@/hooks/useJourneyState";
-import { isValidLang, resolveSlug } from "@shared/i18n-routes";
+import { isValidLang, resolveSlug, isSchoolHubSlug, getSchoolHubPath } from "@shared/i18n-routes";
 import { OCCASION_MATRIX_ENABLED } from "@shared/occasionMatrix";
 import { resolveMatrixSlug } from "@shared/occasionMatrixPage";
 import type { PageKey } from "@shared/i18n-routes";
@@ -87,6 +87,7 @@ const TiendaPage = lazy(() => import("@/pages/tienda"));
 const FuegosBlanesPage = lazy(() => import("@/pages/fuegos-blanes"));
 const AdiosPedroPage = lazy(() => import("@/pages/adios-pedro"));
 const OccasionMatrixPage = lazy(() => import("@/pages/OccasionMatrixPage"));
+const EscuelaNauticaBlanesPage = lazy(() => import("@/pages/escuela-nautica-blanes"));
 
 const NotFound = lazy(() => import("@/pages/not-found"));
 const OnboardingPage = lazy(() => import("@/pages/OnboardingPage"));
@@ -388,7 +389,7 @@ function getFallback(pageKey: string) {
 
 // Resolves a static page slug to its component
 function PageResolver() {
-  const { localizedPath } = useLanguage();
+  const { localizedPath, language } = useLanguage();
   const params = useParams<{ slug: string }>();
   const slug = params.slug;
 
@@ -408,6 +409,15 @@ function PageResolver() {
   const bookingSlugs = ["reservar", "reserva", "buchen", "boeken", "prenotare", "rezervirovat"];
   if (bookingSlugs.includes(slug)) {
     return <Redirect to={localizedPath("booking")} />;
+  }
+
+  // Escola Nàutica Blanes hub: es/ca/en only and outside ROUTE_SLUGS. Valid solely as its own
+  // language/slug pair; every other language (or another language's slug) is a real 404.
+  if (isSchoolHubSlug(slug)) {
+    if (getSchoolHubPath(language) !== `/${language}/${slug}`) {
+      return <Suspense fallback={<MinimalRouteFallback />}><NotFound /></Suspense>;
+    }
+    return <Suspense fallback={<SecondaryRouteFallback />}><EscuelaNauticaBlanesPage /></Suspense>;
   }
 
   // Programmatic matrix pages (occasion × location) — gated by the master switch.

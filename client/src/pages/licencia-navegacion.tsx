@@ -1,5 +1,4 @@
 import { Link } from "wouter";
-import { ExternalLink } from "lucide-react";
 import { SEO } from "@/components/SEO";
 import { InteractiveHoverButton } from "@/components/ui/interactive-hover-button";
 import TitulinPathsBento from "@/components/TitulinPathsBento";
@@ -22,7 +21,7 @@ import { useTranslations } from "@/lib/translations";
 import { generateHreflangLinks, generateCanonicalUrl, BASE_DOMAIN } from "@/utils/seo-config";
 import { generateBreadcrumbSchema, generateFAQSchema } from "@/utils/seo-schemas";
 import { getLocalizedPath } from "@shared/i18n-routes";
-import { escolaNauticaHandoff } from "@shared/escolaNauticaLinks";
+import { escolaNauticaHandoff, escolaNauticaHubLinks } from "@shared/escolaNauticaLinks";
 
 const WHATSAPP_NUMBER = "34611500372";
 
@@ -95,6 +94,8 @@ export default function NavigationLicensePage() {
   // SECUNDARIO (no vende: aun no esta autorizada); el CTA principal es reservar o ver las
   // lanchas con licencia. Fuera de esos 3 idiomas el secundario es el WhatsApp.
   const school = escolaNauticaHandoff(language, "titulin-course");
+  // The course intent lives in the hub inside this site (same es/ca/en gate), so both links stay internal.
+  const schoolHub = escolaNauticaHubLinks(language);
 
   const heroImage = "/images/escuela-nautica-blanes-timon.webp";
   // The hero covers a 3x phone screen (about 1170x2530 px): same photo upscaled to 1620 px wide so it does not blur.
@@ -197,14 +198,13 @@ export default function NavigationLicensePage() {
           <span className="max-sm:text-primary max-sm:[text-shadow:none]">{p?.hero?.subtitle}</span>
         }
         actions={
-          /* One action. es/ca/en: the school's waiting-list form (its page, #lista-de-espera).
+          /* One action. es/ca/en: the waiting-list form of the school's hub (#lista-de-espera).
              Other languages have no school: the boats the licence covers. */
-          school ? (
+          school && schoolHub ? (
             <InteractiveHoverButton
               tone="dark"
-              href={school.waitlistUrl}
-              target="_blank"
-              rel="noopener"
+              as={Link}
+              href={schoolHub.waitlistUrl}
               className={HERO_PRIMARY}
               data-testid="cta-hero-titulin"
             >
@@ -333,17 +333,14 @@ export default function NavigationLicensePage() {
             >
               {p?.ctaButton}
             </InteractiveHoverButton>
-            {school && (
-              <a
-                href={school.url}
-                target="_blank"
-                rel="noopener"
+            {school && schoolHub && (
+              <Link
+                href={schoolHub.url}
                 className="inline-flex min-h-11 items-center gap-2 px-2 text-sm font-medium text-foreground underline decoration-border underline-offset-4 transition-colors hover:decoration-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cta focus-visible:ring-offset-2 motion-reduce:transition-none"
                 data-testid="link-final-titulin-school"
               >
                 {school.cta}
-                <ExternalLink className="h-4 w-4" aria-hidden="true" />
-              </a>
+              </Link>
             )}
           </div>
         </Rise>

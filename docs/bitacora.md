@@ -61,7 +61,6 @@ Coolify tiene `build_command = "npm run build"`, que **arranca borrando `dist/pr
 
 **Consecuencia practica:** el `bodyFallback` de `resolveMeta` NO es una red de seguridad, es **lo unico que ven los crawlers sin JS** (GPTBot, ClaudeBot, PerplexityBot y buena parte de los bots sociales). Al tocar el copy de una pagina, el bodyFallback es tan importante como el JSX: si un enlace o un hecho solo existe tras hidratar, para esos bots no existe. Por eso el de la home enlaza explicitamente a barcos-con-licencia, al titulin y a la excursion con patron.
 
-<<<<<<< HEAD
 ## Consolidacion de las tres verticales bajo costabravarentaboat.com (decision del dueno 2026-12-07)
 
 Ivan decidio centralizar alquiler, Boat Club y Escola Nautica Blanes en este dominio, dejando `costabravaboatclub.com` y `escolanauticablanes.com` registrados como redirects. Plan y razones: memoria `consolidacion-dominios-2026-12-07`. Lo que no se ve en el codigo:
@@ -84,8 +83,7 @@ Contexto: en produccion no hay prerender, asi que el `bodyFallback` de `server/s
 - Barrido de referencia: antes (produccion, 690 URLs) 28 paginas con menos de 150 palabras; despues (servidor local con la rama) 7, todas esperadas (galeria y las localidades que se activan el 9-dic). Las filas de `ai_bot_visits` del 2026-12-06 (~480, UA GPTBot) son de ese barrido: excluirlas al leer la tabla.
 - 2026-12-07: `aboutCopy.ts` toma la nota de `BUSINESS_RATING_STR` en vez de «4.8» fijo, y ca/ru/en/fr/it dejan de decir «9 barcos» (flota viva = 8). El JSON-LD de las localidades sigue en es/en (`isEn`): traducirlo exige reescribir a mano FAQ y era-copy de 9 landings; queda como propuesta. `/xx/null` solo lo pide Meta-ExternalAgent (una vez por idioma, 3-dic) y no sale de ningun HTML servido: sin accion.
 - 2026-12-07: las 7 filas semilla de `testimonials` pasaron a `is_verified=false` en prod (UPDATE 7, ok de Ivan). Reversible con is_verified=true sobre los mismos ids. La prueba social vigente es GBP.
-=======
+
 ## Hub de Escola Nàutica Blanes: es la unica landing de la escuela (2026-12-07)
 
 Pagina `client/src/pages/escuela-nautica-blanes.tsx` (es/ca/en, 404 real en el resto) con copy unico en `shared/escolaNauticaHub.ts`; las condiciones del 10 % van con la redaccion EXACTA de la escuela en `shared/escolaNauticaHubProgram.ts` (no reescribir: `gemela.test.ts` las compara con su repo y `escolaNauticaHub.test.ts` fija la promesa), aviso de datos junto al formulario, anclas `#lista-de-espera`/`#trae-a-un-amigo`/`#condiciones`, reenvio server-to-server con `x-cbrb-key`.
->>>>>>> 8faa333 (docs(school-hub): la fila del hub sale de CLAUDE.md (pasa de 30 KB) y la regla va a la bitacora en una linea)

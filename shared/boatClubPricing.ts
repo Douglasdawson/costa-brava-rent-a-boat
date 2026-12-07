@@ -34,10 +34,10 @@ export function boatClubCostPerOuting(monthlyEur: number, trips: number, partner
  * Offers del JSON-LD del Service (cliente y SSR): una por plan, con la cuota mensual de las
  * constantes de arriba. `planNames` viene del i18n, en el orden de `BOAT_CLUB_MONTHLY_EUR`.
  */
-export function boatClubOffersJsonLd(planNames: readonly string[], url: string) {
-  return BOAT_CLUB_MONTHLY_EUR.map((price, i) => ({
+export function boatClubOffersJsonLd(planNames: readonly string[], url: string, offSeasonName?: string) {
+  const offer = (name: string, price: number) => ({
     "@type": "Offer",
-    name: planNames[i],
+    name,
     url,
     priceCurrency: "EUR",
     price,
@@ -49,7 +49,9 @@ export function boatClubOffersJsonLd(planNames: readonly string[], url: string) 
       valueAddedTaxIncluded: true,
     },
     availability: "https://schema.org/LimitedAvailability",
-  }));
+  });
+  const offers = BOAT_CLUB_MONTHLY_EUR.map((price, i) => offer(planNames[i], price));
+  return offSeasonName ? [...offers, offer(offSeasonName, BOAT_CLUB_OFFSEASON_MONTHLY_EUR)] : offers;
 }
 
 /** Totales de temporada de una cuota mensual: mes a mes y en pago unico. */

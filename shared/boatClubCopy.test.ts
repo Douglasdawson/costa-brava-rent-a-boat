@@ -155,9 +155,9 @@ describe("boatClubPage", () => {
         expect(boatClubCostPerOuting(220, 12)).toBe(128);
         expect(boatClubCostPerOuting(350, 17)).toBe(144);
         expect(boatClubCostPerOuting(490, 12, 2)).toBe(143);
-        const offers = boatClubOffersJsonLd(page.plans.map(p => p.name), "https://example.com/");
-        expect(offers.map(o => o.price)).toEqual([...BOAT_CLUB_MONTHLY_EUR]);
-        expect(offers.map(o => o.name)).toEqual(page.plans.map(p => p.name));
+        const offers = boatClubOffersJsonLd(page.plans.map(p => p.name), "https://example.com/", page.offSeason.name);
+        expect(offers.map(o => o.price)).toEqual([...BOAT_CLUB_MONTHLY_EUR, BOAT_CLUB_OFFSEASON_MONTHLY_EUR]);
+        expect(offers.map(o => o.name)).toEqual([...page.plans.map(p => p.name), page.offSeason.name]);
       });
 
       it("no promete lo que no puede cumplir", () => {

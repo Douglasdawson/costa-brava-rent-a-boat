@@ -128,7 +128,8 @@ export default function BoatClubPage() {
       areaServed: { "@type": "Place", name: "Blanes, Costa Brava" },
       offers: boatClubOffersJsonLd(
         s.plans.map(p => p.name),
-        canonical
+        canonical,
+        s.offSeason.name
       ),
     },
     generateFAQSchema(

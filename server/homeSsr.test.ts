@@ -52,7 +52,7 @@ import { nl } from "../client/src/i18n/nl";
 import { it as itLocale } from "../client/src/i18n/it";
 import { ru } from "../client/src/i18n/ru";
 import type { LangCode } from "../shared/seoConstants";
-import { BOAT_CLUB_MONTHLY_EUR } from "../shared/boatClubPricing";
+import { BOAT_CLUB_MONTHLY_EUR, BOAT_CLUB_OFFSEASON_MONTHLY_EUR } from "../shared/boatClubPricing";
 import { BUSINESS_RATING_STR } from "../shared/businessProfile";
 
 const LANGS: LangCode[] = ["es", "en", "ca", "fr", "de", "nl", "it", "ru"];
@@ -195,7 +195,7 @@ describe("boat club bodyFallback is complete in 8 languages", () => {
       expect(body).not.toMatch(/\{(n|price|rating|count|months|total)\}/);
       // one Offer per plan in the Service JSON-LD, priced from shared/boatClubPricing.ts
       const ld = JSON.stringify(JSON.parse(r.text.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)![1]));
-      for (const price of BOAT_CLUB_MONTHLY_EUR) expect(ld, `Offer ${price}`).toContain(`"price":${price}`);
+      for (const price of [...BOAT_CLUB_MONTHLY_EUR, BOAT_CLUB_OFFSEASON_MONTHLY_EUR]) expect(ld, `Offer ${price}`).toContain(`"price":${price}`);
       expect(body).toContain(`<h3>${sp.requirementsTitle}</h3>`);
       expect(body).toMatch(new RegExp(`<li>[^<]*<a href="[^"]*${getLocalizedPath("navigationLicense", lang)}">`));
       expect(body).toContain(`<h3>${sp.includesTitle}</h3>`);

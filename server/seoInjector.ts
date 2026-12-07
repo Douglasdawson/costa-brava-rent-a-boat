@@ -3565,7 +3565,7 @@ ${placeLinksHtml}
         image: `${BASE_URL}/images/boat-club/boat-club-blanes-hero.webp`,
         provider: { "@type": "LocalBusiness", "@id": `${BASE_URL}/#organization` },
         areaServed: { "@type": "Place", name: "Blanes, Costa Brava" },
-        offers: boatClubOffersJsonLd((sp.plans ?? []).map((pl) => pl.name), pageUrl),
+        offers: boatClubOffersJsonLd((sp.plans ?? []).map((pl) => pl.name), pageUrl, sp.offSeason?.name),
       };
       const faq = {
         "@type": "FAQPage",

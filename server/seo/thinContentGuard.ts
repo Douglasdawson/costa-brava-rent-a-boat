@@ -74,6 +74,9 @@ const MONEY_PAGE_METAKEYS = new Set<string>([
   // out to the sister school, so GA4 reads it as pure bounce. A noindex here would take
   // the whole "sin licencia → título" positioning out of the index.
   "/licencia-navegacion-titulin",
+  // Escola Nàutica Blanes hub: its only conversion is the waiting-list form and the page is
+  // information-heavy but low-traffic by design; a bounce-based noindex would wipe the course intent.
+  "/escuela-nautica-blanes",
   // Captained landing: same WhatsApp tap-out conversion; it held ~1,000 imp/90d of "con patrón"
   // demand and a noindex would hand that cluster back to the home.
   "/alquiler-barco-con-patron",

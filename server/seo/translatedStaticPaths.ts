@@ -27,6 +27,9 @@ import type { LangCode } from "../../shared/seoConstants";
  * drop it from the array and it will remain noindex until fixed.
  */
 export const TRANSLATED_STATIC_PATHS: Readonly<Record<string, readonly LangCode[]>> = {
+  // Escola Nàutica Blanes hub: exists ONLY in es/ca/en (shared/escolaNauticaHub.ts, slugs in
+  // SCHOOL_HUB_SLUGS, outside ROUTE_SLUGS). The other five languages are a real 404, not noindex.
+  "/escuela-nautica-blanes": ["es", "ca", "en"],
   "/alquiler-barcos-lloret-de-mar": ["es", "en", "fr", "de", "ca", "nl", "it", "ru"],
   "/alquiler-barcos-tossa-de-mar": ["es", "en", "fr", "de", "ca", "nl", "it", "ru"],
   // Home-port flagship — location-blanes.tsx is fully i18n-driven (hero,

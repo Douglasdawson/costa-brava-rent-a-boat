@@ -128,6 +128,38 @@ export const DYNAMIC_PAGE_KEYS: readonly PageKey[] = [
 // (/es/barco, /es/cancel are empty shells: the SPA renders its 404).
 export const DETAIL_ONLY_PAGE_KEYS: readonly PageKey[] = ["boatDetail", "cancel", "blogDetail", "destinationDetail"];
 
+/**
+ * Escola Nàutica Blanes hub (the school's course page). It exists ONLY in es/ca/en, the languages
+ * the school speaks (shared/escolaNauticaHub.ts), while ROUTE_SLUGS requires all 8: a slot per
+ * unsupported language would be a fake slug that every `Object.values(ROUTE_SLUGS)` loop (hreflang,
+ * sitemaps, redirects) would have to know to skip. So, like the programmatic matrix pages, the hub
+ * lives OUTSIDE ROUTE_SLUGS and its three language/slug pairs are checked here. In de/fr/it/nl/ru
+ * every hub URL is a real 404 (isValidSPARoute, pathToStaticMetaKey, App.tsx PageResolver).
+ * STATIC_META and TRANSLATED_STATIC_PATHS are keyed by the ES slug, like every static page.
+ */
+export const SCHOOL_HUB_SLUGS = {
+  es: "escuela-nautica-blanes",
+  ca: "escola-nautica-blanes",
+  en: "nautical-school-blanes",
+} as const;
+
+export type SchoolHubLang = keyof typeof SCHOOL_HUB_SLUGS;
+
+export const SCHOOL_HUB_META_KEY = `/${SCHOOL_HUB_SLUGS.es}`;
+
+export function isSchoolHubLang(lang: string): lang is SchoolHubLang {
+  return (Object.keys(SCHOOL_HUB_SLUGS) as string[]).includes(lang);
+}
+
+export function isSchoolHubSlug(slug: string): boolean {
+  return (Object.values(SCHOOL_HUB_SLUGS) as string[]).includes(slug);
+}
+
+/** `/es/escuela-nautica-blanes`, or null in a language that has no hub (never build the URL by hand). */
+export function getSchoolHubPath(lang: string): string | null {
+  return isSchoolHubLang(lang) ? `/${lang}/${SCHOOL_HUB_SLUGS[lang]}` : null;
+}
+
 export function getSlugForPage(pageKey: PageKey, lang: LangCode): string {
   return ROUTE_SLUGS[pageKey][lang];
 }
@@ -200,6 +232,12 @@ export function switchLanguagePath(currentPath: string, targetLang: LangCode): s
   }
 
   const sourceSlug = segments[1];
+
+  // The hub has no equivalent in de/fr/it/nl/ru: switching language from it lands on that language's home.
+  if (isSchoolHubSlug(sourceSlug) && segments.length === 2) {
+    return getSchoolHubPath(targetLang) ?? `/${targetLang}/`;
+  }
+
   const map = getReverseMap();
   const entries = map.get(sourceSlug);
 
@@ -279,6 +317,11 @@ export function isAppPagePath(pathname: string): boolean {
 export function isForeignLanguageSlug(pathname: string): boolean {
   const segments = pathname.split("/").filter(Boolean);
   if (segments.length < 2 || segments.length > 3 || !isValidLang(segments[0])) return false;
+  // Hub: another language's slug inside es/ca/en is a duplicate (301 to its own slug); inside any other
+  // language it is not "foreign", it is a 404 (there is no page to redirect to).
+  if (isSchoolHubSlug(segments[1])) {
+    return segments.length === 2 && isSchoolHubLang(segments[0]) && SCHOOL_HUB_SLUGS[segments[0]] !== segments[1];
+  }
   const entries = getReverseMap().get(segments[1]);
   if (!entries || entries.length === 0) return false;
   if (entries.some((e) => e.lang === segments[0])) return false;

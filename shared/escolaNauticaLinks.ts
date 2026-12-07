@@ -23,8 +23,24 @@
  * null y no hay nada que renderizar. No existe otra forma de construir la URL.
  */
 
+import { getSchoolHubPath } from "./i18n-routes";
+
 /** Sin www: su canonical es el apex, y el www responde 200 sin redirigir. */
 export const ESCOLA_NAUTICA_DOMAIN = "https://escolanauticablanes.com";
+
+/** Id of the waiting-list form of the hub (same in the three languages). */
+export const SCHOOL_HUB_WAITLIST_ANCHOR = "lista-de-espera";
+
+/**
+ * Links to the school's hub INSIDE this site (`/es/escuela-nautica-blanes`), or null in a language
+ * that has no hub. The pillar of the titulín uses these instead of `escolaNauticaHandoff().url`
+ * (external): the course intent now lives here and the pillar stays informational. The home, the
+ * FAQ, llms.txt and the blog still go through `escolaNauticaHandoff` until the nav/footer phase.
+ */
+export function escolaNauticaHubLinks(lang: string): { url: string; waitlistUrl: string } | null {
+  const url = getSchoolHubPath(lang);
+  return url ? { url, waitlistUrl: `${url}#${SCHOOL_HUB_WAITLIST_ANCHOR}` } : null;
+}
 
 /**
  * Anclas verificadas de su home (13-sep-2026), por si hiciera falta un deep-link:

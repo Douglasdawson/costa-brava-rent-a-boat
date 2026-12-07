@@ -9,6 +9,7 @@ import {
   CAPTAINED_LANDING_LASTMOD,
   TITULIN_PILLAR_LASTMOD,
   TOSSA_LANDING_LASTMOD,
+  SCHOOL_HUB_LASTMOD,
 } from "../../shared/seoLastmod";
 import { isJetSkiProduct } from "../../shared/jetskiProducts";
 import { logger } from "../lib/logger";
@@ -16,7 +17,7 @@ import { registerRobotsRoutes } from "./robots";
 import { requireAdminSession } from "./auth-middleware";
 import { SUPPORTED_LANGUAGES, HREFLANG_CODES } from "../../shared/seoConstants";
 import type { LangCode } from "../../shared/seoConstants";
-import { getLocalizedPath, getSlugForPage } from "../../shared/i18n-routes";
+import { getLocalizedPath, getSlugForPage, getSchoolHubPath, isSchoolHubLang } from "../../shared/i18n-routes";
 import type { PageKey } from "../../shared/i18n-routes";
 import { hasStaticTranslation } from "../seo/translatedStaticPaths";
 import { OCCASION_MATRIX_ENABLED, liveMatrixCombos } from "../../shared/occasionMatrix";
@@ -352,6 +353,28 @@ export function registerSitemapRoutes(app: Express) {
       sitemap += generateUrlEntry(baseUrl, "categoryCaptained", "0.8", CAPTAINED_LANDING_LASTMOD, "monthly");
       sitemap += generateUrlEntry(baseUrl, "navigationLicense", "0.8", TITULIN_PILLAR_LASTMOD, "weekly");
       sitemap += generateUrlEntry(baseUrl, "tienda", "0.6", null, "weekly");
+
+      // Escola Nàutica Blanes hub: lives outside ROUTE_SLUGS (es/ca/en only), so it cannot go through
+      // generateUrlEntry. Same locales as its translatedStaticPaths entry; x-default points to ES.
+      {
+        const hubLangs = ALL_LANGS.filter((l) => isSchoolHubLang(l) && hasStaticTranslation("/escuela-nautica-blanes", l));
+        let hubHreflang = "";
+        const esHub = getSchoolHubPath("es");
+        if (esHub && hubLangs.includes("es")) {
+          hubHreflang += `    <xhtml:link rel="alternate" hreflang="x-default" href="${baseUrl}${esHub}"/>\n`;
+        }
+        for (const lang of hubLangs) {
+          hubHreflang += `    <xhtml:link rel="alternate" hreflang="${HREFLANG_CODES[lang]}" href="${baseUrl}${getSchoolHubPath(lang)}"/>\n`;
+        }
+        for (const lang of hubLangs) {
+          sitemap += `  <url>
+    <loc>${baseUrl}${getSchoolHubPath(lang)}</loc>
+    <lastmod>${SCHOOL_HUB_LASTMOD}</lastmod>
+    <priority>${getLanguagePriority("0.7", lang)}</priority>
+    <changefreq>monthly</changefreq>
+${hubHreflang}  </url>\n`;
+        }
+      }
 
       // Category pages
       sitemap += generateUrlEntry(baseUrl, "categoryLicenseFree", "0.7", null, "monthly");

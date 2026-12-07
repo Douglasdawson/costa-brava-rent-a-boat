@@ -5,6 +5,7 @@ import {
   ESCOLA_NAUTICA_DOMAIN,
   ESCOLA_NAUTICA_LANGS,
   escolaNauticaHandoff,
+  escolaNauticaHubLinks,
   escolaNauticaUrl,
 } from "./escolaNauticaLinks";
 import { SUPPORTED_LANGUAGES } from "./seoConstants";
@@ -151,6 +152,8 @@ describe("el copy no vende lo que la escuela no puede dar", () => {
       "server/routes/robots.ts",
       "shared/aiCitationFacts.ts",
       "shared/escolaNauticaLinks.ts",
+      // El hub de la escuela dentro de esta web: la misma regla, con su propio test en escolaNauticaHub.test.ts.
+      "shared/escolaNauticaHub.ts",
     ];
     const escuela = /escuela n[aá]utica|escola n[aà]utica|nautical school|escolanauticablanes/i;
     // Presente de indicativo. "impartira", "will teach" y "obrira" no casan.
@@ -244,5 +247,32 @@ describe("las superficies que el tipo no alcanza", () => {
 
   it("el dominio del modulo es el que usa la capa de entidad", () => {
     expect(ESCOLA_NAUTICA_DOMAIN).toBe("https://escolanauticablanes.com");
+  });
+});
+
+describe("enlaces al hub interno de la escuela", () => {
+  it("devuelve ruta interna con idioma en es, ca y en, y la ancla del formulario", () => {
+    const esperado: Record<string, string> = {
+      es: "/es/escuela-nautica-blanes",
+      ca: "/ca/escola-nautica-blanes",
+      en: "/en/nautical-school-blanes",
+    };
+    for (const lang of GATED) {
+      const links = escolaNauticaHubLinks(lang)!;
+      expect(links.url, lang).toBe(esperado[lang]);
+      expect(links.waitlistUrl, lang).toBe(`${esperado[lang]}#lista-de-espera`);
+    }
+  });
+
+  it("devuelve null en los idiomas sin hub (mismo gate que el handoff externo)", () => {
+    for (const lang of UNGATED) {
+      expect(escolaNauticaHubLinks(lang), lang).toBeNull();
+    }
+  });
+
+  it("el handoff externo de las otras superficies NO cambia (la home sigue fuera hasta la fase 3)", () => {
+    for (const lang of GATED) {
+      expect(escolaNauticaHandoff(lang, "home")!.url, lang).toContain("escolanauticablanes.com");
+    }
   });
 });

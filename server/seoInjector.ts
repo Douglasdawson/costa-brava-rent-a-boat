@@ -6,7 +6,7 @@ import { db } from "./db";
 import { seoMeta } from "../shared/schema";
 import { eq, and } from "drizzle-orm";
 import { SUPPORTED_LANGUAGES, HREFLANG_CODES, type LangCode } from "../shared/seoConstants";
-import { isValidLang, resolveSlug, getSlugForPage, getLocalizedPath, switchLanguagePath, isForeignLanguageSlug, isDynamicContentPath, isAppPagePath, DYNAMIC_PAGE_KEYS, DETAIL_ONLY_PAGE_KEYS, type PageKey } from "../shared/i18n-routes";
+import { isValidLang, resolveSlug, getSlugForPage, getLocalizedPath, switchLanguagePath, isForeignLanguageSlug, isDynamicContentPath, isAppPagePath, DYNAMIC_PAGE_KEYS, DETAIL_ONLY_PAGE_KEYS, SCHOOL_HUB_META_KEY, getSchoolHubPath, isSchoolHubSlug, isSchoolHubLang, type PageKey } from "../shared/i18n-routes";
 import { logger } from "./lib/logger";
 import { boatRoutes } from "../shared/routesData";
 import { aboutCopy, aboutCopyPostEra } from "../client/src/data/aboutCopy";
@@ -29,7 +29,8 @@ import { getFleetStats, getSegmentPriceRange } from "./lib/fleetStatsCache";
 import { getShopStats } from "./lib/shopStatsCache";
 import { ACTIVITATUM_PICKS, activitatumPicksBySlot, activitatumTopicUrl, activitatumUrl } from "../shared/activitatumLinks";
 import { CARABELA, COASTRENT_DOMAIN, COASTRENT_ORG_ID, carabelaOpen, carabelaPosJsonLd, coastrentUrl, type CoastrentSurface } from "../shared/coastrentLinks";
-import { ESCOLA_NAUTICA_DOMAIN, escolaNauticaHandoff } from "../shared/escolaNauticaLinks";
+import { ESCOLA_NAUTICA_DOMAIN, escolaNauticaHandoff, escolaNauticaHubLinks } from "../shared/escolaNauticaLinks";
+import { ESCOLA_NAUTICA_HUB_LANGS, escolaNauticaHubCopy, schoolHubJsonLd } from "../shared/escolaNauticaHub";
 import { SEASON_YEAR, eraCopy, isLicenseFreeEraActive, townBodiesLive } from "../shared/constants";
 import { postEraMeta } from "../shared/postEraMeta";
 import { SHOP_PRODUCTS } from "../shared/shopData";
@@ -402,6 +403,18 @@ function buildNavigationLicenseStaticMeta(): Partial<Record<LangCode, SEOMeta>> 
   return out;
 }
 
+// Escola Nàutica Blanes hub: es/ca/en ONLY (a Record key per language of shared/escolaNauticaHub.ts).
+// availableLanguages is Object.keys of this map, so hreflang is emitted for those three and nothing
+// else; any other language never reaches this entry (pathToStaticMetaKey 404s it).
+function buildSchoolHubStaticMeta(): Partial<Record<LangCode, SEOMeta>> {
+  const out: Partial<Record<LangCode, SEOMeta>> = {};
+  for (const lang of ESCOLA_NAUTICA_HUB_LANGS) {
+    const c = escolaNauticaHubCopy(lang)!;
+    out[lang] = { title: c.seoTitle, description: c.seoDescription };
+  }
+  return out;
+}
+
 // Temporary landing: Blanes fireworks boat trip (July 25-26). Copy lives in
 // i18n fuegosBlanesPage, so all 8 locales get a native title/description.
 function buildFuegosBlanesStaticMeta(): Partial<Record<LangCode, SEOMeta>> {
@@ -534,6 +547,7 @@ const STATIC_META: Record<string, Partial<Record<LangCode, SEOMeta>>> = {
   "/actividades-costa-brava": buildActivitiesStaticMeta(),
   "/alquiler-barco-con-patron": buildCaptainedStaticMeta(),
   "/licencia-navegacion-titulin": buildNavigationLicenseStaticMeta(),
+  [SCHOOL_HUB_META_KEY]: buildSchoolHubStaticMeta(),
   "/tienda": buildTiendaStaticMeta(),
   "/fuegos-blanes": buildFuegosBlanesStaticMeta(),
   "/adios-pedro": buildAdiosPedroStaticMeta(),
@@ -2577,6 +2591,14 @@ function pathToStaticMetaKey(pathname: string): { metaKey: string; lang: LangCod
   }
 
   const slug = parts[1];
+
+  // School hub: only the exact language/slug pair maps to its meta. Any other pair
+  // (/de/escuela-nautica-blanes) gets a key that matches nothing, so resolveMeta returns null and the
+  // request is a 404 instead of the ES copy served with a 200 under a language that has no hub.
+  if (isSchoolHubSlug(slug)) {
+    return { metaKey: getSchoolHubPath(lang) === `/${parts.join("/")}` ? SCHOOL_HUB_META_KEY : "/__school-hub-unavailable__", lang };
+  }
+
   const resolved = resolveSlug(slug);
   if (resolved) {
     const esSlug = getSlugForPage(resolved.pageKey as PageKey, "es");
@@ -4760,6 +4782,8 @@ ${faqSectionHtml((I18N_BY_LANG[lang] ?? i18nEs).faqPreview?.title ?? "FAQ", cap.
       const heading = nl.hero.title;
       const summary = nl.hero.subtitle;
       const school = escolaNauticaHandoff(lang, "titulin-course");
+      // Internal link to the school's hub (same es/ca/en gate): the course intent lives there now.
+      const schoolHub = escolaNauticaHubLinks(lang);
       const faqLicense = {
         "@type": "FAQPage",
         "@id": `${BASE_URL}${metaKey}#faq`,
@@ -4789,7 +4813,7 @@ ${nl.allows.items.map((item) => `  <li>${esc(item)}</li>`).join("\n")}
 ${nl.course.steps.map((step) => `  <li>${esc(step.title)}: ${esc(step.description)}</li>`).join("\n")}
 </ul>
 <p>${esc(nl.course.note)}</p>
-${school ? `<p>${esc(school.body)} <a href="${esc(school.url)}">${esc(school.cta)}</a></p>` : ""}
+${school && schoolHub ? `<p>${esc(school.body)} <a href="${esc(schoolHub.url)}">${esc(school.cta)}</a></p>` : ""}
 <h2>${esc(nl.fleet.title)}</h2>
 <p>${esc(nl.fleet.body)}</p>
 <h2>${esc(nl.alternative.title)}</h2>
@@ -4800,6 +4824,36 @@ ${nl.boatClub ? `<p>${esc(nl.boatClub.text)} <a href="${esc(getLocalizedPath("bo
 <p><a href="https://wa.me/34611500372">${esc(nl.ctaButton ?? nl.hero.title)}</a></p>
       `.trim();
       return { meta, jsonLd: { "@context": "https://schema.org", "@graph": [faqLicense, breadcrumbLicense] }, availableLanguages, bodyFallback: licenseBodyFallback };
+    }
+
+    // Escola Nàutica Blanes hub (es/ca/en). JSON-LD is only WebPage + FAQPage + BreadcrumbList (no
+    // Service/offers/price/rating and no EducationalOrganization: the school is not authorised and sells
+    // nothing). Page, meta, body and schema all read shared/escolaNauticaHub.ts, so they cannot drift.
+    else if (metaKey === SCHOOL_HUB_META_KEY && isSchoolHubLang(lang)) {
+      const c = escolaNauticaHubCopy(lang)!;
+      const hubBodyFallback = `
+<h1>${esc(c.hero.title)}</h1>
+<p>${esc(c.hero.subtitle)}</p>
+<p>${esc(c.status.callout)}</p>
+<p>${esc(c.status.body)}</p>
+${internalLinksHtml(lang, ["titulin", "home"])}
+<h2>${esc(c.course.title)}</h2>
+<p>${esc(c.course.intro)}</p>
+<ol>
+${c.course.steps.map((step) => `  <li>${esc(step.title)}: ${esc(step.text)}</li>`).join("\n")}
+</ol>
+<h2>${esc(c.requirements.title)}</h2>
+<ul>
+${c.requirements.items.map((item) => `  <li>${esc(item.title)}: ${esc(item.desc)}</li>`).join("\n")}
+</ul>
+<h2>${esc(c.allows.title)}</h2>
+<p>${esc(c.allows.body)} <a href="${esc(getLocalizedPath("navigationLicense", lang))}">${esc(c.allows.pillarLink)}</a></p>
+<h2>${esc(c.faqTitle)}</h2>
+${c.faq.map((f) => `<h3>${esc(f.q)}</h3>\n<p>${esc(f.a)}</p>`).join("\n")}
+<h2>${esc(c.form.title)}</h2>
+<p>${esc(c.form.intro)}</p>
+      `.trim();
+      return { meta, jsonLd: { "@context": "https://schema.org", "@graph": schoolHubJsonLd(lang, BASE_URL) }, availableLanguages, bodyFallback: hubBodyFallback };
     }
 
     // /paseo-atardecer-barco-blanes - Sunset activity. Fase 2 (2026-05-28):
@@ -6322,6 +6376,9 @@ export function isValidSPARoute(pathname: string): boolean {
     if (segments.length === 1) return true;
 
     const slug = segments[1];
+
+    // School hub: valid only as its own language/slug pair (es/ca/en); 404 anywhere else.
+    if (isSchoolHubSlug(slug)) return segments.length === 2 && getSchoolHubPath(segments[0]) === cleanPath;
 
     // Try to resolve as a known page slug
     const resolved = resolveSlug(slug);

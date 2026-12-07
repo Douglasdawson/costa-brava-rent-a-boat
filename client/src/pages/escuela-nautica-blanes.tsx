@@ -6,6 +6,7 @@ import NotFound from "@/pages/not-found";
 import {
   Callout,
   DefList,
+  FaqList,
   FaqSheet,
   H2,
   NavyButton,
@@ -15,6 +16,7 @@ import {
   PageHero,
   PageShell,
   Rise,
+  RuledPanel,
   Sheet,
   StepList,
 } from "@/components/page";
@@ -30,6 +32,9 @@ import { SCHOOL_HUB_WAITLIST_ANCHOR } from "@shared/escolaNauticaLinks";
 import { getLocalizedPath, getSchoolHubPath, isSchoolHubLang } from "@shared/i18n-routes";
 import { HREFLANG_CODES } from "@shared/seoConstants";
 
+const SUBHEAD = "font-heading text-xl font-semibold leading-snug text-foreground text-balance";
+const PROSE = "text-base leading-relaxed text-muted-foreground text-pretty sm:text-lg";
+
 /**
  * Hub of Escola Nàutica Blanes: the course page of the school inside this site (es/ca/en only; in the
  * other five languages the route is a 404, see PageResolver in App.tsx and shared/i18n-routes.ts).
@@ -38,8 +43,14 @@ import { HREFLANG_CODES } from "@shared/seoConstants";
  * server and this page cannot drift. The school is NOT authorised yet: the copy is future tense with its
  * status first, there is no date, price or seat, and the only action is the waiting list (the form at the
  * foot, #lista-de-espera). Layout follows the page kit: navy hero (no photo exists of the school yet),
- * status, the course as a real sequence, requirements and what the licence allows, folded FAQ, form band.
+ * status, the course as a real sequence, requirements and what the licence allows, how to get there from
+ * Lloret and Malgrat, the visitor's version, the "trae a un amigo" programme with its conditions (the
+ * school's own words, see shared/escolaNauticaHubProgram.ts), folded FAQ, form band with the data notice.
+ *
+ * The school's own site redirects here, so this page is its only landing: the form reads `ref` and `utm_*`
+ * from this URL, and the anchors #lista-de-espera, #trae-a-un-amigo and #condiciones are stable.
  */
+
 export default function EscuelaNauticaBlanesPage() {
   const { language, localizedPath } = useLanguage();
 
@@ -161,12 +172,114 @@ export default function EscuelaNauticaBlanesPage() {
         </div>
       </Sheet>
 
+      {/* HOW TO GET THERE: the two towns the school will serve (the school's own directions) */}
+      <Sheet tone="muted" next="background" contained aria-labelledby="school-towns-title">
+        <div className="grid gap-8 lg:grid-cols-[5fr_7fr] lg:gap-16">
+          <Rise>
+            <h2 id="school-towns-title" className={H2}>
+              {c.towns.title}
+            </h2>
+            <p className={cn("mt-4 max-w-md", PROSE)}>{c.towns.intro}</p>
+          </Rise>
+          <Rise>
+            <DefList items={c.towns.items} />
+          </Rise>
+        </div>
+      </Sheet>
+
+      {/* THE VISITOR'S VERSION: passport, English, what the licence is not */}
+      <Sheet tone="background" next="muted" contained aria-labelledby="school-tourists-title">
+        <div className="grid gap-8 lg:grid-cols-[5fr_7fr] lg:gap-16">
+          <Rise>
+            <h2 id="school-tourists-title" className={H2}>
+              {c.tourists.title}
+            </h2>
+            <p className={cn("mt-4 max-w-md", PROSE)}>{c.tourists.lead}</p>
+          </Rise>
+          <Rise className="space-y-8">
+            {c.tourists.blocks.map(block => (
+              <div key={block.title}>
+                <h3 className={cn(SUBHEAD, "mb-3")}>{block.title}</h3>
+                <RuledPanel items={block.items} />
+              </div>
+            ))}
+          </Rise>
+        </div>
+      </Sheet>
+
+      {/* TRAE A UN AMIGO: the school's programme and its conditions, in its own words */}
+      <Sheet
+        id="trae-a-un-amigo"
+        tone="muted"
+        next="background"
+        contained
+        aria-labelledby="school-program-title"
+      >
+        <div className="grid gap-8 lg:grid-cols-[5fr_7fr] lg:gap-16">
+          <Rise>
+            <h2 id="school-program-title" className={H2}>
+              <span className="block">{c.program.titleA}</span>
+              <span className="block">{c.program.titleB}</span>
+            </h2>
+            <p className={cn("mt-4 max-w-md", PROSE)}>{c.program.lead}</p>
+            <Callout className="mt-6">{c.program.earlyBird}</Callout>
+          </Rise>
+          <Rise className="space-y-8">
+            <DefList items={c.program.split} />
+            <div>
+              <h3 className={cn(SUBHEAD, "mb-3")}>{c.program.howTitle}</h3>
+              <div className="space-y-3">
+                {c.program.how.map(p => (
+                  <p key={p} className={PROSE}>
+                    {p}
+                  </p>
+                ))}
+              </div>
+            </div>
+            <div>
+              <h3 className={cn(SUBHEAD, "mb-3")}>{c.program.customerTitle}</h3>
+              <div className="space-y-3">
+                {c.program.customer.map(p => (
+                  <p key={p} className={PROSE}>
+                    {p}
+                  </p>
+                ))}
+              </div>
+            </div>
+          </Rise>
+        </div>
+        <div
+          id="condiciones"
+          className="mt-14 grid gap-8 sm:mt-20 lg:grid-cols-[5fr_7fr] lg:gap-16"
+        >
+          <Rise>
+            <h3 className={SUBHEAD}>{c.program.conditionsTitle}</h3>
+          </Rise>
+          <Rise>
+            <RuledPanel items={c.program.conditions} />
+          </Rise>
+        </div>
+        <div className="mt-14 grid gap-8 sm:mt-20 lg:grid-cols-[5fr_7fr] lg:gap-16">
+          <Rise>
+            <h3 id="school-program-faq-title" className={SUBHEAD}>
+              {c.program.faqTitle}
+            </h3>
+          </Rise>
+          <div>
+            <FaqList
+              idPrefix="school-program"
+              items={c.program.faq.map(f => ({ question: f.q, answer: f.a }))}
+            />
+          </div>
+        </div>
+      </Sheet>
+
       {/* FAQ: born folded, the answers stay in the DOM (and in the FAQPage JSON-LD) */}
       <FaqSheet
         items={c.faq.map(f => ({ question: f.q, answer: f.a }))}
         idPrefix="school"
         title={c.faqTitle}
-        tone="muted"
+        tone="background"
         next="navy"
       />
 
@@ -191,6 +304,9 @@ export default function EscuelaNauticaBlanesPage() {
             >
               {c.form.intro}
             </p>
+            <p className="mt-4 max-w-md font-heading text-lg font-semibold leading-snug text-balance">
+              {c.program.earlyBird}
+            </p>
           </Rise>
           <Rise>
             <div className={cn(PANEL_ON_NAVY, "p-6 sm:p-8")}>
@@ -200,6 +316,29 @@ export default function EscuelaNauticaBlanesPage() {
                 privacyHref={localizedPath("privacyPolicy")}
               />
             </div>
+            <section aria-labelledby="school-data-title" className="mt-6">
+              <h3 id="school-data-title" className="font-heading text-base font-semibold">
+                {c.dataInfo.title}
+              </h3>
+              <dl
+                className={cn(
+                  "mt-3 divide-y divide-primary-foreground/15 text-sm leading-relaxed",
+                  ON_NAVY_SOFT
+                )}
+              >
+                {c.dataInfo.items.map(item => (
+                  <div
+                    key={item.title}
+                    className="grid gap-1 py-2.5 sm:grid-cols-[8.5rem_minmax(0,1fr)] sm:gap-4"
+                  >
+                    <dt className="font-medium text-primary-foreground dark:text-foreground">
+                      {item.title}
+                    </dt>
+                    <dd className="text-pretty">{item.desc}</dd>
+                  </div>
+                ))}
+              </dl>
+            </section>
           </Rise>
         </div>
       </Sheet>

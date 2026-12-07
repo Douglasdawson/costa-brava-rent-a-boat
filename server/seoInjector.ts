@@ -4831,9 +4831,14 @@ ${nl.boatClub ? `<p>${esc(nl.boatClub.text)} <a href="${esc(getLocalizedPath("bo
     // nothing). Page, meta, body and schema all read shared/escolaNauticaHub.ts, so they cannot drift.
     else if (metaKey === SCHOOL_HUB_META_KEY && isSchoolHubLang(lang)) {
       const c = escolaNauticaHubCopy(lang)!;
+      const li = (items: Array<{ title: string; desc: string }>) =>
+        `<ul>\n${items.map((item) => `  <li>${esc(item.title)}: ${esc(item.desc)}</li>`).join("\n")}\n</ul>`;
+      const faqHtml = (items: Array<{ q: string; a: string }>, tag: "h3" | "h4") =>
+        items.map((f) => `<${tag}>${esc(f.q)}</${tag}>\n<p>${esc(f.a)}</p>`).join("\n");
       const hubBodyFallback = `
 <h1>${esc(c.hero.title)}</h1>
 <p>${esc(c.hero.subtitle)}</p>
+<h2>${esc(c.status.title)}</h2>
 <p>${esc(c.status.callout)}</p>
 <p>${esc(c.status.body)}</p>
 ${internalLinksHtml(lang, ["titulin", "home"])}
@@ -4843,15 +4848,36 @@ ${internalLinksHtml(lang, ["titulin", "home"])}
 ${c.course.steps.map((step) => `  <li>${esc(step.title)}: ${esc(step.text)}</li>`).join("\n")}
 </ol>
 <h2>${esc(c.requirements.title)}</h2>
-<ul>
-${c.requirements.items.map((item) => `  <li>${esc(item.title)}: ${esc(item.desc)}</li>`).join("\n")}
-</ul>
+${li(c.requirements.items.map((item) => ({ title: item.title, desc: item.desc })))}
 <h2>${esc(c.allows.title)}</h2>
 <p>${esc(c.allows.body)} <a href="${esc(getLocalizedPath("navigationLicense", lang))}">${esc(c.allows.pillarLink)}</a></p>
+<h2>${esc(c.towns.title)}</h2>
+<p>${esc(c.towns.intro)}</p>
+${li(c.towns.items)}
+<h2>${esc(c.tourists.title)}</h2>
+<p>${esc(c.tourists.lead)}</p>
+${c.tourists.blocks.map((block) => `<h3>${esc(block.title)}</h3>\n<ul>\n${block.items.map((item) => `  <li>${esc(item)}</li>`).join("\n")}\n</ul>`).join("\n")}
+<h2 id="trae-a-un-amigo">${esc(c.program.titleA)} ${esc(c.program.titleB)}</h2>
+<p>${esc(c.program.lead)}</p>
+<p>${esc(c.program.earlyBird)}</p>
+${li(c.program.split)}
+<h3>${esc(c.program.howTitle)}</h3>
+${c.program.how.map((p) => `<p>${esc(p)}</p>`).join("\n")}
+<h3>${esc(c.program.customerTitle)}</h3>
+${c.program.customer.map((p) => `<p>${esc(p)}</p>`).join("\n")}
+<h3 id="condiciones">${esc(c.program.conditionsTitle)}</h3>
+<ul>
+${c.program.conditions.map((x) => `  <li>${esc(x)}</li>`).join("\n")}
+</ul>
+<h3>${esc(c.program.faqTitle)}</h3>
+${faqHtml(c.program.faq, "h4")}
 <h2>${esc(c.faqTitle)}</h2>
-${c.faq.map((f) => `<h3>${esc(f.q)}</h3>\n<p>${esc(f.a)}</p>`).join("\n")}
-<h2>${esc(c.form.title)}</h2>
+${faqHtml(c.faq, "h3")}
+<h2 id="lista-de-espera">${esc(c.form.title)}</h2>
 <p>${esc(c.form.intro)}</p>
+<p>${esc(c.program.earlyBird)}</p>
+<h3>${esc(c.dataInfo.title)}</h3>
+${li(c.dataInfo.items)}
       `.trim();
       return { meta, jsonLd: { "@context": "https://schema.org", "@graph": schoolHubJsonLd(lang, BASE_URL) }, availableLanguages, bodyFallback: hubBodyFallback };
     }

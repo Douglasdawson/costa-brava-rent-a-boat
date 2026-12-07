@@ -1,6 +1,7 @@
 import { describe, it, expect } from "vitest";
 import {
   ESCOLA_NAUTICA_HUB_LANGS,
+  SCHOOL_MAILBOX,
   escolaNauticaHubCopy,
   schoolHubJsonLd,
   type SchoolHubCopy,
@@ -82,6 +83,12 @@ describe("hub de la escuela: el copy no promete lo que la escuela no controla", 
       c.course.steps.length,
       c.requirements.items.length,
       c.faq.length,
+      c.towns.items.length,
+      c.tourists.blocks.map(b => b.items.length).join("-"),
+      c.program.conditions.length,
+      c.program.faq.length,
+      c.program.split.length,
+      c.dataInfo.items.length,
     ];
     expect(shape(escolaNauticaHubCopy("ca")!)).toEqual(shape(escolaNauticaHubCopy("es")!));
     expect(shape(escolaNauticaHubCopy("en")!)).toEqual(shape(escolaNauticaHubCopy("es")!));
@@ -99,7 +106,7 @@ describe("hub de la escuela: el copy no promete lo que la escuela no controla", 
       /\b20(2[7-9]|[3-9]\d)\b|\b(enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre|gener|febrer|marc|maig|juny|juliol|agost|setembre|novembre|desembre|january|february|march|april|may|june|july|august|september|october|november|december)\b/i;
     for (const lang of HUB_LANGS) {
       const texto = textOf(escolaNauticaHubCopy(lang)!).replace(
-        /1 de octubre de 2026|1 d'octubre del 2026|1 October 2026/gi,
+        /1 de octubre de 2026|l?'?1 d'octubre del? 2026|1 October 2026/gi,
         ""
       );
       expect(texto.match(fecha), lang).toBeNull();
@@ -138,7 +145,9 @@ describe("hub de la escuela: el copy no promete lo que la escuela no controla", 
 
   it("no escribe el dominio ni el correo de la escuela, ni afirma el PNB/PER propio", () => {
     for (const lang of HUB_LANGS) {
-      const t = textOf(escolaNauticaHubCopy(lang)!);
+      // El buzon sale de ESCOLA_NAUTICA_DOMAIN en tiempo de ejecucion (el programa y el aviso de
+      // datos lo piden con su redaccion exacta); cualquier otro correo o dominio sigue prohibido.
+      const t = textOf(escolaNauticaHubCopy(lang)!).replaceAll(SCHOOL_MAILBOX, "");
       expect(t, lang).not.toMatch(/escolanautica|\.cat\b|@/i);
       expect(t, lang).not.toMatch(/todo riesgo|all[- ]risk/i);
     }
@@ -192,9 +201,48 @@ describe("hub de la escuela: JSON-LD", () => {
         { mainEntity: Array<{ name: string }> },
         { itemListElement: Array<{ item: string }> },
       ];
-      expect(faq.mainEntity.map(q => q.name)).toEqual(c.faq.map(f => f.q));
+      expect(faq.mainEntity.map(q => q.name)).toEqual([...c.faq, ...c.program.faq].map(f => f.q));
       expect(web.url).toBe(`${BASE}${getSchoolHubPath(lang)}`);
       expect(crumbs.itemListElement[1].item).toBe(`${BASE}${getSchoolHubPath(lang)}`);
+    }
+  });
+
+  it("el aviso de datos nombra al responsable y la base legal, y la casilla sigue siendo obligatoria", () => {
+    for (const lang of HUB_LANGS) {
+      const c = escolaNauticaHubCopy(lang)!;
+      const t = c.dataInfo.items.map(i => `${i.title} ${i.desc}`).join("\n");
+      expect(t, lang).toContain("DAMAR COSTA BRAVA S.L.");
+      expect(t, lang).toMatch(/6\.1\.a/);
+      expect(t, lang).toContain(SCHOOL_MAILBOX);
+      expect(c.form.errors.consent.length, lang).toBeGreaterThan(5);
+    }
+  });
+
+  it("las condiciones del 10 % dicen que hoy no hay matricula ni precio, en las palabras de la escuela", () => {
+    for (const lang of HUB_LANGS) {
+      const { conditions } = escolaNauticaHubCopy(lang)!.program;
+      expect(conditions, lang).toHaveLength(6);
+      expect(conditions.join("\n").toLowerCase(), lang).toMatch(
+        /no hay matrícula abierta ni precio publicado|no hi ha matrícula oberta ni preu publicat|enrolment is not open and there is no published price/
+      );
+    }
+  });
+
+  it("el programa no deja marcadores sin resolver ni correos ajenos", () => {
+    for (const lang of HUB_LANGS) {
+      const t = textOf(escolaNauticaHubCopy(lang)!);
+      expect(t, lang).not.toMatch(/\{[a-z]+\}/i);
+    }
+  });
+
+  it("el FAQPage lleva las preguntas del curso Y las del programa", () => {
+    for (const lang of HUB_LANGS) {
+      const c = escolaNauticaHubCopy(lang)!;
+      const [, faq] = schoolHubJsonLd(lang, BASE) as unknown as [
+        unknown,
+        { mainEntity: unknown[] },
+      ];
+      expect(faq.mainEntity, lang).toHaveLength(c.faq.length + c.program.faq.length);
     }
   });
 });

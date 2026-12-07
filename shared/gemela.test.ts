@@ -3,6 +3,7 @@ import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { BOAT_DATA } from "./boatData";
 import { escolaNauticaHandoff, ESCOLA_NAUTICA_LANGS } from "./escolaNauticaLinks";
+import { SCHOOL_PROGRAM } from "./escolaNauticaHubProgram";
 
 /**
  * Cruce con la web HERMANA (`escolanauticablanes`), el espejo del test que ella
@@ -46,7 +47,9 @@ describe.skipIf(!hay)("lo que las dos webs dicen de la escuela y de la flota", (
       ["Pacific Craft 625", "5,90 m"],
       ["Mingolla Brava 19", "5,99 m"],
     ]) {
-      expect(flota, `la hermana ya no publica ${barco} a ${eslora}`).toContain(`${barco} · ${eslora}`);
+      expect(flota, `la hermana ya no publica ${barco} a ${eslora}`).toContain(
+        `${barco} · ${eslora}`
+      );
     }
 
     // Y aquí ninguna puede pasar de los 6 m de la licencia: la ficha decía
@@ -66,7 +69,7 @@ describe.skipIf(!hay)("lo que las dos webs dicen de la escuela y de la flota", (
     for (const lang of ESCOLA_NAUTICA_LANGS) {
       const h = escolaNauticaHandoff(lang, "titulin-course")!;
       expect(`${h.title} ${h.body} ${h.finalTitle} ${h.finalBody}`, lang).not.toMatch(
-        /\b20(2[7-9]|[3-9]\d)\b/,
+        /\b20(2[7-9]|[3-9]\d)\b/
       );
     }
   });
@@ -75,8 +78,50 @@ describe.skipIf(!hay)("lo que las dos webs dicen de la escuela y de la flota", (
     // Allí se dibuja en `EscaleraDescuento`; aquí lo aplica el CRM. Si dejan de
     // cuadrar, alguien cobra un porcentaje que la web no prometió.
     expect(leer("shared/business.ts")).toMatch(/TOPE_DESCUENTO_CBRB = 30\b/);
-    expect(readFileSync(path.join(__dirname, "..", "server/storage/promotions.ts"), "utf8")).toMatch(
-      /capped at 30|cap.*\b30\b/i,
-    );
+    expect(
+      readFileSync(path.join(__dirname, "..", "server/storage/promotions.ts"), "utf8")
+    ).toMatch(/capped at 30|cap.*\b30\b/i);
   });
+});
+
+describe.skipIf(!hay)("el programa de la escuela dentro del hub, palabra por palabra", () => {
+  /*
+   * La escuela redirige su web al hub y su correo de alta enlaza a las condiciones del 10 %: el
+   * dueno decidio que se publiquen con SU redaccion exacta. `escolaNauticaHubProgram.ts` solo
+   * resuelve marcadores ({sitio}, {tope}, el enlace), cambia un guion largo por una coma y deja el
+   * correo como {email}. Todo lo demas tiene que seguir apareciendo tal cual en su diccionario:
+   * si ella reescribe una condicion, este test avisa de que el hub ha quedado desfasado.
+   */
+  for (const lang of ["es", "ca", "en"] as const) {
+    it(lang, () => {
+      // Un espacio duro puede estar escrito como caracter o como \\u00a0 en el fuente: se igualan.
+      const norm = (x: string) => x.replaceAll("\u00a0", " ").replaceAll("\\u00a0", " ");
+      const fuente = norm(
+        leer(`shared/i18n/${lang}.ts`)
+          .replaceAll("{sitio}", "Costa Brava Rent a Boat")
+          .replaceAll("{tope}", "30")
+          .replaceAll("{enlace}", "Costa Brava Rent a Boat")
+          .replaceAll(" \u2014 ", ", ")
+      );
+      const p = SCHOOL_PROGRAM[lang];
+      const enFuente = (texto: string) =>
+        // El correo es un marcador aqui y una direccion alli: se compara por el trozo anterior y el posterior.
+        texto.split("{email}").every(trozo => !trozo || fuente.includes(norm(trozo)));
+      for (const texto of [
+        ...p.conditions,
+        p.earlyBird,
+        p.lead,
+        p.yourCode,
+        p.successEarlyBird,
+        ...p.customer,
+        ...p.faq.flatMap(f => [f.q, f.a]),
+      ]) {
+        expect(
+          enFuente(texto),
+          `${lang}: ya no coincide con la escuela: ${texto.slice(0, 80)}`
+        ).toBe(true);
+      }
+      expect(p.conditions, lang).toHaveLength(6);
+    });
+  }
 });

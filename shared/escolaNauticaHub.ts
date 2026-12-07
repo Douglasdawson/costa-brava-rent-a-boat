@@ -20,6 +20,8 @@
  * Never write the school's domain or e-mail in this file: the domain test allows it only in the
  * link module.
  */
+import { ESCOLA_NAUTICA_DOMAIN } from "./escolaNauticaLinks";
+import { SCHOOL_PROGRAM, type SchoolProgramCopy } from "./escolaNauticaHubProgram";
 import { getSchoolHubPath, type SchoolHubLang } from "./i18n-routes";
 
 export interface SchoolHubCopy {
@@ -35,8 +37,16 @@ export interface SchoolHubCopy {
   course: { title: string; intro: string; steps: Array<{ title: string; text: string }> };
   requirements: { title: string; items: Array<{ title: string; desc: string }> };
   allows: { title: string; body: string; pillarLink: string };
+  /** How to reach Blanes from the two towns the school will serve (Lloret de Mar, Malgrat de Mar). */
+  towns: { title: string; intro: string; items: Array<{ title: string; desc: string }> };
+  /** The visitor's version of the course: what to bring, what the licence is not. */
+  tourists: { title: string; lead: string; blocks: Array<{ title: string; items: string[] }> };
   faqTitle: string;
   faq: Array<{ q: string; a: string }>;
+  /** "Trae a un amigo" and the early-bird conditions, in the school's own words (see the module). */
+  program: SchoolProgramCopy;
+  /** First layer of the data-protection notice, next to the form. */
+  dataInfo: { title: string; items: Array<{ title: string; desc: string }> };
   form: {
     title: string;
     intro: string;
@@ -58,15 +68,22 @@ export interface SchoolHubCopy {
       tooMany: string;
     };
     whatsapp: string;
-    success: { title: string; body: string; refNotApplied: string };
+    success: {
+      title: string;
+      body: string;
+      refNotApplied: string;
+      /** The school's text that introduces the code and the 10 % early bird, shown with the code it returns. */
+      yourCode: string;
+      earlyBird: string;
+    };
   };
 }
 
-const COPY: Record<SchoolHubLang, SchoolHubCopy> = {
+const RAW_COPY: Record<SchoolHubLang, SchoolHubCopy> = {
   es: {
-    seoTitle: "Escola Nàutica Blanes: curso Licencia de Navegación, en trámite",
+    seoTitle: "Escola Nàutica Blanes: escuela náutica y Licencia de Navegación",
     seoDescription:
-      "Escola Nàutica Blanes, de Costa Brava Rent a Boat, impartirá el curso de la Licencia de Navegación en Blanes. Aún sin autorización: lista de espera.",
+      "Escola Nàutica Blanes, escuela náutica de Costa Brava Rent a Boat, impartirá el curso de Licencia de Navegación en Blanes. Aún sin autorizar: lista de espera.",
     crumbHome: "Inicio",
     crumbHub: "Escola Nàutica Blanes",
     hero: {
@@ -77,7 +94,7 @@ const COPY: Record<SchoolHubLang, SchoolHubCopy> = {
     },
     facts: ["Hasta 6 m de eslora", "Hasta 2 millas de un puerto", "Un solo día", "Sin examen"],
     status: {
-      title: "En qué punto está la escuela",
+      title: "Escuela náutica en Blanes: en qué punto está",
       callout:
         "Escola Nàutica Blanes está en trámite de autorización. Hasta que la obtenga no hay matrícula abierta, ni fechas, ni plazas, ni precio: lo único abierto es la lista de espera.",
       body: "Es la escuela náutica de DAMAR COSTA BRAVA S.L., la misma empresa que Costa Brava Rent a Boat, y tendrá su base en el mismo puerto de Blanes. Se dedicará solo a la Licencia de Navegación.",
@@ -120,6 +137,55 @@ const COPY: Record<SchoolHubLang, SchoolHubCopy> = {
       body: "Gobernar embarcaciones de motor de hasta 6 metros de eslora, a un máximo de 2 millas de un puerto o lugar de abrigo y solo de día, o una moto de agua de clase C de menos de 55 CV. No caduca. Desde el 1 de octubre de 2026 es también lo mínimo que pide la ley para alquilar una lancha a motor.",
       pillarLink: "Qué es el titulín y qué barcos puedes alquilar con él",
     },
+    towns: {
+      title: "Desde Lloret de Mar y Malgrat de Mar",
+      intro:
+        "El curso se dará en el puerto de Blanes, a unos 15 minutos de Lloret de Mar y a unos 10 de Malgrat de Mar. Las prácticas son en el mar, así que el sitio lo marca el barco: saldrá del pantalán de Blanes.",
+      items: [
+        {
+          title: "Desde Lloret de Mar (unos 15 minutos)",
+          desc: "Por la carretera de la costa, la GI-682, son unos 15 minutos hasta el puerto de Blanes, con aparcamiento junto al pantalán. También hay autobús entre Lloret y Blanes durante todo el día. Si vienes de Fenals o de Santa Clotilde, la salida por la costa es la más directa.",
+        },
+        {
+          title: "Desde Malgrat de Mar (unos 10 minutos)",
+          desc: "Son unos 10 minutos por la N-II, cruzando el Tordera; el puerto está al final del paseo de Blanes, con aparcamiento junto al pantalán. En tren, el Rodalies R1 llega a Blanes en una parada desde Malgrat, y la estación queda a un par de kilómetros del puerto.",
+        },
+      ],
+    },
+    tourists: {
+      title: "Si vienes de vacaciones",
+      lead: "Seis horas en el puerto de Blanes, sin examen, y la Licencia de Navegación será tuya. Desde ese momento podrás alquilar una lancha de hasta 6 metros cualquier día de tus vacaciones. No hace falta vivir en España: basta con el pasaporte, y el curso se podrá hacer también en inglés.",
+      blocks: [
+        {
+          title: "Por qué ahora hace falta",
+          items: [
+            "Desde el 1 de octubre de 2026 (RD 1188/2025), alquilar una lancha a motor en España exige título náutico, también las pequeñas que antes se alquilaban sin él. Si en tu país no tienes ninguna titulación, la Licencia de Navegación es la forma más corta de cumplirlo: un día y sin examen.",
+          ],
+        },
+        {
+          title: "Lo que tienes que traer",
+          items: [
+            "Pasaporte o documento de identidad en vigor. No hace falta NIE ni residencia.",
+            "El reconocimiento psicofísico: una revisión corta en un centro de reconocimiento de conductores. En Blanes hay dos, y se puede hacer el día antes. Lo paga el alumno y vale dos años.",
+            "Tener 18 años, o 16 con autorización escrita de los padres.",
+          ],
+        },
+        {
+          title: "Si vuelves a casa antes que la licencia",
+          items: [
+            "La escuela expedirá la licencia al terminar el curso. Si por lo que sea el documento no está listo antes de que te vayas, te lo mandaremos por correo certificado a tu dirección, en cualquier país.",
+          ],
+        },
+        {
+          title: "Lo que la licencia no es",
+          items: [
+            "No es un permiso internacional. Es un título español para navegar en España, y fuera de aquí no cuentes con que te lo reconozcan.",
+            "No tiene parte online. La teoría es presencial por ley: se da a bordo, dentro de las mismas seis horas.",
+            "No vale para cualquier barco: motor, hasta 6 metros de eslora, de día y a un máximo de 2 millas de un puerto o lugar de abrigo. Ni para cualquier moto de agua: solo las de clase C y menos de 55 CV.",
+          ],
+        },
+      ],
+    },
     faqTitle: "Preguntas sobre el curso",
     faq: [
       {
@@ -154,7 +220,74 @@ const COPY: Record<SchoolHubLang, SchoolHubCopy> = {
         q: "¿Qué relación tiene con Costa Brava Rent a Boat?",
         a: "Son la misma empresa, DAMAR COSTA BRAVA S.L., y comparten puerto en Blanes. Escola Nàutica Blanes será la escuela y Costa Brava Rent a Boat es el alquiler de barcos.",
       },
+      { q: "¿Caduca la licencia?", a: "No caduca. Se saca una vez." },
+      {
+        q: "¿Sirve para la moto de agua?",
+        a: "Sí, para las de clase C con menos de 55 CV y con los mismos límites: de día y a un máximo de 2 millas de un puerto o lugar de abrigo. Las motos de más potencia piden otra titulación, así que comprueba la potencia antes de alquilar una. Las prácticas del curso serán en lancha, no en moto.",
+      },
+      {
+        q: "¿En qué barco serán las prácticas?",
+        a: "En el Trimarchi 57S, una lancha de 5,70 metros de eslora, en el puerto de Blanes. Serán en lancha, no en moto de agua, en grupos de seis alumnos como mucho y con un patrón con titulación profesional (PPER), que es la que exige la norma para impartir las prácticas.",
+      },
+      {
+        q: "Vivo en Lloret de Mar o en Malgrat de Mar: ¿dónde será el curso?",
+        a: "El curso se dará en el puerto de Blanes, a unos 15 minutos en coche de Lloret de Mar y a unos 10 de Malgrat de Mar. Las prácticas son en el mar, así que el sitio lo marca el barco: saldrá del pantalán de Blanes.",
+      },
+      {
+        q: "¿Necesito licencia para alquilar un barco en España?",
+        a: "Desde el 1 de octubre de 2026, sí: el RD 1188/2025 exige titulación náutica para alquilar una embarcación a motor, también las pequeñas que antes se alquilaban sin ella. Si no tienes ninguna, la Licencia de Navegación es la vía más corta: un día de curso y sin examen. Si ya tienes un título de un país del Espacio Económico Europeo, puede que te sirva.",
+      },
+      {
+        q: "¿Puedo sacar la licencia si no vivo en España?",
+        a: "Sí. La norma no pide nacionalidad ni residencia: basta con un pasaporte o documento de identidad en vigor y el reconocimiento psicofísico, que se hace en un centro de Blanes.",
+      },
+      {
+        q: "¿El curso se dará en inglés?",
+        a: "Sí. Se podrá hacer en inglés, además de en castellano y en catalán.",
+      },
+      {
+        q: "¿La licencia vale en mi país?",
+        a: "Es un título español para navegar en España. No es un permiso internacional y fuera de España no se reconoce por norma general: si quieres navegar en tu país, consulta allí qué piden.",
+      },
+      {
+        q: "Ya tengo un título náutico de mi país. ¿Necesito el curso?",
+        a: "Puede que no. España reconoce para gobernar barcos españoles las titulaciones de recreo de los países del Espacio Económico Europeo y de algunos otros. Escríbenos con el título que tienes y te decimos si te sirve.",
+      },
+      {
+        q: "¿Y si me voy antes de tener la licencia en la mano?",
+        a: "Te la enviaremos por correo certificado a tu casa, en cualquier país.",
+      },
     ],
+    program: SCHOOL_PROGRAM.es,
+    dataInfo: {
+      title: "Información básica sobre protección de datos",
+      items: [
+        {
+          title: "Responsable",
+          desc: "DAMAR COSTA BRAVA S.L., titular de Costa Brava Rent a Boat y de Escola Nàutica Blanes.",
+        },
+        {
+          title: "Finalidad",
+          desc: "Avisarte por correo cuando la escuela tenga la primera convocatoria y darte tu código de invitación; si nos das el teléfono, también comprobar tu descuento de cliente. Nada de publicidad de terceros ni de venta de datos.",
+        },
+        {
+          title: "Base legal",
+          desc: "Tu consentimiento (art. 6.1.a del RGPD), que das marcando la casilla. Guardamos la fecha y la hora en que lo diste. Puedes retirarlo cuando quieras y eso no afecta al tratamiento anterior.",
+        },
+        {
+          title: "Conservación",
+          desc: "Hasta que te avisemos de la apertura y decidas si te interesa, o hasta que pidas que los borremos. Si el proyecto de escuela no sale adelante, se borran igualmente.",
+        },
+        {
+          title: "Destinatarios",
+          desc: "Nadie más, salvo los proveedores técnicos necesarios para que el sitio funcione (alojamiento del servidor y de la base de datos), que actúan como encargados del tratamiento. La lista de espera la guarda el sistema propio de la escuela. A Google Analytics solo llega que alguien se ha apuntado, sin nombre, correo ni teléfono.",
+        },
+        {
+          title: "Tus derechos",
+          desc: "Puedes pedir acceso a tus datos, su rectificación, su supresión, la limitación del tratamiento, su portabilidad, y oponerte al tratamiento. Escribe a {email} y lo resolvemos. Si tienes cuenta, lo ves y lo borras tú mismo. Si crees que no lo hemos hecho bien, puedes reclamar ante la Agencia Española de Protección de Datos (aepd.es).",
+        },
+      ],
+    },
     form: {
       title: "Avísame cuando haya fecha",
       intro:
@@ -179,6 +312,8 @@ const COPY: Record<SchoolHubLang, SchoolHubCopy> = {
       },
       whatsapp: "Escribir por WhatsApp",
       success: {
+        yourCode: SCHOOL_PROGRAM.es.yourCode,
+        earlyBird: SCHOOL_PROGRAM.es.successEarlyBird,
         title: "Anotado. Te escribimos cuando haya fecha.",
         body: "En unos minutos te llegará un correo de confirmación, con un enlace para crear tu cuenta y poder ver o borrar tus datos. El aviso con la fecha llegará una sola vez, cuando la primera convocatoria esté confirmada. Si cambias de idea, responde a ese correo y borramos tus datos.",
         refNotApplied:
@@ -201,7 +336,7 @@ const COPY: Record<SchoolHubLang, SchoolHubCopy> = {
     },
     facts: ["Fins a 6 m d'eslora", "Fins a 2 milles d'un port", "Un sol dia", "Sense examen"],
     status: {
-      title: "En quin punt està l'escola",
+      title: "Escola nàutica a Blanes: en quin punt està",
       callout:
         "Escola Nàutica Blanes està en tràmit d'autorització. Fins que l'obtingui no hi ha matrícula oberta, ni dates, ni places, ni preu: l'única cosa oberta és la llista d'espera.",
       body: "És l'escola nàutica de DAMAR COSTA BRAVA S.L., la mateixa empresa que Costa Brava Rent a Boat, i tindrà la base al mateix port de Blanes. Es dedicarà només a la Llicència de Navegació.",
@@ -244,6 +379,55 @@ const COPY: Record<SchoolHubLang, SchoolHubCopy> = {
       body: "Governar embarcacions de motor de fins a 6 metres d'eslora, a un màxim de 2 milles d'un port o lloc d'abric i només de dia, o una moto aquàtica de classe C de menys de 55 CV. No caduca. Des de l'1 d'octubre del 2026 és també el mínim que demana la llei per llogar una llanxa a motor.",
       pillarLink: "Què és el titulí i quins vaixells pots llogar amb ell",
     },
+    towns: {
+      title: "Des de Lloret de Mar i Malgrat de Mar",
+      intro:
+        "El curs es farà al port de Blanes, a uns 15 minuts de Lloret de Mar i a uns 10 de Malgrat de Mar. Les pràctiques són al mar, així que el lloc el marca l'embarcació: sortirà del pantalà de Blanes.",
+      items: [
+        {
+          title: "Des de Lloret de Mar (uns 15 minuts)",
+          desc: "Per la carretera de la costa, la GI-682, són uns 15 minuts fins al port de Blanes, amb aparcament al costat del pantalà. També hi ha autobús entre Lloret i Blanes durant tot el dia. Si véns de Fenals o de Santa Clotilde, la sortida per la costa és la més directa.",
+        },
+        {
+          title: "Des de Malgrat de Mar (uns 10 minuts)",
+          desc: "Són uns 10 minuts per la N-II, creuant la Tordera; el port és al final del passeig de Blanes, amb aparcament al costat del pantalà. En tren, el Rodalies R1 arriba a Blanes en una parada des de Malgrat, i l'estació queda a un parell de quilòmetres del port.",
+        },
+      ],
+    },
+    tourists: {
+      title: "Si véns de vacances",
+      lead: "Sis hores al port de Blanes, sense examen, i la Llicència de Navegació serà teva. A partir d'aquell moment podràs llogar una llanxa de fins a 6 metres qualsevol dia de les vacances. No cal viure a Espanya: n'hi ha prou amb el passaport, i el curs es podrà fer també en anglès.",
+      blocks: [
+        {
+          title: "Per què ara cal",
+          items: [
+            "Des de l'1 d'octubre de 2026 (RD 1188/2025), llogar una llanxa a motor a Espanya exigeix títol nàutic, també les petites que abans es llogaven sense. Si al teu país no tens cap titulació, la Llicència de Navegació és la manera més curta de complir-ho: un dia i sense examen.",
+          ],
+        },
+        {
+          title: "El que has de portar",
+          items: [
+            "Passaport o document d'identitat vigent. No cal NIE ni residència.",
+            "El reconeixement psicofísic: una revisió curta en un centre de reconeixement de conductors. A Blanes n'hi ha dos, i es pot fer el dia abans. El paga l'alumne i val dos anys.",
+            "Tenir 18 anys, o 16 amb autorització escrita dels pares.",
+          ],
+        },
+        {
+          title: "Si tornes a casa abans que la llicència",
+          items: [
+            "L'escola expedirà la llicència en acabar el curs. Si per algun motiu el document no és a punt abans que marxis, te l'enviarem per correu certificat a la teva adreça, a qualsevol país.",
+          ],
+        },
+        {
+          title: "El que la llicència no és",
+          items: [
+            "No és un permís internacional. És un títol espanyol per navegar a Espanya, i fora d'aquí no comptis que te'l reconeguin.",
+            "No té part en línia. La teoria és presencial per llei: es fa a bord, dins de les mateixes sis hores.",
+            "No serveix per a qualsevol barca: motor, fins a 6 metres d'eslora, de dia i a un màxim de 2 milles d'un port o lloc d'abric. Ni per a qualsevol moto aquàtica: només les de classe C i de menys de 55 CV.",
+          ],
+        },
+      ],
+    },
     faqTitle: "Preguntes sobre el curs",
     faq: [
       {
@@ -278,7 +462,74 @@ const COPY: Record<SchoolHubLang, SchoolHubCopy> = {
         q: "Quina relació té amb Costa Brava Rent a Boat?",
         a: "Són la mateixa empresa, DAMAR COSTA BRAVA S.L., i comparteixen port a Blanes. Escola Nàutica Blanes serà l'escola i Costa Brava Rent a Boat és el lloguer de vaixells.",
       },
+      { q: "Caduca la llicència?", a: "No caduca. Es treu una vegada." },
+      {
+        q: "Serveix per a la moto aquàtica?",
+        a: "Sí, per a les de classe C amb menys de 55 CV i amb els mateixos límits: de dia i a un màxim de 2 milles d'un port o lloc d'abric. Les motos de més potència demanen una altra titulació, així que comprova la potència abans de llogar-ne una. Les pràctiques del curs seran en llanxa, no en moto.",
+      },
+      {
+        q: "En quina embarcació seran les pràctiques?",
+        a: "Al Trimarchi 57S, una llanxa de 5,70 metres d'eslora, al port de Blanes. Seran en llanxa, no en moto aquàtica, en grups de sis alumnes com a màxim i amb un patró amb titulació professional (PPER), que és la que exigeix la norma per impartir les pràctiques.",
+      },
+      {
+        q: "Visc a Lloret de Mar o a Malgrat de Mar: on serà el curs?",
+        a: "El curs es farà al port de Blanes, a uns 15 minuts en cotxe de Lloret de Mar i a uns 10 de Malgrat de Mar. Les pràctiques són al mar, així que el lloc el marca l'embarcació: sortirà del pantalà de Blanes.",
+      },
+      {
+        q: "Necessito llicència per llogar una barca a Espanya?",
+        a: "Des de l'1 d'octubre de 2026, sí: el RD 1188/2025 exigeix titulació nàutica per llogar una embarcació a motor, també les petites que abans es llogaven sense. Si no en tens cap, la Llicència de Navegació és la via més curta: un dia de curs i sense examen. Si ja tens un títol d'un país de l'Espai Econòmic Europeu, potser et serveix.",
+      },
+      {
+        q: "Puc treure'm la llicència si no visc a Espanya?",
+        a: "Sí. La norma no demana nacionalitat ni residència: n'hi ha prou amb un passaport o document d'identitat vigent i el reconeixement psicofísic, que es fa en un centre de Blanes.",
+      },
+      {
+        q: "El curs es farà en anglès?",
+        a: "Sí. Es podrà fer en anglès, a més de en català i en castellà.",
+      },
+      {
+        q: "La llicència val al meu país?",
+        a: "És un títol espanyol per navegar a Espanya. No és un permís internacional i fora d'Espanya no es reconeix per norma general: si vols navegar al teu país, consulta-hi què demanen.",
+      },
+      {
+        q: "Ja tinc un títol nàutic del meu país. Necessito el curs?",
+        a: "Potser no. Espanya reconeix per governar barques espanyoles les titulacions d'esbarjo dels països de l'Espai Econòmic Europeu i d'alguns altres. Escriu-nos amb el títol que tens i et diem si et serveix.",
+      },
+      {
+        q: "I si marxo abans de tenir la llicència a la mà?",
+        a: "Te l'enviarem per correu certificat a casa, a qualsevol país.",
+      },
     ],
+    program: SCHOOL_PROGRAM.ca,
+    dataInfo: {
+      title: "Informació bàsica sobre protecció de dades",
+      items: [
+        {
+          title: "Responsable",
+          desc: "DAMAR COSTA BRAVA S.L., titular de Costa Brava Rent a Boat i d'Escola Nàutica Blanes.",
+        },
+        {
+          title: "Finalitat",
+          desc: "Avisar-te per correu quan l'escola tingui la primera convocatòria i donar-te el teu codi d'invitació; si ens dónes el telèfon, també comprovar el teu descompte de client. Res de publicitat de tercers ni de venda de dades.",
+        },
+        {
+          title: "Base legal",
+          desc: "El teu consentiment (art. 6.1.a del RGPD), que dónes marcant la casella. Guardem la data i l'hora en què el vas donar. Pots retirar-lo quan vulguis i això no afecta el tractament anterior.",
+        },
+        {
+          title: "Conservació",
+          desc: "Fins que t'avisem de l'obertura i decideixis si t'interessa, o fins que demanis que els esborrem. Si el projecte d'escola no tira endavant, s'esborren igualment.",
+        },
+        {
+          title: "Destinataris",
+          desc: "Ningú més, tret dels proveïdors tècnics necessaris perquè el lloc funcioni (allotjament del servidor i de la base de dades), que actuen com a encarregats del tractament. La llista d'espera la guarda el sistema propi de l'escola. A Google Analytics només arriba que algú s'ha apuntat, sense nom, correu ni telèfon.",
+        },
+        {
+          title: "Els teus drets",
+          desc: "Pots demanar l'accés a les teves dades, la rectificació, la supressió, la limitació del tractament, la portabilitat, i oposar-t'hi. Escriu a {email} i ho resolem. Si tens compte, ho veus i ho esborres tu mateix. Si creus que no ho hem fet bé, pots reclamar davant l'Agència Espanyola de Protecció de Dades (aepd.es).",
+        },
+      ],
+    },
     form: {
       title: "Avisa'm quan hi hagi data",
       intro:
@@ -303,6 +554,8 @@ const COPY: Record<SchoolHubLang, SchoolHubCopy> = {
       },
       whatsapp: "Escriure per WhatsApp",
       success: {
+        yourCode: SCHOOL_PROGRAM.ca.yourCode,
+        earlyBird: SCHOOL_PROGRAM.ca.successEarlyBird,
         title: "Anotat. T'escrivim quan hi hagi data.",
         body: "D'aquí a uns minuts rebràs un correu de confirmació, amb un enllaç per crear el teu compte i poder veure o esborrar les teves dades. L'avís amb la data arribarà una sola vegada, quan la primera convocatòria estigui confirmada. Si canvies d'idea, respon a aquest correu i esborrem les teves dades.",
         refNotApplied:
@@ -312,7 +565,7 @@ const COPY: Record<SchoolHubLang, SchoolHubCopy> = {
   },
 
   en: {
-    seoTitle: "Escola Nàutica Blanes: Navigation Licence course, not yet open",
+    seoTitle: "Escola Nàutica Blanes: nautical school and Navigation Licence",
     seoDescription:
       "Escola Nàutica Blanes, from Costa Brava Rent a Boat, will teach the Navigation Licence course in Blanes harbour. Not yet authorised: join the waiting list.",
     crumbHome: "Home",
@@ -325,7 +578,7 @@ const COPY: Record<SchoolHubLang, SchoolHubCopy> = {
     },
     facts: ["Boats up to 6 m", "Up to 2 miles from a port", "A single day", "No exam"],
     status: {
-      title: "Where the school stands",
+      title: "Nautical school in Blanes: where it stands",
       callout:
         "Escola Nàutica Blanes is awaiting authorisation. Until it has it there is no open enrolment, no dates, no places and no price: the waiting list is the only thing open.",
       body: "It is the nautical school of DAMAR COSTA BRAVA S.L., the same company as Costa Brava Rent a Boat, and it will be based in the same harbour in Blanes. It will focus only on the Navigation Licence.",
@@ -371,6 +624,55 @@ const COPY: Record<SchoolHubLang, SchoolHubCopy> = {
       body: "Helm motorboats up to 6 metres long, up to 2 miles from a port or shelter and only in daylight, or a class C jet ski under 55 hp. It does not expire. Since 1 October 2026 it is also the minimum the law asks for to rent a motorboat.",
       pillarLink: "What the titulín is and which boats you can rent with it",
     },
+    towns: {
+      title: "From Lloret de Mar and Malgrat de Mar",
+      intro:
+        "The course will be in the Port of Blanes, about 15 minutes from Lloret de Mar and about 10 from Malgrat de Mar. The practical hours are at sea, so the boat sets the place: it will leave from the Blanes pontoon.",
+      items: [
+        {
+          title: "From Lloret de Mar (about 15 minutes)",
+          desc: "Along the coast road, the GI-682, it is about 15 minutes to the Port of Blanes, with parking next to the pontoon. There is also a bus between Lloret and Blanes all day long. If you are coming from Fenals or Santa Clotilde, the coast road is the most direct way out.",
+        },
+        {
+          title: "From Malgrat de Mar (about 10 minutes)",
+          desc: "It is about 10 minutes on the N-II, crossing the Tordera; the port is at the end of the Blanes promenade, with parking next to the pontoon. By train, the Rodalies R1 reaches Blanes one stop from Malgrat, and the station is a couple of kilometres from the port.",
+        },
+      ],
+    },
+    tourists: {
+      title: "If you are here on holiday",
+      lead: "Six hours in the Port of Blanes, no exam, and the Licencia de Navegación, Spain's basic boating licence, will be yours. From then on you will be able to rent a motorboat up to 6 metres any day of your holiday. You don't need to live in Spain: your passport is enough, and the course will also be taught in English.",
+      blocks: [
+        {
+          title: "Why you need it now",
+          items: [
+            "Since 1 October 2026 (Royal Decree 1188/2025), renting a motorboat in Spain requires a boating qualification, including the small boats that used to be rented without one. If you hold no qualification at home, the Licencia de Navegación is the shortest way to comply: one day, no exam.",
+          ],
+        },
+        {
+          title: "What to bring",
+          items: [
+            "A valid passport or national ID card. No NIE or Spanish residency needed.",
+            "The medical check: a short test at a driver medical centre (centro de reconocimiento de conductores). There are two in Blanes, and you can do it the day before. The student pays for it and it's valid for two years.",
+            "Be 18, or 16 with written permission from your parents.",
+          ],
+        },
+        {
+          title: "If you fly home before the licence is ready",
+          items: [
+            "The school will hand over the licence when the course ends. If for any reason the document isn't ready before you leave, we will send it to your home address by registered mail, in any country.",
+          ],
+        },
+        {
+          title: "What the licence is not",
+          items: [
+            "It's not an international permit. It's a Spanish qualification for boating in Spain, and you shouldn't count on it being recognised anywhere else.",
+            "There's no online part. By law the theory is taught in person: on board, within the same six hours.",
+            "It's not for any boat: motor only, up to 6 metres long, in daylight and no more than 2 nautical miles from a port or shelter. Nor for just any jet ski: only class C, under 55 hp.",
+          ],
+        },
+      ],
+    },
     faqTitle: "Questions about the course",
     faq: [
       {
@@ -405,7 +707,74 @@ const COPY: Record<SchoolHubLang, SchoolHubCopy> = {
         q: "How is it related to Costa Brava Rent a Boat?",
         a: "They are the same company, DAMAR COSTA BRAVA S.L., and share a harbour in Blanes. Escola Nàutica Blanes will be the school and Costa Brava Rent a Boat is the boat rental.",
       },
+      { q: "Does the licence expire?", a: "It doesn't expire. You get it once." },
+      {
+        q: "Does it cover jet skis?",
+        a: "Yes, class C ones under 55 hp, with the same limits: daylight only and no more than 2 nautical miles from a port or shelter. More powerful jet skis need a different qualification, so check the power before you rent one. The practical hours on the course will be on a boat, not a jet ski.",
+      },
+      {
+        q: "Which boat will the practical hours be on?",
+        a: "On the Trimarchi 57S, a boat 5.70 metres long, in the Port of Blanes. They will be on a boat, not a jet ski, in groups of six students at most, with a skipper holding a professional qualification (PPER), which is the one the rules require to teach the practical hours.",
+      },
+      {
+        q: "I live in Lloret de Mar or Malgrat de Mar: where will the course be?",
+        a: "The course will be in the Port of Blanes, about 15 minutes by car from Lloret de Mar and about 10 from Malgrat de Mar. The practical hours are at sea, so the boat sets the place: it will leave from the Blanes pontoon.",
+      },
+      {
+        q: "Do I need a licence to rent a boat in Spain?",
+        a: "Since 1 October 2026, yes: Royal Decree 1188/2025 requires a boating qualification to rent a motorboat, including the small ones that used to be rented without one. If you hold none, the Licencia de Navegación is the shortest route: one day of training and no exam. If you already have a licence from a European Economic Area country, it might be valid here.",
+      },
+      {
+        q: "Can I get the licence if I don't live in Spain?",
+        a: "Yes. The rules don't ask for nationality or residency: all you need is a valid passport or ID card and the medical check, which you can do at a centre in Blanes.",
+      },
+      {
+        q: "Will the course be taught in English?",
+        a: "Yes. You will be able to take it in English, as well as in Spanish and Catalan.",
+      },
+      {
+        q: "Is the licence valid in my country?",
+        a: "It's a Spanish qualification for boating in Spain. It's not an international permit and, as a rule, it isn't recognised outside Spain: if you want to go boating at home, check what's required there.",
+      },
+      {
+        q: "I already have a boating licence from my country. Do I need the course?",
+        a: "Maybe not. Spain recognises recreational qualifications from European Economic Area countries and some others for skippering Spanish boats. Write to us with the licence you hold and we'll tell you if it works.",
+      },
+      {
+        q: "What if I leave before I have the licence in my hands?",
+        a: "We will send it to your home by registered mail, in any country.",
+      },
     ],
+    program: SCHOOL_PROGRAM.en,
+    dataInfo: {
+      title: "Basic data protection information",
+      items: [
+        {
+          title: "Controller",
+          desc: "DAMAR COSTA BRAVA S.L., the company behind Costa Brava Rent a Boat and Escola Nàutica Blanes.",
+        },
+        {
+          title: "Purpose",
+          desc: "To email you when the school has its first course date and to give you your invitation code; if you give us your phone number, also to check your customer discount. No third-party advertising and no selling of data.",
+        },
+        {
+          title: "Legal basis",
+          desc: "Your consent (art. 6.1.a GDPR), which you give by ticking the box. We keep the date and time you gave it. You can withdraw it whenever you like and that does not affect earlier processing.",
+        },
+        {
+          title: "Retention",
+          desc: "Until we let you know the school is opening and you decide whether you are interested, or until you ask us to delete it. If the school project does not go ahead, it is deleted anyway.",
+        },
+        {
+          title: "Recipients",
+          desc: "Nobody else, except the technical providers the site needs to work (server and database hosting), who act as processors. The waiting list is kept in the school's own system. Google Analytics only receives that someone signed up, with no name, email or phone number.",
+        },
+        {
+          title: "Your rights",
+          desc: "You can ask for access to your data, rectification, erasure, restriction of processing, portability, and object to the processing. Write to {email} and we will deal with it. If you have an account, you can see and delete your data yourself. If you think we have not handled it properly, you can complain to the Spanish Data Protection Agency (aepd.es).",
+        },
+      ],
+    },
     form: {
       title: "Let me know when there is a date",
       intro:
@@ -430,6 +799,8 @@ const COPY: Record<SchoolHubLang, SchoolHubCopy> = {
       },
       whatsapp: "Message us on WhatsApp",
       success: {
+        yourCode: SCHOOL_PROGRAM.en.yourCode,
+        earlyBird: SCHOOL_PROGRAM.en.successEarlyBird,
         title: "Noted. We will write to you when there is a date.",
         body: "A confirmation email will reach you in a few minutes, with a link to create your account and view or delete your data. The notice with the date will come only once, when the first course is confirmed. If you change your mind, reply to that email and we delete your data.",
         refNotApplied:
@@ -438,6 +809,22 @@ const COPY: Record<SchoolHubLang, SchoolHubCopy> = {
     },
   },
 };
+
+/**
+ * The school's mailbox, written ONLY here and derived from the link module so the domain literal never
+ * appears in a copy file. It fills the `{email}` placeholder of the program text and of the data notice.
+ */
+export const SCHOOL_MAILBOX = `info@${new URL(ESCOLA_NAUTICA_DOMAIN).hostname}`;
+
+function fillMailbox<T>(value: T): T {
+  if (typeof value === "string") return value.replaceAll("{email}", SCHOOL_MAILBOX) as T;
+  if (Array.isArray(value)) return value.map(fillMailbox) as T;
+  if (value && typeof value === "object")
+    return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, fillMailbox(v)])) as T;
+  return value;
+}
+
+const COPY = fillMailbox(RAW_COPY);
 
 /** Languages with a hub page: the same three as `SCHOOL_HUB_SLUGS` (the Record type enforces it). */
 export const ESCOLA_NAUTICA_HUB_LANGS = Object.keys(COPY) as SchoolHubLang[];
@@ -470,7 +857,7 @@ export function schoolHubJsonLd(
     {
       "@type": "FAQPage",
       "@id": `${url}#faq`,
-      mainEntity: c.faq.map(f => ({
+      mainEntity: [...c.faq, ...c.program.faq].map(f => ({
         "@type": "Question",
         name: f.q,
         acceptedAnswer: { "@type": "Answer", text: f.a },

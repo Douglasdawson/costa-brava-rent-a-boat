@@ -38,7 +38,7 @@ import express from "express";
 import request from "supertest";
 import { serveWithSEO, isValidSPARoute } from "./seoInjector";
 import { registerSitemapRoutes } from "./routes/sitemaps";
-import { escolaNauticaHubCopy } from "../shared/escolaNauticaHub";
+import { SCHOOL_MAILBOX, escolaNauticaHubCopy } from "../shared/escolaNauticaHub";
 import { HREFLANG_CODES } from "../shared/seoConstants";
 import { ESCOLA_NAUTICA_DOMAIN } from "../shared/escolaNauticaLinks";
 
@@ -121,6 +121,22 @@ describe("hub in es/ca/en: SSR for crawlers", () => {
         expect(unescape(r.text)).toContain(copy.hero.title);
         expect(unescape(r.text)).toContain(copy.status.callout);
         for (const f of copy.faq) expect(unescape(r.text), f.q).toContain(f.a);
+        // The school's whole web redirects here, so crawlers without JS must see every section of it:
+        // the towns, the visitor's version, the programme with its conditions and its FAQ, the data notice.
+        const body = unescape(r.text);
+        expect(body).toContain(copy.towns.title);
+        for (const t of copy.towns.items) expect(body, t.title).toContain(t.desc);
+        expect(body).toContain(copy.tourists.title);
+        for (const b of copy.tourists.blocks) for (const i of b.items) expect(body, i).toContain(i);
+        expect(body).toContain(copy.program.lead);
+        expect(body).toContain(copy.program.earlyBird);
+        for (const c of copy.program.conditions) expect(body, c).toContain(c);
+        for (const f of copy.program.faq) expect(body, f.q).toContain(f.a);
+        for (const d of copy.dataInfo.items) expect(body, d.title).toContain(d.desc);
+        // The anchors the school's emails and invite links point at.
+        expect(r.text).toContain('id="lista-de-espera"');
+        expect(r.text).toContain('id="trae-a-un-amigo"');
+        expect(r.text).toContain('id="condiciones"');
         // Internal links, always with the language prefix (never the bare /barcos style).
         expect(r.text).toContain(`href="/${lang}/"`);
         expect(r.text).toMatch(
@@ -128,8 +144,9 @@ describe("hub in es/ca/en: SSR for crawlers", () => {
             `href="/${lang}/(licencia-navegacion-titulin|boat-license-course|llicencia-navegacio-titulin)"`
           )
         );
-        // The school's domain never appears in the hub body.
-        expect(r.text).not.toContain(SCHOOL_HOST);
+        // The school's domain never appears in the hub body, except inside its mailbox (the school's own
+        // wording tells people to write to it; it is built from ESCOLA_NAUTICA_DOMAIN, see SCHOOL_MAILBOX).
+        expect(r.text.replaceAll(SCHOOL_MAILBOX, "")).not.toContain(SCHOOL_HOST);
       });
 
       it("JSON-LD is only WebPage + FAQPage + BreadcrumbList", async () => {

@@ -27,7 +27,28 @@ function refFromUrl(): string {
   }
 }
 
-const clip = (v: string | undefined): string | undefined => (v ? v.slice(0, 100) : undefined);
+const clip = (v: string | undefined | null): string | undefined =>
+  v ? v.slice(0, 100) : undefined;
+
+/**
+ * `utm_*` of the hub's OWN url: the school's invite links land here with `?ref=CODE&utm_*`, and its
+ * old landing now redirects here keeping the whole query. They win over the stored first-touch
+ * attribution, which is only the fallback (a visit that arrived without a query).
+ */
+function utmFromUrl() {
+  try {
+    const q = new URLSearchParams(window.location.search);
+    const get = (k: string) => clip(q.get(k)?.trim());
+    return {
+      utmSource: get("utm_source"),
+      utmMedium: get("utm_medium"),
+      utmCampaign: get("utm_campaign"),
+      utmContent: get("utm_content"),
+    };
+  } catch {
+    return {};
+  }
+}
 
 /**
  * Waiting list of Escola Nàutica Blanes. Posts to /api/school-waitlist (the server forwards it to the
@@ -48,12 +69,14 @@ export function SchoolWaitlistForm({
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
   const [ref, setRef] = useState(refFromUrl);
+  const [urlUtm] = useState(utmFromUrl); // read once, at mount, before any client navigation can drop the query
   const [consent, setConsent] = useState(false);
   const [website, setWebsite] = useState(""); // honeypot: empty for real people
   const [status, setStatus] = useState<Status>("idle");
   const [errors, setErrors] = useState<Partial<Record<FieldName, string>>>({});
   const [formError, setFormError] = useState<string | null>(null);
   const [refApplied, setRefApplied] = useState<boolean | null>(null);
+  const [code, setCode] = useState<string | null>(null);
   const successRef = useRef<HTMLHeadingElement>(null);
 
   useEffect(() => {
@@ -94,15 +117,20 @@ export function SchoolWaitlistForm({
           ref: ref.trim(),
           consent: true,
           language,
-          utmSource: clip(attribution.utmSource),
-          utmMedium: clip(attribution.utmMedium),
-          utmCampaign: clip(attribution.utmCampaign),
+          utmSource: urlUtm.utmSource ?? clip(attribution.utmSource),
+          utmMedium: urlUtm.utmMedium ?? clip(attribution.utmMedium),
+          utmCampaign: urlUtm.utmCampaign ?? clip(attribution.utmCampaign),
+          utmContent: urlUtm.utmContent,
           website,
         }),
       });
       if (res.ok) {
-        const body = (await res.json().catch(() => ({}))) as { refApplied?: boolean | null };
+        const body = (await res.json().catch(() => ({}))) as {
+          refApplied?: boolean | null;
+          code?: string | null;
+        };
         setRefApplied(typeof body.refApplied === "boolean" ? body.refApplied : null);
+        setCode(typeof body.code === "string" && body.code ? body.code : null);
         setStatus("success");
         return;
       }
@@ -128,7 +156,23 @@ export function SchoolWaitlistForm({
         >
           {copy.success.title}
         </h3>
-        <p className="mx-auto mt-3 max-w-sm text-base leading-relaxed text-muted-foreground text-pretty">
+        <p className="mx-auto mt-3 max-w-sm text-base font-medium leading-relaxed text-foreground text-pretty">
+          {copy.success.earlyBird}
+        </p>
+        {code && (
+          <>
+            <p className="mx-auto mt-4 max-w-sm text-base leading-relaxed text-muted-foreground text-pretty">
+              {copy.success.yourCode}
+            </p>
+            <p
+              className="mx-auto mt-3 inline-block select-all rounded-lg border border-border bg-muted px-4 py-2 font-mono text-lg font-semibold tracking-wider text-foreground"
+              data-testid="school-waitlist-code"
+            >
+              {code}
+            </p>
+          </>
+        )}
+        <p className="mx-auto mt-4 max-w-sm text-base leading-relaxed text-muted-foreground text-pretty">
           {copy.success.body}
         </p>
         {refApplied === false && (

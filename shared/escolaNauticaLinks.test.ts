@@ -154,6 +154,7 @@ describe("el copy no vende lo que la escuela no puede dar", () => {
       "shared/escolaNauticaLinks.ts",
       // El hub de la escuela dentro de esta web: la misma regla, con su propio test en escolaNauticaHub.test.ts.
       "shared/escolaNauticaHub.ts",
+      "shared/escolaNauticaHubProgram.ts",
     ];
     const escuela = /escuela n[aá]utica|escola n[aà]utica|nautical school|escolanauticablanes/i;
     // Presente de indicativo. "impartira", "will teach" y "obrira" no casan.

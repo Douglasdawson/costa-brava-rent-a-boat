@@ -1342,6 +1342,8 @@ export interface Translations {
         badgePort: string;
         badgeCapacity: string;
         badgeDuration: string;
+        /** "From": lead-in of the hero price line. */
+        priceFrom: string;
         imageAlt?: string;
       };
       faqItems?: Array<{ question: string; answer: string }>;
@@ -1700,6 +1702,7 @@ export interface Translations {
         badgePort: string;
         badgeCapacity: string;
         badgeLicense: string;
+        priceFrom: string;
       };
       sections: {
         introP1: string;
@@ -3359,7 +3362,7 @@ export interface Translations {
     seoTitle: string;
     seoDescription: string;
     navLabel: string;
-    hero: { eyebrow: string; title: string; subtitle: string };
+    hero: { priceFrom: string; eyebrow: string; title: string; subtitle: string };
     cta: string;
     ctaWhatsapp: string;
     ctaNote: string;

@@ -43,7 +43,6 @@ export default function BoatClubWaitlistModal({ open, onClose }: BoatClubWaitlis
   const plans = t.boatClubPage.plans;
 
   const [firstName, setFirstName] = useState("");
-  const [lastName, setLastName] = useState("");
   const [phonePrefix, setPhonePrefix] = useState(getDefaultPhonePrefixForLanguage(language));
   const [phoneNumber, setPhoneNumber] = useState("");
   const [email, setEmail] = useState("");
@@ -72,7 +71,8 @@ export default function BoatClubWaitlistModal({ open, onClose }: BoatClubWaitlis
           duration: planIndex >= 0 ? (plans[planIndex]?.name ?? "") : "Plan sin decidir",
           numberOfPeople: 1,
           firstName: firstName.trim(),
-          lastName: lastName.trim() || "-",
+          // A waitlist asks for a first name and a phone; the CRM wants a surname, so it stays a dash.
+          lastName: "-",
           phonePrefix,
           phoneNumber: phoneNumber.trim(),
           email: email.trim() || undefined,
@@ -132,31 +132,17 @@ export default function BoatClubWaitlistModal({ open, onClose }: BoatClubWaitlis
                 />
               </div>
 
-              <div className="grid gap-4 sm:grid-cols-2">
-                <div>
-                  <label htmlFor="bc-firstname" className="mb-1 block text-sm font-medium text-muted-foreground">
-                    {w.firstName}
-                  </label>
-                  <input
-                    id="bc-firstname"
-                    className={inputClass}
-                    value={firstName}
-                    onChange={e => setFirstName(e.target.value)}
-                    autoComplete="given-name"
-                  />
-                </div>
-                <div>
-                  <label htmlFor="bc-lastname" className="mb-1 block text-sm font-medium text-muted-foreground">
-                    {w.lastName}
-                  </label>
-                  <input
-                    id="bc-lastname"
-                    className={inputClass}
-                    value={lastName}
-                    onChange={e => setLastName(e.target.value)}
-                    autoComplete="family-name"
-                  />
-                </div>
+              <div>
+                <label htmlFor="bc-firstname" className="mb-1 block text-sm font-medium text-muted-foreground">
+                  {w.firstName}
+                </label>
+                <input
+                  id="bc-firstname"
+                  className={inputClass}
+                  value={firstName}
+                  onChange={e => setFirstName(e.target.value)}
+                  autoComplete="given-name"
+                />
               </div>
 
               <div>

@@ -39,6 +39,7 @@ import {
 import { openWhatsApp, createBookingMessage } from "@/utils/whatsapp";
 import { useTranslations } from "@/lib/translations";
 import { BOAT_DATA } from "@shared/boatData";
+import { minPriceAcrossBoats } from "@shared/pricing";
 import { isCatalogBoatPubliclyListed } from "@shared/publicFleet";
 import { trackLocationPageView } from "@/utils/analytics";
 import { translateBoatText } from "@shared/boatTextTranslations";
@@ -63,6 +64,8 @@ export default function LocationBlanesPage() {
   };
 
   const listedBoats = Object.values(BOAT_DATA).filter(b => isCatalogBoatPubliclyListed(b));
+
+  const fromPrice = minPriceAcrossBoats(listedBoats, "2h", "BAJA");
 
   // Location-specific schema
   const blanesSchema = t.locationPages.blanes.schema;
@@ -143,6 +146,9 @@ export default function LocationBlanesPage() {
         imageAlt={t.locationPages.blanes.hero.imageAlt ?? t.locationPages.blanes.hero.title}
         title={t.locationPages.blanes.hero.title}
         subtitle={t.locationPages.blanes.hero.subtitle}
+        priceLine={
+          fromPrice ? `${t.locationPages.blanes.hero.priceFrom} ${fromPrice} € / 2 h` : undefined
+        }
         facts={[
           t.locationPages.blanes.hero.badgePort,
           t.locationPages.blanes.hero.badgeCapacity,

@@ -5272,9 +5272,10 @@ export const de: Translations = {
   boatClubPage: {
     seoTitle: "Boat Club in Blanes (Costa Brava): Boot mit Monatsbeitrag",
     seoDescription:
-      "Bootsclub im Hafen von Blanes mit Monatsbeitrag. Fahren Sie die Costa Brava entlang, Liegeplatz und Wartung inklusive. Kostenlose Warteliste.",
+      "Bootsclub im Abo im Hafen von Blanes: Monatsbeitrag ab 220 €, Liegeplatz und Wartung inklusive. Kostenlose Warteliste.",
     navLabel: "Boat Club",
     hero: {
+      priceFrom: "Ab",
       eyebrow: "Hafen von Blanes · Costa Brava",
         title: "Boat Club in Blanes. Boot fahren ohne Bootskauf!",
         subtitle:
@@ -5885,6 +5886,7 @@ export const de: Translations = {
         title: 'Bootsverleih in Blanes',
         subtitle: "Bootsverleih direkt im Hafen Blanes. Seit dem 1. Oktober 2026 mieten Sie mit der Licencia de Navegación (an 1 Tag erhältlich, ohne Prüfung) oder fahren mit Skipper: Boote für 6-7 Personen und private Tour für bis zu 6. Kostenloses Parken 100 m vom Liegeplatz. Von hier fahren Sie nach Sa Palomera (5 Min.), Cala Sant Francesc (8 Min.), Cala Treumal (15 Min.), Lloret de Mar (15-25 Min.) und Tossa de Mar (30-45 Min.).",
         badgePort: 'Hafen Blanes',
+        priceFrom: 'Ab',
         badgeCapacity: 'Bis zu 7 Personen',
         badgeDuration: '2-8 Std. Dauer',
         imageAlt: 'Türkisfarbene Bucht in der Nähe des Hafens von Blanes, Ausgangspunkt unserer Flotte',
@@ -6380,6 +6382,7 @@ export const de: Translations = {
         title: 'Bootsverleih an der Costa Brava',
         subtitle: "Entdecken Sie die schönsten Buchten und Strände der Costa Brava an Bord unserer Boote. Abfahrt im Hafen Blanes, im Herzen der katalanischen Küste. Seit dem 1. Oktober 2026 mieten Sie mit der Licencia de Navegación (an 1 Tag erhältlich, ohne Prüfung) oder fahren mit Skipper.",
         badgePort: 'Hafen von Blanes',
+        priceFrom: 'Ab',
         badgeCapacity: 'Bis zu 7 Personen',
         badgeLicense: 'Mit Titulín oder Skipper',
       },

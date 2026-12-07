@@ -5251,9 +5251,10 @@ export const ca: Translations = {
   boatClubPage: {
     seoTitle: "Boat Club a Blanes (Costa Brava): navega amb quota mensual",
     seoDescription:
-      "Club de navegació al Port de Blanes amb quota mensual. Navega per la Costa Brava amb amarratge i manteniment inclosos. Llista d'espera gratuïta.",
+      "Club de vaixells per subscripció al Port de Blanes: quota mensual des de 220 €, amarratge i manteniment inclosos. Llista d'espera gratuïta.",
     navLabel: "Boat Club",
     hero: {
+      priceFrom: "Des de",
       eyebrow: "Port de Blanes · Costa Brava",
         title: "Boat Club a Blanes. Navega sense comprar vaixell!",
         subtitle:
@@ -5864,6 +5865,7 @@ export const ca: Translations = {
         title: 'Lloguer de Barques a Blanes',
         subtitle: "Lloguer de barques directe al Port de Blanes. Des de l'1 d'octubre de 2026 llogues amb la Llicència de Navegació (es treu en 1 dia, sense examen) o surts amb patró: barques per a 6-7 persones i excursió privada per a fins a 6. Pàrquing gratuït a 100 m de l'amarratge. Des d'aquí navegues a Sa Palomera (5 min), Cala Sant Francesc (8 min), Cala Treumal (15 min), Lloret de Mar (15-25 min) i Tossa de Mar (30-45 min).",
         badgePort: 'Port de Blanes',
+        priceFrom: 'Des de',
         badgeCapacity: 'Fins a 7 persones',
         badgeDuration: '2h-8h de durada',
         imageAlt: 'Cala d\'aigües turqueses a prop del Port de Blanes, punt de sortida de la flota',
@@ -6359,6 +6361,7 @@ export const ca: Translations = {
         title: 'Lloguer de Barques a la Costa Brava',
         subtitle: "Descobreix les millors cales i platges de la Costa Brava a bord de les nostres barques. Sortides des del Port de Blanes, al cor de la costa catalana. Des de l'1 d'octubre de 2026 llogues amb la Llicència de Navegació (es treu en 1 dia, sense examen) o surts amb patró.",
         badgePort: 'Port de Blanes',
+        priceFrom: 'Des de',
         badgeCapacity: 'Fins a 7 persones',
         badgeLicense: 'Amb titulí o amb patró',
       },

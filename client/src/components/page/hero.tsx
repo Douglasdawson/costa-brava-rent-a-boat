@@ -46,6 +46,8 @@ export type PageHeroProps = {
   /** Extra classes for the photo-hero scrim (e.g. `max-sm:hidden` when the page paints its own veil). */
   scrimClassName?: string;
   subtitle?: ReactNode;
+  /** Extra classes for the photo-hero subtitle (e.g. a phone line clamp). */
+  subtitleClassName?: string;
   actions?: ReactNode;
   facts?: Array<string | undefined>;
   /** Colour of the band that follows: the sheet's rounded corners reveal it. */
@@ -76,6 +78,7 @@ function PhotoView({
   titleClassName,
   scrimClassName,
   subtitle,
+  subtitleClassName,
   actions,
   facts,
   next = "background",
@@ -168,13 +171,14 @@ function PhotoView({
           </h1>
           {subtitle && (
             <p
-              className={
+              className={cn(
                 bottom
                   ? "mt-4 max-w-xl text-pretty text-base text-white/90 [text-shadow:0_1px_10px_rgba(0,0,0,0.45)] sm:text-lg"
                   : top
                     ? "max-w-3xl text-lg font-normal leading-snug text-white/95 text-balance max-sm:text-[clamp(14px,4.2vw,18px)] sm:text-xl [text-shadow:0_1px_16px_rgba(0,0,0,0.4)]"
-                    : "mx-auto mt-5 max-w-xl text-lg text-white/90 text-pretty [text-shadow:0_1px_10px_hsl(215_45%_12%/0.45)]"
-              }
+                    : "mx-auto mt-5 max-w-xl text-lg text-white/90 text-pretty [text-shadow:0_1px_10px_hsl(215_45%_12%/0.45)]",
+                subtitleClassName
+              )}
             >
               {subtitle}
             </p>

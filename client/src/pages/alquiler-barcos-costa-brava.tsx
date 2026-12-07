@@ -8,13 +8,14 @@ import {
   H2,
   LeadFacts,
   PILL_LINK,
-  PageHero,
   Rise,
   Sheet,
   StepList,
   PageShell,
 } from "@/components/page";
 import FleetSection from "@/components/FleetSection";
+import { LocationHero } from "@/components/location/LocationSections";
+import { useBookingModal } from "@/hooks/bookingModalContext";
 import { FoldSheet } from "@/components/FoldStack";
 import RelatedLocationsSection from "@/components/RelatedLocationsSection";
 import RelatedContent from "@/components/RelatedContent";
@@ -31,10 +32,12 @@ import { openWhatsApp, createBookingMessage } from "@/utils/whatsapp";
 import { Link } from "wouter";
 import { trackLocationPageView } from "@/utils/analytics";
 import { BOAT_DATA } from "@shared/boatData";
+import { minPriceAcrossBoats, priceCeilingAcrossBoats } from "@shared/pricing";
 import { isCatalogBoatPubliclyListed } from "@shared/publicFleet";
 
 export default function LocationCostaBravaPage() {
   const { language, localizedPath } = useLanguage();
+  const { openBookingModal } = useBookingModal();
   useEffect(() => {
     trackLocationPageView("costa-brava");
   }, []);
@@ -180,6 +183,7 @@ export default function LocationCostaBravaPage() {
   // Combine schemas
   // Publicly listed catalog (RD 1188/2025 hides licence-free boats from 2026-10-01).
   const LISTED_BOATS = Object.values(BOAT_DATA).filter(b => isCatalogBoatPubliclyListed(b));
+  const fromPrice = minPriceAcrossBoats(LISTED_BOATS, "2h", "BAJA");
   // Service schema with AggregateOffer for price-range rich snippets in SERP
   const serviceSchema = {
     "@context": "https://schema.org",
@@ -210,7 +214,7 @@ export default function LocationCostaBravaPage() {
       lowPrice: String(
         Math.min(...LISTED_BOATS.flatMap(b => Object.values(b.pricing.BAJA.prices)))
       ),
-      highPrice: "420",
+      highPrice: String(priceCeilingAcrossBoats(LISTED_BOATS) ?? ""),
       offerCount: String(LISTED_BOATS.length),
       availability: "https://schema.org/InStock",
       validFrom: `${new Date().getFullYear()}-04-01`,
@@ -218,13 +222,7 @@ export default function LocationCostaBravaPage() {
       description:
         "Barcos con Licencia de Navegación (Mingolla Brava 19, Trimarchi 57S, Pacific Craft 625) y excursión privada con patrón. Combustible aparte.",
     },
-    aggregateRating: {
-      "@type": "AggregateRating",
-      ratingValue: "4.8",
-      reviewCount: "300",
-      bestRating: "5",
-      worstRating: "1",
-    },
+    // No aggregateRating here: it lives only on the LocalBusiness node (a Service never carries one).
   };
 
   const combinedJsonLd = {
@@ -328,15 +326,18 @@ export default function LocationCostaBravaPage() {
       }
       sticky="booking"
     >
-      {/* HERO */}
-      <PageHero
-        variant="navy"
-        size="display"
+      {/* HERO: photo, one Book button and the Google rating on the first screen (same hero as the Blanes landing) */}
+      <LocationHero
+        basePath="/images/locations/editorial-cala-secreta"
         title={cb?.hero.title || "Alquiler de Barcos en la Costa Brava"}
         subtitle={
           cb?.hero.subtitle ||
           "Descubre las mejores calas y playas de la Costa Brava a bordo de nuestros barcos. Salidas desde el Puerto de Blanes, en el corazón de la costa catalana. Desde el 1 de octubre de 2026 alquilas con la Licencia de Navegación (curso de 1 día, sin examen) o sales con patrón."
         }
+        priceLine={fromPrice && cb?.hero.priceFrom ? `${cb.hero.priceFrom} ${fromPrice} € / 2 h` : undefined}
+        facts={[cb?.hero.badgePort, cb?.hero.badgeCapacity, cb?.hero.badgeLicense]}
+        bookLabel={t.nav.bookNow}
+        onBook={() => openBookingModal()}
         next="muted"
       />
 

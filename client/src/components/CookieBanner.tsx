@@ -10,7 +10,9 @@ import { ROUTE_SLUGS } from "@shared/i18n-routes";
 // On the booking wizard the bottom edge belongs to the "Next" CTA: a bottom
 // banner sits on top of it and swallows the tap of anyone who ignores the
 // notice. There the banner docks to the TOP edge (over the progress bar,
-// which is informational) so the flow is never blocked.
+// which is informational) so the flow is never blocked. The same goes for any
+// open dialog (the booking modal of the Hero, the Boat Club waitlist): its
+// primary button also sits at the bottom edge.
 const BOOKING_SLUGS = new Set<string>(Object.values(ROUTE_SLUGS.booking));
 
 function updateGTMConsent(granted: boolean) {
@@ -50,10 +52,13 @@ export default function CookieBanner() {
   const [location] = useLocation();
   const { localizedPath } = useLanguage();
   const t = useTranslations();
-  const dockTop = location
-    .split("/")
-    .filter(Boolean)
-    .some(segment => BOOKING_SLUGS.has(segment));
+  const [dialogOpen, setDialogOpen] = useState(false);
+  const dockTop =
+    dialogOpen ||
+    location
+      .split("/")
+      .filter(Boolean)
+      .some(segment => BOOKING_SLUGS.has(segment));
   const cb = t.cookieBanner;
   const [visible, setVisible] = useState(false);
   const [animateIn, setAnimateIn] = useState(false);
@@ -76,6 +81,16 @@ export default function CookieBanner() {
     window.addEventListener("cbrb:cookie-settings", show);
     return () => window.removeEventListener("cbrb:cookie-settings", show);
   }, []);
+
+  // Dock to the top while a dialog is open (see the note above BOOKING_SLUGS).
+  useEffect(() => {
+    if (!visible) return;
+    const check = () => setDialogOpen(document.querySelector('[role="dialog"]') !== null);
+    check();
+    const observer = new MutationObserver(check);
+    observer.observe(document.body, { childList: true, subtree: true });
+    return () => observer.disconnect();
+  }, [visible]);
 
   const dismiss = (action: () => void) => {
     setAnimateIn(false);

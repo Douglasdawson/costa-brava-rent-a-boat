@@ -26,6 +26,7 @@ import { registerImageResizeRoutes } from "./imageResize";
 import { registerTenantRoutes } from "./tenant";
 import { registerNewsletterRoutes } from "./newsletter";
 import { registerInquiryRoutes } from "./inquiries";
+import { registerSchoolWaitlistRoutes } from "./school-waitlist";
 import { registerJetskiRoutes } from "./jetski";
 import { registerMetaWebhookRoutes } from "./metaWebhook";
 import { registerHealthRoutes } from "./health";
@@ -93,6 +94,7 @@ export async function registerRoutes(app: Express, existingServer?: Server): Pro
   registerTenantRoutes(app);
   registerNewsletterRoutes(app);
   registerInquiryRoutes(app);
+  registerSchoolWaitlistRoutes(app);
   registerJetskiRoutes(app);
   registerMetaWebhookRoutes(app);
   registerHealthRoutes(app);

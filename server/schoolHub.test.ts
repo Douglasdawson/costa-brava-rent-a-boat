@@ -33,8 +33,10 @@ import { serveWithSEO, isValidSPARoute } from "./seoInjector";
 import { registerSitemapRoutes } from "./routes/sitemaps";
 import { escolaNauticaHubCopy } from "../shared/escolaNauticaHub";
 import { HREFLANG_CODES } from "../shared/seoConstants";
+import { ESCOLA_NAUTICA_DOMAIN } from "../shared/escolaNauticaLinks";
 
 const BASE = "https://www.costabravarentaboat.com";
+const SCHOOL_HOST = new URL(ESCOLA_NAUTICA_DOMAIN).hostname;
 const HOME_TITLE = "HOME-TITLE-DO-NOT-LEAK";
 const HUB = {
   es: "/es/escuela-nautica-blanes",
@@ -101,7 +103,7 @@ describe("hub in es/ca/en: SSR for crawlers", () => {
         expect(r.text).toContain(`href="/${lang}/"`);
         expect(r.text).toMatch(new RegExp(`href="/${lang}/(licencia-navegacion-titulin|boat-license-course|llicencia-navegacio-titulin)"`));
         // The school's domain never appears in the hub body.
-        expect(r.text).not.toContain("escolanauticablanes");
+        expect(r.text).not.toContain(SCHOOL_HOST);
       });
 
       it("JSON-LD is only WebPage + FAQPage + BreadcrumbList", async () => {
@@ -168,7 +170,7 @@ describe("the pillar of the titulin links to the hub, not out to the school", ()
       const r = await crawler(pillar[lang]);
       expect(r.status, lang).toBe(200);
       expect(r.text, lang).toContain(`href="${HUB[lang]}"`);
-      expect(r.text, lang).not.toContain('href="https://escolanauticablanes.com');
+      expect(r.text, lang).not.toContain(`href="${ESCOLA_NAUTICA_DOMAIN}`);
     }
   });
 });

@@ -137,6 +137,8 @@ describe("hub in es/ca/en: SSR for crawlers", () => {
         expect(r.text).toContain('id="lista-de-espera"');
         expect(r.text).toContain('id="trae-a-un-amigo"');
         expect(r.text).toContain('id="condiciones"');
+        // The promise sits next to the form and the conditions are one click away from it.
+        expect(r.text).toContain('<a href="#condiciones">');
         // Internal links, always with the language prefix (never the bare /barcos style).
         expect(r.text).toContain(`href="/${lang}/"`);
         expect(r.text).toMatch(

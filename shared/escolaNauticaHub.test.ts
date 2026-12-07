@@ -245,4 +245,64 @@ describe("hub de la escuela: JSON-LD", () => {
       expect(faq.mainEntity, lang).toHaveLength(c.faq.length + c.program.faq.length);
     }
   });
+
+  it("la promesa del 10 % y sus condiciones quedan fijadas tal cual (cambiarlas es decision del dueno, no un retoque de copy)", () => {
+    // El buzon sale de ESCOLA_NAUTICA_DOMAIN (el literal no se escribe en ficheros nuevos) y el espacio duro,
+    // que la escuela usa en "10 %", se escribe como <nbsp> para que el snapshot sea ASCII y visible.
+    const fijo = (x: string) =>
+      x.replaceAll(SCHOOL_MAILBOX, "{email}").replaceAll("\u00a0", "<nbsp>");
+    const pin = Object.fromEntries(
+      HUB_LANGS.map(lang => {
+        const { earlyBird, successEarlyBird, conditions } = escolaNauticaHubCopy(lang)!.program;
+        return [
+          lang,
+          {
+            earlyBird: fijo(earlyBird),
+            successEarlyBird: fijo(successEarlyBird),
+            conditions: conditions.map(fijo),
+          },
+        ];
+      })
+    );
+    expect(pin).toMatchInlineSnapshot(`
+      {
+        "ca": {
+          "conditions": [
+            "Al curs els descomptes se sumen, fins a un 30 %: el del codi d'un amic, el de client de Costa Brava Rent a Boat i el d'apuntar-te abans que obrim.",
+            "El teu descompte en el lloguer té sostre: el 30 %. A partir del segon amic que fa el curs, deixa de pujar.",
+            "És personal i va lligat al teu telèfon. No es traspassa ni es ven, i reenviar el teu codi no trasllada el teu descompte a una altra persona.",
+            "Els descomptes s'apliquen quan l'escola obri i hi hagi convocatòria. Avui no hi ha matrícula oberta ni preu publicat.",
+            "El descompte del lloguer l'aplica Costa Brava Rent a Boat sobre les seves embarcacions amb llicència, i va amb tu mentre lloguis: no caduca.",
+            "Si demanes que t'esborrem de la llista d'espera, el teu codi deixa de valer en aquell moment. És la teva dada, i esborrar-la l'esborra sencera.",
+          ],
+          "earlyBird": "Si t'apuntes abans d'obrir: 10<nbsp>% al curs.",
+          "successEarlyBird": "Tens un 10<nbsp>% al curs per apuntar-te abans que obrim.",
+        },
+        "en": {
+          "conditions": [
+            "On the course the discounts add up, to a maximum of 30 %: the friend's code, the Costa Brava Rent a Boat customer discount and the one for joining before we open.",
+            "Your hire discount has a ceiling: 30 %. From the second friend who takes the course, it stops going up.",
+            "It is personal and tied to your phone number. It cannot be transferred or sold, and forwarding your code does not pass your discount to anybody else.",
+            "The discounts apply once the school opens and there are course dates. Today enrolment is not open and there is no published price.",
+            "The hire discount is applied by Costa Brava Rent a Boat on its licence-class boats, and it stays with you as long as you keep hiring: it doesn't expire.",
+            "If you ask us to delete you from the waiting list, your code stops working at that moment. It is your data, and deleting it deletes all of it.",
+          ],
+          "earlyBird": "Sign up before we open: 10<nbsp>% off the course.",
+          "successEarlyBird": "You have 10<nbsp>% off the course for signing up before we open.",
+        },
+        "es": {
+          "conditions": [
+            "En el curso los descuentos se suman, hasta un 30 %: el del código de un amigo, el de cliente de Costa Brava Rent a Boat y el de apuntarte antes de que abramos.",
+            "Tu descuento en el alquiler tiene techo: el 30 %. A partir del segundo amigo que hace el curso, deja de subir.",
+            "Es personal y va atado a tu teléfono. No se traspasa ni se vende, y reenviar tu código no traslada tu descuento a otra persona.",
+            "Los descuentos se aplican cuando la escuela abra y haya convocatoria. Hoy no hay matrícula abierta ni precio publicado.",
+            "El descuento del alquiler lo aplica Costa Brava Rent a Boat sobre sus barcos con licencia, y va contigo mientras alquiles: no caduca.",
+            "Si pides que te borremos de la lista de espera, tu código deja de valer en ese momento. Es tu dato, y borrarlo lo borra entero.",
+          ],
+          "earlyBird": "Si te apuntas antes de abrir: 10<nbsp>% en el curso.",
+          "successEarlyBird": "Tienes un 10<nbsp>% en el curso por apuntarte antes de que abramos.",
+        },
+      }
+    `);
+  });
 });

@@ -4876,6 +4876,7 @@ ${faqHtml(c.faq, "h3")}
 <h2 id="lista-de-espera">${esc(c.form.title)}</h2>
 <p>${esc(c.form.intro)}</p>
 <p>${esc(c.program.earlyBird)}</p>
+<p><a href="#condiciones">${esc(c.program.conditionsTitle)}</a></p>
 <h3>${esc(c.dataInfo.title)}</h3>
 ${li(c.dataInfo.items)}
       `.trim();

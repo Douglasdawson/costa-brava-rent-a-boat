@@ -305,6 +305,15 @@ export default function EscuelaNauticaBlanesPage() {
             <p className="mt-4 max-w-md font-heading text-lg font-semibold leading-snug text-balance">
               {c.program.earlyBird}
             </p>
+            <p className="mt-2 text-sm">
+              <a
+                href="#condiciones"
+                className="underline underline-offset-4 hover:no-underline"
+                data-testid="school-conditions-link"
+              >
+                {c.program.conditionsTitle}
+              </a>
+            </p>
           </Rise>
           <Rise>
             <div className={cn(PANEL_ON_NAVY, "p-6 sm:p-8")}>

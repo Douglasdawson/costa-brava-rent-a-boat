@@ -3090,7 +3090,7 @@ export const it: Translations = {
       "Questo testo è disponibile in diverse lingue. In caso di discrepanza o ambiguità nella traduzione, la versione in castigliano (spagnolo) prevale a tutti gli effetti giuridici.",
     privacy: {
       heroTitle: "Informativa sulla Privacy",
-      lastUpdated: "Ultimo aggiornamento: novembre 2026",
+      lastUpdated: "Ultimo aggiornamento: dicembre 2026",
       sections: [
         {
           title: "1. Titolare del trattamento",
@@ -3125,7 +3125,11 @@ export const it: Translations = {
           body: "Per informazioni dettagliate sui cookie che utilizziamo, consulta la nostra Informativa sui Cookie.",
         },
         {
-          title: "9. Modifiche a questa informativa",
+          title: "9. Lista d'attesa di Escola Nàutica Blanes",
+          body: "Se ti iscrivi alla lista d'attesa di Escola Nàutica Blanes, questa sezione spiega cosa facciamo con i tuoi dati. È lo stesso testo che vedi accanto al modulo.\n\n- Dati: nome e cognome, indirizzo e-mail, telefono (facoltativo), lingua, codice di chi ti invita (facoltativo) e origine della visita (la campagna o il sito che ti ha portato da noi).\n- Titolare del trattamento: DAMAR COSTA BRAVA S.L., proprietaria di Costa Brava Rent a Boat e di Escola Nàutica Blanes.\n- Finalità: Avvisarti per e-mail quando la scuola avrà la prima convocazione e darti il tuo codice d'invito; se ci dai il telefono, anche verificare il tuo sconto cliente. Nessuna pubblicità di terzi e nessuna vendita di dati.\n- Base giuridica: Il tuo consenso (art. 6.1.a del GDPR), che dai spuntando la casella. Conserviamo la data e l'ora in cui l'hai dato. Puoi revocarlo quando vuoi e ciò non pregiudica il trattamento precedente.\n- Conservazione: Fino a quando ti avviseremo dell'apertura e deciderai se ti interessa, o fino a quando chiederai di cancellarli. Se il progetto della scuola non va avanti, vengono cancellati comunque.\n- Destinatari: Nessun altro, salvo i fornitori tecnici necessari al funzionamento del sito (hosting del server e del database), che agiscono come responsabili del trattamento. La lista d'attesa è conservata nel sistema proprio della scuola. A Google Analytics arriva solo che qualcuno si è iscritto, senza nome, e-mail né telefono.\n- I tuoi diritti: Puoi chiedere l'accesso ai tuoi dati, la rettifica, la cancellazione, la limitazione del trattamento, la portabilità, e opporti al trattamento. Scrivi a {schoolEmail} e ce ne occupiamo. Se hai un account, vedi e cancelli i dati da solo. Se ritieni che non abbiamo gestito bene la richiesta, puoi presentare reclamo all'Agenzia spagnola per la protezione dei dati (aepd.es).",
+        },
+        {
+          title: "10. Modifiche a questa informativa",
           body: "Possiamo aggiornare questa informativa sulla privacy per riflettere modifiche legislative o ai nostri servizi. Ti informeremo delle modifiche rilevanti tramite un avviso sul sito web. La data dell'ultimo aggiornamento apparirà sempre all'inizio di questo documento.",
         },
       ],

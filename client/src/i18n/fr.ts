@@ -3097,7 +3097,7 @@ export const fr: Translations = {
       "Ce texte est disponible en plusieurs langues. En cas de divergence ou d'ambiguïté dans la traduction, la version en castillan (espagnol) prévaut à toutes fins juridiques.",
     privacy: {
       heroTitle: "Politique de Confidentialité",
-      lastUpdated: "Dernière mise à jour : novembre 2026",
+      lastUpdated: "Dernière mise à jour : décembre 2026",
       sections: [
         {
           title: "1. Responsable du traitement",
@@ -3132,7 +3132,11 @@ export const fr: Translations = {
           body: "Pour des informations détaillées sur les cookies que nous utilisons, consultez notre Politique relative aux Cookies.",
         },
         {
-          title: "9. Modifications de cette politique",
+          title: "9. Liste d'attente d'Escola Nàutica Blanes",
+          body: "Si vous vous inscrivez sur la liste d'attente d'Escola Nàutica Blanes, cette section explique ce que nous faisons de vos données. C'est le même texte que celui affiché à côté du formulaire.\n\n- Données : nom et prénom, adresse e-mail, téléphone (facultatif), langue, code de la personne qui vous invite (facultatif) et origine de la visite (la campagne ou le site qui vous a amené chez nous).\n- Responsable du traitement : DAMAR COSTA BRAVA S.L., titulaire de Costa Brava Rent a Boat et d'Escola Nàutica Blanes.\n- Finalité : Vous prévenir par e-mail lorsque l'école aura sa première session et vous donner votre code d'invitation ; si vous nous donnez votre téléphone, vérifier aussi votre remise client. Aucune publicité de tiers ni vente de données.\n- Base juridique : Votre consentement (art. 6.1.a du RGPD), que vous donnez en cochant la case. Nous conservons la date et l'heure auxquelles vous l'avez donné. Vous pouvez le retirer à tout moment, sans effet sur le traitement antérieur.\n- Conservation : Jusqu'à ce que nous vous informions de l'ouverture et que vous décidiez si cela vous intéresse, ou jusqu'à ce que vous demandiez leur suppression. Si le projet d'école n'aboutit pas, elles sont supprimées de toute façon.\n- Destinataires : Personne d'autre, sauf les prestataires techniques nécessaires au fonctionnement du site (hébergement du serveur et de la base de données), qui agissent en tant que sous-traitants. La liste d'attente est conservée dans le système propre de l'école. Google Analytics reçoit seulement qu'une personne s'est inscrite, sans nom, e-mail ni téléphone.\n- Vos droits : Vous pouvez demander l'accès à vos données, leur rectification, leur effacement, la limitation du traitement, leur portabilité, et vous opposer au traitement. Écrivez à {schoolEmail} et nous nous en occupons. Si vous avez un compte, vous consultez et supprimez vos données vous-même. Si vous estimez que nous n'avons pas bien traité votre demande, vous pouvez déposer une réclamation auprès de l'Agence espagnole de protection des données (aepd.es).",
+        },
+        {
+          title: "10. Modifications de cette politique",
           body: "Nous pouvons mettre à jour cette politique de confidentialité pour refléter des changements légaux ou dans nos services. Nous vous informerons des changements importants par un avis sur le site web. La date de dernière mise à jour apparaîtra toujours au début de ce document.",
         },
       ],

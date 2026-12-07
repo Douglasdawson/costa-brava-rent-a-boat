@@ -3099,7 +3099,7 @@ export const de: Translations = {
       "Dieser Text ist in mehreren Sprachen verfügbar. Im Falle von Unstimmigkeiten oder Mehrdeutigkeiten in der Übersetzung ist die spanische Version (Castellano) in jeder Hinsicht rechtsverbindlich.",
     privacy: {
       heroTitle: "Datenschutzerklärung",
-      lastUpdated: "Letzte Aktualisierung: November 2026",
+      lastUpdated: "Letzte Aktualisierung: Dezember 2026",
       sections: [
         {
           title: "1. Verantwortlicher für die Datenverarbeitung",
@@ -3134,7 +3134,11 @@ export const de: Translations = {
           body: "Ausführliche Informationen zu den von uns verwendeten Cookies finden Sie in unserer Cookie-Richtlinie.",
         },
         {
-          title: "9. Änderungen dieser Richtlinie",
+          title: "9. Warteliste von Escola Nàutica Blanes",
+          body: "Wenn Sie sich auf die Warteliste von Escola Nàutica Blanes eintragen, erklärt dieser Abschnitt, was wir mit Ihren Daten tun. Es ist derselbe Text, den Sie neben dem Formular sehen.\n\n- Daten: Vor- und Nachname, E-Mail-Adresse, Telefonnummer (optional), Sprache, Code der Person, die Sie eingeladen hat (optional), und die Herkunft des Besuchs (die Kampagne oder Website, über die Sie zu uns gekommen sind).\n- Verantwortlicher: DAMAR COSTA BRAVA S.L., Inhaberin von Costa Brava Rent a Boat und von Escola Nàutica Blanes.\n- Zweck: Sie per E-Mail zu informieren, sobald die Schule ihren ersten Kurstermin hat, und Ihnen Ihren Einladungscode zu geben; wenn Sie uns Ihre Telefonnummer geben, auch Ihren Kundenrabatt zu prüfen. Keine Werbung Dritter und kein Datenverkauf.\n- Rechtsgrundlage: Ihre Einwilligung (Art. 6 Abs. 1 lit. a DSGVO), die Sie durch Ankreuzen des Kästchens erteilen. Wir speichern Datum und Uhrzeit der Einwilligung. Sie können sie jederzeit widerrufen; die frühere Verarbeitung bleibt davon unberührt.\n- Speicherdauer: Bis wir Sie über die Eröffnung informiert haben und Sie entscheiden, ob Sie interessiert sind, oder bis Sie die Löschung verlangen. Kommt das Schulprojekt nicht zustande, werden die Daten ebenfalls gelöscht.\n- Empfänger: Niemand sonst, außer den technischen Dienstleistern, die für den Betrieb der Website nötig sind (Hosting von Server und Datenbank) und als Auftragsverarbeiter handeln. Die Warteliste wird im eigenen System der Schule geführt. Google Analytics erhält nur die Information, dass sich jemand eingetragen hat, ohne Name, E-Mail oder Telefonnummer.\n- Ihre Rechte: Sie können Auskunft über Ihre Daten, Berichtigung, Löschung, Einschränkung der Verarbeitung und Datenübertragbarkeit verlangen sowie der Verarbeitung widersprechen. Schreiben Sie an {schoolEmail}, wir kümmern uns darum. Wenn Sie ein Konto haben, können Sie Ihre Daten selbst einsehen und löschen. Wenn Sie meinen, dass wir Ihr Anliegen nicht richtig bearbeitet haben, können Sie sich bei der spanischen Datenschutzbehörde (aepd.es) beschweren.",
+        },
+        {
+          title: "10. Änderungen dieser Richtlinie",
           body: "Wir können diese Datenschutzerklärung aktualisieren, um rechtliche Änderungen oder Änderungen an unseren Diensten widerzuspiegeln. Wir informieren Sie über wesentliche Änderungen durch einen Hinweis auf der Website. Das Datum der letzten Aktualisierung wird stets am Anfang dieses Dokuments angezeigt.",
         },
       ],

@@ -4913,7 +4913,7 @@ export const es: Translations = {
 
     privacy: {
       heroTitle: "Política de Privacidad",
-      lastUpdated: "Última actualización: noviembre de 2026",
+      lastUpdated: "Última actualización: diciembre de 2026",
       sections: [
         {
           title: "1. Responsable del tratamiento",
@@ -4948,7 +4948,11 @@ export const es: Translations = {
           body: "Para información detallada sobre las cookies que utilizamos, consulta nuestra Política de Cookies.",
         },
         {
-          title: "9. Cambios en esta política",
+          title: "9. Lista de espera de Escola Nàutica Blanes",
+          body: "Si te apuntas a la lista de espera de Escola Nàutica Blanes, este apartado explica qué hacemos con tus datos. Es el mismo texto que ves junto al formulario.\n\n- Datos: nombre y apellidos, correo electrónico, teléfono (opcional), idioma, código de quien te invita (opcional) y el origen de la visita (la campaña o web que te trajo).\n- Responsable: DAMAR COSTA BRAVA S.L., titular de Costa Brava Rent a Boat y de Escola Nàutica Blanes.\n- Finalidad: Avisarte por correo cuando la escuela tenga la primera convocatoria y darte tu código de invitación; si nos das el teléfono, también comprobar tu descuento de cliente. Nada de publicidad de terceros ni de venta de datos.\n- Base legal: Tu consentimiento (art. 6.1.a del RGPD), que das marcando la casilla. Guardamos la fecha y la hora en que lo diste. Puedes retirarlo cuando quieras y eso no afecta al tratamiento anterior.\n- Conservación: Hasta que te avisemos de la apertura y decidas si te interesa, o hasta que pidas que los borremos. Si el proyecto de escuela no sale adelante, se borran igualmente.\n- Destinatarios: Nadie más, salvo los proveedores técnicos necesarios para que el sitio funcione (alojamiento del servidor y de la base de datos), que actúan como encargados del tratamiento. La lista de espera la guarda el sistema propio de la escuela. A Google Analytics solo llega que alguien se ha apuntado, sin nombre, correo ni teléfono.\n- Tus derechos: Puedes pedir acceso a tus datos, su rectificación, su supresión, la limitación del tratamiento, su portabilidad, y oponerte al tratamiento. Escribe a {schoolEmail} y lo resolvemos. Si tienes cuenta, lo ves y lo borras tú mismo. Si crees que no lo hemos hecho bien, puedes reclamar ante la Agencia Española de Protección de Datos (aepd.es).",
+        },
+        {
+          title: "10. Cambios en esta política",
           body: "Podemos actualizar esta política de privacidad para reflejar cambios legales o en nuestros servicios. Te notificaremos los cambios relevantes mediante un aviso en la web. La fecha de última actualización siempre aparecerá al inicio de este documento.",
         },
       ],

@@ -3092,7 +3092,7 @@ export const nl: Translations = {
       "Deze tekst is beschikbaar in meerdere talen. In geval van discrepantie of dubbelzinnigheid in de vertaling prevaleert de Spaanse versie (castellano) voor alle juridische doeleinden.",
     privacy: {
       heroTitle: "Privacybeleid",
-      lastUpdated: "Laatste update: november 2026",
+      lastUpdated: "Laatste update: december 2026",
       sections: [
         {
           title: "1. Verwerkingsverantwoordelijke",
@@ -3127,7 +3127,11 @@ export const nl: Translations = {
           body: "Voor gedetailleerde informatie over de cookies die we gebruiken, raadpleeg ons Cookiebeleid.",
         },
         {
-          title: "9. Wijzigingen in dit beleid",
+          title: "9. Wachtlijst van Escola Nàutica Blanes",
+          body: "Als u zich inschrijft op de wachtlijst van Escola Nàutica Blanes, legt dit onderdeel uit wat wij met uw gegevens doen. Het is dezelfde tekst als die naast het formulier.\n\n- Gegevens: voor- en achternaam, e-mailadres, telefoonnummer (optioneel), taal, code van degene die u uitnodigt (optioneel) en de herkomst van het bezoek (de campagne of website die u naar ons bracht).\n- Verwerkingsverantwoordelijke: DAMAR COSTA BRAVA S.L., eigenaar van Costa Brava Rent a Boat en van Escola Nàutica Blanes.\n- Doel: U per e-mail waarschuwen zodra de school haar eerste cursusdatum heeft en u uw uitnodigingscode geven; als u ons uw telefoonnummer geeft, ook uw klantenkorting controleren. Geen advertenties van derden en geen verkoop van gegevens.\n- Rechtsgrond: Uw toestemming (art. 6.1.a AVG), die u geeft door het vakje aan te vinken. Wij bewaren de datum en het tijdstip waarop u die gaf. U kunt haar op elk moment intrekken, zonder gevolgen voor de eerdere verwerking.\n- Bewaartermijn: Tot wij u over de opening hebben bericht en u beslist of u geïnteresseerd bent, of tot u om verwijdering vraagt. Als het schoolproject niet doorgaat, worden de gegevens hoe dan ook verwijderd.\n- Ontvangers: Niemand anders, behalve de technische dienstverleners die nodig zijn om de site te laten werken (hosting van server en database), die als verwerkers optreden. De wachtlijst wordt bewaard in het eigen systeem van de school. Google Analytics ontvangt alleen dat iemand zich heeft ingeschreven, zonder naam, e-mailadres of telefoonnummer.\n- Uw rechten: U kunt vragen om inzage in uw gegevens, rectificatie, wissing, beperking van de verwerking en overdraagbaarheid, en bezwaar maken tegen de verwerking. Schrijf naar {schoolEmail} en wij handelen het af. Als u een account hebt, ziet en verwijdert u uw gegevens zelf. Als u vindt dat wij het niet goed hebben afgehandeld, kunt u een klacht indienen bij de Spaanse gegevensbeschermingsautoriteit (aepd.es).",
+        },
+        {
+          title: "10. Wijzigingen in dit beleid",
           body: "We kunnen dit privacybeleid bijwerken om wettelijke wijzigingen of veranderingen in onze diensten weer te geven. We informeren u over relevante wijzigingen via een bericht op de website. De datum van de laatste update wordt altijd aan het begin van dit document vermeld.",
         },
       ],

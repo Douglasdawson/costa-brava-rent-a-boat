@@ -3129,7 +3129,7 @@ export const en: Translations = {
       "This text is available in several languages. In case of discrepancy or ambiguity in translation, the Spanish version shall prevail for all legal purposes.",
     privacy: {
       heroTitle: "Privacy Policy",
-      lastUpdated: "Last updated: November 2026",
+      lastUpdated: "Last updated: December 2026",
       sections: [
         {
           title: "1. Data Controller",
@@ -3164,7 +3164,11 @@ export const en: Translations = {
           body: "For detailed information about the cookies we use, please see our Cookie Policy.",
         },
         {
-          title: "9. Changes to This Policy",
+          title: "9. Escola Nàutica Blanes Waiting List",
+          body: "If you join the Escola Nàutica Blanes waiting list, this section explains what we do with your data. It is the same text you see next to the form.\n\n- Data: full name, email, phone number (optional), language, the code of the person who invited you (optional) and the origin of the visit (the campaign or website that brought you to us).\n- Controller: DAMAR COSTA BRAVA S.L., the company behind Costa Brava Rent a Boat and Escola Nàutica Blanes.\n- Purpose: To email you when the school has its first course date and to give you your invitation code; if you give us your phone number, also to check your customer discount. No third-party advertising and no selling of data.\n- Legal basis: Your consent (art. 6.1.a GDPR), which you give by ticking the box. We keep the date and time you gave it. You can withdraw it whenever you like and that does not affect earlier processing.\n- Retention: Until we let you know the school is opening and you decide whether you are interested, or until you ask us to delete it. If the school project does not go ahead, it is deleted anyway.\n- Recipients: Nobody else, except the technical providers the site needs to work (server and database hosting), who act as processors. The waiting list is kept in the school's own system. Google Analytics only receives that someone signed up, with no name, email or phone number.\n- Your rights: You can ask for access to your data, rectification, erasure, restriction of processing, portability, and object to the processing. Write to {schoolEmail} and we will deal with it. If you have an account, you can see and delete your data yourself. If you think we have not handled it properly, you can complain to the Spanish Data Protection Agency (aepd.es).",
+        },
+        {
+          title: "10. Changes to This Policy",
           body: "We may update this privacy policy to reflect legal changes or changes to our services. We will notify you of relevant changes through a notice on the website. The date of last update will always appear at the beginning of this document.",
         },
       ],

@@ -3081,7 +3081,7 @@ export const ca: Translations = {
       "Aquest text està disponible en diversos idiomes. En cas de discrepància o ambigüitat en la traducció, la versió en castellà (espanyol) prevaldrà a tots els efectes jurídics.",
     privacy: {
       heroTitle: "Política de Privadesa",
-      lastUpdated: "Darrera actualització: novembre de 2026",
+      lastUpdated: "Darrera actualització: desembre de 2026",
       sections: [
         {
           title: "1. Responsable del tractament",
@@ -3116,7 +3116,11 @@ export const ca: Translations = {
           body: "Per a informació detallada sobre les galetes que utilitzem, consulta la nostra Política de Galetes.",
         },
         {
-          title: "9. Canvis en aquesta política",
+          title: "9. Llista d'espera d'Escola Nàutica Blanes",
+          body: "Si t'apuntes a la llista d'espera d'Escola Nàutica Blanes, aquest apartat explica què fem amb les teves dades. És el mateix text que veus al costat del formulari.\n\n- Dades: nom i cognoms, correu electrònic, telèfon (opcional), idioma, codi de qui t'hi convida (opcional) i l'origen de la visita (la campanya o el web que t'hi va portar).\n- Responsable: DAMAR COSTA BRAVA S.L., titular de Costa Brava Rent a Boat i d'Escola Nàutica Blanes.\n- Finalitat: Avisar-te per correu quan l'escola tingui la primera convocatòria i donar-te el teu codi d'invitació; si ens dónes el telèfon, també comprovar el teu descompte de client. Res de publicitat de tercers ni de venda de dades.\n- Base legal: El teu consentiment (art. 6.1.a del RGPD), que dónes marcant la casella. Guardem la data i l'hora en què el vas donar. Pots retirar-lo quan vulguis i això no afecta el tractament anterior.\n- Conservació: Fins que t'avisem de l'obertura i decideixis si t'interessa, o fins que demanis que els esborrem. Si el projecte d'escola no tira endavant, s'esborren igualment.\n- Destinataris: Ningú més, tret dels proveïdors tècnics necessaris perquè el lloc funcioni (allotjament del servidor i de la base de dades), que actuen com a encarregats del tractament. La llista d'espera la guarda el sistema propi de l'escola. A Google Analytics només arriba que algú s'ha apuntat, sense nom, correu ni telèfon.\n- Els teus drets: Pots demanar l'accés a les teves dades, la rectificació, la supressió, la limitació del tractament, la portabilitat, i oposar-t'hi. Escriu a {schoolEmail} i ho resolem. Si tens compte, ho veus i ho esborres tu mateix. Si creus que no ho hem fet bé, pots reclamar davant l'Agència Espanyola de Protecció de Dades (aepd.es).",
+        },
+        {
+          title: "10. Canvis en aquesta política",
           body: "Podem actualitzar aquesta política de privadesa per reflectir canvis legals o en els nostres serveis. Et notificarem els canvis rellevants mitjançant un avís al web. La data de darrera actualització sempre apareixerà a l'inici d'aquest document.",
         },
       ],

@@ -83,6 +83,9 @@ export default defineConfig({
           // agua": el servidor las redirige (301) a su landing (server/seo/redirects.ts).
           /^\/([a-z]{2}\/)?(barco|boat|bateau|boot|barca|vaixell|lodka)\/(jetski-circuito|jetski-excursion-monitor|efoil-blanes)\/?$/,
           /^\/([a-z]{2}\/)?(motos-de-agua|excursiones-moto-agua)\/?$/,
+          // Hub de la escuela nautica sin prefijo de idioma: el servidor lo redirige (301) a
+          // /es/escuela-nautica-blanes (server/seo/redirects.ts, BARE_LANDING_REDIRECTS).
+          /^\/escuela-nautica-blanes\/?$/,
         ],
         cleanupOutdatedCaches: true,
         skipWaiting: true,

@@ -107,7 +107,9 @@ export function SchoolWaitlistForm({
         return;
       }
       const body = (await res.json().catch(() => ({}))) as { code?: string };
-      setFormError(res.status === 429 || body.code === "too_many" ? copy.errors.tooMany : copy.errors.send);
+      setFormError(
+        res.status === 429 || body.code === "too_many" ? copy.errors.tooMany : copy.errors.send
+      );
       setStatus("error");
     } catch {
       setFormError(copy.errors.send);
@@ -141,7 +143,12 @@ export function SchoolWaitlistForm({
   const describe = (field: FieldName) => (errors[field] ? `school-${field}-error` : undefined);
 
   return (
-    <form onSubmit={handleSubmit} noValidate className="space-y-4" data-testid="school-waitlist-form">
+    <form
+      onSubmit={handleSubmit}
+      noValidate
+      className="space-y-4"
+      data-testid="school-waitlist-form"
+    >
       {/* Honeypot: off-screen and out of the tab order, never display:none (some bots skip those). */}
       <div className="absolute -left-[9999px] h-0 w-0 overflow-hidden" aria-hidden="true">
         <label htmlFor="school-website">Website</label>

@@ -14,7 +14,7 @@
  * if the school still does not answer the visitor gets a clear error (503, they know it was NOT saved
  * and can retry or use WhatsApp) and the failure is logged with a masked e-mail.
  */
-import type { Express } from "express";
+import type { Express, RequestHandler } from "express";
 import rateLimit from "express-rate-limit";
 import { z } from "zod";
 import { logger } from "../lib/logger";
@@ -95,7 +95,12 @@ export function schoolWaitlistUrl(base: string | undefined): string | null {
 
 export type ForwardResult =
   | { ok: true; refApplied: boolean | null }
-  | { ok: false; reason: "not_configured" | "rate_limited" | "rejected" | "unavailable"; status?: number; attempts: number };
+  | {
+      ok: false;
+      reason: "not_configured" | "rate_limited" | "rejected" | "unavailable";
+      status?: number;
+      attempts: number;
+    };
 
 /** Masks the local part so a log line never carries a usable address. */
 export function maskEmail(email: string): string {
@@ -103,11 +108,11 @@ export function maskEmail(email: string): string {
   return `${local.slice(0, 1)}***@${domain}`;
 }
 
-const sleep = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
+const sleep = (ms: number) => new Promise<void>(resolve => setTimeout(resolve, ms));
 
 export async function forwardToSchool(
   payload: SchoolWaitlistPayload,
-  opts: { retryDelayMs?: number } = {},
+  opts: { retryDelayMs?: number } = {}
 ): Promise<ForwardResult> {
   const url = schoolWaitlistUrl(process.env.ESCOLA_API_URL);
   if (!url) return { ok: false, reason: "not_configured", attempts: 0 };
@@ -127,11 +132,16 @@ export async function forwardToSchool(
       });
       if (res.ok) {
         const body = (await res.json().catch(() => ({}))) as { refAplicado?: boolean | null };
-        return { ok: true, refApplied: typeof body.refAplicado === "boolean" ? body.refAplicado : null };
+        return {
+          ok: true,
+          refApplied: typeof body.refAplicado === "boolean" ? body.refAplicado : null,
+        };
       }
       // 4xx is a verdict, not an outage: retrying the same body gets the same answer.
-      if (res.status === 429) return { ok: false, reason: "rate_limited", status: 429, attempts: attempt };
-      if (res.status >= 400 && res.status < 500) return { ok: false, reason: "rejected", status: res.status, attempts: attempt };
+      if (res.status === 429)
+        return { ok: false, reason: "rate_limited", status: 429, attempts: attempt };
+      if (res.status >= 400 && res.status < 500)
+        return { ok: false, reason: "rejected", status: res.status, attempts: attempt };
       last = { ok: false, reason: "unavailable", status: res.status, attempts: attempt };
     } catch {
       last = { ok: false, reason: "unavailable", attempts: attempt };
@@ -141,40 +151,59 @@ export async function forwardToSchool(
   return last;
 }
 
-export function registerSchoolWaitlistRoutes(app: Express, opts: { retryDelayMs?: number } = {}) {
+export function registerSchoolWaitlistRoutes(
+  app: Express,
+  opts: { retryDelayMs?: number; visitorMax?: number; globalMax?: number } = {}
+) {
   // Created per registration (not at module level) so every app instance has its own counters.
   const perVisitor = rateLimit({
     windowMs: 60 * 60 * 1000,
-    max: 5,
+    max: opts.visitorMax ?? 5,
     standardHeaders: true,
     legacyHeaders: false,
-    message: { message: "Demasiados intentos. Prueba de nuevo dentro de un rato.", code: "too_many" },
+    message: {
+      message: "Demasiados intentos. Prueba de nuevo dentro de un rato.",
+      code: "too_many",
+    },
   });
   // The school's own limiter is shared by everyone coming through this server: stay well under it.
   const global = rateLimit({
     windowMs: 15 * 60 * 1000,
-    max: 12,
+    max: opts.globalMax ?? 12,
     standardHeaders: false,
     legacyHeaders: false,
     keyGenerator: () => "school-waitlist",
     validate: { keyGeneratorIpFallback: false },
-    message: { message: "Demasiados intentos. Prueba de nuevo dentro de un rato.", code: "too_many" },
+    message: {
+      message: "Demasiados intentos. Prueba de nuevo dentro de un rato.",
+      code: "too_many",
+    },
   });
 
-  app.post("/api/school-waitlist", perVisitor, global, async (req, res) => {
-    try {
-      // Honeypot: a bot fills the hidden "website" field; answer as if it worked and forward nothing.
-      if (req.body?.website) return res.json({ success: true });
+  // Honeypot and validation run BEFORE the global cap: only requests that will actually be forwarded
+  // spend the school's shared quota, so a burst of junk cannot lock real leads out.
+  const prefilter: RequestHandler = (req, res, next) => {
+    // Honeypot: a bot fills the hidden "website" field; answer as if it worked and forward nothing.
+    if (req.body?.website) {
+      res.json({ success: true });
+      return;
+    }
+    const parsed = schoolWaitlistSchema.safeParse(req.body);
+    if (!parsed.success) {
+      res.status(400).json({
+        message: "Datos invalidos",
+        code: "invalid",
+        errors: parsed.error.flatten().fieldErrors,
+      });
+      return;
+    }
+    res.locals.waitlist = parsed.data;
+    next();
+  };
 
-      const parsed = schoolWaitlistSchema.safeParse(req.body);
-      if (!parsed.success) {
-        return res.status(400).json({
-          message: "Datos invalidos",
-          code: "invalid",
-          errors: parsed.error.flatten().fieldErrors,
-        });
-      }
-      const data = parsed.data;
+  app.post("/api/school-waitlist", perVisitor, prefilter, global, async (req, res) => {
+    try {
+      const data = res.locals.waitlist as SchoolWaitlistInput;
 
       const result = await forwardToSchool(buildSchoolPayload(data), opts);
       if (!result.ok) {
@@ -207,7 +236,7 @@ export function registerSchoolWaitlistRoutes(app: Express, opts: { retryDelayMs?
         {
           clientId: deriveClientIdFromRequest(req),
           userAgent: hasTrackingConsent(req) ? req.headers["user-agent"] : undefined,
-        },
+        }
       );
 
       return res.status(201).json({ success: true, refApplied: result.refApplied });

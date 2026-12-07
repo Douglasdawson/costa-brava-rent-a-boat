@@ -42,15 +42,17 @@ const VALID = {
   utmCampaign: "brand",
 };
 
-function makeApp() {
+function makeApp(limits: { visitorMax?: number; globalMax?: number } = {}) {
   const app = express();
   app.use(express.json());
-  registerSchoolWaitlistRoutes(app, { retryDelayMs: 0 });
+  registerSchoolWaitlistRoutes(app, { retryDelayMs: 0, ...limits });
   return app;
 }
 
 const reply = (status: number, body: unknown = {}) =>
-  Promise.resolve(new Response(JSON.stringify(body), { status, headers: { "Content-Type": "application/json" } }));
+  Promise.resolve(
+    new Response(JSON.stringify(body), { status, headers: { "Content-Type": "application/json" } })
+  );
 
 let fetchMock: ReturnType<typeof vi.fn>;
 beforeEach(() => {
@@ -86,7 +88,9 @@ describe("payload forwarded to the school", () => {
   });
 
   it("leaves out an empty phone and an empty ref instead of sending blanks", () => {
-    const payload = buildSchoolPayload(schoolWaitlistSchema.parse({ ...VALID, phone: "", ref: "" }));
+    const payload = buildSchoolPayload(
+      schoolWaitlistSchema.parse({ ...VALID, phone: "", ref: "" })
+    );
     expect(payload).not.toHaveProperty("phone");
     expect(payload).not.toHaveProperty("ref");
   });
@@ -113,7 +117,9 @@ describe("payload forwarded to the school", () => {
 
 describe("POST /api/school-waitlist", () => {
   it("forwards once, answers 201, tells whether the invite code applied, and emits the GA4 lead", async () => {
-    fetchMock.mockImplementation(() => reply(201, { ok: true, codigo: "ZZ99", refAplicado: false }));
+    fetchMock.mockImplementation(() =>
+      reply(201, { ok: true, codigo: "ZZ99", refAplicado: false })
+    );
     const res = await request(makeApp()).post("/api/school-waitlist").send(VALID);
 
     expect(res.status).toBe(201);
@@ -126,13 +132,23 @@ describe("POST /api/school-waitlist", () => {
     expect(url).toBe(`${SCHOOL}/api/waitlist`);
     expect(String(url)).not.toContain(new URL(ESCOLA_NAUTICA_DOMAIN).hostname);
     expect(init.method).toBe("POST");
-    expect(JSON.parse(init.body)).toMatchObject({ idioma: "ca", consent: true, source: "cbrb-hub", utmSource: "cbrb" });
+    expect(JSON.parse(init.body)).toMatchObject({
+      idioma: "ca",
+      consent: true,
+      source: "cbrb-hub",
+      utmSource: "cbrb",
+    });
     expect(init.headers).not.toHaveProperty("x-api-key");
 
     expect(mocks.ga4).toHaveBeenCalledTimes(1);
     const [event, params] = mocks.ga4.mock.calls[0];
     expect(event).toBe("generate_lead");
-    expect(params).toMatchObject({ source: "school_waitlist", language: "ca", utm_source: "google", has_ref: 1 });
+    expect(params).toMatchObject({
+      source: "school_waitlist",
+      language: "ca",
+      utm_source: "google",
+      has_ref: 1,
+    });
     // No personal data in analytics.
     const dump = JSON.stringify(params);
     expect(dump).not.toContain("marta");
@@ -166,14 +182,18 @@ describe("POST /api/school-waitlist", () => {
   });
 
   it("honeypot: answers as if it worked and forwards nothing", async () => {
-    const res = await request(makeApp()).post("/api/school-waitlist").send({ ...VALID, website: "http://spam.test" });
+    const res = await request(makeApp())
+      .post("/api/school-waitlist")
+      .send({ ...VALID, website: "http://spam.test" });
     expect(res.status).toBe(200);
     expect(fetchMock).not.toHaveBeenCalled();
     expect(mocks.ga4).not.toHaveBeenCalled();
   });
 
   it("retries once on a 5xx and succeeds", async () => {
-    fetchMock.mockImplementationOnce(() => reply(502)).mockImplementationOnce(() => reply(201, { ok: true, refAplicado: true }));
+    fetchMock
+      .mockImplementationOnce(() => reply(502))
+      .mockImplementationOnce(() => reply(201, { ok: true, refAplicado: true }));
     const res = await request(makeApp()).post("/api/school-waitlist").send(VALID);
     expect(res.status).toBe(201);
     expect(fetchMock).toHaveBeenCalledTimes(2);
@@ -189,7 +209,12 @@ describe("POST /api/school-waitlist", () => {
     expect(fetchMock).toHaveBeenCalledTimes(2);
     expect(mocks.error).toHaveBeenCalledTimes(1);
     const [, ctx] = mocks.error.mock.calls[0];
-    expect(ctx).toMatchObject({ reason: "unavailable", attempts: 2, email: "m***@example.com", language: "ca" });
+    expect(ctx).toMatchObject({
+      reason: "unavailable",
+      attempts: 2,
+      email: "m***@example.com",
+      language: "ca",
+    });
     expect(JSON.stringify(ctx)).not.toContain("marta@");
     expect(mocks.ga4).not.toHaveBeenCalled();
   });
@@ -228,5 +253,32 @@ describe("POST /api/school-waitlist", () => {
     const res = await request(app).post("/api/school-waitlist").send(VALID);
     expect(res.status).toBe(429);
     expect(res.body.code).toBe("too_many");
+  });
+
+  it("global cap protects the school's shared quota but only counts what is forwarded (junk and bots do not lock real leads out)", async () => {
+    fetchMock.mockImplementation(() => reply(201, { ok: true }));
+    const app = makeApp({ visitorMax: 100, globalMax: 2 });
+    for (let i = 0; i < 4; i++) {
+      expect(
+        (
+          await request(app)
+            .post("/api/school-waitlist")
+            .send({ ...VALID, consent: false })
+        ).status
+      ).toBe(400);
+      expect(
+        (
+          await request(app)
+            .post("/api/school-waitlist")
+            .send({ ...VALID, website: "x" })
+        ).status
+      ).toBe(200);
+    }
+    expect((await request(app).post("/api/school-waitlist").send(VALID)).status).toBe(201);
+    expect((await request(app).post("/api/school-waitlist").send(VALID)).status).toBe(201);
+    const blocked = await request(app).post("/api/school-waitlist").send(VALID);
+    expect(blocked.status).toBe(429);
+    expect(blocked.body.code).toBe("too_many");
+    expect(fetchMock).toHaveBeenCalledTimes(2);
   });
 });

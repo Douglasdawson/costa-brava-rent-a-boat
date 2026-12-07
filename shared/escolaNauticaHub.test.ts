@@ -1,5 +1,10 @@
 import { describe, it, expect } from "vitest";
-import { ESCOLA_NAUTICA_HUB_LANGS, escolaNauticaHubCopy, schoolHubJsonLd, type SchoolHubCopy } from "./escolaNauticaHub";
+import {
+  ESCOLA_NAUTICA_HUB_LANGS,
+  escolaNauticaHubCopy,
+  schoolHubJsonLd,
+  type SchoolHubCopy,
+} from "./escolaNauticaHub";
 import {
   SCHOOL_HUB_SLUGS,
   getSchoolHubPath,
@@ -13,13 +18,14 @@ import { SUPPORTED_LANGUAGES } from "./seoConstants";
 // La escuela NO esta autorizada: este copy no puede prometer lo que ella no controla (ver
 // escolaNauticaLinks.test.ts, de donde salen las mismas reglas).
 const HUB_LANGS = ["es", "ca", "en"] as const;
-const OTHER_LANGS = SUPPORTED_LANGUAGES.filter((l) => !(HUB_LANGS as readonly string[]).includes(l));
+const OTHER_LANGS = SUPPORTED_LANGUAGES.filter(l => !(HUB_LANGS as readonly string[]).includes(l));
 const BASE = "https://www.costabravarentaboat.com";
 
 function allStrings(value: unknown, out: string[] = []): string[] {
   if (typeof value === "string") out.push(value);
-  else if (Array.isArray(value)) value.forEach((v) => allStrings(v, out));
-  else if (value && typeof value === "object") Object.values(value).forEach((v) => allStrings(v, out));
+  else if (Array.isArray(value)) value.forEach(v => allStrings(v, out));
+  else if (value && typeof value === "object")
+    Object.values(value).forEach(v => allStrings(v, out));
   return out;
 }
 const textOf = (c: SchoolHubCopy): string => allStrings(c).join("\n");
@@ -59,8 +65,12 @@ describe("hub de la escuela: slugs y gate de idioma", () => {
   });
 
   it("el selector de idioma lleva al hub equivalente en es/ca/en y a la home en los demas", () => {
-    expect(switchLanguagePath("/es/escuela-nautica-blanes", "en")).toBe("/en/nautical-school-blanes");
-    expect(switchLanguagePath("/en/nautical-school-blanes", "ca")).toBe("/ca/escola-nautica-blanes");
+    expect(switchLanguagePath("/es/escuela-nautica-blanes", "en")).toBe(
+      "/en/nautical-school-blanes"
+    );
+    expect(switchLanguagePath("/en/nautical-school-blanes", "ca")).toBe(
+      "/ca/escola-nautica-blanes"
+    );
     expect(switchLanguagePath("/es/escuela-nautica-blanes", "de")).toBe("/de/");
   });
 });
@@ -78,20 +88,27 @@ describe("hub de la escuela: el copy no promete lo que la escuela no controla", 
   });
 
   it("no vende: ni cifra de precio ni imperativo de compra", () => {
-    const selling = /\d+\s*(€|eur)|€\s*\d|reserva (tu|la)|inscr[ií]b(ete|ase)|apúntate al curso|book (now|your)|sign up for|enrol now/i;
-    for (const lang of HUB_LANGS) expect(textOf(escolaNauticaHubCopy(lang)!).match(selling), lang).toBeNull();
+    const selling =
+      /\d+\s*(€|eur)|€\s*\d|reserva (tu|la)|inscr[ií]b(ete|ase)|apúntate al curso|book (now|your)|sign up for|enrol now/i;
+    for (const lang of HUB_LANGS)
+      expect(textOf(escolaNauticaHubCopy(lang)!).match(selling), lang).toBeNull();
   });
 
   it("no promete fecha de apertura (solo vale el 1 de octubre de 2026 del RD)", () => {
-    const fecha = /\b20(2[7-9]|[3-9]\d)\b|\b(enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre|gener|febrer|marc|maig|juny|juliol|agost|setembre|novembre|desembre|january|february|march|april|may|june|july|august|september|october|november|december)\b/i;
+    const fecha =
+      /\b20(2[7-9]|[3-9]\d)\b|\b(enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre|gener|febrer|marc|maig|juny|juliol|agost|setembre|novembre|desembre|january|february|march|april|may|june|july|august|september|october|november|december)\b/i;
     for (const lang of HUB_LANGS) {
-      const texto = textOf(escolaNauticaHubCopy(lang)!).replace(/1 de octubre de 2026|1 d'octubre del 2026|1 October 2026/gi, "");
+      const texto = textOf(escolaNauticaHubCopy(lang)!).replace(
+        /1 de octubre de 2026|1 d'octubre del 2026|1 October 2026/gi,
+        ""
+      );
       expect(texto.match(fecha), lang).toBeNull();
     }
   });
 
   it("dice, en el hero y en el bloque de estado, que la escuela todavia no esta autorizada", () => {
-    const noAutorizada = /no está autorizada|no està autoritzada|not authorised yet|awaiting authorisation|en trámite de autorización|en tràmit d'autorització/i;
+    const noAutorizada =
+      /no está autorizada|no està autoritzada|not authorised yet|awaiting authorisation|en trámite de autorización|en tràmit d'autorització/i;
     for (const lang of HUB_LANGS) {
       const c = escolaNauticaHubCopy(lang)!;
       expect(c.hero.subtitle, `${lang} hero`).toMatch(noAutorizada);
@@ -103,14 +120,17 @@ describe("hub de la escuela: el copy no promete lo que la escuela no controla", 
     for (const lang of HUB_LANGS) {
       const { hero, status } = escolaNauticaHubCopy(lang)!;
       expect(`${hero.subtitle} ${status.callout}`.toLowerCase(), lang).toMatch(
-        /no hay matrícula|no hi ha matrícula|no enrolment/,
+        /no hay matrícula|no hi ha matrícula|no enrolment/
       );
-      expect(status.callout.toLowerCase(), lang).toMatch(/lista de espera|llista d'espera|waiting list/);
+      expect(status.callout.toLowerCase(), lang).toMatch(
+        /lista de espera|llista d'espera|waiting list/
+      );
     }
   });
 
   it("nada de lo que hace la escuela va en presente", () => {
-    const presente = /\b(imparte|imparteix|teaches|expide|expedeix|issues|matricula a|ofrece|ofereix|offers|certifica|certifies|organiza|organitza|organises)\b/i;
+    const presente =
+      /\b(imparte|imparteix|teaches|expide|expedeix|issues|matricula a|ofrece|ofereix|offers|certifica|certifies|organiza|organitza|organises)\b/i;
     for (const lang of HUB_LANGS) {
       expect(textOf(escolaNauticaHubCopy(lang)!).match(presente), lang).toBeNull();
     }
@@ -146,9 +166,19 @@ describe("hub de la escuela: JSON-LD", () => {
   it("solo WebPage + FAQPage + BreadcrumbList, sin precio, oferta, rating ni organizacion educativa", () => {
     for (const lang of HUB_LANGS) {
       const nodes = schoolHubJsonLd(lang, BASE);
-      expect(nodes.map((n) => n["@type"]), lang).toEqual(["WebPage", "FAQPage", "BreadcrumbList"]);
+      expect(
+        nodes.map(n => n["@type"]),
+        lang
+      ).toEqual(["WebPage", "FAQPage", "BreadcrumbList"]);
       const dump = JSON.stringify(nodes);
-      for (const banned of ["offers", "price", "aggregateRating", "EducationalOrganization", "Service", "Course"]) {
+      for (const banned of [
+        "offers",
+        "price",
+        "aggregateRating",
+        "EducationalOrganization",
+        "Service",
+        "Course",
+      ]) {
         expect(dump, `${lang} ${banned}`).not.toContain(`"${banned}`);
       }
     }
@@ -162,7 +192,7 @@ describe("hub de la escuela: JSON-LD", () => {
         { mainEntity: Array<{ name: string }> },
         { itemListElement: Array<{ item: string }> },
       ];
-      expect(faq.mainEntity.map((q) => q.name)).toEqual(c.faq.map((f) => f.q));
+      expect(faq.mainEntity.map(q => q.name)).toEqual(c.faq.map(f => f.q));
       expect(web.url).toBe(`${BASE}${getSchoolHubPath(lang)}`);
       expect(crumbs.itemListElement[1].item).toBe(`${BASE}${getSchoolHubPath(lang)}`);
     }

@@ -21,7 +21,11 @@ import {
 import { useLanguage } from "@/hooks/use-language";
 import { cn } from "@/lib/utils";
 import { BASE_DOMAIN } from "@/utils/seo-config";
-import { escolaNauticaHubCopy, schoolHubJsonLd, ESCOLA_NAUTICA_HUB_LANGS } from "@shared/escolaNauticaHub";
+import {
+  escolaNauticaHubCopy,
+  schoolHubJsonLd,
+  ESCOLA_NAUTICA_HUB_LANGS,
+} from "@shared/escolaNauticaHub";
 import { SCHOOL_HUB_WAITLIST_ANCHOR } from "@shared/escolaNauticaLinks";
 import { getLocalizedPath, getSchoolHubPath, isSchoolHubLang } from "@shared/i18n-routes";
 import { HREFLANG_CODES } from "@shared/seoConstants";
@@ -43,7 +47,9 @@ export default function EscuelaNauticaBlanesPage() {
   // the anchor, so scroll to it here (CSS scroll-behavior already honours prefers-reduced-motion).
   useEffect(() => {
     if (window.location.hash === `#${SCHOOL_HUB_WAITLIST_ANCHOR}`) {
-      requestAnimationFrame(() => document.getElementById(SCHOOL_HUB_WAITLIST_ANCHOR)?.scrollIntoView());
+      requestAnimationFrame(() =>
+        document.getElementById(SCHOOL_HUB_WAITLIST_ANCHOR)?.scrollIntoView()
+      );
     }
   }, []);
 
@@ -53,10 +59,16 @@ export default function EscuelaNauticaBlanesPage() {
 
   // Explicit hreflang: the auto-generated one would advertise all 8 languages.
   const hreflang = [
-    ...ESCOLA_NAUTICA_HUB_LANGS.map(l => ({ lang: HREFLANG_CODES[l], url: `${BASE_DOMAIN}${getSchoolHubPath(l)}` })),
+    ...ESCOLA_NAUTICA_HUB_LANGS.map(l => ({
+      lang: HREFLANG_CODES[l],
+      url: `${BASE_DOMAIN}${getSchoolHubPath(l)}`,
+    })),
     { lang: "x-default", url: `${BASE_DOMAIN}${getSchoolHubPath("es")}` },
   ];
-  const jsonLd = { "@context": "https://schema.org", "@graph": schoolHubJsonLd(language, BASE_DOMAIN) };
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": schoolHubJsonLd(language, BASE_DOMAIN),
+  };
 
   return (
     <PageShell
@@ -71,7 +83,14 @@ export default function EscuelaNauticaBlanesPage() {
       }
     >
       {/* HERO: the status first (it is the first thing the subtitle says), one action, the licence's limits */}
-      <PageHero variant="navy" size="h1" title={c.hero.title} subtitle={c.hero.subtitle} facts={c.facts} next="background">
+      <PageHero
+        variant="navy"
+        size="h1"
+        title={c.hero.title}
+        subtitle={c.hero.subtitle}
+        facts={c.facts}
+        next="background"
+      >
         <div className="mt-8 flex justify-center">
           <NavyButton href={`#${SCHOOL_HUB_WAITLIST_ANCHOR}`} data-testid="cta-hero-school">
             {c.hero.cta}
@@ -86,7 +105,9 @@ export default function EscuelaNauticaBlanesPage() {
             {c.status.title}
           </h2>
           <Callout className="mt-6">{c.status.callout}</Callout>
-          <p className="mt-5 text-base leading-relaxed text-muted-foreground text-pretty sm:text-lg">{c.status.body}</p>
+          <p className="mt-5 text-base leading-relaxed text-muted-foreground text-pretty sm:text-lg">
+            {c.status.body}
+          </p>
         </Rise>
       </Sheet>
 
@@ -126,7 +147,9 @@ export default function EscuelaNauticaBlanesPage() {
             </h2>
           </Rise>
           <Rise>
-            <p className="text-base leading-relaxed text-muted-foreground text-pretty sm:text-lg">{c.allows.body}</p>
+            <p className="text-base leading-relaxed text-muted-foreground text-pretty sm:text-lg">
+              {c.allows.body}
+            </p>
             <Link
               href={getLocalizedPath("navigationLicense", language)}
               className={cn(PILL_LINK, "mt-6")}
@@ -160,7 +183,12 @@ export default function EscuelaNauticaBlanesPage() {
             <h2 id="school-form-title" className={H2}>
               {c.form.title}
             </h2>
-            <p className={cn("mt-5 max-w-md text-base leading-relaxed text-pretty sm:text-lg", ON_NAVY_SOFT)}>
+            <p
+              className={cn(
+                "mt-5 max-w-md text-base leading-relaxed text-pretty sm:text-lg",
+                ON_NAVY_SOFT
+              )}
+            >
               {c.form.intro}
             </p>
           </Rise>

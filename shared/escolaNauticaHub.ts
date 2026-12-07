@@ -49,7 +49,14 @@ export interface SchoolHubCopy {
     privacyLink: string;
     submit: string;
     submitting: string;
-    errors: { name: string; email: string; phone: string; consent: string; send: string; tooMany: string };
+    errors: {
+      name: string;
+      email: string;
+      phone: string;
+      consent: string;
+      send: string;
+      tooMany: string;
+    };
     whatsapp: string;
     success: { title: string; body: string; refNotApplied: string };
   };
@@ -57,7 +64,7 @@ export interface SchoolHubCopy {
 
 const COPY: Record<SchoolHubLang, SchoolHubCopy> = {
   es: {
-    seoTitle: "Escola Nàutica Blanes: lista de espera, Licencia de Navegación",
+    seoTitle: "Escola Nàutica Blanes: curso Licencia de Navegación, en trámite",
     seoDescription:
       "Escola Nàutica Blanes, de Costa Brava Rent a Boat, impartirá el curso de la Licencia de Navegación en Blanes. Aún sin autorización: lista de espera.",
     crumbHome: "Inicio",
@@ -77,7 +84,8 @@ const COPY: Record<SchoolHubLang, SchoolHubCopy> = {
     },
     course: {
       title: "Cómo será el curso",
-      intro: "Seis horas en un solo día, en el puerto de Blanes. Estos son los tres tramos, en este orden.",
+      intro:
+        "Seis horas en un solo día, en el puerto de Blanes. Estos son los tres tramos, en este orden.",
       steps: [
         {
           title: "Teoría (2 h)",
@@ -150,7 +158,7 @@ const COPY: Record<SchoolHubLang, SchoolHubCopy> = {
     form: {
       title: "Avísame cuando haya fecha",
       intro:
-        "Un solo correo, cuando la primera convocatoria esté confirmada. Si cambias de idea, escríbenos y borramos tus datos.",
+        "Te avisamos una sola vez, cuando la primera convocatoria esté confirmada. Si cambias de idea, escríbenos y borramos tus datos.",
       name: "Nombre y apellidos",
       email: "Correo electrónico",
       phone: "Teléfono",
@@ -172,7 +180,7 @@ const COPY: Record<SchoolHubLang, SchoolHubCopy> = {
       whatsapp: "Escribir por WhatsApp",
       success: {
         title: "Anotado. Te escribimos cuando haya fecha.",
-        body: "Te avisaremos por correo en cuanto la primera convocatoria tenga fecha. Si cambias de idea, escríbenos y borramos tus datos.",
+        body: "En unos minutos te llegará un correo de confirmación, con un enlace para crear tu cuenta y poder ver o borrar tus datos. El aviso con la fecha llegará una sola vez, cuando la primera convocatoria esté confirmada. Si cambias de idea, responde a ese correo y borramos tus datos.",
         refNotApplied:
           "El código de invitación no existe, así que no se ha aplicado. Pídeselo otra vez a quien te invitó.",
       },
@@ -180,7 +188,7 @@ const COPY: Record<SchoolHubLang, SchoolHubCopy> = {
   },
 
   ca: {
-    seoTitle: "Escola Nàutica Blanes: llista d'espera, Llicència de Navegació",
+    seoTitle: "Escola Nàutica Blanes: curs Llicència de Navegació, en tràmit",
     seoDescription:
       "Escola Nàutica Blanes, de Costa Brava Rent a Boat, impartirà el curs de la Llicència de Navegació al port de Blanes. Encara sense autorització: llista d'espera.",
     crumbHome: "Inici",
@@ -200,7 +208,8 @@ const COPY: Record<SchoolHubLang, SchoolHubCopy> = {
     },
     course: {
       title: "Com serà el curs",
-      intro: "Sis hores en un sol dia, al port de Blanes. Aquests són els tres trams, en aquest ordre.",
+      intro:
+        "Sis hores en un sol dia, al port de Blanes. Aquests són els tres trams, en aquest ordre.",
       steps: [
         {
           title: "Teoria (2 h)",
@@ -273,7 +282,7 @@ const COPY: Record<SchoolHubLang, SchoolHubCopy> = {
     form: {
       title: "Avisa'm quan hi hagi data",
       intro:
-        "Un sol correu, quan la primera convocatòria estigui confirmada. Si canvies d'idea, escriu-nos i esborrem les teves dades.",
+        "T'avisem una sola vegada, quan la primera convocatòria estigui confirmada. Si canvies d'idea, escriu-nos i esborrem les teves dades.",
       name: "Nom i cognoms",
       email: "Correu electrònic",
       phone: "Telèfon",
@@ -295,7 +304,7 @@ const COPY: Record<SchoolHubLang, SchoolHubCopy> = {
       whatsapp: "Escriure per WhatsApp",
       success: {
         title: "Anotat. T'escrivim quan hi hagi data.",
-        body: "T'avisarem per correu quan la primera convocatòria tingui data. Si canvies d'idea, escriu-nos i esborrem les teves dades.",
+        body: "D'aquí a uns minuts rebràs un correu de confirmació, amb un enllaç per crear el teu compte i poder veure o esborrar les teves dades. L'avís amb la data arribarà una sola vegada, quan la primera convocatòria estigui confirmada. Si canvies d'idea, respon a aquest correu i esborrem les teves dades.",
         refNotApplied:
           "El codi d'invitació no existeix, així que no s'ha aplicat. Demana'l una altra vegada a qui t'ha convidat.",
       },
@@ -303,7 +312,7 @@ const COPY: Record<SchoolHubLang, SchoolHubCopy> = {
   },
 
   en: {
-    seoTitle: "Escola Nàutica Blanes: waiting list, Navigation Licence course",
+    seoTitle: "Escola Nàutica Blanes: Navigation Licence course, not yet open",
     seoDescription:
       "Escola Nàutica Blanes, from Costa Brava Rent a Boat, will teach the Navigation Licence course in Blanes harbour. Not yet authorised: join the waiting list.",
     crumbHome: "Home",
@@ -323,7 +332,8 @@ const COPY: Record<SchoolHubLang, SchoolHubCopy> = {
     },
     course: {
       title: "What the course will be like",
-      intro: "Six hours in a single day, in Blanes harbour. These are the three parts, in this order.",
+      intro:
+        "Six hours in a single day, in Blanes harbour. These are the three parts, in this order.",
       steps: [
         {
           title: "Theory (2 h)",
@@ -342,7 +352,10 @@ const COPY: Record<SchoolHubLang, SchoolHubCopy> = {
     requirements: {
       title: "What you need",
       items: [
-        { title: "18 years old", desc: "Or 16 and 17 with written consent from a parent or guardian." },
+        {
+          title: "18 years old",
+          desc: "Or 16 and 17 with written consent from a parent or guardian.",
+        },
         {
           title: "Medical certificate",
           desc: "From a driver's medical centre, the same type of centre where a driving licence is renewed. The student pays for it and it is valid for two years.",
@@ -396,7 +409,7 @@ const COPY: Record<SchoolHubLang, SchoolHubCopy> = {
     form: {
       title: "Let me know when there is a date",
       intro:
-        "One single email, once the first course date is confirmed. If you change your mind, write to us and we delete your data.",
+        "We will let you know once, when the first course date is confirmed. If you change your mind, write to us and we delete your data.",
       name: "Full name",
       email: "Email",
       phone: "Phone",
@@ -418,7 +431,7 @@ const COPY: Record<SchoolHubLang, SchoolHubCopy> = {
       whatsapp: "Message us on WhatsApp",
       success: {
         title: "Noted. We will write to you when there is a date.",
-        body: "We will email you as soon as the first course has a date. If you change your mind, write to us and we delete your data.",
+        body: "A confirmation email will reach you in a few minutes, with a link to create your account and view or delete your data. The notice with the date will come only once, when the first course is confirmed. If you change your mind, reply to that email and we delete your data.",
         refNotApplied:
           "The invitation code does not exist, so it was not applied. Ask the person who invited you for it again.",
       },
@@ -439,7 +452,10 @@ export function escolaNauticaHubCopy(lang: string): SchoolHubCopy | null {
  * price or aggregateRating (the school sells nothing yet) and no EducationalOrganization (that would
  * assert a school that is not authorised). Used by the SSR injector AND by the page.
  */
-export function schoolHubJsonLd(lang: SchoolHubLang, baseUrl: string): Array<Record<string, unknown>> {
+export function schoolHubJsonLd(
+  lang: SchoolHubLang,
+  baseUrl: string
+): Array<Record<string, unknown>> {
   const c = COPY[lang];
   const url = `${baseUrl}${getSchoolHubPath(lang)}`;
   return [
@@ -454,7 +470,7 @@ export function schoolHubJsonLd(lang: SchoolHubLang, baseUrl: string): Array<Rec
     {
       "@type": "FAQPage",
       "@id": `${url}#faq`,
-      mainEntity: c.faq.map((f) => ({
+      mainEntity: c.faq.map(f => ({
         "@type": "Question",
         name: f.q,
         acceptedAnswer: { "@type": "Answer", text: f.a },

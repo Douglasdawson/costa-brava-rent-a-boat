@@ -3,6 +3,7 @@ import { readFileSync, readdirSync, existsSync } from "node:fs";
 import { join } from "node:path";
 import { CORE_FACTS } from "./aiCitationFacts";
 import { POST_ERA_META } from "./postEraMeta";
+import { ESCOLA_NAUTICA_HUB_LANGS, escolaNauticaHubCopy } from "./escolaNauticaHub";
 import { SEO_CONFIGS } from "../client/src/utils/seo-config";
 import { es } from "../client/src/i18n/es";
 import { en } from "../client/src/i18n/en";
@@ -112,6 +113,19 @@ describe("forbidden claims: blog seeds", () => {
     it(f, () => {
       const text = readFileSync(join(seedDir, f), "utf8");
       expect(violations(text, [...RULES, ...PRIVATE_EXCURSION_WRONG])).toEqual([]);
+    });
+  }
+});
+
+describe("forbidden claims: school hub copy (es/ca/en)", () => {
+  for (const lang of ESCOLA_NAUTICA_HUB_LANGS) {
+    it(lang, () => {
+      const strings: Array<{ path: string; text: string }> = [];
+      collectStrings(escolaNauticaHubCopy(lang), lang, strings);
+      const bad = strings
+        .filter((s) => violations(s.text, [...RULES, ...ONE_DAY_COURSE]).length > 0)
+        .map((s) => `${s.path}: ${violations(s.text, [...RULES, ...ONE_DAY_COURSE]).join(",")}`);
+      expect(bad).toEqual([]);
     });
   }
 });

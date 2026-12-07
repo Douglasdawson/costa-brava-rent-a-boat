@@ -2,6 +2,7 @@ import type { IStorage } from "../storage";
 import { escolaNauticaUrl } from "../../shared/escolaNauticaLinks";
 import type { InsertBlogPost } from "@shared/schema";
 import { logger } from "../lib/logger";
+import { schoolBlogPosts } from "./blogSchoolSeed";
 
 interface BlogPostSeed extends InsertBlogPost {
   /** Override publishedAt after creation */
@@ -5527,6 +5528,9 @@ Desde 95 € la sesión de 30 minutos. La de 60 minutos cuesta 165 €. Hay una 
 Casi nada. El motor es eléctrico y el eFoil es prácticamente silencioso.
 `,
   },
+
+  // ===== 2026-12: the six guides of the sister school, moved here (see blogSchoolSeed.ts) =====
+  ...schoolBlogPosts,
 ];
 
 // Exported so ad-hoc scripts can create/update individual posts via the admin

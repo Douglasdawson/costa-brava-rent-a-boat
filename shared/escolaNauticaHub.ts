@@ -23,6 +23,7 @@
 import { SCHOOL_MAILBOX } from "./escolaNauticaLinks";
 import { SCHOOL_PROGRAM, type SchoolProgramCopy } from "./escolaNauticaHubProgram";
 import { getSchoolHubPath, type SchoolHubLang } from "./i18n-routes";
+import { SCHOOL_HUB_LASTMOD } from "./seoLastmod";
 
 export interface SchoolHubCopy {
   seoTitle: string;
@@ -81,7 +82,7 @@ export interface SchoolHubCopy {
 
 const RAW_COPY: Record<SchoolHubLang, SchoolHubCopy> = {
   es: {
-    seoTitle: "Escola Nàutica Blanes: escuela náutica y Licencia de Navegación",
+    seoTitle: "Escola Nàutica Blanes: curso del titulín y Licencia de Navegación",
     seoDescription:
       "Escola Nàutica Blanes, escuela náutica de Costa Brava Rent a Boat, impartirá el curso de Licencia de Navegación en Blanes. Aún sin autorizar: lista de espera.",
     crumbHome: "Inicio",
@@ -565,7 +566,7 @@ const RAW_COPY: Record<SchoolHubLang, SchoolHubCopy> = {
   },
 
   en: {
-    seoTitle: "Escola Nàutica Blanes: nautical school and Navigation Licence",
+    seoTitle: "Escola Nàutica Blanes: boating licence course in Blanes",
     seoDescription:
       "Escola Nàutica Blanes, from Costa Brava Rent a Boat, will teach the Navigation Licence course in Blanes harbour. Not yet authorised: join the waiting list.",
     crumbHome: "Home",
@@ -849,6 +850,13 @@ export function schoolHubJsonLd(
       name: c.seoTitle,
       description: c.seoDescription,
       inLanguage: lang,
+      // Still only a WebPage (no Course/Service/Offer/EducationalOrganization: the school is not
+      // authorised): these properties tie the page to the site, the company and its breadcrumb.
+      isPartOf: { "@id": `${baseUrl}/#website` },
+      publisher: { "@id": `${baseUrl}/#organization` },
+      breadcrumb: { "@id": `${url}#breadcrumb` },
+      dateModified: SCHOOL_HUB_LASTMOD,
+      mentions: [{ "@type": "Place", name: "Puerto de Blanes" }],
     },
     {
       "@type": "FAQPage",

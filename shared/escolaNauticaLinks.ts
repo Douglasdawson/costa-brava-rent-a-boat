@@ -25,6 +25,8 @@
 
 import { getSchoolHubPath } from "./i18n-routes";
 
+const BASE_DOMAIN = "https://www.costabravarentaboat.com";
+
 /** Sin www: su canonical es el apex, y el www responde 200 sin redirigir. */
 export const ESCOLA_NAUTICA_DOMAIN = "https://escolanauticablanes.com";
 
@@ -47,18 +49,6 @@ export function escolaNauticaHubLinks(lang: string): { url: string; waitlistUrl:
   const url = getSchoolHubPath(lang);
   return url ? { url, waitlistUrl: `${url}#${SCHOOL_HUB_WAITLIST_ANCHOR}` } : null;
 }
-
-/**
- * Anclas verificadas de su home (13-sep-2026), por si hiciera falta un deep-link:
- * #el-dia, #la-flota, #limites, #preguntas, #lista-de-espera, #contenido.
- * Hoy solo se enlaza la raíz. Cuando haga falta la segunda, el parámetro `anchor` tiene que
- * poner el "?" ANTES del "#", o los UTM se pierden dentro del fragmento.
- */
-const ESCOLA_NAUTICA_PATH: Record<string, string> = {
-  es: "/",
-  ca: "/ca",
-  en: "/en",
-};
 
 /** Superficie desde la que sale el enlace. Se lee en su GA4 como utm_campaign. */
 export type EscolaNauticaSurface =
@@ -120,20 +110,18 @@ const COPY: Record<string, Omit<EscolaNauticaHandoff, "url" | "waitlistUrl">> = 
 };
 
 /**
- * URL absoluta con atribución. Separada del handoff porque los ficheros estáticos (llms.txt)
- * no pueden llamar a una función y su test compara contra esta.
- * `utm_content` lleva el idioma para poder decidir con datos si el inglés merece seguir.
+ * Destino del enlace a la escuela desde cualquier superficie. Tras el giro del dominio (7-dic-2026) la web de la
+ * escuela da 301 a su hub dentro de este sitio, asi que se enlaza el hub DIRECTO: sin salto, sin UTM (es un enlace
+ * interno) y con la autoridad del enlace en nuestro dominio. Los ficheros estaticos (llms.txt) no pueden llamar a
+ * una funcion y su test compara contra esta; por eso es una URL absoluta.
  */
 export function escolaNauticaUrl(
   lang: string,
-  surface: EscolaNauticaSurface,
+  _surface: EscolaNauticaSurface,
   anchor?: string
 ): string {
-  const utm = `utm_source=cbrb&utm_medium=referral&utm_campaign=${surface}&utm_content=${lang}`;
-  // Cada idioma a su versión. El castellano vive en la raíz (sin prefijo) y los otros dos
-  // bajo el suyo; un idioma que no esté gateado nunca llega aquí, pero si llegara cae en la
-  // raíz, que es la única que existe seguro.
-  return `${ESCOLA_NAUTICA_DOMAIN}${ESCOLA_NAUTICA_PATH[lang] ?? "/"}?${utm}${anchor ? `#${anchor}` : ""}`;
+  const hub = getSchoolHubPath(lang) ?? getSchoolHubPath("es");
+  return `${BASE_DOMAIN}${hub}${anchor ? `#${anchor}` : ""}`;
 }
 
 /**

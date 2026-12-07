@@ -161,7 +161,7 @@ describe("POST /api/school-waitlist", () => {
 
     expect(mocks.ga4).toHaveBeenCalledTimes(1);
     const [event, params] = mocks.ga4.mock.calls[0];
-    expect(event).toBe("generate_lead");
+    expect(event).toBe("school_waitlist_signup");
     expect(params).toMatchObject({
       source: "school_waitlist",
       language: "ca",

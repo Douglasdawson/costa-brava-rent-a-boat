@@ -239,8 +239,10 @@ export function registerSchoolWaitlistRoutes(
 
       // Server-side GA4 lead. The browser sends no event of its own (it would count twice). No name,
       // e-mail or phone in the params; without cookie consent the client id is a throwaway.
+      // Own event name (not generate_lead): the school sells nothing yet and admin-ads.ts counts
+      // generate_lead as Meta rental leads, so a waitlist signup must not inflate the rental cost per lead.
       void sendGA4Event(
-        "generate_lead",
+        "school_waitlist_signup",
         {
           source: "school_waitlist",
           language: data.language,

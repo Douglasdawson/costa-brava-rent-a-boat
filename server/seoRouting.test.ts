@@ -224,6 +224,7 @@ describe("301 in one hop", () => {
     // (d) bare landings -> /es/
     ["/alquiler-barco-con-patron", CAPTAINED_ES],
     ["/licencia-navegacion-titulin", getLocalizedPath("navigationLicense", "es")],
+    ["/escuela-nautica-blanes", "/es/escuela-nautica-blanes"], // school hub: outside ROUTE_SLUGS
     ["/alquiler-barcos-tossa-de-mar", getLocalizedPath("locationTossa", "es")],
     // legacy rows that used to chain through a retired boat page
     ["/barco/mingolla-brava-19", "/es/barco/mingolla-brava-19"],

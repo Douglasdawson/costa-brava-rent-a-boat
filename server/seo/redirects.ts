@@ -4,7 +4,7 @@ import { db } from "../db";
 import { seoRedirects } from "../../shared/schema";
 import { eq, sql } from "drizzle-orm";
 import { logger } from "../lib/logger";
-import { getLocalizedPath, isValidLang, resolveSlug, ROUTE_SLUGS } from "../../shared/i18n-routes";
+import { getLocalizedPath, getSchoolHubPath, isValidLang, resolveSlug, ROUTE_SLUGS, SCHOOL_HUB_SLUGS } from "../../shared/i18n-routes";
 import type { PageKey } from "../../shared/i18n-routes";
 import { SUPPORTED_LANGUAGES } from "../../shared/seoConstants";
 import type { LangCode } from "../../shared/seoConstants";
@@ -140,6 +140,9 @@ const BARE_LANDING_REDIRECTS: Record<string, string> = (() => {
     if (BARE_LANDING_EXCLUDED.has(key)) continue;
     out[`/${slugs.es}`] = getLocalizedPath(key as PageKey, "es");
   }
+  // The school hub lives outside ROUTE_SLUGS (es/ca/en only), so the loop above misses it: without
+  // this the bare slug answered 200 with a self-canonical, a second indexable URL for the ES page.
+  out[`/${SCHOOL_HUB_SLUGS.es}`] = getSchoolHubPath("es") as string;
   return out;
 })();
 

@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { motion, useReducedMotion, type Variants } from "motion/react";
 import { eraCopy, isLicenseFreeEraActive } from "@shared/constants";
-import { Phone, Mail, MapPin, Clock, Lock } from "lucide-react";
+import { Phone, Mail, MapPin, Clock, Lock, ArrowUpRight } from "lucide-react";
 import LogoCostaBravaFooter from "@/components/icons/LogoCostaBravaFooter";
 import { SiWhatsapp, SiInstagram, SiFacebook, SiTiktok } from "@/components/icons/BrandIcons";
 import { useTranslations } from "@/lib/translations";
@@ -17,6 +17,8 @@ import { isValidEmail } from "@/utils/booking-validation";
 import { openWhatsApp } from "@/utils/whatsapp";
 
 const ring = "focus-visible:ring-2 focus-visible:ring-cta focus-visible:outline-none";
+// Column heading and links share one compact size (12.5px rendered: the site-wide 1px cut is already in the calc).
+const colText = "text-[length:calc(13.5px_-_var(--fs-cut))]";
 const container: Variants = {
   hidden: {},
   visible: { transition: { staggerChildren: 0.08, delayChildren: 0.05 } },
@@ -140,14 +142,14 @@ export default function Footer() {
 
   const columns = [
     { title: t.footer.information, links: infoLinks, cls: "", list: "" },
-    // Mobile: information and services side by side, the town list full width in two columns.
+    // Phone: information and services side by side, the town list full width in two columns.
     {
       title: t.footer.locationsHeading,
       links: locationLinks,
-      cls: "max-lg:order-3 max-lg:col-span-2",
-      list: "max-lg:columns-2 max-lg:gap-x-6 [&>li]:break-inside-avoid",
+      cls: "max-sm:order-3 max-sm:col-span-2",
+      list: "max-sm:block max-sm:columns-2 max-sm:gap-x-6 [&>li]:break-inside-avoid max-sm:[&>li]:mb-1",
     },
-    { title: t.footer.services, links: serviceLinks, cls: "max-lg:order-2", list: "" },
+    { title: t.footer.services, links: serviceLinks, cls: "max-sm:order-2", list: "" },
   ];
 
   const legalLinks: FooterLink[] = [
@@ -304,7 +306,7 @@ export default function Footer() {
         </motion.div>
 
         {/* Link columns + contact */}
-        <div className="mt-10 grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-4 lg:gap-x-12">
+        <div className="mt-10 grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 lg:grid-cols-5">
           {columns.map(col => (
             <motion.nav
               key={col.title}
@@ -312,14 +314,14 @@ export default function Footer() {
               aria-label={col.title}
               className={`min-w-0 ${col.cls}`}
             >
-              <h3 className="mb-4 text-sm font-semibold text-primary-foreground/60">{col.title}</h3>
-              <ul className={`space-y-1 ${col.list}`}>
+              <h3 className={`${colText} font-medium leading-6 text-primary-foreground`}>{col.title}</h3>
+              <ul className={`mt-2.5 flex flex-col gap-1 ${col.list}`}>
                 {col.links.map(l => (
                   <li key={`${l.to ?? l.href}-${l.label}`}>
                     <a
                       href={linkHref(l)}
                       data-testid={l.testId}
-                      className={`group/fl relative inline-flex items-center py-1 pointer-coarse:min-h-11 rounded-sm text-[length:calc(15px_-_var(--fs-cut))] font-medium leading-snug text-primary-foreground/85 transition-colors after:absolute after:inset-x-0 after:bottom-0.5 after:h-px after:origin-left after:scale-x-0 after:bg-current after:transition-transform after:duration-300 [@media(hover:hover)]:hover:text-primary-foreground [@media(hover:hover)]:hover:after:scale-x-100 ${ring}`}
+                      className={`block rounded-sm ${colText} leading-5 text-primary-foreground/65 transition-colors pointer-coarse:flex pointer-coarse:min-h-11 pointer-coarse:items-center [@media(hover:hover)]:hover:text-primary-foreground ${ring}`}
                     >
                       {l.label}
                     </a>
@@ -329,11 +331,9 @@ export default function Footer() {
             </motion.nav>
           ))}
 
-          <motion.div variants={rise} className="col-span-2 min-w-0 max-lg:order-4 lg:col-span-1">
-            <h3 className="mb-4 text-sm font-semibold text-primary-foreground/60">
-              {t.footer.contact}
-            </h3>
-            <div className="space-y-5">
+          <motion.div variants={rise} className="col-span-2 min-w-0 max-sm:order-4 sm:col-span-3 lg:col-span-2">
+            <h3 className={`${colText} font-medium leading-6 text-primary-foreground`}>{t.footer.contact}</h3>
+            <div className="mt-2.5 space-y-5">
               <div>
                 <a
                   href="tel:+34611500372"
@@ -389,6 +389,10 @@ export default function Footer() {
                     aria-label={`${t.a11y.viewOnMap}: Puerto de Blanes`}
                   >
                     {t.footer.location}
+                    <ArrowUpRight
+                      className="ml-1 inline size-3 align-[-1px] opacity-60"
+                      aria-hidden="true"
+                    />
                   </a>
                   <p className="text-xs text-primary-foreground/60 mt-0.5">
                     {BUSINESS_ADDRESS_FORMATTED}

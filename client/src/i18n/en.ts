@@ -5422,14 +5422,17 @@ export const en: Translations = {
     compare: [
       {
         title: "Rent by the hour",
+        lead: "A few outings a year",
         text: "You pay only when you go out and commit to nothing. It is the best option if you sail a few times a year, and we keep renting as always.",
       },
       {
         title: "Become a club member",
+        lead: "Regular outings",
         text: "A fixed fee and an allowance of outings on a boat moored in Blanes, with no mooring or maintenance to look after. It makes sense if you want to go out regularly during the season.",
       },
       {
         title: "Buy a boat",
+        lead: "Sailing a great deal",
         text: "It is yours whenever you want, but you take on mooring, insurance, maintenance and the value it loses every year. It pays off if you sail a great deal.",
       },
     ],

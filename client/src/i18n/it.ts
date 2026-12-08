@@ -5386,14 +5386,17 @@ export const it: Translations = {
     compare: [
       {
         title: "Noleggiare a ore",
+        lead: "Poche uscite all'anno",
         text: "Paghi solo quando esci e non ti impegni a niente. È la scelta migliore se navighi poche volte all'anno, e continuiamo a noleggiare come sempre.",
       },
       {
         title: "Essere socio del club",
+        lead: "Uscire con regolarità",
         text: "Quota fissa e un numero di uscite su una barca ormeggiata a Blanes, senza ormeggio né manutenzione a tuo carico. Ha senso se vuoi uscire con regolarità durante la stagione.",
       },
       {
         title: "Comprare una barca",
+        lead: "Navigare moltissimo",
         text: "È tua quando vuoi, ma ti accolli ormeggio, assicurazione, manutenzione e il valore che perde ogni anno. Conviene se navighi moltissimo.",
       },
     ],

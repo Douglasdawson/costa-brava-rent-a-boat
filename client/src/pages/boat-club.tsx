@@ -288,15 +288,29 @@ export default function BoatClubPage() {
             <p className="mx-auto mt-3 max-w-2xl text-center text-muted-foreground text-pretty">
               {s.compareIntro}
             </p>
-            <div className="mt-6 grid gap-1 sm:mt-8 md:grid-cols-3 md:gap-4">
+            {/* One bordered card per option: header (title + the one-line answer) over a rule, then the explanation.
+                From md the two rows are a subgrid, so the rules line up across the three cards. */}
+            <div className="mt-6 grid gap-3 sm:mt-8 md:grid-cols-3 md:grid-rows-[auto_1fr] md:gap-x-4 md:gap-y-0">
               {s.compare.map((c, i) => (
-                <div
+                <article
                   key={c.title}
-                  className={`rounded-2xl p-5 md:p-6 ${i === CLUB_COLUMN ? "bg-primary/[0.06] dark:bg-primary/20" : ""}`}
+                  aria-label={c.title}
+                  className={`flex min-w-0 flex-col rounded-[24px] border border-border p-5 sm:p-6 md:row-span-2 md:grid md:grid-rows-subgrid ${
+                    i === CLUB_COLUMN ? "bg-primary/[0.06] dark:bg-primary/20" : "bg-background"
+                  }`}
                 >
-                  <h3 className="font-heading text-lg font-semibold text-foreground">{c.title}</h3>
-                  <p className="mt-2 leading-relaxed text-muted-foreground text-pretty">{c.text}</p>
-                </div>
+                  <header className="border-b border-border pb-5">
+                    <h3 className="flex min-h-6 items-center text-[length:calc(18px_-_var(--fs-cut))] font-medium text-foreground">
+                      {c.title}
+                    </h3>
+                    <p className="mt-3 font-heading text-[length:calc(28px_-_var(--fs-cut))] font-semibold leading-[1.1] text-foreground text-balance">
+                      {c.lead}
+                    </p>
+                  </header>
+                  <p className="pt-4 text-[length:calc(14px_-_var(--fs-cut))] leading-5 text-muted-foreground text-pretty">
+                    {c.text}
+                  </p>
+                </article>
               ))}
             </div>
 
@@ -344,13 +358,13 @@ export default function BoatClubPage() {
           aria-labelledby="bc-faq-title"
         >
           <div className="mx-auto max-w-5xl">
-            <h2 id="bc-faq-title" className={H2}>
+            <h2 id="bc-faq-title" className={H2.replace("text-center", "text-left")}>
               {s.faqTitle}
             </h2>
             <div className="mt-6 grid items-start gap-x-12 border-t border-border sm:mt-8 lg:grid-cols-2">
               {s.faq.map(f => (
                 <details key={f.q} className="group border-b border-border">
-                  <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 py-3 font-heading font-semibold text-foreground [&::-webkit-details-marker]:hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cta focus-visible:ring-offset-2 rounded">
+                  <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 py-3 font-heading text-[length:calc(14px_-_var(--fs-cut))] font-semibold text-foreground [&::-webkit-details-marker]:hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cta focus-visible:ring-offset-2 rounded">
                     {f.q}
                     <ChevronDown
                       className="h-5 w-5 flex-shrink-0 text-muted-foreground transition-transform group-open:rotate-180 motion-reduce:transition-none"

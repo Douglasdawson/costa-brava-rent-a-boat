@@ -3401,7 +3401,7 @@ export interface Translations {
     };
     compareTitle: string;
     compareIntro: string;
-    compare: { title: string; text: string }[];
+    compare: { title: string; lead: string; text: string }[];
     requirementsTitle: string;
     requirements: string[];
     faqTitle: string;

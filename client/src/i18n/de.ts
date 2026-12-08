@@ -5395,17 +5395,17 @@ export const de: Translations = {
     compare: [
       {
         title: "Stundenweise mieten",
-        lead: "Wenige Ausfahrten im Jahr",
+        lead: "Wenige Ausfahrten im Jahr?",
         text: "Sie zahlen nur, wenn Sie fahren, und binden sich an nichts. Das ist das Beste, wenn Sie nur wenige Male im Jahr fahren, und wir vermieten weiterhin wie gewohnt.",
       },
       {
         title: "Clubmitglied werden",
-        lead: "Regelmäßige Ausfahrten",
+        lead: "Regelmäßige Ausfahrten?",
         text: "Fester Beitrag und ein Kontingent an Ausfahrten auf einem Boot am Liegeplatz in Blanes, ohne Liegeplatz und Wartung auf eigene Kosten. Es lohnt sich, wenn Sie während der Saison regelmäßig fahren möchten.",
       },
       {
         title: "Ein Boot kaufen",
-        lead: "Sehr viel fahren",
+        lead: "Sehr viel fahren?",
         text: "Es gehört Ihnen, wann immer Sie wollen, aber Sie tragen Liegeplatz, Versicherung, Wartung und den Wertverlust jedes Jahr. Es lohnt sich, wenn Sie sehr viel fahren.",
       },
     ],

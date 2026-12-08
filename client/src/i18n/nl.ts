@@ -5391,17 +5391,17 @@ export const nl: Translations = {
     compare: [
       {
         title: "Per uur huren",
-        lead: "Een paar tochten per jaar",
+        lead: "Een paar tochten per jaar?",
         text: "Je betaalt alleen als je vaart en je zit nergens aan vast. Het beste als je een paar keer per jaar vaart, en we blijven verhuren zoals altijd.",
       },
       {
         title: "Lid worden van de club",
-        lead: "Regelmatig varen",
+        lead: "Regelmatig varen?",
         text: "Vaste bijdrage en een aantal tochten op een boot aan de steiger in Blanes, zonder ligplaats of onderhoud voor jouw rekening. Het loont als je tijdens het seizoen regelmatig wilt uitvaren.",
       },
       {
         title: "Een boot kopen",
-        lead: "Heel veel varen",
+        lead: "Heel veel varen?",
         text: "Hij is van jou wanneer je wilt, maar ligplaats, verzekering, onderhoud en de waarde die hij elk jaar verliest zijn voor jouw rekening. Het loont als je ontzettend veel vaart.",
       },
     ],

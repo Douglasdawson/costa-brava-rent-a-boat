@@ -5377,17 +5377,17 @@ export const ca: Translations = {
     compare: [
       {
         title: "Llogar per hores",
-        lead: "Poques sortides a l'any",
+        lead: "Poques sortides a l'any?",
         text: "Pagues només quan surts i no et compromets a res. És el millor si navegues poques vegades a l'any, i continuem llogant com sempre.",
       },
       {
         title: "Ser soci del club",
-        lead: "Sortir amb regularitat",
+        lead: "Sortir amb regularitat?",
         text: "Quota fixa i un cupo de sortides en un vaixell amarrat a Blanes, sense amarratge ni manteniment a càrrec teu. Té sentit si vols sortir amb regularitat durant la temporada.",
       },
       {
         title: "Comprar un vaixell",
-        lead: "Navegar moltíssim",
+        lead: "Navegar moltíssim?",
         text: "És teu quan vulguis, però assumeixes amarratge, assegurança, manteniment i el valor que perd cada any. Compensa si navegues moltíssim.",
       },
     ],

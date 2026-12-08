@@ -283,22 +283,22 @@ export default function BoatClubPage() {
             </p>
             {/* One bordered card per option: header (title + the one-line answer) over a rule, then the explanation.
                 From md the two rows are a subgrid, so the rules line up across the three cards. */}
-            <div className="mt-6 grid gap-3 sm:mt-8 md:grid-cols-3 md:grid-rows-[auto_1fr] md:gap-x-4 md:gap-y-0">
+            <div className="mt-6 grid gap-3 sm:mt-8 md:grid-cols-3 md:grid-rows-[auto_auto_1fr] md:gap-x-4 md:gap-y-0">
               {s.compare.map((c, i) => (
                 <article
                   key={c.title}
                   aria-label={c.title}
-                  className={`flex min-w-0 flex-col rounded-[24px] border border-border p-5 sm:p-6 md:row-span-2 md:grid md:grid-rows-subgrid ${
+                  className={`flex min-w-0 flex-col rounded-[24px] border border-border p-5 sm:p-6 md:row-span-3 md:grid md:grid-rows-subgrid ${
                     i === CLUB_COLUMN ? "bg-primary/[0.06] dark:bg-primary/20" : "bg-background"
                   }`}
                 >
-                  <header className="border-b border-border pb-5">
-                    <h3 className="flex min-h-6 items-center text-[length:calc(18px_-_var(--fs-cut))] font-medium text-foreground">
-                      {c.title}
-                    </h3>
-                    <p className="mt-3 font-heading text-[length:calc(28px_-_var(--fs-cut))] font-semibold leading-[1.1] text-foreground text-balance">
+                  <header className="contents">
+                    <p className="font-heading text-[length:calc(28px_-_var(--fs-cut))] font-semibold leading-[1.1] text-foreground text-balance">
                       {c.lead}
                     </p>
+                    <h3 className="mt-3 flex min-h-6 items-center border-b border-border pb-5 text-[length:calc(18px_-_var(--fs-cut))] font-medium text-foreground">
+                      {c.title}
+                    </h3>
                   </header>
                   <p className="pt-4 text-[length:calc(14px_-_var(--fs-cut))] leading-5 text-muted-foreground text-pretty">
                     {c.text}

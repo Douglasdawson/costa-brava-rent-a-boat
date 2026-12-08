@@ -5393,17 +5393,17 @@ export const fr: Translations = {
     compare: [
       {
         title: "Louer à l'heure",
-        lead: "Peu de sorties par an",
+        lead: "Peu de sorties par an ?",
         text: "Vous ne payez que lorsque vous sortez et ne vous engagez à rien. C'est idéal si vous naviguez peu dans l'année, et nous continuons à louer comme toujours.",
       },
       {
         title: "Devenir membre du club",
-        lead: "Des sorties régulières",
+        lead: "Des sorties régulières ?",
         text: "Cotisation fixe et quota de sorties sur un bateau amarré à Blanes, sans amarrage ni entretien à votre charge. C'est pertinent si vous voulez sortir régulièrement pendant la saison.",
       },
       {
         title: "Acheter un bateau",
-        lead: "Naviguer énormément",
+        lead: "Naviguer énormément ?",
         text: "Il est à vous quand vous voulez, mais vous assumez l'amarrage, l'assurance, l'entretien et la valeur qu'il perd chaque année. Cela vaut le coup si vous naviguez énormément.",
       },
     ],

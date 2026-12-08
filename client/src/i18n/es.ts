@@ -6637,17 +6637,17 @@ export const es: Translations = {
     compare: [
       {
         title: "Alquilar por horas",
-        lead: "Pocas salidas al año",
+        lead: "¿Pocas salidas al año?",
         text: "Pagas solo cuando sales y no te comprometes a nada. Es lo mejor si navegas pocas veces al año, y seguimos alquilando como siempre.",
       },
       {
         title: "Ser socio del club",
-        lead: "Salir con regularidad",
+        lead: "¿Salir con regularidad?",
         text: "Cuota fija y un cupo de salidas en un barco amarrado en Blanes, sin amarre ni mantenimiento a tu cargo. Tiene sentido si quieres salir con regularidad durante la temporada.",
       },
       {
         title: "Comprar un barco",
-        lead: "Navegar muchísimo",
+        lead: "¿Navegar muchísimo?",
         text: "Es tuyo cuando quieras, pero asumes amarre, seguro, mantenimiento y el valor que pierde cada año. Compensa si navegas muchísimo.",
       },
     ],

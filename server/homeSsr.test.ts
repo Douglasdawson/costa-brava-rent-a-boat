@@ -123,6 +123,19 @@ const FORBIDDEN: RegExp[] = [
 // Words of the Spanish home body on 2026-11-24 (before this change): the floor for every language.
 const MIN_WORDS = 225;
 
+describe("home paints a hero before React (LCP) without duplicating the crawler copy", () => {
+  for (const lang of LANGS) {
+    it(lang, async () => {
+      const r = await get(getLocalizedPath("home", lang));
+      const m = r.text.match(/<div id="hero-shell" aria-hidden="true"[\s\S]*?<\/picture>/);
+      expect(m, "hero-shell with the preloadable photo").toBeTruthy();
+      expect(r.text.indexOf('id="hero-shell"')).toBeLessThan(r.text.indexOf('id="seo-fallback"'));
+      // One h1 only: the shell is aria-hidden and uses a div, the semantic h1 is in #seo-fallback.
+      expect(r.text.match(/<h1[ >]/g)).toHaveLength(1);
+    });
+  }
+});
+
 describe("home bodyFallback is native in 8 languages", () => {
   for (const lang of LANGS) {
     it(lang, async () => {

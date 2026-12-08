@@ -55,6 +55,9 @@ loadBundle()
     seedInitialLanguage(seededLang, bundle);
     const seoFallback = document.getElementById("seo-fallback");
     if (seoFallback) seoFallback.remove();
+    // The home's pre-React hero (#hero-shell, server/seoInjector.ts) stays until React's first commit clears #root;
+    // flag it so the real Hero does not replay its entrance animation over the same headline.
+    if (document.getElementById("hero-shell")) document.documentElement.dataset.heroShell = "1";
     createRoot(document.getElementById("root")!).render(
       <ThemeProvider>
         <App />

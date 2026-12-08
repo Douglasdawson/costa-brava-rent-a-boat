@@ -2084,13 +2084,39 @@ function injectMeta(
  * i18n summaryGeo and the hardcoded facts) and without this the crawler-facing
  * body advertised a fleet size the JSON-LD right above it already contradicted.
  */
-function injectBodyFallback(html: string, fallbackHtml: string): string {
-  if (!fallbackHtml) return html;
-  const withLiveStats = applyFleetStatsToText(fallbackHtml, getFleetStats());
-  return html.replace(
-    '<div id="root"></div>',
-    `<div id="root"><div id="seo-fallback" data-cowork-seo-fallback>${withLiveStats}</div></div>`
-  );
+function injectBodyFallback(html: string, fallbackHtml: string, heroShell = ""): string {
+  if (!fallbackHtml && !heroShell) return html;
+  const withLiveStats = fallbackHtml ? applyFleetStatsToText(fallbackHtml, getFleetStats()) : "";
+  const fallback = withLiveStats ? `<div id="seo-fallback" data-cowork-seo-fallback>${withLiveStats}</div>` : "";
+  return html.replace('<div id="root"></div>', `<div id="root">${heroShell}${fallback}</div>`);
+}
+
+interface HeroShellCopy {
+  title?: string;
+  titleShort?: string;
+  subtitleLine1?: string;
+  subtitleShort?: string;
+}
+
+/**
+ * Home only: the first paint, before React. A visual twin of client/src/components/Hero.tsx (same Tailwind
+ * classes, which the blocking stylesheet already carries) with the photo, headline and subtitle, so the LCP
+ * lands as soon as the CSS and the preloaded photo do instead of waiting for the JS bundle. aria-hidden: the
+ * semantic copy for crawlers and assistive tech is #seo-fallback. React's first commit clears #root, so the
+ * swap needs no JS of its own; keep the markup in step with Hero.tsx.
+ */
+function buildHomeHeroShell(h: HeroShellCopy | undefined): string {
+  if (!h?.title) return "";
+  const lines = (v: string) => esc(v).split("\n").map((l) => `<span class="block whitespace-nowrap">${l}</span>`).join("");
+  const title = h.titleShort
+    ? `<span class="whitespace-pre-line sm:hidden">${esc(h.titleShort)}</span><span class="max-sm:hidden">${esc(h.title)}</span>`
+    : esc(h.title);
+  const sub = h.subtitleLine1
+    ? h.subtitleShort
+      ? `<span class="sm:hidden">${lines(h.subtitleShort)}</span><span class="max-sm:hidden">${esc(h.subtitleLine1)}</span>`
+      : esc(h.subtitleLine1)
+    : "";
+  return `<div id="hero-shell" aria-hidden="true" class="bg-background"><div class="relative h-dvh overflow-hidden rounded-b-2xl squircle-b"><picture><source media="(min-width: 768px)" type="image/avif" srcset="/images/hero/hero-dive-desktop.avif"><source media="(max-width: 767px)" type="image/avif" srcset="/images/hero/hero-dive-mobile.avif"><source media="(min-width: 768px)" type="image/webp" srcset="/images/hero/hero-dive-desktop.webp"><source media="(max-width: 767px)" type="image/webp" srcset="/images/hero/hero-dive-mobile.webp"><img src="/images/hero/hero-dive-mobile.webp" alt="" class="absolute inset-0 w-full h-full object-cover saturate-[1.05]" width="1920" height="1080" sizes="100vw" fetchpriority="high"></picture><div class="absolute inset-0 bg-gradient-to-b from-black/50 via-black/5 to-black/55"></div><div class="relative z-10 mx-auto flex h-full w-full max-w-screen-2xl flex-col justify-between px-5 pb-10 pt-28 text-center sm:px-8 sm:pb-14 lg:px-16 lg:pt-[clamp(9rem,20vh,14rem)]"><div class="mx-auto flex max-w-5xl flex-col items-center"><div class="mb-5 font-heading font-semibold leading-[1.05] tracking-[-0.025em] text-primary-foreground text-balance [text-shadow:0_2px_28px_rgba(0,0,0,0.38)] hyphens-manual break-words text-[length:calc(clamp(2.25rem,5.2vw_+_0.5rem,4.25rem)_-_var(--fs-cut))] md:whitespace-pre-line md:text-[length:calc(clamp(1.75rem,3.9vw,3rem)_-_var(--fs-cut))]">${title}</div><p class="max-w-3xl text-lg font-normal leading-snug text-primary-foreground/95 text-balance max-sm:text-[length:calc(clamp(14px,4.2vw,18px)_-_var(--fs-cut))] sm:text-xl [text-shadow:0_1px_16px_rgba(0,0,0,0.4)]">${sub}</p></div></div></div></div>`;
 }
 
 // Build AggregateRating schema from cached Google Business Profile stats.
@@ -2507,6 +2533,8 @@ interface ResolvedPage {
   // Inspection rejected with "indexing problems detected during live test"
   // because the page was 100% client-rendered with empty body.
   bodyFallback?: string;
+  // Home only: pre-React hero paint (see buildHomeHeroShell), injected before the fallback in #root.
+  heroShell?: string;
   // Force noindex regardless of translation status (e.g. a boat no longer offered).
   noindex?: boolean;
   // Suppress hreflang emission. Used by lang-agnostic root-level pages like
@@ -3463,7 +3491,7 @@ ${placeLinksHtml}
   <a href="${BASE_URL}${getLocalizedPath("faq", lang)}">${esc(tHome.nav.faq)}</a>
 </p>
       `.replace(/\n{2,}/g, "\n").trim();
-      return { meta, jsonLd, availableLanguages, bodyFallback };
+      return { meta, jsonLd, availableLanguages, bodyFallback, heroShell: buildHomeHeroShell(heroT) };
     }
 
     // /tienda - Product schema per colourway + FAQPage.
@@ -6584,8 +6612,8 @@ export async function serveWithSEO(
         resolved.suppressHreflang ?? false,
       );
       // SSR body fallback for crawlers (boat detail + future routes that opt in)
-      if (resolved.bodyFallback) {
-        html = injectBodyFallback(html, resolved.bodyFallback);
+      if (resolved.bodyFallback || resolved.heroShell) {
+        html = injectBodyFallback(html, resolved.bodyFallback ?? "", resolved.heroShell);
       }
 
       // Cache the final injected HTML

@@ -276,12 +276,12 @@ export default function Footer() {
                   aria-describedby={
                     newsletterEmailError ? "footer-newsletter-email-error" : undefined
                   }
-                  className={`bg-white/10 border rounded-[22px] px-5 py-3 min-h-12 text-base md:text-sm text-primary-foreground placeholder:text-primary-foreground/60 ${ring} focus:border-white/40 flex-1 min-w-0 ${newsletterEmailError ? "border-red-400" : "border-white/20"}`}
+                  className={`bg-white/10 border rounded-[calc(14.67px*var(--rs,1))] px-5 py-3 min-h-12 text-base md:text-sm text-primary-foreground placeholder:text-primary-foreground/60 ${ring} focus:border-white/40 flex-1 min-w-0 ${newsletterEmailError ? "border-red-400" : "border-white/20"}`}
                 />
                 <button
                   type="submit"
                   disabled={newsletterState === "loading"}
-                  className={`bg-background text-foreground hover:bg-background/90 rounded-[22px] px-6 py-3 min-h-12 text-sm font-semibold whitespace-nowrap transition-colors disabled:opacity-50 ${ring}`}
+                  className={`bg-background text-foreground hover:bg-background/90 rounded-[calc(14.67px*var(--rs,1))] px-6 py-3 min-h-12 text-sm font-semibold whitespace-nowrap transition-colors disabled:opacity-50 ${ring}`}
                 >
                   {newsletterState === "loading" ? "..." : t.locationPages.newsletter.button}
                 </button>
@@ -353,7 +353,7 @@ export default function Footer() {
               <button
                 type="button"
                 onClick={() => openWhatsApp(t.fleet.whatsappHelpPrefill)}
-                className={`inline-flex min-h-12 w-full sm:w-auto items-center justify-center gap-2 rounded-[22px] bg-whatsapp px-6 py-3 text-sm font-semibold text-cta dark:text-nav hover:brightness-95 transition ${ring}`}
+                className={`inline-flex min-h-12 w-full sm:w-auto items-center justify-center gap-2 rounded-[calc(14.67px*var(--rs,1))] bg-whatsapp px-6 py-3 text-sm font-semibold text-cta dark:text-nav hover:brightness-95 transition ${ring}`}
               >
                 <SiWhatsapp className="w-5 h-5" aria-hidden="true" />
                 {t.contact.whatsapp}

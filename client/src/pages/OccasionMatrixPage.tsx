@@ -156,7 +156,7 @@ export default function OccasionMatrixPage({ combo }: OccasionMatrixPageProps) {
             <p className="text-muted-foreground mb-6 max-w-md mx-auto">{copy.ctaText}</p>
             <a
               href={localizedPath("booking")}
-              className="bg-cta hover:bg-cta/90 text-cta-foreground px-8 py-3 rounded-[22px] font-medium inline-block"
+              className="bg-cta hover:bg-cta/90 text-cta-foreground px-8 py-3 rounded-[calc(14.67px*var(--rs,1))] font-medium inline-block"
             >
               {t.routes?.bookBoat ?? "Reservar barco"}
             </a>

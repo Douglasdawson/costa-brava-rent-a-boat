@@ -282,7 +282,7 @@ export default function BoatQuickView({
                         type="button"
                         onClick={handleBooking}
                         data-testid={`quickview-book-${id}`}
-                        className="min-h-12 min-w-[9rem] flex-[1.4] rounded-[22px] bg-cta px-6 text-base font-medium text-primary-foreground transition-colors hover:bg-cta/90 focus-visible:ring-2 focus-visible:ring-cta focus-visible:ring-offset-2 focus-visible:outline-none dark:text-background"
+                        className="min-h-12 min-w-[9rem] flex-[1.4] rounded-[calc(14.67px*var(--rs,1))] bg-cta px-6 text-base font-medium text-primary-foreground transition-colors hover:bg-cta/90 focus-visible:ring-2 focus-visible:ring-cta focus-visible:ring-offset-2 focus-visible:outline-none dark:text-background"
                       >
                         {t.boats.book}
                       </button>
@@ -290,7 +290,7 @@ export default function BoatQuickView({
                         href={detailsHref}
                         onClick={handleDetails}
                         data-testid={`quickview-details-${id}`}
-                        className="group/details inline-flex min-h-12 min-w-[8.5rem] flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-[22px] border border-border bg-background px-4 text-base font-medium text-foreground transition-colors hover:bg-muted focus-visible:ring-2 focus-visible:ring-cta focus-visible:ring-offset-2 focus-visible:outline-none"
+                        className="group/details inline-flex min-h-12 min-w-[8.5rem] flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-[calc(14.67px*var(--rs,1))] border border-border bg-background px-4 text-base font-medium text-foreground transition-colors hover:bg-muted focus-visible:ring-2 focus-visible:ring-cta focus-visible:ring-offset-2 focus-visible:outline-none"
                       >
                         {t.boats.viewDetails}
                         <ArrowRight

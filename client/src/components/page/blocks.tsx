@@ -25,16 +25,16 @@ import {
 
 /** Row of outline pills for internal links (children are <a> / <Link> built with PILL_LINK). */
 export const PILL_LINK =
-  "inline-flex min-h-11 items-center gap-1.5 rounded-[22px] border border-border px-5 text-sm font-medium text-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cta focus-visible:ring-offset-2 motion-reduce:transition-none [@media(hover:hover)]:hover:border-foreground/40 [@media(hover:hover)]:hover:bg-muted";
+  "inline-flex min-h-11 items-center gap-1.5 rounded-[calc(14.67px*var(--rs,1))] border border-border px-5 text-sm font-medium text-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cta focus-visible:ring-offset-2 motion-reduce:transition-none [@media(hover:hover)]:hover:border-foreground/40 [@media(hover:hover)]:hover:bg-muted";
 /** Secondary pill on a photo (white outline). */
 export const HERO_SECONDARY =
-  "inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-[22px] border-2 border-white/70 bg-white/10 px-6 text-base font-medium text-white transition-colors hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black/50 motion-reduce:transition-none sm:w-auto";
+  "inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-[calc(14.67px*var(--rs,1))] border-2 border-white/70 bg-white/10 px-6 text-base font-medium text-white transition-colors hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black/50 motion-reduce:transition-none sm:w-auto";
 /** Secondary pill on the light page. */
 export const PILL_SECONDARY =
-  "inline-flex min-h-12 items-center justify-center gap-2 rounded-[22px] border border-border px-6 text-base font-medium text-foreground transition-colors hover:border-foreground/40 hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cta focus-visible:ring-offset-2 motion-reduce:transition-none";
+  "inline-flex min-h-12 items-center justify-center gap-2 rounded-[calc(14.67px*var(--rs,1))] border border-border px-6 text-base font-medium text-foreground transition-colors hover:border-foreground/40 hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cta focus-visible:ring-offset-2 motion-reduce:transition-none";
 /** Secondary pill on a navy band. */
 export const PILL_ON_NAVY =
-  "inline-flex min-h-12 items-center justify-center gap-2 rounded-[22px] border border-primary-foreground/40 px-6 text-base font-medium text-primary-foreground transition-colors hover:bg-primary-foreground/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-foreground focus-visible:ring-offset-2 focus-visible:ring-offset-primary motion-reduce:transition-none dark:text-foreground";
+  "inline-flex min-h-12 items-center justify-center gap-2 rounded-[calc(14.67px*var(--rs,1))] border border-primary-foreground/40 px-6 text-base font-medium text-primary-foreground transition-colors hover:bg-primary-foreground/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-foreground focus-visible:ring-offset-2 focus-visible:ring-offset-primary motion-reduce:transition-none dark:text-foreground";
 
 /** Light-on-navy primary button (button or link). */
 export function NavyButton(props: React.ComponentProps<typeof InteractiveHoverButton>) {

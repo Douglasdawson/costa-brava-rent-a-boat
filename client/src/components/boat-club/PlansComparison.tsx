@@ -134,7 +134,7 @@ interface PlansComparisonProps {
 }
 
 const CARD =
-  "flex min-h-[4.25rem] flex-1 flex-col justify-center rounded-[1.375rem] px-3.5 py-2.5 text-start transition-colors";
+  "flex min-h-[4.25rem] flex-1 flex-col justify-center rounded-[calc(14.67px*var(--rs,1))] px-3.5 py-2.5 text-start transition-colors";
 const CARD_ON =
   "bg-gradient-to-b from-white/[0.04] to-white/[0.12] ring-2 ring-inset ring-primary-foreground dark:ring-foreground";
 const CARD_OFF = "ring-1 ring-inset ring-white/25 hover:ring-white/50";
@@ -404,8 +404,8 @@ export function PlansComparison({
           ))}
         </div>
       </div>
-      <div className="mx-auto mt-8 max-w-4xl rounded-[26px] bg-primary p-3 text-primary-foreground shadow-[0_2px_6px_rgba(0,0,0,0.12)] dark:bg-[hsl(215_45%_16%)] dark:text-foreground sm:p-4 lg:hidden">
-        <div className="rounded-[22px] bg-white/10 p-1">
+      <div className="mx-auto mt-8 max-w-4xl [--pr:calc(22px*var(--rs,1))] rounded-[var(--pr)] bg-primary p-3 text-primary-foreground shadow-[0_2px_6px_rgba(0,0,0,0.12)] dark:bg-[hsl(215_45%_16%)] dark:text-foreground sm:p-4 lg:hidden">
+        <div className="rounded-[calc(var(--pr)_-_12px)] bg-white/10 p-1 sm:rounded-[calc(var(--pr)_-_16px)]">
           <div
             ref={listRef}
             role="tablist"
@@ -415,7 +415,7 @@ export function PlansComparison({
           >
             <span
               aria-hidden="true"
-              className="absolute inset-y-0 left-0 rounded-[18px] bg-background shadow-[0_2px_6px_rgba(0,0,0,0.16)] transition-[transform,width] duration-300 ease-out motion-reduce:transition-none dark:bg-white/20 dark:shadow-none"
+              className="absolute inset-y-0 left-0 rounded-[calc(var(--pr)_-_16px)] sm:rounded-[calc(var(--pr)_-_20px)] bg-background shadow-[0_2px_6px_rgba(0,0,0,0.16)] transition-[transform,width] duration-300 ease-out motion-reduce:transition-none dark:bg-white/20 dark:shadow-none"
               style={pill ? { width: pill.w, transform: `translateX(${pill.x}px)` } : { width: 0 }}
             />
             {tabs.map((t, i) => {
@@ -433,7 +433,7 @@ export function PlansComparison({
                   aria-controls={`${baseId}-panel-${i}`}
                   tabIndex={on ? 0 : -1}
                   onClick={() => select(i)}
-                  className={`relative z-10 min-h-11 shrink-0 whitespace-nowrap rounded-[18px] px-4 text-sm font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-foreground max-sm:flex-none sm:flex-1 ${
+                  className={`relative z-10 min-h-11 shrink-0 whitespace-nowrap rounded-[calc(var(--pr)_-_16px)] px-4 sm:rounded-[calc(var(--pr)_-_20px)] text-sm font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-foreground max-sm:flex-none sm:flex-1 ${
                     on
                       ? `text-foreground dark:text-foreground ${pill ? "" : "bg-background dark:bg-white/20"}`
                       : `${MUTED} hover:text-primary-foreground dark:hover:text-foreground`
@@ -558,7 +558,7 @@ export function PlansComparison({
             return (
               <li
                 key={t.name}
-                className="grid snap-start row-span-5 grid-rows-subgrid rounded-[20px] bg-background p-4 shadow-[0_2px_8px_rgba(0,0,0,0.04)] dark:bg-card"
+                className="grid snap-start row-span-5 grid-rows-subgrid rounded-[calc(13.33px*var(--rs,1))] bg-background p-4 shadow-[0_2px_8px_rgba(0,0,0,0.04)] dark:bg-card"
               >
                 <div className="flex flex-col gap-0.5 px-2 pt-2">
                   <h3 className="text-base font-medium text-foreground">{t.name}</h3>

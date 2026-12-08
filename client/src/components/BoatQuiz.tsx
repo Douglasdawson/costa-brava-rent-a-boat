@@ -246,7 +246,7 @@ export default function BoatQuiz({ source = "page", onBoatSelect }: { source?: s
             href="https://wa.me/34611500372"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-[22px] text-sm font-medium bg-cta text-cta-foreground hover:bg-cta/90 transition-colors min-h-11"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-[calc(14.67px*var(--rs,1))] text-sm font-medium bg-cta text-cta-foreground hover:bg-cta/90 transition-colors min-h-11"
           >
             {t.noMatchCta ?? t.bookNow}
             <ChevronRight className="w-3.5 h-3.5" aria-hidden="true" />

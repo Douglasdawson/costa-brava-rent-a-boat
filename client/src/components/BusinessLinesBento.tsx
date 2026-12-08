@@ -102,7 +102,7 @@ export default function BusinessLinesBento() {
                       tile.status
                     )}
                   </p>
-                  <span className="inline-flex min-h-10 items-center gap-2 text-sm font-semibold max-sm:mt-1 max-sm:min-h-11 max-sm:justify-center max-sm:rounded-[22px] max-sm:bg-white max-sm:px-[18px] max-sm:text-foreground">
+                  <span className="inline-flex min-h-10 items-center gap-2 text-sm font-semibold max-sm:mt-1 max-sm:min-h-11 max-sm:justify-center max-sm:rounded-[calc(14.67px*var(--rs,1))] max-sm:bg-white max-sm:px-[18px] max-sm:text-foreground">
                     {tile.cta}
                     <ArrowRight
                       className="h-4 w-4 motion-safe:transition-transform motion-safe:group-hover:translate-x-1"

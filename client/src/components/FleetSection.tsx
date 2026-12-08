@@ -513,7 +513,7 @@ function FleetSection({ excludeActivities = false }: FleetSectionProps) {
               onClick={() => {
                 setLicenseFilter("all");
               }}
-              className="px-4 py-2 rounded-[22px] border border-border text-foreground text-sm font-medium hover:bg-muted transition-colors"
+              className="px-4 py-2 rounded-[calc(14.67px*var(--rs,1))] border border-border text-foreground text-sm font-medium hover:bg-muted transition-colors"
             >
               {t.recommendation?.all || "All"}
             </button>
@@ -526,7 +526,7 @@ function FleetSection({ excludeActivities = false }: FleetSectionProps) {
           const headline = q > -1 ? t.fleet.helpText.slice(0, q + 1) : t.fleet.helpText;
           const sub = q > -1 ? t.fleet.helpText.slice(q + 1).trim() : "";
           const btn =
-            "inline-flex min-h-12 w-full sm:w-auto items-center justify-center gap-2 rounded-[22px] px-6 py-3 text-sm sm:text-base font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-background focus-visible:ring-offset-2 focus-visible:ring-offset-cta";
+            "inline-flex min-h-12 w-full sm:w-auto items-center justify-center gap-2 rounded-[calc(14.67px*var(--rs,1))] px-6 py-3 text-sm sm:text-base font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-background focus-visible:ring-offset-2 focus-visible:ring-offset-cta";
           return (
             <div className="rounded-2xl bg-cta p-6 sm:p-8 lg:px-10 lg:py-9 text-primary-foreground dark:text-background flex flex-col items-center gap-6">
               <div className="text-center">

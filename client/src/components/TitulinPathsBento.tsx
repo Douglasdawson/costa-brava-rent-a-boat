@@ -36,7 +36,7 @@ export default function TitulinPathsBento() {
       tone="background"
       next="muted"
       pad="none"
-      className="py-10 sm:py-16 max-sm:rounded-b-[40px] max-sm:[--sq:2.5rem]"
+      className="py-10 sm:py-16 max-sm:rounded-b-[calc(26.67px*var(--rs,1))] max-sm:[--sq:2.5rem]"
       aria-labelledby="titulin-paths-title"
     >
       <div className="container mx-auto max-w-6xl px-4">

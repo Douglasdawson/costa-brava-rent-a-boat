@@ -345,7 +345,7 @@ export default function LicenseVerifierPanel({ verifier, onSwitchToUnlicensed }:
           type="button"
           onClick={handleVerify}
           disabled={!canVerify || isVerifying}
-          className="rounded-[22px] px-7 min-h-12 w-full sm:w-auto font-semibold transition-opacity duration-150"
+          className="rounded-[calc(14.67px*var(--rs,1))] px-7 min-h-12 w-full sm:w-auto font-semibold transition-opacity duration-150"
         >
           {isVerifying ? (
             <>

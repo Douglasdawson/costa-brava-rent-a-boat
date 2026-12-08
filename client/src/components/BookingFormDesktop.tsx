@@ -398,7 +398,7 @@ export default function BookingFormDesktop(props: BookingWizardMobileProps) {
           {!isLastStep ? (
             <button
               onClick={onNext}
-              className="bg-foreground text-white rounded-[22px] px-8 min-h-11 font-medium text-sm hover:bg-foreground/90 transition-all btn-elevated"
+              className="bg-foreground text-white rounded-[calc(14.67px*var(--rs,1))] px-8 min-h-11 font-medium text-sm hover:bg-foreground/90 transition-all btn-elevated"
             >
               {nextLabel}
             </button>
@@ -411,7 +411,7 @@ export default function BookingFormDesktop(props: BookingWizardMobileProps) {
                 setIsSubmitting(false);
               }}
               disabled={isSubmitting}
-              className="bg-whatsapp hover:bg-whatsapp/90 text-foreground rounded-[22px] px-8 min-h-11 font-medium text-sm border-0 disabled:opacity-50 disabled:cursor-not-allowed btn-elevated"
+              className="bg-whatsapp hover:bg-whatsapp/90 text-foreground rounded-[calc(14.67px*var(--rs,1))] px-8 min-h-11 font-medium text-sm border-0 disabled:opacity-50 disabled:cursor-not-allowed btn-elevated"
             >
               {isSubmitting ? (
                 <Loader2 className="w-4 h-4 mr-2 animate-spin" />

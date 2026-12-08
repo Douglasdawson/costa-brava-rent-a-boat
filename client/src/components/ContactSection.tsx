@@ -89,7 +89,7 @@ export default function ContactSection() {
             trackWhatsAppClick("contact_section");
             window.open("https://wa.me/34611500372", "_blank", "noopener,noreferrer");
           }}
-          className="mt-6 h-12 rounded-[22px] bg-whatsapp-active px-6 text-base text-white hover:bg-whatsapp-active/90"
+          className="mt-6 h-12 rounded-[calc(14.67px*var(--rs,1))] bg-whatsapp-active px-6 text-base text-white hover:bg-whatsapp-active/90"
           data-testid="button-whatsapp-quick"
           aria-label={t.a11y.checkWhatsApp}
         >

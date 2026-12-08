@@ -143,7 +143,7 @@ export default function BoatClubPage() {
       <main id="main-content">
         {/* HERO: the photo is the background and the section fills the viewport on every screen. Phones:
           headline over the sky, boat below. Desktop: headline top-left over sky and sea, boat on the right. */}
-        <section className={`${NAVY} relative isolate overflow-hidden rounded-b-[2.5rem]`}>
+        <section className={`${NAVY} relative isolate overflow-hidden rounded-b-[calc(26.67px*var(--rs,1))]`}>
           <picture className="absolute inset-0 -z-10">
             <source media="(max-width: 639px), (orientation: portrait)" srcSet={FONDO_MOBILE} />
             <img
@@ -208,7 +208,7 @@ export default function BoatClubPage() {
 
         {/* HOW IT WORKS + WHAT THE FEE COVERS: a gallery of cards with animated pictograms (same family as the titulin page) */}
         <section
-          className={`${SECTION} relative z-10 rounded-b-[2.5rem] bg-background`}
+          className={`${SECTION} relative z-10 rounded-b-[calc(26.67px*var(--rs,1))] bg-background`}
           aria-labelledby="bc-how-title"
         >
           <div className="mx-auto max-w-6xl">
@@ -238,7 +238,7 @@ export default function BoatClubPage() {
 
         {/* PLANS: the decision. The only tinted band on the page, one navy panel with a tab per plan. */}
         <section
-          className={`${SECTION} -mt-10 rounded-b-[2.5rem] bg-muted/50 pt-20 sm:pt-[5.5rem] lg:pt-[6.5rem]`}
+          className={`${SECTION} -mt-10 rounded-b-[calc(26.67px*var(--rs,1))] bg-muted/50 pt-20 sm:pt-[5.5rem] lg:pt-[6.5rem]`}
           aria-labelledby="bc-plans-title"
         >
           <div className="mx-auto max-w-5xl">
@@ -287,7 +287,7 @@ export default function BoatClubPage() {
                 <article
                   key={c.title}
                   aria-label={c.title}
-                  className={`flex min-w-0 flex-col rounded-[24px] border border-border p-5 sm:p-6 md:row-span-3 md:grid md:grid-rows-subgrid ${
+                  className={`flex min-w-0 flex-col rounded-[calc(16px*var(--rs,1))] border border-border p-5 sm:p-6 md:row-span-3 md:grid md:grid-rows-subgrid ${
                     i === CLUB_COLUMN ? "bg-primary/[0.06] dark:bg-primary/20" : "bg-background"
                   }`}
                 >
@@ -346,7 +346,7 @@ export default function BoatClubPage() {
 
         {/* FAQ: native <details>, born folded; answers stay in the DOM for SEO/JSON-LD */}
         <section
-          className={`${SECTION} relative z-10 rounded-b-[2.5rem] border-t border-border bg-background`}
+          className={`${SECTION} relative z-10 rounded-b-[calc(26.67px*var(--rs,1))] border-t border-border bg-background`}
           aria-labelledby="bc-faq-title"
         >
           <div className="mx-auto max-w-5xl">
@@ -374,7 +374,7 @@ export default function BoatClubPage() {
 
         {/* CLOSE */}
         <section
-          className={`${NAVY} -mt-10 rounded-b-[2.5rem] px-4 pb-12 pt-[5.5rem] sm:px-6 lg:pb-14 lg:pt-24`}
+          className={`${NAVY} -mt-10 rounded-b-[calc(26.67px*var(--rs,1))] px-4 pb-12 pt-[5.5rem] sm:px-6 lg:pb-14 lg:pt-24`}
           aria-labelledby="bc-close-title"
         >
           <div className="mx-auto max-w-2xl text-center">

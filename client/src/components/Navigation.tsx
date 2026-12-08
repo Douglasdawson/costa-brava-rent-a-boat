@@ -486,7 +486,7 @@ export default function Navigation({ cartCount = 0, onCartClick }: NavigationPro
         onPointerLeave={leave}
         onFocus={focusIn}
         onBlur={focusOut}
-        className="group/pill pointer-events-auto w-full max-w-[420px] animate-appear rounded-[26px] bg-background text-foreground shadow-[0_10px_30px_-12px_rgb(0_0_0/0.28)] ring-1 ring-border transition-shadow duration-300 [--appear-y:-14px] motion-reduce:animate-none motion-reduce:transition-none data-[scrolled=true]:shadow-[0_18px_44px_-14px_rgb(0_0_0/0.4)] sm:max-w-[520px] lg:w-full lg:max-w-[1120px]"
+        className="group/pill pointer-events-auto w-full max-w-[420px] animate-appear rounded-[calc(17px*var(--rs,1))] bg-background text-foreground shadow-[0_10px_30px_-12px_rgb(0_0_0/0.28)] ring-1 ring-border transition-shadow duration-300 [--appear-y:-14px] motion-reduce:animate-none motion-reduce:transition-none data-[scrolled=true]:shadow-[0_18px_44px_-14px_rgb(0_0_0/0.4)] sm:max-w-[520px] lg:w-full lg:max-w-[1120px]"
       >
         <nav aria-label="Primary" className="flex h-[52px] items-center pl-4 pr-1 lg:pl-5">
           <a
@@ -622,8 +622,8 @@ export default function Navigation({ cartCount = 0, onCartClick }: NavigationPro
               onClick={() => handleNavigation("#booking", t.nav.bookNow)}
               data-testid={isDesktop ? "desktop-button-book" : "mobile-button-book"}
               aria-label={t.a11y.bookBoatNow}
-              // Same squircle as the pill (see index.css corner-shape), concentric: pill radius 26 - 4px gap = 22.
-              className="h-11 rounded-[22px] px-[18px] leading-none active:scale-[0.97]"
+              // Same squircle as the pill (see index.css corner-shape), concentric. Radii are base*--rs minus the 4px gap: Chrome 25.5/21.5px (squircle), Safari 17/13px (circular arc; a literal 22px there makes a 44px button a full pill).
+              className="h-11 rounded-[calc(17px*var(--rs,1)_-_4px)] px-[18px] leading-none active:scale-[0.97]"
             >
               {t.nav.bookNow}
             </InteractiveHoverButton>
@@ -634,7 +634,7 @@ export default function Navigation({ cartCount = 0, onCartClick }: NavigationPro
               aria-label={isOpen ? t.a11y.closeNavMenu : t.a11y.openNavMenu}
               aria-expanded={isOpen}
               aria-controls={panelId}
-              className={`flex size-11 cursor-pointer items-center justify-center rounded-[22px] bg-foreground/[0.07] transition-colors duration-200 hover:bg-foreground/[0.12] active:scale-[0.97] motion-reduce:transition-none lg:hidden ${FOCUS_RING}`}
+              className={`flex size-11 cursor-pointer items-center justify-center rounded-[calc(17px*var(--rs,1)_-_4px)] bg-foreground/[0.07] transition-colors duration-200 hover:bg-foreground/[0.12] active:scale-[0.97] motion-reduce:transition-none lg:hidden ${FOCUS_RING}`}
             >
               <svg
                 viewBox="0 0 20 20"

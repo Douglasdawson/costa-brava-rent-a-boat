@@ -405,7 +405,7 @@ export default function StepConfirm(props: BookingWizardMobileProps) {
                         onClick={handleValidateCode}
                         disabled={isValidatingCode || !codeInput.trim()}
                         className={cn(
-                          "inline-flex h-12 shrink-0 items-center justify-center rounded-[22px] bg-cta px-5 text-sm font-semibold text-primary-foreground transition-colors hover:bg-cta/90 disabled:opacity-50 dark:text-background",
+                          "inline-flex h-12 shrink-0 items-center justify-center rounded-[calc(14.67px*var(--rs,1))] bg-cta px-5 text-sm font-semibold text-primary-foreground transition-colors hover:bg-cta/90 disabled:opacity-50 dark:text-background",
                           FOCUS
                         )}
                       >
@@ -479,7 +479,7 @@ export default function StepConfirm(props: BookingWizardMobileProps) {
                 type="button"
                 onClick={() => onGoToStep(1)}
                 className={cn(
-                  "inline-flex min-h-10 items-center gap-1.5 rounded-[22px] border border-border bg-background px-4 text-sm font-medium text-foreground transition-colors hover:bg-muted",
+                  "inline-flex min-h-10 items-center gap-1.5 rounded-[calc(14.67px*var(--rs,1))] border border-border bg-background px-4 text-sm font-medium text-foreground transition-colors hover:bg-muted",
                   FOCUS
                 )}
               >

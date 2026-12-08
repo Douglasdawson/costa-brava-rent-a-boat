@@ -24,6 +24,7 @@ export default {
       // --rs (index.css) is 1 by default and >1 where corner-shape is supported: a squircle of the same radius
       // reads tighter than a circular arc, so the radii grow to keep the same softness.
       borderRadius: {
+        DEFAULT: "calc(0.25rem * var(--rs, 1))" /* bare `rounded`: same 4px scale as sm */,
         sm: "calc(0.25rem * var(--rs, 1))" /* 4px */,
         md: "calc(0.5rem * var(--rs, 1))" /* 8px */,
         lg: "calc(0.75rem * var(--rs, 1))" /* 12px */,

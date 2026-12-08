@@ -578,6 +578,20 @@ function BlogPage() {
           as="header"
           title={bp.title}
           subtitle={bp.subtitle}
+          subtitleClassName="lg:max-w-none lg:whitespace-nowrap"
+          backdrop={
+            <picture>
+              <source media="(min-width: 640px)" srcSet="/images/blog/hero-cielo-desktop.webp" />
+              <img
+                src="/images/blog/hero-cielo-movil.webp"
+                alt=""
+                width={512}
+                height={900}
+                fetchPriority="high"
+                decoding="async"
+              />
+            </picture>
+          }
           next="background"
         />
 
@@ -586,7 +600,7 @@ function BlogPage() {
           <div>
             <div className="container mx-auto px-4 pb-6">
               <div
-                className="flex gap-2 overflow-x-auto pb-2 scrollbar-hide -mx-4 px-4 md:mx-0 md:px-0 md:flex-wrap"
+                className="flex gap-2 overflow-x-auto pb-2 scrollbar-hide -mx-4 px-4 md:mx-0 md:px-0"
                 data-testid="select-category-filter"
               >
                 <CategoryButton

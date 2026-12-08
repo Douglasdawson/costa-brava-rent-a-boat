@@ -236,31 +236,32 @@ const SCENES: Record<ArtKind, ReactNode> = {
   ),
   // Boat Club "how it works" cards (same pictogram language, shared by TitulinFacts).
   clipboard: (
-    <g transform="translate(16 -21.6)">
+    // A4 proportions (1:1.41), kept below y=20 so the slice crop of the viewBox never clips the clip.
+    <g transform="translate(16 4)">
       <Disc cx={160} cy={112} r={92} />
       <g transform="rotate(-5 160 112)">
-        <rect x="100" y="34" width="120" height="156" rx="14" fill="currentColor" />
+        <rect x="106" y="34" width="108" height="152" rx="14" fill="currentColor" />
         <rect x="132" y="22" width="56" height="22" rx="8" fill="currentColor" />
-        <rect x="112" y="54" width="96" height="124" rx="6" fill={WHITE} />
+        <rect x="118" y="54" width="84" height="124" rx="6" fill={WHITE} />
         {/* Three lines fill in one after another, then the check pops in; 3 s loop (one gallery tile), still when reduced motion */}
         <path
           {...line}
-          d="M126 80H194"
+          d="M132 80H188"
           className="origin-left [transform-box:fill-box] motion-safe:animate-line-fill-1"
         />
         <path
           {...line}
-          d="M126 100H194"
+          d="M132 100H188"
           className="origin-left [transform-box:fill-box] motion-safe:animate-line-fill-2"
         />
         <path
           {...line}
-          d="M126 120H168"
+          d="M132 120H166"
           className="origin-left [transform-box:fill-box] motion-safe:animate-line-fill-3"
         />
         <g className="origin-center [transform-box:fill-box] motion-safe:animate-check-pop">
-          <circle cx="190" cy="152" r="17" fill="currentColor" />
-          <path {...cut} d="M182 152L188 158L199 145" />
+          <circle cx="180" cy="152" r="16" fill="currentColor" />
+          <path {...cut} d="M172 152L178 158L189 145" />
         </g>
       </g>
     </g>

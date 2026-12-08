@@ -46,6 +46,10 @@ export type PageHeroProps = {
   /** Extra classes for the photo-hero scrim (e.g. `max-sm:hidden` when the page paints its own veil). */
   scrimClassName?: string;
   subtitle?: ReactNode;
+  /** Extra classes for the navy/plain subtitle (e.g. `lg:max-w-none lg:whitespace-nowrap` to keep it on one line). */
+  subtitleClassName?: string;
+  /** navy/plain: <picture>/<img> painted behind the text, under a dark scrim. */
+  backdrop?: ReactNode;
   actions?: ReactNode;
   facts?: Array<string | undefined>;
   /** Colour of the band that follows: the sheet's rounded corners reveal it. */
@@ -205,6 +209,8 @@ function TextView({
   title,
   titleId,
   subtitle,
+  subtitleClassName,
+  backdrop,
   facts,
   next = "background",
   children,
@@ -221,12 +227,19 @@ function TextView({
       next={next}
       pad={display ? "none" : "lg"}
       as={as}
-      className={
+      className={cn(
         display
           ? "flex min-h-[100svh] flex-col justify-center pb-14 pt-32 sm:block sm:min-h-0 sm:pb-20 sm:pt-40"
-          : "flex min-h-[100svh] flex-col justify-center pb-14 pt-28 sm:block sm:min-h-0 sm:pb-20 sm:pt-36"
-      }
+          : "flex min-h-[100svh] flex-col justify-center pb-14 pt-28 sm:block sm:min-h-0 sm:pb-20 sm:pt-36",
+        backdrop && "relative isolate overflow-hidden"
+      )}
     >
+      {backdrop && (
+        <div className="absolute inset-0 -z-10 [&_img]:h-full [&_img]:w-full [&_img]:object-cover">
+          {backdrop}
+          <div className="absolute inset-0 bg-gradient-to-b from-[hsl(215_45%_12%/0.6)] via-[hsl(215_45%_12%/0.4)] to-[hsl(215_45%_12%/0.6)]" />
+        </div>
+      )}
       <div
         className={cn(
           "container mx-auto w-full px-4",
@@ -250,7 +263,8 @@ function TextView({
               plain ? "text-muted-foreground" : ON_NAVY_SOFT,
               display
                 ? "mx-auto mt-5 max-w-xl text-lg"
-                : cn("mt-4 max-w-2xl text-base sm:text-lg", center && "mx-auto")
+                : cn("mt-4 max-w-2xl text-base sm:text-lg", center && "mx-auto"),
+              subtitleClassName
             )}
           >
             {subtitle}

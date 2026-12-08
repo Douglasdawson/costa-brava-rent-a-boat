@@ -8,6 +8,7 @@ import { it as itLocale } from "@/i18n/it";
 import { nl } from "@/i18n/nl";
 import { ru } from "@/i18n/ru";
 import {
+  BOAT_CLUB_FEATURE_KINDS,
   BOAT_CLUB_MONTHLY_EUR,
   BOAT_CLUB_OFFSEASON_MONTHLY_EUR,
   BOAT_CLUB_SEASON_MONTHS,
@@ -48,6 +49,13 @@ describe("navigationLicensePage.bento", () => {
       expect(/[\u2013\u2014]/.test(JSON.stringify(b)), `${lang}: em/en dash`).toBe(false);
     });
   }
+});
+
+describe("BOAT_CLUB_FEATURE_KINDS", () => {
+  it("tiene una entrada por linea de features de cada plan (iconos de la landing)", () => {
+    const counts = [...es.boatClubPage.plans, es.boatClubPage.offSeason].map(p => p.features.length);
+    expect(BOAT_CLUB_FEATURE_KINDS.map(k => k.length)).toEqual(counts);
+  });
 });
 
 describe("boatClubPage", () => {

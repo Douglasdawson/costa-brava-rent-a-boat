@@ -5414,6 +5414,8 @@ export const en: Translations = {
       payUpfront: "Pay once (-10%)",
       monthlyLine: "{months} payments, April to October: {total} for the season",
       upfrontLine: "Per season, in one payment. Month by month it would be {total}",
+      groupOutings: "Your outings",
+      groupPerks: "Perks",
     },
     compareTitle: "Boat Club, rental or your own boat in Blanes?",
     compareIntro: "There is no single answer: it depends on how often you go out.",

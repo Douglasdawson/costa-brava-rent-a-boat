@@ -17,6 +17,19 @@ export const BOAT_CLUB_MONTHLY_EUR = [220, 350, 490] as const;
 export const BOAT_CLUB_OFFSEASON_MONTHLY_EUR = 230;
 export const BOAT_CLUB_OFFSEASON_MONTHS = 4;
 
+/**
+ * Que es cada linea de `features` de cada plan (en el orden de `boatClubPage.plans` y, al final,
+ * `offSeason`): la landing elige el icono por aqui y no por el texto, que cambia con el idioma.
+ * Si se anade o quita una linea en `es.ts`, cambia aqui (`boatClubCopy.test.ts` vigila las longitudes).
+ */
+export type BoatClubFeatureKind = "weekday" | "weekend" | "advance" | "partner";
+export const BOAT_CLUB_FEATURE_KINDS: ReadonlyArray<ReadonlyArray<BoatClubFeatureKind>> = [
+  ["weekday", "advance"],
+  ["weekday", "weekend", "advance"],
+  ["weekday", "weekend", "advance", "partner"],
+  ["weekday", "weekend", "advance"],
+];
+
 /** Salidas por temporada que muestra la tabla de coste por salida (modelo-temporada-cbrbc.md, 7.3). */
 export const BOAT_CLUB_OUTING_TRIPS = [12, 17, 25] as const;
 /** Indice del plan Duo (cuota que cubre a dos socios) en `BOAT_CLUB_MONTHLY_EUR`. */

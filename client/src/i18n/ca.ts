@@ -5369,6 +5369,8 @@ export const ca: Translations = {
       payUpfront: "Pagament únic (-10 %)",
       monthlyLine: "{months} quotes d'abril a octubre: {total} la temporada",
       upfrontLine: "Per temporada, en un sol pagament. Mes a mes serien {total}",
+      groupOutings: "Les teves sortides",
+      groupPerks: "Avantatges",
     },
     compareTitle: "Boat Club, lloguer o vaixell propi a Blanes?",
     compareIntro: "No hi ha una resposta única: depèn de quantes vegades surtis.",

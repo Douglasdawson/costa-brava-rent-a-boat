@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { useLocation } from "wouter";
-import { X } from "lucide-react";
+import { ArrowRight, X } from "lucide-react";
 import { InteractiveHoverButton } from "@/components/ui/interactive-hover-button";
 import { useLanguage } from "@/hooks/use-language";
 import { useTranslations } from "@/lib/translations";
@@ -11,6 +11,7 @@ import {
   markBannerDismissed,
 } from "@/hooks/useJourneyState";
 import { trackEvent } from "@/utils/analytics";
+import { getBoatImage } from "@/utils/boatImages";
 
 export function ReturnVisitorBanner() {
   const [visible, setVisible] = useState(false);
@@ -67,30 +68,68 @@ export function ReturnVisitorBanner() {
   };
 
   const boatDetailPath = localizedPath("boatDetail", boat.id);
+  const label = rt?.checkAvailability ?? "Check availability";
+  const photo = getBoatImage(boat.id);
+  const hasPhoto = !photo.includes("placeholder-boat");
 
+  const info = (
+    <>
+      {hasPhoto && (
+        <img
+          src={photo}
+          alt=""
+          width={56}
+          height={56}
+          decoding="async"
+          className="h-12 w-12 shrink-0 rounded-xl object-cover sm:h-14 sm:w-14"
+        />
+      )}
+      <span className="min-w-0 flex-1">
+        <span className="block text-xs text-primary-foreground/75 dark:text-foreground/75">
+          {rt?.welcomeBack ?? "Welcome back"}
+        </span>
+        <span className="mt-0.5 line-clamp-2 block text-sm font-medium leading-snug text-pretty">
+          <span className="sm:hidden">{boat.name}</span>
+          <span className="hidden sm:inline">{boatText}</span>
+        </span>
+      </span>
+    </>
+  );
+
+  // Docked to the bottom edge, thumb reach on phones. data-return-banner lifts
+  // the WhatsApp FAB above it (see WhatsAppFloatingButton).
   return (
     <div
-      className="fixed top-[calc(4.5rem+env(safe-area-inset-top,0px))] left-3 right-3 md:top-[5.5rem] md:left-0 md:right-0 md:mx-auto md:max-w-2xl lg:top-[6.5rem] z-40 rounded-2xl bg-primary text-primary-foreground shadow-lg dark:bg-[hsl(215_45%_16%)] dark:text-foreground animate-in slide-in-from-top-2 duration-300 motion-reduce:animate-none"
+      data-return-banner
+      className="fixed inset-x-3 bottom-[calc(0.75rem+env(safe-area-inset-bottom,0px))] z-40 rounded-2xl bg-primary text-primary-foreground shadow-xl animate-in fade-in slide-in-from-bottom-4 duration-500 motion-reduce:animate-none dark:bg-[hsl(215_45%_16%)] dark:text-foreground md:mx-auto md:max-w-xl xl:max-w-2xl"
       role="region"
       aria-label={rt?.welcomeBack ?? "Welcome back"}
     >
-      <div className="flex items-center gap-3 py-2.5 pl-5 pr-1.5">
-        <div className="min-w-0 flex-1">
-          <p className="text-xs text-primary-foreground/75 dark:text-foreground/75">
-            {rt?.welcomeBack ?? "Welcome back"}
-          </p>
-          <p className="mt-0.5 line-clamp-2 text-sm font-medium leading-snug text-pretty">
-            <span className="sm:hidden">{boat.name}</span>
-            <span className="hidden sm:inline">{boatText}</span>
-          </p>
-        </div>
+      <div className="flex items-center gap-1 p-2 sm:gap-3 sm:pr-1.5">
+        {/* Phones: the whole row is the link, a 48px photo + name + arrow is the target. */}
+        <a
+          href={boatDetailPath}
+          onClick={handleClick}
+          aria-label={`${boat.name}: ${label}`}
+          className="flex min-w-0 flex-1 items-center gap-3 rounded-xl p-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary-foreground sm:hidden"
+        >
+          {info}
+          <span
+            aria-hidden="true"
+            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-background text-foreground"
+          >
+            <ArrowRight className="h-4 w-4" />
+          </span>
+        </a>
+        {/* sm+: text on the left, labelled button on the right. */}
+        <div className="hidden min-w-0 flex-1 items-center gap-3 pl-1 sm:flex">{info}</div>
         <InteractiveHoverButton
           tone="light"
           href={boatDetailPath}
           onClick={handleClick}
-          className="shrink-0 px-5"
+          className="hidden shrink-0 px-5 sm:inline-flex"
         >
-          {rt?.checkAvailability ?? "Check availability"}
+          {label}
         </InteractiveHoverButton>
         <button
           onClick={handleClose}

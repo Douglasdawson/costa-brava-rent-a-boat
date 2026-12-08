@@ -1,5 +1,5 @@
-import { useCallback, useState, type ImgHTMLAttributes } from "react";
-import { ArrowRight, ChevronDown } from "lucide-react";
+import { useState, type ImgHTMLAttributes } from "react";
+import { ChevronDown } from "lucide-react";
 import { SiWhatsapp } from "@/components/icons/BrandIcons";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
@@ -7,15 +7,12 @@ import { SEO } from "@/components/SEO";
 import RelatedContent from "@/components/RelatedContent";
 import { PlansComparison } from "@/components/boat-club/PlansComparison";
 import { CostPerOuting } from "@/components/boat-club/CostPerOuting";
-import { OffSeasonPlan } from "@/components/boat-club/OffSeasonPlan";
 import { boatClubOffersJsonLd } from "@shared/boatClubPricing";
 import { BUSINESS_RATING_STR, BUSINESS_REVIEW_COUNT_STR, GBP_PROFILE_URL } from "@shared/businessProfile";
 import BoatClubWaitlistModal from "@/components/BoatClubWaitlistModal";
-import { MobileStickyBar } from "@/components/MobileStickyBar";
 import TitulinFacts from "@/components/TitulinFacts";
 import { InteractiveHoverButton } from "@/components/ui/interactive-hover-button";
 import { useLanguage } from "@/hooks/use-language";
-import { useThrottledScroll } from "@/hooks/useThrottledScroll";
 import { useTranslations } from "@/lib/translations";
 import { openWhatsApp } from "@/utils/whatsapp";
 import { trackEvent, trackWhatsAppClick } from "@/utils/analytics";
@@ -26,8 +23,6 @@ import { generateBreadcrumbSchema, generateFAQSchema } from "@/utils/seo-schemas
 const NAVY = "bg-primary text-primary-foreground dark:bg-[hsl(215_45%_16%)] dark:text-foreground";
 const ON_NAVY_SOFT = "text-primary-foreground/80 dark:text-foreground/80";
 
-const PRIMARY_CTA =
-  "inline-flex items-center justify-center gap-2 rounded-full bg-cta text-cta-foreground hover:bg-cta/90 font-semibold btn-elevated transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cta focus-visible:ring-offset-2";
 const TEXT_LINK =
   "inline-flex min-h-11 items-center gap-2 rounded-full px-1 font-semibold underline decoration-current/40 underline-offset-4 transition-colors hover:decoration-current focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-primary";
 
@@ -35,8 +30,6 @@ const TEXT_LINK =
 const HOW_ART = ["clipboard", "calendar", "sail"] as const;
 
 const SECTION = "px-4 py-10 sm:px-6 sm:py-12 lg:py-16";
-// Past the hero, whose own CTA would otherwise be duplicated by the mobile bar.
-const STICKY_AFTER_PX = 600;
 const H2 =
   "text-center font-heading text-h2 font-semibold tracking-tight text-foreground text-balance";
 
@@ -95,8 +88,6 @@ export default function BoatClubPage() {
   const heroTitle = s.hero.title.match(/^(.+?)\.\s+(.+)$/);
 
   const [waitlistOpen, setWaitlistOpen] = useState(false);
-  const [pastHero, setPastHero] = useState(false);
-  useThrottledScroll(useCallback((y: number) => setPastHero(y > STICKY_AFTER_PX), []));
 
   const hreflangLinks = generateHreflangLinks("boatClub");
   const canonical = generateCanonicalUrl("boatClub", language);
@@ -252,7 +243,7 @@ export default function BoatClubPage() {
           </div>
         </section>
 
-        {/* PLANS: the decision. The only tinted band on the page, one panel split in three. */}
+        {/* PLANS: the decision. The only tinted band on the page, one navy panel with a tab per plan. */}
         <section
           className={`${SECTION} -mt-10 rounded-b-[2.5rem] bg-muted/50 pt-20 sm:pt-[5.5rem] lg:pt-[6.5rem]`}
           aria-labelledby="bc-plans-title"
@@ -264,11 +255,16 @@ export default function BoatClubPage() {
             <p className="mx-auto mt-3 max-w-2xl text-center text-muted-foreground text-pretty">
               {s.plansIntro}
             </p>
-            <PlansComparison plans={s.plans} copy={s.pricing} lang={language} />
-            <OffSeasonPlan copy={s.offSeason} lang={language} />
-            <p className="mx-auto mt-5 max-w-2xl text-center text-sm text-muted-foreground text-pretty">
-              {s.plansFootnote}
-            </p>
+            <PlansComparison
+              plans={s.plans}
+              offSeason={s.offSeason}
+              copy={s.pricing}
+              lang={language}
+              label={s.plansTitle}
+              cta={s.cta}
+              onCta={openWaitlist}
+              footnote={s.plansFootnote}
+            />
             {/* The two rules that decide the purchase, in plain sight: weekends and the sign-up fee. */}
             <div className="mt-8 grid gap-6 border-t border-border pt-6 md:grid-cols-2 md:gap-10">
               <div>
@@ -279,16 +275,6 @@ export default function BoatClubPage() {
                 <h3 className="font-heading text-lg font-semibold text-foreground">{s.signupTitle}</h3>
                 <p className="mt-2 leading-relaxed text-muted-foreground text-pretty">{s.signupNote}</p>
               </div>
-            </div>
-            <div className="mt-6 text-center">
-              <button
-                type="button"
-                onClick={openWaitlist}
-                className={`${PRIMARY_CTA} min-h-12 px-8 text-base`}
-              >
-                {s.cta}
-                <ArrowRight className="h-5 w-5" aria-hidden="true" />
-              </button>
             </div>
           </div>
         </section>
@@ -414,21 +400,6 @@ export default function BoatClubPage() {
         </section>
 
         <RelatedContent currentPage="boatClub" variant="links" />
-
-        {pastHero && (
-          <MobileStickyBar>
-            <div className="flex items-center justify-between gap-3">
-              <p className="text-sm font-bold leading-tight text-foreground">{s.navLabel}</p>
-              <button
-                type="button"
-                onClick={openWaitlist}
-                className={`${PRIMARY_CTA} min-h-11 flex-shrink-0 px-6 text-sm`}
-              >
-                {s.waitlist.submit}
-              </button>
-            </div>
-          </MobileStickyBar>
-        )}
       </main>
       <Footer />
 

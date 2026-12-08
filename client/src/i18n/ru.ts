@@ -5373,6 +5373,8 @@ export const ru: Translations = {
       payUpfront: "Единым платежом (-10 %)",
       monthlyLine: "{months} взносов с апреля по октябрь: {total} за сезон",
       upfrontLine: "За сезон, одним платежом. Помесячно вышло бы {total}",
+      groupOutings: "Ваши выходы в море",
+      groupPerks: "Преимущества",
     },
     compareTitle: "Boat Club, аренда или собственная лодка в Бланесе?",
     compareIntro: "Единого ответа нет: всё зависит от того, как часто вы выходите в море.",

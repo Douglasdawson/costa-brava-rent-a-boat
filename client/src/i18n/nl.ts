@@ -5383,6 +5383,8 @@ export const nl: Translations = {
       payUpfront: "Eenmalig betalen (-10 %)",
       monthlyLine: "{months} maandbijdragen van april tot oktober: {total} per seizoen",
       upfrontLine: "Per seizoen, in één betaling. Maand voor maand zou het {total} zijn",
+      groupOutings: "Jouw tochten",
+      groupPerks: "Voordelen",
     },
     compareTitle: "Boat Club, huren of een eigen boot in Blanes?",
     compareIntro: "Er is geen eenduidig antwoord: het hangt af van hoe vaak je uitvaart.",

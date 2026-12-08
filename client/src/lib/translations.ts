@@ -3394,6 +3394,9 @@ export interface Translations {
       payUpfront: string;
       monthlyLine: string;
       upfrontLine: string;
+      /** Group headings of a plan's feature list: its outings, then its perks. */
+      groupOutings: string;
+      groupPerks: string;
     };
     compareTitle: string;
     compareIntro: string;

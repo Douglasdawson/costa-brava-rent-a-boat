@@ -5387,6 +5387,8 @@ export const de: Translations = {
       payUpfront: "Einmalzahlung (-10 %)",
       monthlyLine: "{months} Monatsbeiträge von April bis Oktober: {total} pro Saison",
       upfrontLine: "Pro Saison, in einer Zahlung. Monat für Monat wären es {total}",
+      groupOutings: "Deine Ausfahrten",
+      groupPerks: "Vorteile",
     },
     compareTitle: "Boat Club, Mieten oder eigenes Boot in Blanes?",
     compareIntro: "Es gibt keine einheitliche Antwort: Es hängt davon ab, wie oft Sie rausfahren.",

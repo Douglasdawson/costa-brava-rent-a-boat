@@ -3716,7 +3716,7 @@ export const es: Translations = {
   },
   returnVisitor: {
     welcomeBack: "Bienvenido de nuevo",
-    stillThinking: "Aun pensando en el {boat}?",
+    stillThinking: "¿Sigues pensando en {boat}?",
     continueBooking: "Continua donde lo dejaste",
     checkAvailability: "Ver disponibilidad",
   },
@@ -6629,6 +6629,8 @@ export const es: Translations = {
       payUpfront: "Pago único (-10 %)",
       monthlyLine: "{months} cuotas de abril a octubre: {total} la temporada",
       upfrontLine: "Por temporada, en un solo pago. Mes a mes serían {total}",
+      groupOutings: "Tus salidas",
+      groupPerks: "Ventajas",
     },
     compareTitle: "¿Boat Club, alquiler o barco propio en Blanes?",
     compareIntro: "No hay una respuesta única: depende de cuántas veces salgas.",

@@ -220,22 +220,14 @@ export default function BoatClubPage() {
             </h2>
             <div className="mt-8 sm:mt-10">
               <TitulinFacts
-                cards={[
-                  ...s.steps.map((step, i) => ({
-                    label: `${i + 1} / ${s.steps.length}`,
-                    headline: step.title,
-                    body: step.text,
-                    art: HOW_ART[i] ?? "sail",
-                  })),
-                  {
-                    label: "",
-                    headline: s.includesTitle,
-                    list: s.includes,
-                    art: "anchor" as const,
-                  },
-                ]}
+                cards={s.steps.map((step, i) => ({
+                  label: `${i + 1} / ${s.steps.length}`,
+                  headline: step.title,
+                  body: step.text,
+                  art: HOW_ART[i] ?? "sail",
+                }))}
                 cardClassName="min-h-[32rem] bg-muted dark:bg-card sm:min-h-[27rem]"
-                columns="sm:grid-cols-2 lg:grid-cols-4"
+                columns="sm:grid-cols-3"
                 autoplayMs={3000}
                 textHeadlineClassName="text-[length:calc(1.75rem_-_var(--fs-cut))] leading-[1.125]"
               />

@@ -77,7 +77,7 @@ Express.js 4.21 + TypeScript
 ## 3. Estructura del Proyecto
 
 ```
-costa-brava-rent-a-boat/
+costabravarentaboat/
 ├── client/src/
 │   ├── App.tsx                 # Router + providers
 │   ├── components/             # ~142 componentes total
@@ -502,7 +502,7 @@ npm run db:push
 ## 16. Contacto y Recursos
 
 - **Dominio**: https://costabravarentaboat.com
-- **Repositorio**: costa-brava-rent-a-boat
+- **Repositorio**: costabravarentaboat
 - **Documentación adicional**:
   - `replit.md` - Arquitectura sistema
   - `design_guidelines.md` - Guías diseño (colores, tipografía, WCAG, tokens CSS)

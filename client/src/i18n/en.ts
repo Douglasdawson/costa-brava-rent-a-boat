@@ -5320,11 +5320,11 @@ export const en: Translations = {
       },
       {
         title: "You book your slot",
-        text: "In the club calendar you pick a day and a slot: morning or afternoon, 4 hours each, or the whole day by combining both. The calendar shows you what is free.",
+        text: "You pick a day and a slot in the calendar: morning or afternoon (4 hours each) or the whole day. You see what is free right there.",
       },
       {
         title: "You show up, and off you sail!",
-        text: "No skipper, with your own boating licence, sailing from the Port of Blanes. When you get back you do the boat's check-out and that's it until your next outing.",
+        text: "You set sail from the Port of Blanes, no skipper, with your own boating licence. Sea, sun and the Costa Brava at your own pace. When you are back, check the boat out and you are set until your next trip.",
       },
     ],
     includesTitle: "What the monthly fee includes",

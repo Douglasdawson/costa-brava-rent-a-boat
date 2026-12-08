@@ -5286,11 +5286,11 @@ export const nl: Translations = {
       },
       {
         title: "Je reserveert je tijdslot",
-        text: "In de agenda van de club kies je dag en tijdslot: ochtend of middag, elk van 4 uur, of de hele dag door beide te combineren. De agenda laat zien wat vrij is.",
+        text: "Je kiest in de agenda dag en tijdslot: ochtend of middag (elk 4 uur) of de hele dag. Daar zie je wat vrij is.",
       },
       {
         title: "Je komt, en we gaan varen!",
-        text: "Zonder schipper, met je vaarbewijs, vertrekkend uit de haven van Blanes. Terug aan de steiger doe je de check-out van de boot en dan ben je klaar tot je volgende tocht.",
+        text: "Je vaart uit vanuit de haven van Blanes, zonder schipper en met je vaarbewijs. Zee, zon en de Costa Brava in je eigen tempo. Bij terugkomst doe je de check-out van de boot en dan ben je klaar tot je volgende tocht.",
       },
     ],
     includesTitle: "Wat de maandelijkse bijdrage omvat",

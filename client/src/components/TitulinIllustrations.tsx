@@ -126,8 +126,9 @@ function OpenBoat({ x, y, scale }: { x: number; y: number; scale: number }) {
       <path d="M2 40H140Q172 40 200 26L182 62Q178 66 168 66H30Q8 66 2 40Z" fill="currentColor" />
       <path d="M-6 36H6V58L0 64H-8Z" fill="currentColor" />
       <path d="M16 42V30Q16 26 20 26H58Q62 26 62 30V42Z" fill="currentColor" />
-      <path d="M100 42L88 14H108L132 42Z" fill="currentColor" />
-      <path d="M99 37L93 19H105L122 37Z" fill={WHITE} />
+      <path d="M98 42L86 10H116L140 42Z" fill="currentColor" />
+      {/* Glass = the frame inset by a constant 5 on every side */}
+      <path d="M100.7 35L93.2 15H113.5L128.5 35Z" fill={WHITE} />
       <path {...cut} d="M26 53H160" />
     </g>
   );
@@ -254,7 +255,7 @@ const SCENES: Record<ArtKind, ReactNode> = {
   // Boat Club "how it works" cards (same pictogram language, shared by TitulinFacts).
   clipboard: (
     // A4 proportions (1:1.41), kept below y=20 so the slice crop of the viewBox never clips the clip.
-    <g transform="translate(16 4)">
+    <g transform="translate(0 4)">
       <Disc cx={160} cy={112} r={92} />
       <g transform="rotate(-5 160 112)">
         <rect x="106" y="34" width="108" height="152" rx="14" fill="currentColor" />
@@ -362,6 +363,69 @@ export default function TitulinArt({ kind, className }: { kind: ArtKind; classNa
       focusable="false"
     >
       {SCENES[kind]}
+    </svg>
+  );
+}
+
+/** Small (44px) versions of the clipboard and calendar pictograms, with thin strokes that survive the scale. */
+export function MiniClipboard({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 44 44" className={className} aria-hidden="true" focusable="false">
+      <circle cx="22" cy="22" r="20" fill="currentColor" fillOpacity={0.08} />
+      <g transform="rotate(-5 22 22)">
+        <rect x="11" y="7" width="22" height="30" rx="3" fill="currentColor" />
+        <rect x="17" y="4.5" width="10" height="5" rx="2" fill="currentColor" />
+        <rect x="13.5" y="11" width="17" height="23" rx="1.5" fill={WHITE} />
+        <path
+          d="M17 17H27M17 21.5H27M17 26H23"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+          fill="none"
+        />
+      </g>
+    </svg>
+  );
+}
+
+export function MiniCalendar({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 44 44" className={className} aria-hidden="true" focusable="false">
+      <circle cx="22" cy="22" r="20" fill="currentColor" fillOpacity={0.08} />
+      <rect x="8" y="10" width="28" height="27" rx="3" fill="currentColor" />
+      <rect x="14" y="6" width="2.2" height="6" rx="1.1" fill="currentColor" />
+      <rect x="27.8" y="6" width="2.2" height="6" rx="1.1" fill="currentColor" />
+      <rect x="10.5" y="16" width="23" height="19" rx="1.5" fill={WHITE} />
+      {[0, 1, 2].map(i => (
+        <g key={i}>
+          <rect
+            x="12"
+            y={17.5 + i * 6}
+            width="20"
+            height="4.5"
+            rx="1.5"
+            fill="currentColor"
+            fillOpacity={0.1}
+          />
+          <circle cx="15" cy={19.75 + i * 6} r="1.2" fill="currentColor" />
+          <path
+            d={`M19 ${19.75 + i * 6}H29`}
+            stroke="currentColor"
+            strokeWidth="1.6"
+            strokeLinecap="round"
+          />
+        </g>
+      ))}
+      <rect
+        x="11.8"
+        y="23.3"
+        width="20.4"
+        height="4.9"
+        rx="1.8"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.4"
+      />
     </svg>
   );
 }

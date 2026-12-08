@@ -5288,11 +5288,11 @@ export const fr: Translations = {
       },
       {
         title: "Vous réservez votre créneau",
-        text: "Dans le calendrier du club, vous choisissez le jour et le créneau : le matin ou l'après-midi, de 4 heures chacun, ou la journée entière en réunissant les deux. Le calendrier vous indique ce qui est libre.",
+        text: "Vous choisissez le jour et le créneau dans le calendrier : le matin ou l'après-midi (4 heures chacun) ou la journée entière. Vous y voyez ce qui est libre.",
       },
       {
         title: "Vous venez, et on navigue !",
-        text: "Sans skipper, avec votre titre de navigation, au départ du port de Blanes. Au retour, vous faites le check-out du bateau et c'est tout jusqu'à votre prochaine sortie.",
+        text: "Vous larguez les amarres au port de Blanes, sans skipper et avec votre titre de navigation. La mer, le soleil et la Costa Brava à votre rythme. Au retour, check-out du bateau et c'est tout, jusqu'à votre prochaine sortie.",
       },
     ],
     includesTitle: "Ce que comprend la cotisation mensuelle",

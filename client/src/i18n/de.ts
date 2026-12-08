@@ -5293,11 +5293,11 @@ export const de: Translations = {
       },
       {
         title: "Sie buchen Ihr Zeitfenster",
-        text: "Im Club-Kalender wählen Sie Tag und Zeitfenster: vormittags oder nachmittags, jeweils 4 Stunden, oder den ganzen Tag, indem Sie beide verbinden. Der Kalender zeigt Ihnen, was frei ist.",
+        text: "Sie wählen im Kalender Tag und Zeitfenster: vormittags oder nachmittags (je 4 Stunden) oder den ganzen Tag. Dort sehen Sie, was frei ist.",
       },
       {
         title: "Sie kommen, und ab aufs Wasser!",
-        text: "Ohne Skipper, mit Ihrem Bootsführerschein, Abfahrt im Hafen von Blanes. Nach der Rückkehr machen Sie den Check-out des Boots, und bis zur nächsten Ausfahrt ist alles erledigt.",
+        text: "Sie legen im Hafen von Blanes ab, ohne Skipper und mit Ihrem Bootsführerschein. Meer, Sonne und die Costa Brava in Ihrem Tempo. Zurück an Land: Check-out des Bootes, und bis zum nächsten Törn ist alles erledigt.",
       },
     ],
     includesTitle: "Was der Monatsbeitrag enthält",

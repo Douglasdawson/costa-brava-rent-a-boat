@@ -6535,11 +6535,11 @@ export const es: Translations = {
       },
       {
         title: "Reservas tu franja",
-        text: "En el calendario del club eliges día y franja: mañana o tarde, de 4 horas cada una, o el día entero juntando las dos. El calendario te dice qué hay libre.",
+        text: "Eliges día y franja en el calendario: mañana o tarde (4 horas cada una) o el día entero. Ahí ves qué hay libre.",
       },
       {
         title: "¡Vienes, y a navegar!",
-        text: "Sin patrón, con tu titulación náutica, saliendo desde el Puerto de Blanes. Al volver haces el check-out del barco y listo hasta tu próxima salida.",
+        text: "Zarpas desde el Puerto de Blanes, sin patrón y con tu titulación náutica. Mar, sol y la Costa Brava a tu ritmo. Al volver, check-out del barco y listo hasta tu próxima salida.",
       },
     ],
     includesTitle: "Qué incluye la cuota mensual",

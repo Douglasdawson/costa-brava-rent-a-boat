@@ -227,10 +227,10 @@ export default function BoatClubPage() {
                   art: HOW_ART[i] ?? "sail",
                 }))}
                 cardClassName="min-h-[32rem] bg-muted dark:bg-card sm:min-h-[27rem] lg:min-h-[26.5rem]"
-                artClassName="lg:inset-x-auto lg:left-1/2 lg:h-48 lg:w-72 lg:-translate-x-1/2"
+                artClassName="max-sm:bottom-[2.7rem] lg:inset-x-auto lg:left-1/2 lg:h-48 lg:w-72 lg:-translate-x-1/2"
                 columns="sm:grid-cols-3"
                 autoplayMs={3000}
-                textHeadlineClassName="text-[length:calc(1.75rem_-_var(--fs-cut))] leading-[1.125]"
+                textHeadlineClassName="text-[length:calc(1.75rem_-_var(--fs-cut))] max-sm:text-[length:calc(clamp(1.25rem,5.9vw,1.75rem)_-_var(--fs-cut))] leading-[1.125]"
               />
             </div>
           </div>

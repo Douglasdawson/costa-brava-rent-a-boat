@@ -5272,11 +5272,11 @@ export const ca: Translations = {
       },
       {
         title: "Reserves la teva franja",
-        text: "Al calendari del club tries dia i franja: matí o tarda, de 4 hores cadascuna, o el dia sencer ajuntant-les. El calendari et diu què hi ha lliure.",
+        text: "Tries dia i franja al calendari: matí o tarda (4 hores cadascuna) o el dia sencer. Allà veus què hi ha lliure.",
       },
       {
         title: "Vens, i a navegar!",
-        text: "Sense patró, amb la teva titulació nàutica, sortint del Port de Blanes. En tornar fas el check-out del vaixell i ja està fins a la teva propera sortida.",
+        text: "Salpes del Port de Blanes, sense patró i amb la teva titulació nàutica. Mar, sol i la Costa Brava al teu ritme. En tornar, check-out del vaixell i a punt fins a la teva propera sortida.",
       },
     ],
     includesTitle: "Què inclou la quota mensual",

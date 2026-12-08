@@ -10,6 +10,7 @@ import {
 } from "react";
 import { CalendarClock, CalendarDays, Sun, Users, type LucideIcon } from "lucide-react";
 import { InteractiveHoverButton } from "@/components/ui/interactive-hover-button";
+import { MiniCalendar, MiniClipboard } from "@/components/TitulinIllustrations";
 import {
   BOAT_CLUB_FEATURE_KINDS,
   BOAT_CLUB_MONTHLY_EUR,
@@ -373,6 +374,13 @@ export function PlansComparison({
   return (
     <>
       <div className="lg:grid lg:grid-cols-[1fr_auto_1fr] lg:items-center lg:gap-4 lg:rounded-full lg:bg-background/50 lg:px-3 lg:py-2.5 lg:shadow-[0_10px_30px_-12px_rgb(0_0_0/0.28)] lg:ring-1 lg:ring-border">
+        <div
+          aria-hidden="true"
+          className="hidden items-center gap-1 text-primary dark:text-foreground lg:col-start-1 lg:row-start-1 lg:flex"
+        >
+          <MiniClipboard className="size-11" />
+          <MiniCalendar className="size-11" />
+        </div>
         <div className="lg:col-start-2">{heading}</div>
         <div
           role="group"
@@ -396,8 +404,8 @@ export function PlansComparison({
           ))}
         </div>
       </div>
-      <div className="mx-auto mt-8 max-w-4xl rounded-[2rem] bg-primary p-3 text-primary-foreground shadow-[0_2px_6px_rgba(0,0,0,0.12)] dark:bg-[hsl(215_45%_16%)] dark:text-foreground sm:p-4 lg:hidden">
-        <div className="rounded-full bg-white/10 p-1">
+      <div className="mx-auto mt-8 max-w-4xl rounded-[26px] bg-primary p-3 text-primary-foreground shadow-[0_2px_6px_rgba(0,0,0,0.12)] dark:bg-[hsl(215_45%_16%)] dark:text-foreground sm:p-4 lg:hidden">
+        <div className="rounded-[22px] bg-white/10 p-1">
           <div
             ref={listRef}
             role="tablist"
@@ -407,7 +415,7 @@ export function PlansComparison({
           >
             <span
               aria-hidden="true"
-              className="absolute inset-y-0 left-0 rounded-full bg-background shadow-[0_2px_6px_rgba(0,0,0,0.16)] transition-[transform,width] duration-300 ease-out motion-reduce:transition-none dark:bg-white/20 dark:shadow-none"
+              className="absolute inset-y-0 left-0 rounded-[18px] bg-background shadow-[0_2px_6px_rgba(0,0,0,0.16)] transition-[transform,width] duration-300 ease-out motion-reduce:transition-none dark:bg-white/20 dark:shadow-none"
               style={pill ? { width: pill.w, transform: `translateX(${pill.x}px)` } : { width: 0 }}
             />
             {tabs.map((t, i) => {
@@ -425,7 +433,7 @@ export function PlansComparison({
                   aria-controls={`${baseId}-panel-${i}`}
                   tabIndex={on ? 0 : -1}
                   onClick={() => select(i)}
-                  className={`relative z-10 min-h-11 shrink-0 whitespace-nowrap rounded-full px-4 text-sm font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-foreground max-sm:flex-none sm:flex-1 ${
+                  className={`relative z-10 min-h-11 shrink-0 whitespace-nowrap rounded-[18px] px-4 text-sm font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-foreground max-sm:flex-none sm:flex-1 ${
                     on
                       ? `text-foreground dark:text-foreground ${pill ? "" : "bg-background dark:bg-white/20"}`
                       : `${MUTED} hover:text-primary-foreground dark:hover:text-foreground`
@@ -458,7 +466,7 @@ export function PlansComparison({
               >
                 <h3 className="font-heading text-2xl font-semibold text-balance">{t.name}</h3>
                 <p className={`mt-1 text-sm text-pretty ${MUTED}`}>{t.summary}</p>
-                <div className="mt-5 flex flex-col gap-5 text-sm">
+                <div className="mt-5 flex flex-col gap-6 text-sm">
                   {(["groupOutings", "groupPerks"] as const).map(group => {
                     const rows = t.features
                       .map((f, fi) => ({ f, kind: t.kinds[fi] }))
@@ -615,7 +623,7 @@ export function PlansComparison({
                   );
                 })}
                 {t.note && (
-                  <p className="row-start-5 px-2 pt-6 text-sm text-pretty text-muted-foreground">
+                  <p className="row-start-5 px-2 pt-6 text-[12px] text-pretty text-muted-foreground">
                     {t.note}
                   </p>
                 )}

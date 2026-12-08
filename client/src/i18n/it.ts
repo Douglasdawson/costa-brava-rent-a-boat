@@ -5281,11 +5281,11 @@ export const it: Translations = {
       },
       {
         title: "Prenoti la tua fascia",
-        text: "Nel calendario del club scegli giorno e fascia: mattina o pomeriggio, di 4 ore ciascuna, oppure l'intera giornata unendo le due. Il calendario ti mostra cosa è libero.",
+        text: "Scegli giorno e fascia nel calendario: mattina o pomeriggio (4 ore ciascuna) oppure l'intera giornata. Lì vedi cosa è libero.",
       },
       {
         title: "Vieni, e si naviga!",
-        text: "Senza skipper, con la tua patente nautica, in partenza dal porto di Blanes. Al ritorno fai il check-out della barca e sei a posto fino alla prossima uscita.",
+        text: "Salpi dal porto di Blanes, senza skipper e con la tua patente nautica. Mare, sole e la Costa Brava al tuo ritmo. Al ritorno, check-out della barca e sei a posto fino alla prossima uscita.",
       },
     ],
     includesTitle: "Cosa include la quota mensile",

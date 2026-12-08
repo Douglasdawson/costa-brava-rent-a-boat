@@ -144,9 +144,30 @@ export function PlansComparison({
 }: PlansComparisonProps) {
   const [active, setActive] = useState(0);
   const [mode, setMode] = useState<Mode>("monthly");
+  const cut = footnote.indexOf(". ") + 1; // 0 when there is no second sentence
   const [pill, setPill] = useState<{ x: number; w: number } | null>(null);
   const baseId = useId();
   const listRef = useRef<HTMLDivElement>(null);
+  const rowRef = useRef<HTMLUListElement>(null);
+  // Desktop row: fade each edge only while there are cards hidden beyond it (CSS vars read by the mask).
+  const updateFade = useCallback(() => {
+    const el = rowRef.current;
+    if (!el) return;
+    const max = el.scrollWidth - el.clientWidth;
+    el.style.setProperty("--fade-start", `${Math.min(Math.abs(el.scrollLeft), 32)}px`);
+    el.style.setProperty(
+      "--fade-end",
+      `${Math.min(Math.max(max - Math.abs(el.scrollLeft), 0), 32)}px`
+    );
+  }, []);
+  useLayoutEffect(() => {
+    const el = rowRef.current;
+    if (!el) return;
+    updateFade();
+    const ro = new ResizeObserver(updateFade);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [updateFade]);
   const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const trackRef = useRef<HTMLDivElement>(null);
   const panelRefs = useRef<Array<HTMLDivElement | null>>([]);
@@ -288,87 +309,239 @@ export function PlansComparison({
   };
 
   return (
-    <div className="mx-auto mt-8 max-w-4xl rounded-[2rem] bg-primary p-3 text-primary-foreground shadow-[0_2px_6px_rgba(0,0,0,0.12)] dark:bg-[hsl(215_45%_16%)] dark:text-foreground sm:p-4">
-      <div className="rounded-full bg-white/10 p-1">
-        <div
-          ref={listRef}
-          role="tablist"
-          aria-label={label}
-          onKeyDown={onKeyDown}
-          className="relative flex overflow-x-auto overflow-y-hidden scrollbar-hide"
-        >
-          <span
-            aria-hidden="true"
-            className="absolute inset-y-0 left-0 rounded-full bg-background shadow-[0_2px_6px_rgba(0,0,0,0.16)] transition-[transform,width] duration-300 ease-out motion-reduce:transition-none dark:bg-white/20 dark:shadow-none"
-            style={pill ? { width: pill.w, transform: `translateX(${pill.x}px)` } : { width: 0 }}
-          />
-          {tabs.map((t, i) => {
-            const on = i === active;
-            return (
-              <button
+    <>
+      <div className="mx-auto mt-8 max-w-4xl rounded-[2rem] bg-primary p-3 text-primary-foreground shadow-[0_2px_6px_rgba(0,0,0,0.12)] dark:bg-[hsl(215_45%_16%)] dark:text-foreground sm:p-4 lg:hidden">
+        <div className="rounded-full bg-white/10 p-1">
+          <div
+            ref={listRef}
+            role="tablist"
+            aria-label={label}
+            onKeyDown={onKeyDown}
+            className="relative flex overflow-x-auto overflow-y-hidden scrollbar-hide"
+          >
+            <span
+              aria-hidden="true"
+              className="absolute inset-y-0 left-0 rounded-full bg-background shadow-[0_2px_6px_rgba(0,0,0,0.16)] transition-[transform,width] duration-300 ease-out motion-reduce:transition-none dark:bg-white/20 dark:shadow-none"
+              style={pill ? { width: pill.w, transform: `translateX(${pill.x}px)` } : { width: 0 }}
+            />
+            {tabs.map((t, i) => {
+              const on = i === active;
+              return (
+                <button
+                  key={t.name}
+                  ref={el => {
+                    tabRefs.current[i] = el;
+                  }}
+                  type="button"
+                  role="tab"
+                  id={`${baseId}-tab-${i}`}
+                  aria-selected={on}
+                  aria-controls={`${baseId}-panel-${i}`}
+                  tabIndex={on ? 0 : -1}
+                  onClick={() => select(i)}
+                  className={`relative z-10 min-h-11 shrink-0 whitespace-nowrap rounded-full px-4 text-sm font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-foreground max-sm:flex-none sm:flex-1 ${
+                    on
+                      ? `text-foreground dark:text-foreground ${pill ? "" : "bg-background dark:bg-white/20"}`
+                      : `${MUTED} hover:text-primary-foreground dark:hover:text-foreground`
+                  }`}
+                >
+                  {t.name}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        <div className="mt-5 grid gap-6 px-2 pb-2 lg:grid-cols-[1.1fr_1fr] lg:gap-10 lg:px-4 lg:pb-4 lg:pt-2">
+          <div
+            ref={trackRef}
+            onScroll={onTrackScroll}
+            className="relative flex snap-x snap-mandatory gap-6 overflow-x-auto overflow-y-hidden overscroll-x-contain scrollbar-hide"
+          >
+            {tabs.map((t, i) => (
+              <div
                 key={t.name}
                 ref={el => {
-                  tabRefs.current[i] = el;
+                  panelRefs.current[i] = el;
                 }}
-                type="button"
-                role="tab"
-                id={`${baseId}-tab-${i}`}
-                aria-selected={on}
-                aria-controls={`${baseId}-panel-${i}`}
-                tabIndex={on ? 0 : -1}
-                onClick={() => select(i)}
-                className={`relative z-10 min-h-11 shrink-0 whitespace-nowrap rounded-full px-4 text-sm font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-foreground max-sm:flex-none sm:flex-1 ${
-                  on
-                    ? `text-foreground dark:text-foreground ${pill ? "" : "bg-background dark:bg-white/20"}`
-                    : `${MUTED} hover:text-primary-foreground dark:hover:text-foreground`
-                }`}
+                role="tabpanel"
+                id={`${baseId}-panel-${i}`}
+                aria-labelledby={`${baseId}-tab-${i}`}
+                aria-hidden={i !== active}
+                className="w-full shrink-0 snap-start"
               >
-                {t.name}
+                <h3 className="font-heading text-2xl font-semibold text-balance">{t.name}</h3>
+                <p className={`mt-1 text-sm text-pretty ${MUTED}`}>{t.summary}</p>
+                <div className="mt-5 flex flex-col gap-5 text-sm">
+                  {(["groupOutings", "groupPerks"] as const).map(group => {
+                    const rows = t.features
+                      .map((f, fi) => ({ f, kind: t.kinds[fi] }))
+                      .filter(r => FEATURE_GROUP[r.kind] === group);
+                    if (rows.length === 0) return null;
+                    return (
+                      <div key={group} className="flex flex-col gap-3">
+                        <p className="border-b border-white/15 pb-2">{copy[group]}</p>
+                        <ul className="flex flex-col gap-3">
+                          {rows.map(({ f, kind }) => {
+                            const Icon = FEATURE_ICONS[kind];
+                            return (
+                              <li key={f} className="flex items-start gap-2.5">
+                                <Icon
+                                  className="mt-px h-[1.125rem] w-[1.125rem] shrink-0"
+                                  aria-hidden="true"
+                                />
+                                <span className="text-pretty">{f}</span>
+                              </li>
+                            );
+                          })}
+                        </ul>
+                      </div>
+                    );
+                  })}
+                </div>
+                {t.note && <p className={`mt-3 text-sm text-pretty ${MUTED}`}>{t.note}</p>}
+              </div>
+            ))}
+          </div>
+
+          <div className="flex flex-col gap-3">
+            <div role="group" aria-label={copy.payLabel} className="flex gap-2">
+              <button
+                type="button"
+                aria-pressed={!upfront}
+                disabled={!tab.upfront}
+                onClick={() => setMode("monthly")}
+                className={`${CARD} ${!upfront ? CARD_ON : CARD_OFF} disabled:cursor-default`}
+              >
+                <span className="flex flex-wrap items-baseline gap-x-1.5">
+                  <span className="font-heading text-xl font-semibold tabular-nums">
+                    {tab.price}
+                  </span>
+                  <span className={`text-sm ${MUTED}`}>{tab.per}</span>
+                </span>
+                <span className={`text-xs ${MUTED}`}>{copy.payMonthly}</span>
               </button>
-            );
-          })}
+              {tab.upfront && (
+                <button
+                  type="button"
+                  aria-pressed={upfront}
+                  onClick={() => setMode("upfront")}
+                  className={`${CARD} ${upfront ? CARD_ON : CARD_OFF}`}
+                >
+                  <span className="font-heading text-xl font-semibold tabular-nums">
+                    {tab.upfront.price}
+                  </span>
+                  <span className={`flex gap-x-1.5 whitespace-nowrap text-xs ${MUTED}`}>
+                    {copy.payUpfront}
+                    <span className="font-medium text-emerald-300">{tab.upfront.saving}</span>
+                  </span>
+                </button>
+              )}
+            </div>
+            <FitLine
+              text={upfront && tab.upfront ? tab.upfront.line : tab.monthlyLine}
+              className={MUTED}
+            />
+            <InteractiveHoverButton tone="light" onClick={onCta} className="w-full">
+              {cta}
+            </InteractiveHoverButton>
+            <p className={`text-center text-xs leading-snug text-pretty ${MUTED}`}>{footnote}</p>
+          </div>
         </div>
       </div>
 
-      <div className="mt-5 grid gap-6 px-2 pb-2 lg:grid-cols-[1.1fr_1fr] lg:gap-10 lg:px-4 lg:pb-4 lg:pt-2">
+      {/* Desktop: one light card per plan side by side (price, CTA, then what it includes); the tabs above are for phones. */}
+      <div className="mt-10 hidden lg:block">
         <div
-          ref={trackRef}
-          onScroll={onTrackScroll}
-          className="relative flex snap-x snap-mandatory gap-6 overflow-x-auto overflow-y-hidden overscroll-x-contain scrollbar-hide"
+          role="group"
+          aria-label={copy.payLabel}
+          className="mx-auto flex w-fit gap-1 rounded-full bg-foreground/5 p-1"
         >
-          {tabs.map((t, i) => (
-            <div
-              key={t.name}
-              ref={el => {
-                panelRefs.current[i] = el;
-              }}
-              role="tabpanel"
-              id={`${baseId}-panel-${i}`}
-              aria-labelledby={`${baseId}-tab-${i}`}
-              aria-hidden={i !== active}
-              className="w-full shrink-0 snap-start"
+          {(["monthly", "upfront"] as const).map(m => (
+            <button
+              key={m}
+              type="button"
+              aria-pressed={mode === m}
+              onClick={() => setMode(m)}
+              className={`min-h-9 rounded-full px-4 text-sm font-medium transition-colors pointer-coarse:min-h-11 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cta ${
+                mode === m
+                  ? "bg-background text-foreground shadow-[0_1px_3px_rgba(0,0,0,0.12)]"
+                  : "text-muted-foreground hover:text-foreground"
+              }`}
             >
-              <h3 className="font-heading text-2xl font-semibold text-balance">{t.name}</h3>
-              <p className={`mt-1 text-sm text-pretty ${MUTED}`}>{t.summary}</p>
-              <div className="mt-5 flex flex-col gap-5 text-sm">
+              {m === "monthly" ? copy.payMonthly : copy.payUpfront}
+            </button>
+          ))}
+        </div>
+        <ul
+          role="list"
+          aria-label={label}
+          ref={rowRef}
+          onScroll={updateFade}
+          className="scrollbar-hide [mask-image:linear-gradient(to_right,transparent,black_var(--fade-start,0px),black_calc(100%_-_var(--fade-end,0px)),transparent)] -mx-3 mt-3 grid list-none snap-x snap-mandatory auto-cols-[minmax(19rem,1fr)] grid-flow-col grid-rows-[auto_auto_auto_auto_1fr] gap-x-3 gap-y-0 overflow-x-auto overscroll-x-contain scroll-px-3 p-3"
+        >
+          {tabs.map(t => {
+            const up = mode === "upfront" && t.upfront !== null;
+            return (
+              <li
+                key={t.name}
+                className="grid snap-start row-span-5 grid-rows-subgrid rounded-[20px] bg-background p-4 shadow-[0_2px_8px_rgba(0,0,0,0.04)] dark:bg-card"
+              >
+                <div className="flex flex-col gap-0.5 px-2 pt-2">
+                  <h3 className="text-base font-medium text-foreground">{t.name}</h3>
+                  <p className="text-sm text-pretty text-muted-foreground">{t.summary}</p>
+                </div>
+                <div className="flex flex-col gap-5 px-2 pt-5">
+                  <div>
+                    <p className="flex flex-wrap items-baseline gap-x-1.5">
+                      <span className="font-heading text-[length:calc(36px_-_var(--fs-cut))] font-semibold leading-none tabular-nums tracking-[-0.01em] text-foreground">
+                        {up && t.upfront ? t.upfront.price : t.price}
+                      </span>
+                      {!up && <span className="text-sm text-muted-foreground">{t.per}</span>}
+                    </p>
+                    {up && t.upfront ? (
+                      <p className="mt-1 text-xs leading-snug text-pretty text-muted-foreground">
+                        <span className="flex gap-x-1.5 whitespace-nowrap text-sm">
+                          {copy.payUpfront}
+                          <span className="font-medium text-emerald-700 dark:text-emerald-300">
+                            {t.upfront.saving}
+                          </span>
+                        </span>
+                        <span className="mt-1 block">{t.upfront.line}</span>
+                      </p>
+                    ) : (
+                      <p className="mt-0.5 text-xs leading-snug text-pretty text-muted-foreground">
+                        {t.monthlyLine}
+                      </p>
+                    )}
+                  </div>
+                  <InteractiveHoverButton onClick={onCta} className="mt-auto w-full">
+                    {cta}
+                  </InteractiveHoverButton>
+                </div>
+                {/* One subgrid row per group so "Ventajas" starts at the same height in every card */}
                 {(["groupOutings", "groupPerks"] as const).map(group => {
                   const rows = t.features
                     .map((f, fi) => ({ f, kind: t.kinds[fi] }))
                     .filter(r => FEATURE_GROUP[r.kind] === group);
                   if (rows.length === 0) return null;
                   return (
-                    <div key={group} className="flex flex-col gap-3">
-                      <p className="border-b border-white/15 pb-2">{copy[group]}</p>
+                    <div
+                      key={group}
+                      className={`flex flex-col gap-3 px-2 pt-6 ${group === "groupOutings" ? "row-start-3" : "row-start-4"}`}
+                    >
+                      <p className="border-b border-border pb-0.5 text-sm text-muted-foreground">
+                        {copy[group]}
+                      </p>
                       <ul className="flex flex-col gap-3">
                         {rows.map(({ f, kind }) => {
                           const Icon = FEATURE_ICONS[kind];
                           return (
-                            <li key={f} className="flex items-start gap-2.5">
-                              <Icon
-                                className="mt-px h-[1.125rem] w-[1.125rem] shrink-0"
-                                aria-hidden="true"
-                              />
-                              <span className="text-pretty">{f}</span>
+                            <li key={f} className="flex items-start gap-2 text-sm text-foreground">
+                              <Icon className="mt-px h-4 w-4 shrink-0" aria-hidden="true" />
+                              <span className="text-pretty leading-[calc(16px_-_var(--fs-cut))]">
+                                {f}
+                              </span>
                             </li>
                           );
                         })}
@@ -376,54 +549,21 @@ export function PlansComparison({
                     </div>
                   );
                 })}
-              </div>
-              {t.note && <p className={`mt-3 text-sm text-pretty ${MUTED}`}>{t.note}</p>}
-            </div>
-          ))}
-        </div>
-
-        <div className="flex flex-col gap-3">
-          <div role="group" aria-label={copy.payLabel} className="flex gap-2">
-            <button
-              type="button"
-              aria-pressed={!upfront}
-              disabled={!tab.upfront}
-              onClick={() => setMode("monthly")}
-              className={`${CARD} ${!upfront ? CARD_ON : CARD_OFF} disabled:cursor-default`}
-            >
-              <span className="flex flex-wrap items-baseline gap-x-1.5">
-                <span className="font-heading text-xl font-semibold tabular-nums">{tab.price}</span>
-                <span className={`text-sm ${MUTED}`}>{tab.per}</span>
-              </span>
-              <span className={`text-xs ${MUTED}`}>{copy.payMonthly}</span>
-            </button>
-            {tab.upfront && (
-              <button
-                type="button"
-                aria-pressed={upfront}
-                onClick={() => setMode("upfront")}
-                className={`${CARD} ${upfront ? CARD_ON : CARD_OFF}`}
-              >
-                <span className="font-heading text-xl font-semibold tabular-nums">
-                  {tab.upfront.price}
-                </span>
-                <span className={`flex gap-x-1.5 whitespace-nowrap text-xs ${MUTED}`}>
-                  {copy.payUpfront}
-                  <span className="font-medium text-emerald-300">{tab.upfront.saving}</span>
-                </span>
-              </button>
-            )}
-          </div>
-          <FitLine
-            text={upfront && tab.upfront ? tab.upfront.line : tab.monthlyLine}
-            className={MUTED}
-          />
-          <InteractiveHoverButton tone="light" onClick={onCta} className="w-full">
-            {cta}
-          </InteractiveHoverButton>
-          <p className={`text-center text-xs leading-snug text-pretty ${MUTED}`}>{footnote}</p>
-        </div>
+                {t.note && (
+                  <p className="row-start-5 px-2 pt-6 text-sm text-pretty text-muted-foreground">
+                    {t.note}
+                  </p>
+                )}
+              </li>
+            );
+          })}
+        </ul>
+        <p className="mt-6 text-center text-xs leading-snug text-pretty text-muted-foreground">
+          {/* Two lines: the price sentence, then the contract + written-confirmation ones */}
+          <span className="block">{cut ? footnote.slice(0, cut) : footnote}</span>
+          {cut > 0 && <span className="block">{footnote.slice(cut + 1)}</span>}
+        </p>
       </div>
-    </div>
+    </>
   );
 }

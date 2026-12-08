@@ -33,6 +33,7 @@ export default function TitulinFacts({
   columns = "sm:grid-cols-2 lg:grid-cols-3",
   autoplayMs,
   textHeadlineClassName,
+  artClassName,
 }: {
   cards: FactCard[];
   /** Extra classes for every card (the Boat Club tints them and makes them taller). */
@@ -42,6 +43,8 @@ export default function TitulinFacts({
   autoplayMs?: number;
   /** Overrides the size of the headline on text cards (the Boat Club sets it larger). */
   textHeadlineClassName?: string;
+  /** Extra classes for the pictogram scene (the Boat Club makes it smaller on desktop). */
+  artClassName?: string;
 }) {
   const gallery = usePhoneGallery(cards.length, autoplayMs);
   if (cards.length === 0) return null;
@@ -106,7 +109,10 @@ export default function TitulinFacts({
               // Remounted when this tile becomes the playing one, so its drawing starts from the top
               key={`${i === gallery.active}-${gallery.progressMs ? 1 : 0}`}
               kind={c.art}
-              className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-[13.5rem] w-full text-primary"
+              className={cn(
+                "pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-[13.5rem] w-full text-primary",
+                artClassName
+              )}
             />
           </div>
         ))}

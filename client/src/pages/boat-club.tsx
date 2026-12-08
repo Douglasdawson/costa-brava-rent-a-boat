@@ -226,7 +226,8 @@ export default function BoatClubPage() {
                   body: step.text,
                   art: HOW_ART[i] ?? "sail",
                 }))}
-                cardClassName="min-h-[32rem] bg-muted dark:bg-card sm:min-h-[27rem]"
+                cardClassName="min-h-[32rem] bg-muted dark:bg-card sm:min-h-[27rem] lg:min-h-[26.5rem]"
+                artClassName="lg:inset-x-auto lg:left-1/2 lg:h-48 lg:w-72 lg:-translate-x-1/2"
                 columns="sm:grid-cols-3"
                 autoplayMs={3000}
                 textHeadlineClassName="text-[length:calc(1.75rem_-_var(--fs-cut))] leading-[1.125]"
@@ -244,7 +245,7 @@ export default function BoatClubPage() {
             <h2 id="bc-plans-title" className={`${H2} max-sm:text-[length:calc(clamp(1rem,6.2vw,1.5rem)_-_var(--fs-cut))]`}>
               {s.plansTitle}
             </h2>
-            <p className="mx-auto mt-3 max-w-2xl text-center text-lg font-medium text-primary text-balance dark:text-foreground sm:text-xl">
+            <p className="mx-auto mt-3 max-w-2xl text-center text-lg font-medium text-primary text-balance dark:text-foreground sm:text-xl lg:mt-0.5">
               {s.plansIntro}
             </p>
             <PlansComparison
@@ -260,11 +261,11 @@ export default function BoatClubPage() {
             {/* The two rules that decide the purchase, in plain sight: weekends and the sign-up fee. */}
             <div className="mt-8 grid gap-6 border-t border-border pt-6 md:grid-cols-2 md:gap-10">
               <div>
-                <h3 className="font-heading text-lg font-semibold text-foreground">{s.weekendTitle}</h3>
+                <h3 className="font-heading text-lg font-semibold text-foreground lg:leading-[calc(20px_-_var(--fs-cut))]">{s.weekendTitle}</h3>
                 <p className="mt-2 leading-relaxed text-muted-foreground text-pretty">{s.weekendNote}</p>
               </div>
               <div>
-                <h3 className="font-heading text-lg font-semibold text-foreground">{s.signupTitle}</h3>
+                <h3 className="font-heading text-lg font-semibold text-foreground lg:leading-[calc(20px_-_var(--fs-cut))]">{s.signupTitle}</h3>
                 <p className="mt-2 leading-relaxed text-muted-foreground text-pretty">{s.signupNote}</p>
               </div>
             </div>

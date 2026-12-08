@@ -278,7 +278,7 @@ export default function StepDeparture({
                           <span
                             aria-hidden="true"
                             className={cn(
-                              "rounded-full bg-muted px-2 py-0.5 text-[11px] font-medium leading-none",
+                              "rounded-full bg-muted px-2 py-0.5 text-[length:calc(11px_-_var(--fs-cut))] font-medium leading-none",
                               badge.tone
                             )}
                           >

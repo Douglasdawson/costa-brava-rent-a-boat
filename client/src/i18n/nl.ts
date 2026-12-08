@@ -5302,9 +5302,8 @@ export const nl: Translations = {
       "20 % korting op het huren van de andere boten van Costa Brava Rent a Boat",
       "Tot 7 personen aan boord, jijzelf inbegrepen",
     ],
-    plansTitle: "Geplande abonnementen en prijzen van de Boat Club",
-    plansIntro:
-      "Elk plan wordt gemeten in actieve reserveringen: een geboekte tocht die je nog niet hebt gemaakt. Zodra je hem hebt gemaakt, komt hij vrij en kun je een nieuwe reserveren.",
+    plansTitle: "Abonnementen en prijzen van de Boat Club",
+    plansIntro: "Varen zonder een boot te kopen",
     plans: [
       {
         name: "Doordeweeks",
@@ -5380,7 +5379,8 @@ export const nl: Translations = {
     pricing: {
       payLabel: "Betaalwijze",
       payMonthly: "Maandelijks betalen",
-      payUpfront: "Eenmalig betalen (-10 %)",
+      payUpfront: "Eenmalig betalen",
+      paySaving: "Bespaar {amount}",
       monthlyLine: "{months} maandbijdragen van april tot oktober: {total} per seizoen",
       upfrontLine: "Per seizoen, in één betaling. Maand voor maand zou het {total} zijn",
       groupOutings: "Jouw tochten",

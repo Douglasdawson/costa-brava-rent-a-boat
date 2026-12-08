@@ -458,7 +458,7 @@ export default function Navigation({ cartCount = 0, onCartClick }: NavigationPro
     >
       <ShoppingBag className="h-5 w-5" aria-hidden="true" />
       {cartCount > 0 && (
-        <span className="absolute right-0.5 top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-cta px-1 text-[10px] font-bold text-primary-foreground dark:text-background">
+        <span className="absolute right-0.5 top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-cta px-1 text-[length:calc(10px_-_var(--fs-cut))] font-bold text-primary-foreground dark:text-background">
           {cartCount}
         </span>
       )}
@@ -711,7 +711,7 @@ export default function Navigation({ cartCount = 0, onCartClick }: NavigationPro
                     onClick={handleMyAccountClick}
                     data-testid="mobile-button-my-account"
                     aria-label={t.a11y.accessMyAccount}
-                    className={`flex h-11 cursor-pointer items-center gap-2 rounded-full px-3 text-[15px] font-medium text-foreground/80 transition-colors hover:bg-foreground/[0.06] hover:text-foreground ${FOCUS_RING}`}
+                    className={`flex h-11 cursor-pointer items-center gap-2 rounded-full px-3 text-[length:calc(15px_-_var(--fs-cut))] font-medium text-foreground/80 transition-colors hover:bg-foreground/[0.06] hover:text-foreground ${FOCUS_RING}`}
                   >
                     <UserCircle className="h-4 w-4" aria-hidden="true" />
                     {t.nav.myAccount}

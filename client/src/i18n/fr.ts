@@ -5304,9 +5304,8 @@ export const fr: Translations = {
       "20 % de remise sur la location des autres bateaux de Costa Brava Rent a Boat",
       "Jusqu'à 7 personnes à bord, vous compris",
     ],
-    plansTitle: "Formules et prix prévus du Boat Club",
-    plansIntro:
-      "Chaque formule se mesure en réservations actives : une sortie réservée que vous n'avez pas encore faite. Une fois effectuée, elle se libère et vous pouvez en réserver une autre.",
+    plansTitle: "Formules et prix du Boat Club",
+    plansIntro: "Naviguez sans acheter de bateau",
     plans: [
       {
         name: "En semaine",
@@ -5382,7 +5381,8 @@ export const fr: Translations = {
     pricing: {
       payLabel: "Mode de paiement",
       payMonthly: "Paiement mensuel",
-      payUpfront: "Paiement unique (-10 %)",
+      payUpfront: "Paiement unique",
+      paySaving: "Économisez {amount}",
       monthlyLine: "{months} mensualités d'avril à octobre : {total} la saison",
       upfrontLine: "Par saison, en un seul paiement. Mois par mois, ce serait {total}",
       groupOutings: "Vos sorties",

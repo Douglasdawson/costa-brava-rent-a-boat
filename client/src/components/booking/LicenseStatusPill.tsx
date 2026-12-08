@@ -77,18 +77,18 @@ export default function LicenseStatusPill({ country, status, onChange }: License
       <Icon className={`w-4 h-4 shrink-0 ${t1.iconColor}`} aria-hidden />
       <div className="min-w-0 flex-1">
         {countryName && (
-          <p className="text-[13px] font-medium text-foreground/75 truncate">
+          <p className="text-[length:calc(13px_-_var(--fs-cut))] font-medium text-foreground/75 truncate">
             {countryEntry?.flag} {countryName}
           </p>
         )}
-        <p className={`text-[13px] font-semibold leading-tight ${t1.iconColor} truncate`}>
+        <p className={`text-[length:calc(13px_-_var(--fs-cut))] font-semibold leading-tight ${t1.iconColor} truncate`}>
           {t1.short}
         </p>
       </div>
       <button
         type="button"
         onClick={onChange}
-        className={`text-[12px] font-medium text-foreground/70 hover:text-foreground underline-offset-2 hover:underline shrink-0 inline-flex items-center min-h-11 px-2 -my-2 ${COLOR_TRANSITION}`}
+        className={`text-[length:calc(12px_-_var(--fs-cut))] font-medium text-foreground/70 hover:text-foreground underline-offset-2 hover:underline shrink-0 inline-flex items-center min-h-11 px-2 -my-2 ${COLOR_TRANSITION}`}
       >
         {tv?.change ?? "Cambiar"}
       </button>

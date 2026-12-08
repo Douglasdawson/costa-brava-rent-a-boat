@@ -192,7 +192,7 @@ export default function NavigationLicensePage() {
         }
         title={<HeroTitle text={p?.hero?.title} />}
         // Phones: the licence name (about 11.5em wide) stays on one line, so the h1 scales with the viewport.
-        titleClassName="max-sm:text-[calc((100vw-2.5rem)/12)] max-sm:text-primary max-sm:[text-shadow:none] leading-[1.05]"
+        titleClassName="max-sm:text-[length:calc(calc((100vw-2.5rem)/12)_-_var(--fs-cut))] max-sm:text-primary max-sm:[text-shadow:none] leading-[1.05]"
         scrimClassName="max-sm:hidden"
         subtitle={
           <span className="max-sm:text-primary max-sm:[text-shadow:none]">{p?.hero?.subtitle}</span>

@@ -69,7 +69,7 @@ export default function ActivitiesSection() {
         >
           {s.title}
         </h2>
-        <p className="mt-3 text-base text-muted-foreground text-pretty max-sm:text-[clamp(14px,4vw,16px)] sm:text-lg">
+        <p className="mt-3 text-base text-muted-foreground text-pretty max-sm:text-[length:calc(clamp(14px,4vw,16px)_-_var(--fs-cut))] sm:text-lg">
           {/* Phones: three short lines that never wrap (copy per locale in subtitleShort), so it is always 3 lines. */}
           {s.subtitleShort && (
             <span className="sm:hidden">

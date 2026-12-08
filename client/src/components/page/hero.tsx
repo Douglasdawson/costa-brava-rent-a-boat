@@ -31,11 +31,11 @@ const TEXT_SHADOW_H1 = "[text-shadow:0_1px_2px_rgba(0,0,0,0.35),0_4px_24px_rgba(
  * Measured on every photo hero in es/de/ru/nl/fr: no mid-word breaks at 390 or 1440.
  */
 const HERO_H1 =
-  "font-heading text-[length:clamp(2rem,5.2vw_+_0.5rem,4.25rem)] font-semibold leading-[1.05] tracking-[-0.025em] text-balance break-words";
+  "font-heading text-[length:calc(clamp(2rem,5.2vw_+_0.5rem,4.25rem)_-_var(--fs-cut))] font-semibold leading-[1.05] tracking-[-0.025em] text-balance break-words";
 
 /** Same scale and shadow as the home hero (components/Hero.tsx), for layout="top". */
 const HERO_H1_TOP =
-  "mb-5 font-heading font-semibold leading-[1.05] tracking-[-0.025em] text-balance break-words text-[clamp(2.25rem,5.2vw_+_0.5rem,4.25rem)] md:text-[clamp(1.75rem,3.9vw,3rem)] [text-shadow:0_2px_28px_rgba(0,0,0,0.38)]";
+  "mb-5 font-heading font-semibold leading-[1.05] tracking-[-0.025em] text-balance break-words text-[length:calc(clamp(2.25rem,5.2vw_+_0.5rem,4.25rem)_-_var(--fs-cut))] md:text-[length:calc(clamp(1.75rem,3.9vw,3rem)_-_var(--fs-cut))] [text-shadow:0_2px_28px_rgba(0,0,0,0.38)]";
 
 export type PageHeroProps = {
   variant?: "photo" | "navy" | "plain";
@@ -172,7 +172,7 @@ function PhotoView({
                 bottom
                   ? "mt-4 max-w-xl text-pretty text-base text-white/90 [text-shadow:0_1px_10px_rgba(0,0,0,0.45)] sm:text-lg"
                   : top
-                    ? "max-w-3xl text-lg font-normal leading-snug text-white/95 text-balance max-sm:text-[clamp(14px,4.2vw,18px)] sm:text-xl [text-shadow:0_1px_16px_rgba(0,0,0,0.4)]"
+                    ? "max-w-3xl text-lg font-normal leading-snug text-white/95 text-balance max-sm:text-[length:calc(clamp(14px,4.2vw,18px)_-_var(--fs-cut))] sm:text-xl [text-shadow:0_1px_16px_rgba(0,0,0,0.4)]"
                     : "mx-auto mt-5 max-w-xl text-lg text-white/90 text-pretty [text-shadow:0_1px_10px_hsl(215_45%_12%/0.45)]"
               }
             >

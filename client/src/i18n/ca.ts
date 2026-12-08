@@ -5288,9 +5288,8 @@ export const ca: Translations = {
       "20 % de descompte en el lloguer dels altres vaixells de Costa Brava Rent a Boat",
       "Fins a 7 persones a bord, tu inclòs",
     ],
-    plansTitle: "Plans i preus previstos del Boat Club",
-    plansIntro:
-      "Cada pla es mesura en reserves actives: una sortida reservada que encara no has fet. Quan la fas, s'allibera i en pots reservar una altra.",
+    plansTitle: "Plans i preus del Boat Club",
+    plansIntro: "Navega sense comprar un vaixell",
     plans: [
       {
         name: "Entre Setmana",
@@ -5366,7 +5365,8 @@ export const ca: Translations = {
     pricing: {
       payLabel: "Forma de pagament",
       payMonthly: "Pagament mensual",
-      payUpfront: "Pagament únic (-10 %)",
+      payUpfront: "Pagament únic",
+      paySaving: "Estalvia {amount}",
       monthlyLine: "{months} quotes d'abril a octubre: {total} la temporada",
       upfrontLine: "Per temporada, en un sol pagament. Mes a mes serien {total}",
       groupOutings: "Les teves sortides",

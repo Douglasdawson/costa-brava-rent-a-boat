@@ -5336,9 +5336,8 @@ export const en: Translations = {
       "20% off renting the other Costa Brava Rent a Boat boats",
       "Up to 7 people on board, yourself included",
     ],
-    plansTitle: "Planned Boat Club membership and prices",
-    plansIntro:
-      "Each plan is measured in active bookings: an outing you have booked but not yet taken. When you take it, it is freed up and you can book another.",
+    plansTitle: "Boat Club membership and prices",
+    plansIntro: "Sail without owning a boat",
     plans: [
       {
         name: "Weekday",
@@ -5411,7 +5410,8 @@ export const en: Translations = {
     pricing: {
       payLabel: "Payment method",
       payMonthly: "Monthly",
-      payUpfront: "Pay once (-10%)",
+      payUpfront: "Pay once",
+      paySaving: "Save {amount}",
       monthlyLine: "{months} payments, April to October: {total} for the season",
       upfrontLine: "Per season, in one payment. Month by month it would be {total}",
       groupOutings: "Your outings",

@@ -317,7 +317,7 @@ function TableOfContents({
                 e.preventDefault();
                 document.getElementById(item.id)?.scrollIntoView({ behavior: "smooth" });
               }}
-              className={`block text-[13px] leading-snug py-1.5 pl-3 -ml-px border-l-2 transition-colors ${item.level === 3 ? "pl-5" : ""} ${activeId === item.id ? "border-cta text-cta font-medium" : "border-transparent text-muted-foreground hover:text-foreground hover:border-border"}`}
+              className={`block text-[length:calc(13px_-_var(--fs-cut))] leading-snug py-1.5 pl-3 -ml-px border-l-2 transition-colors ${item.level === 3 ? "pl-5" : ""} ${activeId === item.id ? "border-cta text-cta font-medium" : "border-transparent text-muted-foreground hover:text-foreground hover:border-border"}`}
             >
               {item.text}
             </a>

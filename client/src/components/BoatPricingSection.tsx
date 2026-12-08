@@ -443,7 +443,7 @@ function DayPricingMode({
                   data-testid={`button-duration-${r.duration}`}
                 >
                   {isRecommended && (
-                    <span className="absolute -top-3 left-1/2 -translate-x-1/2 bg-cta text-white dark:text-background text-[10px] font-bold px-3 py-0.5 rounded-full whitespace-nowrap tracking-wide">
+                    <span className="absolute -top-3 left-1/2 -translate-x-1/2 bg-cta text-white dark:text-background text-[length:calc(10px_-_var(--fs-cut))] font-bold px-3 py-0.5 rounded-full whitespace-nowrap tracking-wide">
                       {t.boatDetail.recommendedBadge}
                     </span>
                   )}
@@ -458,7 +458,7 @@ function DayPricingMode({
                   </div>
                   <div className="text-sm text-muted-foreground">{r.duration}</div>
                   {showStrikethroughBase && (
-                    <div className="text-[10px] line-through text-muted-foreground mt-0.5 tabular-nums">
+                    <div className="text-[length:calc(10px_-_var(--fs-cut))] line-through text-muted-foreground mt-0.5 tabular-nums">
                       {r.basePrice}€
                     </div>
                   )}

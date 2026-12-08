@@ -93,7 +93,7 @@ export default function BoatGuarantees({ requiresLicense, boatDeposit }: BoatGua
                   <p className="font-mono text-xl font-bold tabular-nums leading-none text-muted-foreground sm:text-2xl">
                     {standard}€
                   </p>
-                  <p className="mt-1.5 text-[11px] leading-tight text-muted-foreground">
+                  <p className="mt-1.5 text-[length:calc(11px_-_var(--fs-cut))] leading-tight text-muted-foreground">
                     {g.colStandard}
                   </p>
                 </div>
@@ -105,13 +105,13 @@ export default function BoatGuarantees({ requiresLicense, boatDeposit }: BoatGua
                   <p className="font-mono text-xl font-bold tabular-nums leading-none text-foreground sm:text-2xl">
                     {tier.reducedTo}€
                   </p>
-                  <p className="mt-1.5 text-[11px] leading-tight text-muted-foreground">
+                  <p className="mt-1.5 text-[length:calc(11px_-_var(--fs-cut))] leading-tight text-muted-foreground">
                     {g.colReduced}
                   </p>
                 </div>
               </div>
 
-              <p className="mt-4 text-[13px] leading-relaxed text-muted-foreground">
+              <p className="mt-4 text-[length:calc(13px_-_var(--fs-cut))] leading-relaxed text-muted-foreground">
                 {g.depositBody}
               </p>
             </div>
@@ -146,8 +146,8 @@ export default function BoatGuarantees({ requiresLicense, boatDeposit }: BoatGua
 
             {/* Two reading levels: what you get WITH the guarantee in roman,
                 what happens without it in italics — same rule, lesser weight. */}
-            <p className="mt-4 text-[13px] leading-relaxed text-foreground">{c.withBody}</p>
-            <p className="mt-2 text-[13px] italic leading-relaxed text-muted-foreground">
+            <p className="mt-4 text-[length:calc(13px_-_var(--fs-cut))] leading-relaxed text-foreground">{c.withBody}</p>
+            <p className="mt-2 text-[length:calc(13px_-_var(--fs-cut))] italic leading-relaxed text-muted-foreground">
               {c.withoutBody}
             </p>
           </div>

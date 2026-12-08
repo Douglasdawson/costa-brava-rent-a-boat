@@ -145,7 +145,7 @@ export default function TitulinSection() {
     >
       <h2
         id="titulin-title"
-        className="font-heading text-h2 font-semibold leading-[1.08] tracking-tight text-balance lg:text-[clamp(2.25rem,3.2vw,3rem)]"
+        className="font-heading text-h2 font-semibold leading-[1.08] tracking-tight text-balance lg:text-[length:calc(clamp(2.25rem,3.2vw,3rem)_-_var(--fs-cut))]"
       >
         {s.title}
       </h2>

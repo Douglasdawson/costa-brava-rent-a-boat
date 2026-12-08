@@ -27,7 +27,7 @@ export default function BookingProgressBar({
               <div
                 role="img"
                 className={`
-                  w-7 h-7 shrink-0 rounded-full flex items-center justify-center text-[11px] font-bold
+                  w-7 h-7 shrink-0 rounded-full flex items-center justify-center text-[length:calc(11px_-_var(--fs-cut))] font-bold
                   transition-all duration-300
                   ${
                     isComplete

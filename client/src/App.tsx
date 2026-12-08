@@ -234,6 +234,11 @@ function CRMDashboardPage() {
   const { localizedPath } = useLanguage();
   const setLocationRef = useRef(setLocation);
   useEffect(() => { setLocationRef.current = setLocation; });
+  // El recorte de 1px de texto es solo de las rutas publicas (index.css: html.crm).
+  useEffect(() => {
+    document.documentElement.classList.add("crm");
+    return () => document.documentElement.classList.remove("crm");
+  }, []);
 
   useEffect(() => {
     const authenticated = sessionStorage.getItem("adminAuthenticated");

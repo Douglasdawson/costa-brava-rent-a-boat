@@ -231,7 +231,7 @@ export default function Footer() {
 
           {/* Newsletter */}
           <div className="w-full lg:max-w-md lg:justify-self-end">
-            <h3 className="font-heading text-xl font-semibold text-primary-foreground mb-2 text-balance max-sm:whitespace-nowrap max-sm:text-[clamp(0.85rem,4.2vw,1.25rem)]">
+            <h3 className="font-heading text-xl font-semibold text-primary-foreground mb-2 text-balance max-sm:whitespace-nowrap max-sm:text-[length:calc(clamp(0.85rem,4.2vw,1.25rem)_-_var(--fs-cut))]">
               {t.locationPages.newsletter.title}
             </h3>
             <p className="text-sm text-primary-foreground/70 mb-4">
@@ -319,7 +319,7 @@ export default function Footer() {
                     <a
                       href={linkHref(l)}
                       data-testid={l.testId}
-                      className={`group/fl relative inline-flex items-center py-1 pointer-coarse:min-h-11 rounded-sm text-[15px] font-medium leading-snug text-primary-foreground/85 transition-colors after:absolute after:inset-x-0 after:bottom-0.5 after:h-px after:origin-left after:scale-x-0 after:bg-current after:transition-transform after:duration-300 [@media(hover:hover)]:hover:text-primary-foreground [@media(hover:hover)]:hover:after:scale-x-100 ${ring}`}
+                      className={`group/fl relative inline-flex items-center py-1 pointer-coarse:min-h-11 rounded-sm text-[length:calc(15px_-_var(--fs-cut))] font-medium leading-snug text-primary-foreground/85 transition-colors after:absolute after:inset-x-0 after:bottom-0.5 after:h-px after:origin-left after:scale-x-0 after:bg-current after:transition-transform after:duration-300 [@media(hover:hover)]:hover:text-primary-foreground [@media(hover:hover)]:hover:after:scale-x-100 ${ring}`}
                     >
                       {l.label}
                     </a>

@@ -103,7 +103,7 @@ const ReviewCard = memo(function ReviewCard({
         {review.text}
       </blockquote>
       <figcaption className="mt-4 border-t border-border pt-3">
-        <p className="text-[13px] font-medium text-foreground">{review.name}</p>
+        <p className="text-[length:calc(13px_-_var(--fs-cut))] font-medium text-foreground">{review.name}</p>
         {dateLabel && <p className="text-xs text-muted-foreground">{dateLabel}</p>}
       </figcaption>
     </figure>
@@ -241,7 +241,7 @@ function ReviewsSection({ wrapperClassName = "bg-muted/40" }: ReviewsSectionProp
             <figure className="flex flex-col justify-center py-2 lg:px-4">
               <blockquote
                 cite={REVIEW_URL}
-                className="line-clamp-6 font-heading text-xl font-medium leading-snug tracking-tight text-foreground text-pretty sm:text-2xl lg:text-[1.75rem]"
+                className="line-clamp-6 font-heading text-xl font-medium leading-snug tracking-tight text-foreground text-pretty sm:text-2xl lg:text-[length:calc(1.75rem_-_var(--fs-cut))]"
               >
                 {featured.text}
               </blockquote>

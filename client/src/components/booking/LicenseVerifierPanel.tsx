@@ -212,7 +212,7 @@ export default function LicenseVerifierPanel({ verifier, onSwitchToUnlicensed }:
           aria-expanded={countryOpen}
           aria-haspopup={isMobile ? "dialog" : "listbox"}
           className={[
-            "flex w-full items-center justify-between gap-3 border border-input bg-background px-5 h-12 text-[15px] text-foreground hover:border-foreground/30 rounded-full active:scale-[0.99] transform-gpu",
+            "flex w-full items-center justify-between gap-3 border border-input bg-background px-5 h-12 text-[length:calc(15px_-_var(--fs-cut))] text-foreground hover:border-foreground/30 rounded-full active:scale-[0.99] transform-gpu",
             FOCUS_RING,
             COLOR_TRANSITION,
           ].join(" ")}
@@ -508,11 +508,11 @@ function SummaryView({
             />
             <span className="truncate">{countryName}{nativeLabel ? ` · ${nativeLabel}` : ""}</span>
           </p>
-          <p className={`text-[14px] font-semibold leading-tight mt-0.5 ${s.iconColor}`}>
+          <p className={`text-[length:calc(14px_-_var(--fs-cut))] font-semibold leading-tight mt-0.5 ${s.iconColor}`}>
             {s.short}
           </p>
           {fleetBlock && (
-            <p className="text-[13px] leading-relaxed text-foreground/75 mt-1.5">
+            <p className="text-[length:calc(13px_-_var(--fs-cut))] leading-relaxed text-foreground/75 mt-1.5">
               {fleetBlock}
             </p>
           )}
@@ -520,7 +520,7 @@ function SummaryView({
         <button
           type="button"
           onClick={onChange}
-          className={`text-[12px] font-medium text-foreground/65 hover:text-foreground underline-offset-2 hover:underline shrink-0 inline-flex items-center min-h-11 px-2 -my-2 ${FOCUS_RING} ${COLOR_TRANSITION}`}
+          className={`text-[length:calc(12px_-_var(--fs-cut))] font-medium text-foreground/65 hover:text-foreground underline-offset-2 hover:underline shrink-0 inline-flex items-center min-h-11 px-2 -my-2 ${FOCUS_RING} ${COLOR_TRANSITION}`}
         >
           {tv?.change ?? "Cambiar"}
         </button>
@@ -544,7 +544,7 @@ function SummaryView({
             <p
               role="status"
               aria-live="polite"
-              className={`flex items-start gap-1.5 text-[12px] leading-snug text-foreground/70 ${FADE_IN_TOP}`}
+              className={`flex items-start gap-1.5 text-[length:calc(12px_-_var(--fs-cut))] leading-snug text-foreground/70 ${FADE_IN_TOP}`}
             >
               <WifiOff className="w-3.5 h-3.5 shrink-0 mt-0.5" aria-hidden />
               <span>{tv?.offlineHint ?? "Sin conexión. WhatsApp se abrirá igualmente y enviará el mensaje cuando vuelvas online."}</span>
@@ -713,7 +713,7 @@ function CountrySheet({
         aria-describedby={undefined}
       >
         <div className="px-4 pt-5 pb-3 border-b border-border bg-background sticky top-0 z-10">
-          <SheetTitle className="text-[15px] font-semibold mb-3 pr-8">
+          <SheetTitle className="text-[length:calc(15px_-_var(--fs-cut))] font-semibold mb-3 pr-8">
             {sheetTitle}
           </SheetTitle>
           <SearchInput
@@ -992,7 +992,7 @@ function CountryRow({
       onClick={() => onSelect(iso2)}
       onMouseDown={(e) => e.preventDefault()}
       className={[
-        "flex w-full items-center gap-2.5 px-4 py-3 text-left text-[15px] min-h-11 rounded-full active:scale-[0.99] transform-gpu",
+        "flex w-full items-center gap-2.5 px-4 py-3 text-left text-[length:calc(15px_-_var(--fs-cut))] min-h-11 rounded-full active:scale-[0.99] transform-gpu",
         isSelected
           ? "bg-cta/10 text-foreground font-medium"
           : isActive

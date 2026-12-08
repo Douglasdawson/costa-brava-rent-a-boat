@@ -96,7 +96,7 @@ export default function StepWhenWho({
       classNames={{
         head_row: "flex w-full",
         head_cell: cn(
-          "rounded-md text-[0.8rem] font-normal text-muted-foreground",
+          "rounded-md text-[length:calc(0.8rem_-_var(--fs-cut))] font-normal text-muted-foreground",
           fluid ? "flex-1" : "w-10 sm:w-11"
         ),
         cell: cn(

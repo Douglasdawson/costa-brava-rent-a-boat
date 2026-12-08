@@ -176,12 +176,12 @@ export function BookingConfirmation({
           </div>
           <h2
             id="booking-confirmation-title"
-            className="whitespace-nowrap font-heading font-semibold leading-tight tracking-tight text-foreground text-[length:clamp(0.8rem,4.6cqw,1.875rem)]"
+            className="whitespace-nowrap font-heading font-semibold leading-tight tracking-tight text-foreground text-[length:calc(clamp(0.8rem,4.6cqw,1.875rem)_-_var(--fs-cut))]"
           >
             {ct.title}
           </h2>
           {ct.responseTime && (
-            <p className="mt-3 inline-flex max-w-full items-center gap-1.5 whitespace-nowrap rounded-full bg-success/10 px-4 py-2 font-medium text-success text-[length:clamp(0.7rem,3.8cqw,0.875rem)]">
+            <p className="mt-3 inline-flex max-w-full items-center gap-1.5 whitespace-nowrap rounded-full bg-success/10 px-4 py-2 font-medium text-success text-[length:calc(clamp(0.7rem,3.8cqw,0.875rem)_-_var(--fs-cut))]">
               <Clock className="h-4 w-4 shrink-0" aria-hidden="true" />
               {ct.responseTime}
             </p>

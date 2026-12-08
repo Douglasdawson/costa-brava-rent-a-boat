@@ -81,7 +81,7 @@ export default function TitulinBoats() {
                 <h3 className="font-heading text-2xl font-semibold leading-tight tracking-tight text-balance [text-shadow:0_1px_12px_rgba(0,0,0,0.35)]">
                   {c.name}
                 </h3>
-                <p className="mt-1.5 text-[15px] text-white [text-shadow:0_1px_8px_rgba(0,0,0,0.45)]">
+                <p className="mt-1.5 text-[length:calc(15px_-_var(--fs-cut))] text-white [text-shadow:0_1px_8px_rgba(0,0,0,0.45)]">
                   {c.meta}
                 </p>
               </div>

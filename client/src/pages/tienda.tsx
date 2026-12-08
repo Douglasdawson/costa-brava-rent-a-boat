@@ -492,7 +492,7 @@ export default function TiendaPage() {
               </div>
 
               <div className="order-2 lg:order-1">
-                <h1 className="font-heading text-[clamp(2.75rem,8vw,4.75rem)] font-semibold leading-[0.95] tracking-[-0.02em] text-foreground text-balance">
+                <h1 className="font-heading text-[length:calc(clamp(2.75rem,8vw,4.75rem)_-_var(--fs-cut))] font-semibold leading-[0.95] tracking-[-0.02em] text-foreground text-balance">
                   {s.hero.title}
                 </h1>
                 <p className="mt-6 max-w-[42ch] text-lg leading-relaxed text-foreground/80">
@@ -543,7 +543,7 @@ export default function TiendaPage() {
           >
             <div className="mx-auto flex max-w-5xl flex-col gap-10 lg:flex-row lg:items-center lg:justify-between">
               <div className="max-w-[46ch]">
-                <h2 className="font-heading text-[clamp(2rem,4.5vw,3rem)] font-semibold leading-tight tracking-[-0.02em] text-balance">
+                <h2 className="font-heading text-[length:calc(clamp(2rem,4.5vw,3rem)_-_var(--fs-cut))] font-semibold leading-tight tracking-[-0.02em] text-balance">
                   {s.pack.title}
                 </h2>
                 <p className="mt-4 text-lg leading-relaxed text-[var(--shop-butter)]">
@@ -576,7 +576,7 @@ export default function TiendaPage() {
         <div className={MUTED_BG}>
           <section className={`${SHEET} bg-[var(--shop-butter)] px-5 py-16 sm:px-8 lg:py-20`}>
             <div className="mx-auto max-w-3xl">
-              <h2 className="font-heading text-[clamp(1.75rem,4vw,2.5rem)] font-semibold leading-tight tracking-[-0.02em] text-foreground">
+              <h2 className="font-heading text-[length:calc(clamp(1.75rem,4vw,2.5rem)_-_var(--fs-cut))] font-semibold leading-tight tracking-[-0.02em] text-foreground">
                 {s.designer.title}
               </h2>
               <p className="mt-5 max-w-[62ch] text-lg leading-relaxed text-foreground/80">
@@ -800,7 +800,7 @@ function PieceRow({
         </div>
 
         <div className={`lg:col-span-5 ${mirrored ? "lg:order-1" : ""}`}>
-          <h2 className="font-heading text-[clamp(1.75rem,3.5vw,2.5rem)] font-semibold leading-[1.05] tracking-[-0.02em] text-foreground text-balance">
+          <h2 className="font-heading text-[length:calc(clamp(1.75rem,3.5vw,2.5rem)_-_var(--fs-cut))] font-semibold leading-[1.05] tracking-[-0.02em] text-foreground text-balance">
             {info.name}
           </h2>
 

@@ -29,6 +29,7 @@ interface PricingCopy {
   payLabel: string;
   payMonthly: string;
   payUpfront: string;
+  paySaving: string;
   /** "{months} cuotas ...: {total}" */
   monthlyLine: string;
   /** "Por temporada, en un solo pago. Mes a mes serian {total}" */
@@ -45,7 +46,7 @@ interface Tab extends Plan {
   monthlyLine: string;
   note?: string;
   /** null = the plan has no one-off payment (Primavera y Otoño). */
-  upfront: { price: string; line: string } | null;
+  upfront: { price: string; line: string; saving: string } | null;
 }
 
 export function eur(lang: string, amount: number) {
@@ -126,12 +127,6 @@ function FitLine({ text, className }: { text: string; className?: string }) {
   );
 }
 
-/** "Pago único (-10 %)" -> ["Pago único", "(-10 %)"] so the saving can be highlighted; any other label stays whole. */
-function splitSaving(label: string): [string, string | null] {
-  const m = label.match(/^(.*?)\s*(\([^)]*%[^)]*\))$/);
-  return m ? [m[1], m[2]] : [label, null];
-}
-
 /**
  * One navy panel for every plan: a tab per plan (the pill slides between them), what the selected plan
  * includes on the left, and the purchase on the right (monthly vs one-off price, CTA, small print).
@@ -171,6 +166,7 @@ export function PlansComparison({
         upfront: {
           price: eur(lang, upfrontTotal),
           line: copy.upfrontLine.replace("{total}", eur(lang, monthlyTotal)),
+          saving: copy.paySaving.replace("{amount}", eur(lang, monthlyTotal - upfrontTotal)),
         },
       };
     }),
@@ -187,7 +183,6 @@ export function PlansComparison({
   ];
   activeRef.current = active;
   const tab = tabs[active];
-  const [upfrontLabel, upfrontSaving] = splitSaving(copy.payUpfront);
   const upfront = tab.upfront !== null && mode === "upfront";
 
   const measure = useCallback(() => {
@@ -300,7 +295,7 @@ export function PlansComparison({
           role="tablist"
           aria-label={label}
           onKeyDown={onKeyDown}
-          className="relative flex overflow-x-auto scrollbar-hide"
+          className="relative flex overflow-x-auto overflow-y-hidden scrollbar-hide"
         >
           <span
             aria-hidden="true"
@@ -339,7 +334,7 @@ export function PlansComparison({
         <div
           ref={trackRef}
           onScroll={onTrackScroll}
-          className="relative flex snap-x snap-mandatory gap-6 overflow-x-auto overscroll-x-contain scrollbar-hide"
+          className="relative flex snap-x snap-mandatory gap-6 overflow-x-auto overflow-y-hidden overscroll-x-contain scrollbar-hide"
         >
           {tabs.map((t, i) => (
             <div
@@ -412,11 +407,9 @@ export function PlansComparison({
                 <span className="font-heading text-xl font-semibold tabular-nums">
                   {tab.upfront.price}
                 </span>
-                <span className={`flex flex-wrap gap-x-1.5 text-xs ${MUTED}`}>
-                  {upfrontLabel}
-                  {upfrontSaving && (
-                    <span className="font-medium text-emerald-300">{upfrontSaving}</span>
-                  )}
+                <span className={`flex gap-x-1.5 whitespace-nowrap text-xs ${MUTED}`}>
+                  {copy.payUpfront}
+                  <span className="font-medium text-emerald-300">{tab.upfront.saving}</span>
                 </span>
               </button>
             )}

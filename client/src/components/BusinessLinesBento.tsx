@@ -82,8 +82,8 @@ export default function BusinessLinesBento() {
                     {tile.name}
                   </h3>
                   <p
-                    className={`max-w-md whitespace-pre-line text-white text-pretty max-sm:text-[clamp(11.5px,3.7vw,15px)] [text-shadow:0_1px_8px_rgba(0,0,0,0.45)] ${
-                      big ? "text-base sm:text-lg" : "text-[15px]"
+                    className={`max-w-md whitespace-pre-line text-white text-pretty max-sm:text-[length:calc(clamp(11.5px,3.7vw,15px)_-_var(--fs-cut))] [text-shadow:0_1px_8px_rgba(0,0,0,0.45)] ${
+                      big ? "text-base sm:text-lg" : "text-[length:calc(15px_-_var(--fs-cut))]"
                     }`}
                   >
                     {tile.statusShort ? (

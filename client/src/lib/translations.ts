@@ -3392,6 +3392,7 @@ export interface Translations {
       payLabel: string;
       payMonthly: string;
       payUpfront: string;
+      paySaving: string;
       monthlyLine: string;
       upfrontLine: string;
       /** Group headings of a plan's feature list: its outings, then its perks. */

@@ -139,18 +139,18 @@ export default function GarantiasPage() {
               <RecordBlockTitle>{g.weatherTitle}</RecordBlockTitle>
               <div className="mt-4 grid grid-cols-1 overflow-hidden rounded-2xl border border-border bg-card sm:grid-cols-2 sm:grid-rows-[auto_1fr]">
                 <div className="border-b border-border p-4 sm:row-span-2 sm:grid sm:grid-rows-subgrid sm:border-b-0 sm:p-6">
-                  <p className="font-mono text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
+                  <p className="font-mono text-[length:calc(11px_-_var(--fs-cut))] font-bold uppercase tracking-wider text-muted-foreground">
                     {g.withoutLabel}
                   </p>
-                  <p className="mt-2.5 text-[13px] leading-relaxed text-foreground">
+                  <p className="mt-2.5 text-[length:calc(13px_-_var(--fs-cut))] leading-relaxed text-foreground">
                     {g.withoutBody}
                   </p>
                 </div>
                 <div className="bg-cta/5 p-4 sm:row-span-2 sm:grid sm:grid-rows-subgrid sm:border-l sm:border-border sm:p-6">
-                  <p className="font-mono text-[11px] font-bold uppercase tracking-wider text-cta dark:text-foreground">
+                  <p className="font-mono text-[length:calc(11px_-_var(--fs-cut))] font-bold uppercase tracking-wider text-cta dark:text-foreground">
                     {g.withLabel}
                   </p>
-                  <p className="mt-2.5 text-[13px] font-medium leading-relaxed text-foreground">
+                  <p className="mt-2.5 text-[length:calc(13px_-_var(--fs-cut))] font-medium leading-relaxed text-foreground">
                     {g.withBody}
                   </p>
                 </div>

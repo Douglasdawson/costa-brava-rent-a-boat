@@ -5292,9 +5292,8 @@ export const ru: Translations = {
       "Скидка 20 % на аренду остальных лодок Costa Brava Rent a Boat",
       "До 7 человек на борту, включая вас",
     ],
-    plansTitle: "Планируемые тарифы и цены Boat Club",
-    plansIntro:
-      "Каждый тариф измеряется в активных бронированиях: забронированный выход, который вы ещё не совершили. Когда вы его совершаете, бронь освобождается, и вы можете забронировать следующий.",
+    plansTitle: "Тарифы и цены Boat Club",
+    plansIntro: "Выходите в море без покупки катера",
     plans: [
       {
         name: "Будни",
@@ -5370,7 +5369,8 @@ export const ru: Translations = {
     pricing: {
       payLabel: "Способ оплаты",
       payMonthly: "Помесячно",
-      payUpfront: "Единым платежом (-10 %)",
+      payUpfront: "Единым платежом",
+      paySaving: "Экономия {amount}",
       monthlyLine: "{months} взносов с апреля по октябрь: {total} за сезон",
       upfrontLine: "За сезон, одним платежом. Помесячно вышло бы {total}",
       groupOutings: "Ваши выходы в море",

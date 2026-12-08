@@ -168,7 +168,7 @@ export default function BoatClubPage() {
 
           <div className="mx-auto flex min-h-[100svh] w-full max-w-6xl flex-col min-[1700px]:mx-0 min-[1700px]:max-w-none min-[1700px]:pl-[10vw] px-4 pb-10 pt-24 max-sm:pt-[calc(6rem+7.5svh)] sm:px-6 lg:min-h-[100svh] lg:justify-center lg:pb-44 lg:pt-32">
             <div className="lg:max-w-[min(30rem,38vw)]">
-              <h1 className="font-heading text-display font-semibold text-balance max-sm:text-[clamp(1.35rem,6.6vw,2rem)] lg:w-max lg:max-w-[60vw]">
+              <h1 className="font-heading text-display font-semibold text-balance max-sm:text-[length:calc(clamp(1.35rem,6.6vw,2rem)_-_var(--fs-cut))] lg:w-max lg:max-w-[60vw]">
                 {/* Two lines at every width: the place, then the promise ("Boat Club en Blanes." / "¡Navega sin comprar barco!"). */}
                 {heroTitle ? (
                   <>
@@ -237,7 +237,7 @@ export default function BoatClubPage() {
                 cardClassName="min-h-[32rem] bg-muted dark:bg-card sm:min-h-[27rem]"
                 columns="sm:grid-cols-2 lg:grid-cols-4"
                 autoplayMs={3000}
-                textHeadlineClassName="text-[1.75rem] leading-[1.125]"
+                textHeadlineClassName="text-[length:calc(1.75rem_-_var(--fs-cut))] leading-[1.125]"
               />
             </div>
           </div>
@@ -249,10 +249,10 @@ export default function BoatClubPage() {
           aria-labelledby="bc-plans-title"
         >
           <div className="mx-auto max-w-5xl">
-            <h2 id="bc-plans-title" className={H2}>
+            <h2 id="bc-plans-title" className={`${H2} max-sm:text-[length:calc(clamp(1rem,6.2vw,1.5rem)_-_var(--fs-cut))]`}>
               {s.plansTitle}
             </h2>
-            <p className="mx-auto mt-3 max-w-2xl text-center text-muted-foreground text-pretty">
+            <p className="mx-auto mt-3 max-w-2xl text-center text-lg font-medium text-primary text-balance dark:text-foreground sm:text-xl">
               {s.plansIntro}
             </p>
             <PlansComparison

@@ -31,7 +31,7 @@ function LanguageFlag({ iso2, flag, langCode }: { iso2: string; flag: string; la
     return (
       <span
         aria-hidden
-        className="inline-flex w-[1.125rem] h-3 items-center justify-center rounded-[2px] border border-border bg-muted text-[8px] font-semibold leading-none text-muted-foreground align-middle"
+        className="inline-flex w-[1.125rem] h-3 items-center justify-center rounded-[2px] border border-border bg-muted text-[length:calc(8px_-_var(--fs-cut))] font-semibold leading-none text-muted-foreground align-middle"
       >
         {langCode.toUpperCase()}
       </span>

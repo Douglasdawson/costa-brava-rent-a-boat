@@ -62,7 +62,7 @@ function HowItWorks({
   const [lead, ...rest] = title.split(/,\s*/);
   return (
     <div className="grid gap-12 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-16">
-      <h2 className="font-heading text-[clamp(1.9rem,7vw,3rem)] font-semibold leading-[1.05] tracking-[-0.02em] text-cta dark:text-foreground lg:text-[clamp(2.75rem,4.4vw,4rem)] lg:sticky lg:top-28 lg:self-start">
+      <h2 className="font-heading text-[length:calc(clamp(1.9rem,7vw,3rem)_-_var(--fs-cut))] font-semibold leading-[1.05] tracking-[-0.02em] text-cta dark:text-foreground lg:text-[length:calc(clamp(2.75rem,4.4vw,4rem)_-_var(--fs-cut))] lg:sticky lg:top-28 lg:self-start">
         {rest.length ? (
           <>
             <span className="block whitespace-nowrap">{lead},</span>
@@ -130,7 +130,7 @@ function HowItWorks({
               {i === 2 && (
                 <p
                   aria-hidden="true"
-                  className="mt-6 inline-block max-w-full whitespace-nowrap rounded-xl border border-border bg-muted px-3 py-3 font-heading text-[clamp(0.9rem,4.3vw,1.25rem)] font-bold tracking-[0.03em] text-foreground sm:px-4"
+                  className="mt-6 inline-block max-w-full whitespace-nowrap rounded-xl border border-border bg-muted px-3 py-3 font-heading text-[length:calc(clamp(0.9rem,4.3vw,1.25rem)_-_var(--fs-cut))] font-bold tracking-[0.03em] text-foreground sm:px-4"
                 >
                   ADIOSPEDRO-<span style={{ color: ACCENT }}>611500372</span>
                 </p>
@@ -286,7 +286,7 @@ export default function AdiosPedroPage() {
 
           <div className="mx-auto grid w-full max-w-6xl flex-1 content-between gap-x-12 gap-y-8 px-4 pb-4 pt-28 sm:px-6 sm:pb-6 lg:grid-cols-[minmax(0,1fr)_24rem] lg:content-center lg:pb-12 lg:pt-32">
             <div className="lg:col-start-1 lg:row-start-1 lg:self-center">
-              <h1 className="font-heading text-[clamp(2.5rem,5vw,4.5rem)] lg:text-[clamp(3.5rem,5.8vw,5.25rem)] font-semibold leading-[0.98] tracking-[-0.025em] text-balance">
+              <h1 className="font-heading text-[length:calc(clamp(2.5rem,5vw,4.5rem)_-_var(--fs-cut))] lg:text-[length:calc(clamp(3.5rem,5.8vw,5.25rem)_-_var(--fs-cut))] font-semibold leading-[0.98] tracking-[-0.025em] text-balance">
                 {s.hero.title.split(/(\d+\s?%)/).map((part, i) =>
                   i % 2 === 1 ? (
                     <span key={i} className="inline-block whitespace-nowrap text-[hsl(38_95%_62%)]">
@@ -356,7 +356,7 @@ export default function AdiosPedroPage() {
               <p className="text-muted-foreground text-pretty">{s.success.text}</p>
               <p className="mt-6 text-sm text-muted-foreground">{s.success.codeLabel}</p>
               <div className="mt-2 flex items-center justify-center gap-2">
-                <span className="whitespace-nowrap font-heading text-[clamp(1.05rem,5vw,1.9rem)] font-bold tracking-[0.03em] text-foreground">
+                <span className="whitespace-nowrap font-heading text-[length:calc(clamp(1.05rem,5vw,1.9rem)_-_var(--fs-cut))] font-bold tracking-[0.03em] text-foreground">
                   {code}
                 </span>
                 <button
@@ -377,7 +377,7 @@ export default function AdiosPedroPage() {
                   href={whatsappHref}
                   target="_blank"
                   rel="noopener"
-                  className={`${CTA_CLASS} w-full whitespace-nowrap px-4 text-[0.95rem] sm:px-8 sm:text-base`}
+                  className={`${CTA_CLASS} w-full whitespace-nowrap px-4 text-[length:calc(0.95rem_-_var(--fs-cut))] sm:px-8 sm:text-base`}
                 >
                   <SiWhatsapp className="h-5 w-5" aria-hidden="true" />
                   {s.success.whatsapp}

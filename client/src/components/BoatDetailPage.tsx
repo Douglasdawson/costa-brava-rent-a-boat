@@ -1098,7 +1098,7 @@ export default function BoatDetailPage({ boatId = "solar-450", onBack }: BoatDet
                             decoding="async"
                           />
                           <span
-                            className={`absolute top-2 right-2 text-[10px] font-medium px-2 py-0.5 rounded-full backdrop-blur-sm ${
+                            className={`absolute top-2 right-2 text-[length:calc(10px_-_var(--fs-cut))] font-medium px-2 py-0.5 rounded-full backdrop-blur-sm ${
                               relBoat.requiresLicense
                                 ? "bg-primary text-white"
                                 : "bg-white/95 text-primary dark:text-chart-1"
@@ -1179,7 +1179,7 @@ export default function BoatDetailPage({ boatId = "solar-450", onBack }: BoatDet
       >
         <div className="px-3 py-2 bg-background border-t border-border shadow-lg">
           {!boatIncludesFuel(boatId, requiresLicense) && (
-            <p className="text-[11px] text-muted-foreground text-center mb-1.5">
+            <p className="text-[length:calc(11px_-_var(--fs-cut))] text-muted-foreground text-center mb-1.5">
               {t.boatDetail.fuelNotIncludedNote}
             </p>
           )}

@@ -83,7 +83,7 @@ export default function TitulinPathsBento() {
                 </h3>
                 <p
                   className={`max-w-md text-white text-pretty [text-shadow:0_1px_8px_rgba(0,0,0,0.45)] ${
-                    i === 0 ? "text-base sm:text-lg" : "text-[15px]"
+                    i === 0 ? "text-base sm:text-lg" : "text-[length:calc(15px_-_var(--fs-cut))]"
                   }`}
                 >
                   {step.description}

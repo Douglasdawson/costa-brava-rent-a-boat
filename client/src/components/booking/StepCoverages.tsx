@@ -53,7 +53,7 @@ export default function StepCoverages({ coverages, weatherPrice, t }: StepCovera
       <div className="grid grid-cols-2 overflow-hidden rounded-3xl border border-border bg-card">
         <div className="p-4 [@media(max-height:820px)]:p-3">
           <p className="text-sm font-semibold text-muted-foreground">{c.withoutLabel}</p>
-          <p className="mt-1.5 text-[13px] leading-snug text-muted-foreground [@media(max-height:820px)]:text-xs">
+          <p className="mt-1.5 text-[length:calc(13px_-_var(--fs-cut))] leading-snug text-muted-foreground [@media(max-height:820px)]:text-xs">
             {c.withoutBody}
           </p>
         </div>
@@ -66,7 +66,7 @@ export default function StepCoverages({ coverages, weatherPrice, t }: StepCovera
               </span>
             )}
           </div>
-          <p className="mt-1.5 text-[13px] font-medium leading-snug text-foreground">
+          <p className="mt-1.5 text-[length:calc(13px_-_var(--fs-cut))] font-medium leading-snug text-foreground">
             {c.withBody}
           </p>
         </div>
@@ -129,7 +129,7 @@ export default function StepCoverages({ coverages, weatherPrice, t }: StepCovera
       </p>
 
       {t.bookingWizard?.hints?.noOnlinePayment && (
-        <p className="text-center text-[11px] text-muted-foreground [@media(max-height:820px)]:hidden">
+        <p className="text-center text-[length:calc(11px_-_var(--fs-cut))] text-muted-foreground [@media(max-height:820px)]:hidden">
           {t.bookingWizard.hints.noOnlinePayment}
         </p>
       )}

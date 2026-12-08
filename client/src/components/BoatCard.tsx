@@ -44,7 +44,7 @@ interface BoatCardProps {
  * decorative dot dropped under 360px.
  */
 const PHONE_PAIR_BTN =
-  "min-w-0 whitespace-nowrap px-[clamp(10px,3.6vw,16px)] text-[clamp(11px,3.4vw,14px)] max-sm:[&>span>span:nth-child(2)]:absolute max-sm:[&>span>span:nth-child(2)]:inset-0 max-[359px]:[&>span>span:first-child>span:first-child]:hidden";
+  "min-w-0 whitespace-nowrap px-[clamp(10px,3.6vw,16px)] text-[length:calc(clamp(11px,3.4vw,14px)_-_var(--fs-cut))] max-sm:[&>span>span:nth-child(2)]:absolute max-sm:[&>span>span:nth-child(2)]:inset-0 max-[359px]:[&>span>span:first-child>span:first-child]:hidden";
 
 /** Memoized boat image with picture element and error fallback */
 const BoatCardImage = memo(function BoatCardImage({
@@ -239,7 +239,7 @@ function BoatCard({
           <h3
             className="mt-3 flex flex-1 items-center whitespace-nowrap font-heading text-2xl font-semibold leading-tight tracking-tight text-foreground"
             style={{
-              fontSize: `clamp(12px, calc((88vw - 68px) / ${(name.length * 0.56).toFixed(1)}), 24px)`,
+              fontSize: `calc(clamp(12px, calc((88vw - 68px) / ${(name.length * 0.56).toFixed(1)}), 24px) - var(--fs-cut))`,
             }}
           >
             {name}

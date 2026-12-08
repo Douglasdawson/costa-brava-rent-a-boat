@@ -93,7 +93,7 @@ export default function TitulinFacts({
               </p>
             )}
             {!c.figure && c.list && (
-              <ul className="mt-3 max-w-[17rem] space-y-2 text-[15px] leading-snug text-foreground">
+              <ul className="mt-3 max-w-[17rem] space-y-2 text-[length:calc(15px_-_var(--fs-cut))] leading-snug text-foreground">
                 {c.list.map(item => (
                   <li key={item} className="flex gap-2 text-pretty">
                     <Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden="true" />

@@ -129,13 +129,28 @@ export default {
       // Heading scale, mobile first (px at 390 -> max): display 36 -> 60 for
       // photo-hero landings, h1 30 -> 44 for content pages, h2 24 -> 36.
       // h1 must always read bigger than h2 on a phone; before this, both were 24px.
+      // Todo texto publico lleva 1px menos: --fs-cut vale 1px en :root y 0 en el CRM (html.crm, ver index.css).
+      // Las clases text-[...] arbitrarias hacen lo mismo con calc(... - var(--fs-cut)).
       fontSize: {
         display: [
-          "clamp(2rem, 4.4vw + 0.5rem, 3.25rem)",
+          "calc(clamp(2rem, 4.4vw + 0.5rem, 3.25rem) - var(--fs-cut))",
           { lineHeight: "1.06", letterSpacing: "-0.02em" },
         ],
-        h1: ["clamp(1.875rem, 1.45rem + 1.8vw, 2.75rem)", { lineHeight: "1.15" }],
-        h2: ["clamp(1.5rem, 1.2rem + 1.2vw, 2.25rem)", { lineHeight: "1.2" }],
+        h1: ["calc(clamp(1.875rem, 1.45rem + 1.8vw, 2.75rem) - var(--fs-cut))", { lineHeight: "1.15" }],
+        h2: ["calc(clamp(1.5rem, 1.2rem + 1.2vw, 2.25rem) - var(--fs-cut))", { lineHeight: "1.2" }],
+        "xs": ["calc(0.75rem - var(--fs-cut))", "1rem"],
+        "sm": ["calc(0.875rem - var(--fs-cut))", "1.25rem"],
+        "base": ["calc(1rem - var(--fs-cut))", "1.5rem"],
+        "lg": ["calc(1.125rem - var(--fs-cut))", "1.75rem"],
+        "xl": ["calc(1.25rem - var(--fs-cut))", "1.75rem"],
+        "2xl": ["calc(1.5rem - var(--fs-cut))", "2rem"],
+        "3xl": ["calc(1.875rem - var(--fs-cut))", "2.25rem"],
+        "4xl": ["calc(2.25rem - var(--fs-cut))", "2.5rem"],
+        "5xl": ["calc(3rem - var(--fs-cut))", "1"],
+        "6xl": ["calc(3.75rem - var(--fs-cut))", "1"],
+        "7xl": ["calc(4.5rem - var(--fs-cut))", "1"],
+        "8xl": ["calc(6rem - var(--fs-cut))", "1"],
+        "9xl": ["calc(8rem - var(--fs-cut))", "1"],
       },
       fontFamily: {
         sans: ["'Archivo'", "Inter", "var(--font-sans)"],

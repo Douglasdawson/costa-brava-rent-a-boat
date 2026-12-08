@@ -197,7 +197,7 @@ export function BookingConfirmation({
                   {summary.map(item => (
                     <div
                       key={item.label}
-                      className={`rounded-2xl px-3 py-2.5 ${item.wide ? "col-span-2" : ""} ${item.strong ? "bg-cta text-primary-foreground dark:text-background" : "bg-muted/60"}`}
+                      className={`rounded-[calc(1.5rem*var(--rs,1)_-_1rem)] px-3 py-2.5 ${item.wide ? "col-span-2" : ""} ${item.strong ? "bg-cta text-primary-foreground dark:text-background" : "bg-muted/60"}`}
                     >
                       <dt
                         className={`text-xs ${item.strong ? "opacity-80" : "text-muted-foreground"}`}
@@ -271,7 +271,7 @@ export function BookingConfirmation({
                   <button
                     type="button"
                     onClick={handleShareWhatsApp}
-                    className={`inline-flex min-h-11 min-w-[10rem] flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-[calc(14.67px*var(--rs,1))] bg-success px-5 text-sm font-medium text-success-foreground transition-colors hover:bg-success/90 ${focus}`}
+                    className={`inline-flex min-h-11 min-w-[10rem] flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-[calc(1.5rem*var(--rs,1)_-_17px)] bg-success px-5 text-sm font-medium text-success-foreground transition-colors hover:bg-success/90 ${focus}`}
                   >
                     <SiWhatsapp className="h-4 w-4" aria-hidden="true" />
                     {ct.shareWhatsApp}
@@ -279,7 +279,7 @@ export function BookingConfirmation({
                   <button
                     type="button"
                     onClick={handleCopyLink}
-                    className={`inline-flex min-h-11 min-w-[10rem] flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-[calc(14.67px*var(--rs,1))] border border-border bg-background px-5 text-sm font-medium text-foreground transition-colors hover:bg-muted ${focus}`}
+                    className={`inline-flex min-h-11 min-w-[10rem] flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-[calc(1.5rem*var(--rs,1)_-_17px)] border border-border bg-background px-5 text-sm font-medium text-foreground transition-colors hover:bg-muted ${focus}`}
                   >
                     <Copy className="h-4 w-4" aria-hidden="true" />
                     {ct.copyLink}
@@ -337,7 +337,7 @@ export function BookingConfirmation({
                             )}
                             target="_blank"
                             rel="noopener"
-                            className={`inline-flex min-h-11 items-center gap-2 rounded-[calc(14.67px*var(--rs,1))] border border-border bg-background px-4 text-sm font-medium text-foreground transition-colors hover:bg-muted ${focus}`}
+                            className={`inline-flex min-h-11 items-center gap-2 rounded-[calc(1.5rem*var(--rs,1)_-_17px)] border border-border bg-background px-4 text-sm font-medium text-foreground transition-colors hover:bg-muted ${focus}`}
                           >
                             {copy.name}
                             <span className="font-normal text-muted-foreground">
@@ -354,7 +354,7 @@ export function BookingConfirmation({
                       href={coastrentUrl("home", language, "post-booking")}
                       target="_blank"
                       rel="noopener"
-                      className={`inline-flex min-h-11 items-center rounded-[calc(14.67px*var(--rs,1))] border border-border bg-background px-4 text-sm font-medium text-foreground transition-colors hover:bg-muted ${focus}`}
+                      className={`inline-flex min-h-11 items-center rounded-[calc(1.5rem*var(--rs,1)_-_17px)] border border-border bg-background px-4 text-sm font-medium text-foreground transition-colors hover:bg-muted ${focus}`}
                     >
                       {t.coastrentOffice.postBooking}
                     </a>

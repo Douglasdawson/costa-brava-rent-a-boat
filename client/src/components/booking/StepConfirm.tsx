@@ -479,7 +479,7 @@ export default function StepConfirm(props: BookingWizardMobileProps) {
                 type="button"
                 onClick={() => onGoToStep(1)}
                 className={cn(
-                  "inline-flex min-h-10 items-center gap-1.5 rounded-[calc(14.67px*var(--rs,1))] border border-border bg-background px-4 text-sm font-medium text-foreground transition-colors hover:bg-muted",
+                  "inline-flex min-h-10 items-center gap-1.5 rounded-[calc(1.5rem*var(--rs,1)_-_17px)] border border-border bg-background px-4 text-sm font-medium text-foreground transition-colors hover:bg-muted",
                   FOCUS
                 )}
               >

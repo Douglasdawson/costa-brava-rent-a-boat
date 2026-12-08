@@ -124,7 +124,7 @@ function BoatOption({
             : "border-border hover:border-foreground/30"
       )}
     >
-      <span className="relative size-[4.5rem] shrink-0 overflow-hidden rounded-2xl bg-muted [@media(max-height:700px)]:size-16">
+      <span className="relative size-[4.5rem] shrink-0 overflow-hidden rounded-[calc(1.5rem*var(--rs,1)_-_9px)] bg-muted [@media(max-height:700px)]:size-16">
         <img
           src={boatPhoto(boat)}
           alt=""

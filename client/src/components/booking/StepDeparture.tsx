@@ -122,7 +122,7 @@ export default function StepDeparture({
             <div
               aria-hidden="true"
               className={cn(
-                "relative flex size-16 shrink-0 flex-col items-center justify-center overflow-hidden rounded-2xl border",
+                "relative flex size-16 shrink-0 flex-col items-center justify-center overflow-hidden rounded-[calc(1.5rem*var(--rs,1)_-_17px)] border",
                 BOOKED_TONE
               )}
             >

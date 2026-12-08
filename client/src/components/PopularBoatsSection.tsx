@@ -108,7 +108,7 @@ export default function PopularBoatsSection({
                   <img
                     src={getBoatImage(boat.image)}
                     alt={translateBoatText(boat.name, language)}
-                    className="aspect-[4/3] w-28 shrink-0 rounded-xl object-cover sm:aspect-[3/2] sm:w-full sm:rounded-none"
+                    className="aspect-[4/3] w-28 shrink-0 rounded-[calc(1rem*var(--rs,1)_-_13px)] object-cover sm:aspect-[3/2] sm:w-full sm:rounded-none"
                     loading="lazy"
                     width={600}
                     height={400}

@@ -5276,15 +5276,15 @@ export const it: Translations = {
     howImageAlt: "Coppia a bordo del Trimarchi 57S, una delle barche della flotta, in navigazione nel porto",
     steps: [
       {
-        title: "Ti iscrivi e scegliamo il piano",
-        text: "Lasci i tuoi dati nella lista d'attesa. Quando apriremo i posti ti scriviamo, ti spieghiamo i piani e firmi per iscritto prima di pagare qualsiasi cosa.",
+        title: "Scegli il piano",
+        text: "Scegli il piano che fa per te, ti spieghiamo come funziona e firmi per iscritto prima di pagare qualsiasi cosa.",
       },
       {
         title: "Prenoti la tua fascia",
         text: "Nel calendario del club scegli giorno e fascia: mattina o pomeriggio, di 4 ore ciascuna, oppure l'intera giornata unendo le due. Il calendario ti mostra cosa è libero.",
       },
       {
-        title: "Sali a bordo e parti",
+        title: "Vieni, e si naviga!",
         text: "Senza skipper, con la tua patente nautica, in partenza dal porto di Blanes. Al ritorno fai il check-out della barca e sei a posto fino alla prossima uscita.",
       },
     ],

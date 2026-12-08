@@ -5288,15 +5288,15 @@ export const de: Translations = {
     howImageAlt: "Paar an Bord der Trimarchi 57S, einem der Boote der Flotte, bei der Fahrt im Hafen",
     steps: [
       {
-        title: "Sie tragen sich ein und wir wählen einen Tarif",
-        text: "Sie hinterlassen Ihre Daten auf der Warteliste. Sobald wir Plätze öffnen, schreiben wir Ihnen, erklären die Tarife und Sie unterschreiben schriftlich, bevor Sie etwas zahlen.",
+        title: "Sie wählen Ihren Tarif",
+        text: "Sie wählen den Tarif, der am besten zu Ihnen passt, wir erklären Ihnen, wie es funktioniert, und Sie unterschreiben schriftlich, bevor Sie etwas zahlen.",
       },
       {
         title: "Sie buchen Ihr Zeitfenster",
         text: "Im Club-Kalender wählen Sie Tag und Zeitfenster: vormittags oder nachmittags, jeweils 4 Stunden, oder den ganzen Tag, indem Sie beide verbinden. Der Kalender zeigt Ihnen, was frei ist.",
       },
       {
-        title: "Sie steigen ein und legen ab",
+        title: "Sie kommen, und ab aufs Wasser!",
         text: "Ohne Skipper, mit Ihrem Bootsführerschein, Abfahrt im Hafen von Blanes. Nach der Rückkehr machen Sie den Check-out des Boots, und bis zur nächsten Ausfahrt ist alles erledigt.",
       },
     ],

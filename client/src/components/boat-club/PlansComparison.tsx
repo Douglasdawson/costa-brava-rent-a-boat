@@ -1,4 +1,13 @@
-import { useCallback, useId, useLayoutEffect, useRef, useState, type KeyboardEvent } from "react";
+import {
+  useCallback,
+  useEffect,
+  useId,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type KeyboardEvent,
+  type ReactNode,
+} from "react";
 import { CalendarClock, CalendarDays, Sun, Users, type LucideIcon } from "lucide-react";
 import { InteractiveHoverButton } from "@/components/ui/interactive-hover-button";
 import {
@@ -59,6 +68,56 @@ export function eur(lang: string, amount: number) {
   } as Intl.NumberFormatOptions).format(amount);
 }
 
+/**
+ * A price that counts from the old figure to the new one when the payment toggle flips (ease-out, 0.7 s).
+ * The number is read off the string ("3.430 €" -> 3430); at rest and for screen readers the original
+ * string is shown untouched. Still when reduced motion, and on first paint.
+ */
+function AnimatedPrice({ text, lang }: { text: string; lang: string }) {
+  const target = Number(text.replace(/\D/g, ""));
+  const [shown, setShown] = useState(target);
+  const [running, setRunning] = useState(false);
+  const from = useRef(target);
+
+  useEffect(() => {
+    if (
+      !Number.isFinite(target) ||
+      from.current === target ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      from.current = target;
+      setShown(target);
+      setRunning(false);
+      return;
+    }
+    const start = from.current;
+    const t0 = performance.now();
+    let raf = 0;
+    setRunning(true);
+    const tick = (now: number) => {
+      const k = Math.min((now - t0) / 700, 1);
+      const v = start + (target - start) * (1 - Math.pow(1 - k, 3));
+      from.current = v;
+      setShown(Math.round(v));
+      if (k < 1) raf = requestAnimationFrame(tick);
+      else {
+        from.current = target;
+        setRunning(false);
+      }
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [target]);
+
+  if (!Number.isFinite(target)) return <>{text}</>;
+  return (
+    <>
+      <span aria-hidden="true">{running ? eur(lang, shown) : text}</span>
+      <span className="sr-only">{text}</span>
+    </>
+  );
+}
+
 interface PlansComparisonProps {
   plans: Plan[];
   offSeason: OffSeasonCopy;
@@ -69,6 +128,8 @@ interface PlansComparisonProps {
   cta: string;
   onCta: () => void;
   footnote: string;
+  /** Section title block (h2 + intro). From lg it shares one row with the billing toggle: title centred, toggle at the end. */
+  heading: ReactNode;
 }
 
 const CARD =
@@ -141,6 +202,7 @@ export function PlansComparison({
   cta,
   onCta,
   footnote,
+  heading,
 }: PlansComparisonProps) {
   const [active, setActive] = useState(0);
   const [mode, setMode] = useState<Mode>("monthly");
@@ -310,6 +372,30 @@ export function PlansComparison({
 
   return (
     <>
+      <div className="lg:grid lg:grid-cols-[1fr_auto_1fr] lg:items-center lg:gap-4 lg:rounded-full lg:bg-background/50 lg:px-3 lg:py-2.5 lg:shadow-[0_10px_30px_-12px_rgb(0_0_0/0.28)] lg:ring-1 lg:ring-border">
+        <div className="lg:col-start-2">{heading}</div>
+        <div
+          role="group"
+          aria-label={copy.payLabel}
+          className="hidden w-fit gap-1 justify-self-end rounded-full bg-foreground/5 p-1 lg:col-start-3 lg:row-start-1 lg:flex"
+        >
+          {(["monthly", "upfront"] as const).map(m => (
+            <button
+              key={m}
+              type="button"
+              aria-pressed={mode === m}
+              onClick={() => setMode(m)}
+              className={`min-h-9 whitespace-nowrap rounded-full px-3.5 text-sm font-medium transition-colors pointer-coarse:min-h-11 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cta ${
+                mode === m
+                  ? "bg-background text-foreground shadow-[0_1px_3px_rgba(0,0,0,0.12)]"
+                  : "text-muted-foreground hover:text-foreground"
+              }`}
+            >
+              {m === "monthly" ? copy.payMonthly : copy.payUpfront}
+            </button>
+          ))}
+        </div>
+      </div>
       <div className="mx-auto mt-8 max-w-4xl rounded-[2rem] bg-primary p-3 text-primary-foreground shadow-[0_2px_6px_rgba(0,0,0,0.12)] dark:bg-[hsl(215_45%_16%)] dark:text-foreground sm:p-4 lg:hidden">
         <div className="rounded-full bg-white/10 p-1">
           <div
@@ -451,34 +537,13 @@ export function PlansComparison({
       </div>
 
       {/* Desktop: one light card per plan side by side (price, CTA, then what it includes); the tabs above are for phones. */}
-      <div className="mt-10 hidden lg:block">
-        <div
-          role="group"
-          aria-label={copy.payLabel}
-          className="mx-auto flex w-fit gap-1 rounded-full bg-foreground/5 p-1"
-        >
-          {(["monthly", "upfront"] as const).map(m => (
-            <button
-              key={m}
-              type="button"
-              aria-pressed={mode === m}
-              onClick={() => setMode(m)}
-              className={`min-h-9 rounded-full px-4 text-sm font-medium transition-colors pointer-coarse:min-h-11 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cta ${
-                mode === m
-                  ? "bg-background text-foreground shadow-[0_1px_3px_rgba(0,0,0,0.12)]"
-                  : "text-muted-foreground hover:text-foreground"
-              }`}
-            >
-              {m === "monthly" ? copy.payMonthly : copy.payUpfront}
-            </button>
-          ))}
-        </div>
+      <div className="mt-6 hidden lg:block">
         <ul
           role="list"
           aria-label={label}
           ref={rowRef}
           onScroll={updateFade}
-          className="scrollbar-hide [mask-image:linear-gradient(to_right,transparent,black_var(--fade-start,0px),black_calc(100%_-_var(--fade-end,0px)),transparent)] -mx-3 mt-3 grid list-none snap-x snap-mandatory auto-cols-[minmax(19rem,1fr)] grid-flow-col grid-rows-[auto_auto_auto_auto_1fr] gap-x-3 gap-y-0 overflow-x-auto overscroll-x-contain scroll-px-3 p-3"
+          className="scrollbar-hide [mask-image:linear-gradient(to_right,transparent,black_var(--fade-start,0px),black_calc(100%_-_var(--fade-end,0px)),transparent)] -mx-3 grid list-none snap-x snap-mandatory auto-cols-[minmax(19rem,1fr)] grid-flow-col grid-rows-[auto_auto_auto_auto_1fr] gap-x-3 gap-y-0 overflow-x-auto overscroll-x-contain scroll-px-3 p-3"
         >
           {tabs.map(t => {
             const up = mode === "upfront" && t.upfront !== null;
@@ -491,11 +556,11 @@ export function PlansComparison({
                   <h3 className="text-base font-medium text-foreground">{t.name}</h3>
                   <p className="text-sm text-pretty text-muted-foreground">{t.summary}</p>
                 </div>
-                <div className="flex flex-col gap-5 px-2 pt-5">
+                <div className="flex flex-col gap-[15px] px-2 pt-5">
                   <div>
                     <p className="flex flex-wrap items-baseline gap-x-1.5">
                       <span className="font-heading text-[length:calc(36px_-_var(--fs-cut))] font-semibold leading-none tabular-nums tracking-[-0.01em] text-foreground">
-                        {up && t.upfront ? t.upfront.price : t.price}
+                        <AnimatedPrice text={up && t.upfront ? t.upfront.price : t.price} lang={lang} />
                       </span>
                       {!up && <span className="text-sm text-muted-foreground">{t.per}</span>}
                     </p>

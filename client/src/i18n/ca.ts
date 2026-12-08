@@ -5267,15 +5267,15 @@ export const ca: Translations = {
     howImageAlt: "Parella a bord del Trimarchi 57S, un dels vaixells de la flota, navegant pel port",
     steps: [
       {
-        title: "T'apuntes i triem pla",
-        text: "Deixes les teves dades a la llista d'espera. Quan obrim places t'escrivim, t'expliquem els plans i signes per escrit abans de pagar res.",
+        title: "Tries pla",
+        text: "Tries el pla que més t'encaixa, t'expliquem com funciona i signes per escrit abans de pagar res.",
       },
       {
         title: "Reserves la teva franja",
         text: "Al calendari del club tries dia i franja: matí o tarda, de 4 hores cadascuna, o el dia sencer ajuntant-les. El calendari et diu què hi ha lliure.",
       },
       {
-        title: "Puges i surts a navegar",
+        title: "Vens, i a navegar!",
         text: "Sense patró, amb la teva titulació nàutica, sortint del Port de Blanes. En tornar fas el check-out del vaixell i ja està fins a la teva propera sortida.",
       },
     ],

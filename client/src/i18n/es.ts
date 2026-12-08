@@ -6530,15 +6530,15 @@ export const es: Translations = {
     howImageAlt: "Pareja a bordo del Trimarchi 57S, uno de los barcos de la flota, navegando en el puerto",
     steps: [
       {
-        title: "Te apuntas y elegimos plan",
-        text: "Dejas tus datos en la lista de espera. Cuando abramos plazas te escribimos, te explicamos los planes y firmas por escrito antes de pagar nada.",
+        title: "Eliges plan",
+        text: "Eliges el plan que mejor te encaja, te explicamos cómo funciona y firmas por escrito antes de pagar nada.",
       },
       {
         title: "Reservas tu franja",
         text: "En el calendario del club eliges día y franja: mañana o tarde, de 4 horas cada una, o el día entero juntando las dos. El calendario te dice qué hay libre.",
       },
       {
-        title: "Subes y sales a navegar",
+        title: "¡Vienes, y a navegar!",
         text: "Sin patrón, con tu titulación náutica, saliendo desde el Puerto de Blanes. Al volver haces el check-out del barco y listo hasta tu próxima salida.",
       },
     ],

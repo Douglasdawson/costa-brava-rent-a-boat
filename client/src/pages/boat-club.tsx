@@ -242,13 +242,12 @@ export default function BoatClubPage() {
           aria-labelledby="bc-plans-title"
         >
           <div className="mx-auto max-w-5xl">
-            <h2 id="bc-plans-title" className={`${H2} max-sm:text-[length:calc(clamp(1rem,6.2vw,1.5rem)_-_var(--fs-cut))]`}>
-              {s.plansTitle}
-            </h2>
-            <p className="mx-auto mt-3 max-w-2xl text-center text-lg font-medium text-primary text-balance dark:text-foreground sm:text-xl lg:mt-0.5">
-              {s.plansIntro}
-            </p>
             <PlansComparison
+              heading={
+                <h2 id="bc-plans-title" className={`${H2} max-sm:text-[length:calc(clamp(1rem,6.2vw,1.5rem)_-_var(--fs-cut))]`}>
+                  {s.plansTitle}
+                </h2>
+              }
               plans={s.plans}
               offSeason={s.offSeason}
               copy={s.pricing}

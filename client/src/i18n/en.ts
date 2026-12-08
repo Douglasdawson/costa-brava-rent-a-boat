@@ -5315,15 +5315,15 @@ export const en: Translations = {
     howImageAlt: "Couple aboard the Trimarchi 57S, one of the boats in the fleet, cruising in the harbour",
     steps: [
       {
-        title: "You join and we pick a plan",
-        text: "You leave your details on the waitlist. When we open places we write to you, explain the plans and you sign in writing before paying anything.",
+        title: "You pick a plan",
+        text: "You choose the plan that suits you best, we explain how it works and you sign in writing before paying anything.",
       },
       {
         title: "You book your slot",
         text: "In the club calendar you pick a day and a slot: morning or afternoon, 4 hours each, or the whole day by combining both. The calendar shows you what is free.",
       },
       {
-        title: "You step aboard and sail",
+        title: "You show up, and off you sail!",
         text: "No skipper, with your own boating licence, sailing from the Port of Blanes. When you get back you do the boat's check-out and that's it until your next outing.",
       },
     ],

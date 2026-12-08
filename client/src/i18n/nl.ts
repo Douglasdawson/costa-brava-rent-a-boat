@@ -5281,15 +5281,15 @@ export const nl: Translations = {
     howImageAlt: "Stel aan boord van de Trimarchi 57S, een van de boten van de vloot, varend in de haven",
     steps: [
       {
-        title: "Je schrijft je in en we kiezen een plan",
-        text: "Je laat je gegevens achter op de wachtlijst. Zodra we plekken openen, schrijven we je, leggen we de plannen uit en teken je schriftelijk voordat je iets betaalt.",
+        title: "Je kiest een plan",
+        text: "Je kiest het plan dat het best bij je past, wij leggen uit hoe het werkt en je tekent schriftelijk voordat je iets betaalt.",
       },
       {
         title: "Je reserveert je tijdslot",
         text: "In de agenda van de club kies je dag en tijdslot: ochtend of middag, elk van 4 uur, of de hele dag door beide te combineren. De agenda laat zien wat vrij is.",
       },
       {
-        title: "Je stapt aan boord en vaart uit",
+        title: "Je komt, en we gaan varen!",
         text: "Zonder schipper, met je vaarbewijs, vertrekkend uit de haven van Blanes. Terug aan de steiger doe je de check-out van de boot en dan ben je klaar tot je volgende tocht.",
       },
     ],

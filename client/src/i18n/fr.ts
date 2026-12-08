@@ -5283,15 +5283,15 @@ export const fr: Translations = {
     howImageAlt: "Couple à bord du Trimarchi 57S, l'un des bateaux de la flotte, naviguant dans le port",
     steps: [
       {
-        title: "Vous vous inscrivez et nous choisissons une formule",
-        text: "Vous laissez vos coordonnées sur la liste d'attente. À l'ouverture des places, nous vous écrivons, nous vous expliquons les formules et vous signez par écrit avant de payer quoi que ce soit.",
+        title: "Vous choisissez votre formule",
+        text: "Vous choisissez la formule qui vous convient le mieux, nous vous expliquons le fonctionnement et vous signez par écrit avant de payer quoi que ce soit.",
       },
       {
         title: "Vous réservez votre créneau",
         text: "Dans le calendrier du club, vous choisissez le jour et le créneau : le matin ou l'après-midi, de 4 heures chacun, ou la journée entière en réunissant les deux. Le calendrier vous indique ce qui est libre.",
       },
       {
-        title: "Vous montez à bord et partez naviguer",
+        title: "Vous venez, et on navigue !",
         text: "Sans skipper, avec votre titre de navigation, au départ du port de Blanes. Au retour, vous faites le check-out du bateau et c'est tout jusqu'à votre prochaine sortie.",
       },
     ],

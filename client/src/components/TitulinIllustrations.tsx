@@ -117,6 +117,23 @@ function Motorboat({ x, y, scale }: { x: number; y: number; scale: number }) {
 }
 
 /**
+ * Open day boat, side view, bow to the right: sweeping sheer, raised bow, no cabin. Just a raked
+ * windscreen over the helm console, a stern bench and the outboard. Box about 210x70.
+ */
+function OpenBoat({ x, y, scale }: { x: number; y: number; scale: number }) {
+  return (
+    <g transform={`translate(${x} ${y}) scale(${scale})`}>
+      <path d="M2 40H140Q172 40 200 26L182 62Q178 66 168 66H30Q8 66 2 40Z" fill="currentColor" />
+      <path d="M-6 36H6V58L0 64H-8Z" fill="currentColor" />
+      <path d="M16 42V30Q16 26 20 26H58Q62 26 62 30V42Z" fill="currentColor" />
+      <path d="M100 42L88 14H108L132 42Z" fill="currentColor" />
+      <path d="M99 37L93 19H105L122 37Z" fill={WHITE} />
+      <path {...cut} d="M26 53H160" />
+    </g>
+  );
+}
+
+/**
  * Personal watercraft, side view, bow to the right, planing (nose tipped up 5 degrees): one long low hull,
  * a flat saddle that ends in a raised tail fin, the steering pole leaning back over the hood, white
  * stripes along the deck line, and spray behind. Box 210x90.
@@ -158,17 +175,17 @@ function Lighthouse({ x, y }: { x: number; y: number }) {
  * Twelve rays (long and short in turn) that turn once every 24 s around the sun; still when reduced motion.
  * The set is symmetric, so its box centre is the sun centre and the CSS rotation needs no origin maths.
  */
-function Sun({ cx, cy }: { cx: number; cy: number }) {
+function Sun({ cx, cy, r = 44, width = 7 }: { cx: number; cy: number; r?: number; width?: number }) {
   const d = Array.from({ length: 12 }, (_, i) => {
     const a = (i * Math.PI) / 6;
-    const r2 = i % 2 === 0 ? 64 : 56;
-    const pt = (r: number) =>
-      `${(cx + r * Math.cos(a)).toFixed(1)} ${(cy + r * Math.sin(a)).toFixed(1)}`;
-    return `M${pt(44)}L${pt(r2)}`;
+    const r2 = r * (i % 2 === 0 ? 64 / 44 : 56 / 44);
+    const pt = (rad: number) =>
+      `${(cx + rad * Math.cos(a)).toFixed(1)} ${(cy + rad * Math.sin(a)).toFixed(1)}`;
+    return `M${pt(r)}L${pt(r2)}`;
   }).join("");
   return (
     <g className="origin-center [transform-box:fill-box] motion-safe:animate-sun-spin">
-      <path {...line} strokeWidth={7} d={d} />
+      <path {...line} strokeWidth={width} d={d} />
     </g>
   );
 }
@@ -306,8 +323,9 @@ const SCENES: Record<ArtKind, ReactNode> = {
     <>
       <Disc cx={170} cy={134} r={94} />
       <circle cx="262" cy="52" r="14" fill="currentColor" />
+      <Sun cx={262} cy={52} r={22} width={4} />
       <Bob>
-        <Motorboat x={52} y={116} scale={1.1} />
+        <OpenBoat x={56} y={120} scale={1.1} />
       </Bob>
       <Waves x={-10} y={200} width={350} flow fadeEnd id="sail" />
     </>

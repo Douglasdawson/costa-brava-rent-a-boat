@@ -48,34 +48,27 @@ describe("gate de idioma", () => {
 });
 
 describe("la URL", () => {
-  it("lleva a cada idioma a SU version, sin www", () => {
-    // Desde el 22-sep-2026 la escuela tiene es/ca/en. El castellano vive en la raiz (sin
-    // prefijo, porque es la URL que lleva indexada) y los otros dos bajo el suyo. Antes era
-    // monolingue y las tres iban a "/": si alguien vuelve a mandar ca o en a la raiz, aqui
-    // se entera.
-    const esperado: Record<string, string> = { es: "/", ca: "/ca", en: "/en" };
+  it("lleva a cada idioma al hub de su idioma DENTRO de este sitio (tras el giro del dominio)", () => {
+    // Desde el giro (7-dic-2026) escolanauticablanes.com da 301 a su hub aqui: se enlaza el hub directo, sin salto.
+    const esperado: Record<string, string> = {
+      es: "/es/escuela-nautica-blanes",
+      ca: "/ca/escola-nautica-blanes",
+      en: "/en/nautical-school-blanes",
+    };
     for (const lang of GATED) {
       const url = new URL(escolaNauticaUrl(lang, "titulin-course"));
-      expect(url.hostname, lang).toBe("escolanauticablanes.com");
+      expect(url.hostname, lang).toBe("www.costabravarentaboat.com");
       expect(url.pathname, lang).toBe(esperado[lang]);
       expect(url.protocol, lang).toBe("https:");
     }
   });
 
-  it("lleva la atribucion completa, con la superficie y el idioma", () => {
-    const url = new URL(escolaNauticaUrl("ca", "faq"));
-    expect(url.searchParams.get("utm_source")).toBe("cbrb");
-    expect(url.searchParams.get("utm_medium")).toBe("referral");
-    expect(url.searchParams.get("utm_campaign")).toBe("faq");
-    expect(url.searchParams.get("utm_content")).toBe("ca");
+  it("es un enlace interno: sin UTM", () => {
+    expect(new URL(escolaNauticaUrl("ca", "faq")).search).toBe("");
   });
 
-  it("pone la query antes de cualquier fragmento", () => {
-    // Si algun dia se enlaza una ancla (#lista-de-espera), el "?" tiene que ir ANTES del "#"
-    // o los UTM viajan dentro del fragmento y GA4 no los ve.
-    const url = escolaNauticaUrl("es", "titulin-course");
-    const hash = url.indexOf("#");
-    if (hash !== -1) expect(url.indexOf("?")).toBeLessThan(hash);
+  it("el ancla de la lista de espera va tras la ruta", () => {
+    expect(escolaNauticaUrl("es", "titulin-course", "lista-de-espera")).toMatch(/\/es\/escuela-nautica-blanes#lista-de-espera$/);
   });
 });
 
@@ -271,9 +264,9 @@ describe("enlaces al hub interno de la escuela", () => {
     }
   });
 
-  it("el handoff externo de las otras superficies NO cambia (la home sigue fuera hasta la fase 3)", () => {
+  it("el handoff de las otras superficies apunta al mismo hub (fase 3: el dominio de la escuela ya solo redirige)", () => {
     for (const lang of GATED) {
-      expect(escolaNauticaHandoff(lang, "home")!.url, lang).toContain("escolanauticablanes.com");
+      expect(escolaNauticaHandoff(lang, "home")!.url, lang).toContain(escolaNauticaHubLinks(lang)!.url);
     }
   });
 });

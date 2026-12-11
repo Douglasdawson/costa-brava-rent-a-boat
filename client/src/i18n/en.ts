@@ -1435,6 +1435,7 @@ export const en: Translations = {
     inCategory: "in",
     filterPlaceholder: "Filter by category",
     allCategories: "All categories",
+    searchPlaceholder: "Search articles",
     noArticles: "No articles in this category",
     errorTitle: "Error loading articles",
     errorDescription: "We could not load the blog articles at this time. Please try again later.",

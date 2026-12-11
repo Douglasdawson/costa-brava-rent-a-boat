@@ -1450,6 +1450,7 @@ export const fr: Translations = {
     inCategory: "dans",
     filterPlaceholder: "Filtrer par catégorie",
     allCategories: "Toutes les catégories",
+    searchPlaceholder: "Rechercher un article",
     noArticles: "Aucun article dans cette catégorie",
     errorTitle: "Erreur lors du chargement des articles",
     errorDescription:

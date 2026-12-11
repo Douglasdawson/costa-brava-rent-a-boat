@@ -1445,6 +1445,7 @@ export const it: Translations = {
     inCategory: "in",
     filterPlaceholder: "Filtra per categoria",
     allCategories: "Tutte le categorie",
+    searchPlaceholder: "Cerca articoli",
     noArticles: "Nessun articolo in questa categoria",
     errorTitle: "Errore nel caricamento degli articoli",
     errorDescription:

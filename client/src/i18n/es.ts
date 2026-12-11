@@ -3261,6 +3261,7 @@ export const es: Translations = {
     inCategory: "en",
     filterPlaceholder: "Filtrar por categoría",
     allCategories: "Todas las categorías",
+    searchPlaceholder: "Buscar artículos",
     noArticles: "No hay artículos en esta categoría",
     errorTitle: "Error al cargar artículos",
     errorDescription:

@@ -1448,6 +1448,7 @@ export const nl: Translations = {
     inCategory: "in",
     filterPlaceholder: "Filteren op categorie",
     allCategories: "Alle categorieën",
+    searchPlaceholder: "Artikelen zoeken",
     noArticles: "Geen artikelen in deze categorie",
     errorTitle: "Fout bij het laden van artikelen",
     errorDescription:

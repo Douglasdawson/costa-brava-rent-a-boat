@@ -229,15 +229,15 @@ export default function NavigationLicensePage() {
 
       {/* WHAT IT IS: header + a gallery of cards (the course, the exam, the range, the length, what else it allows) */}
       <Sheet tone="muted" next="navy" contained aria-labelledby="titulin-what-title">
-        <Rise className="max-w-3xl">
+        <Rise className="mx-auto max-w-3xl text-center">
           <h2 id="titulin-what-title" className={H2}>
             {p?.whatIs?.title}
           </h2>
-          <PhoneLead text={p?.whatIs?.body} className="mt-5" />
+          <PhoneLead text={p?.whatIs?.body} className="mx-auto mt-5 max-w-[45rem]" />
         </Rise>
 
         <Rise className="mt-10 sm:mt-14">
-          <TitulinFacts cards={factCards} />
+          <TitulinFacts cards={factCards} scroller autoplayMs={3000} />
           {b && (
             <p className="mt-8 text-center text-base font-medium text-foreground">
               {b.validStatement} · {b.expiryStatement}
@@ -285,7 +285,7 @@ export default function NavigationLicensePage() {
         className="scroll-mt-24 max-sm:pb-[2.4rem]"
         aria-labelledby="titulin-fleet-title"
       >
-        <div className="grid gap-6 lg:grid-cols-[5fr_6fr] lg:items-end lg:gap-16">
+        <div className="grid gap-6 lg:grid-cols-[5fr_6fr] lg:items-start lg:gap-16">
           <Rise>
             <h2 id="titulin-fleet-title" className={H2}>
               {p?.fleet?.title}

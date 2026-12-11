@@ -1451,6 +1451,7 @@ export const ru: Translations = {
     inCategory: "в категории",
     filterPlaceholder: "Фильтр по категории",
     allCategories: "Все категории",
+    searchPlaceholder: "Поиск статей",
     noArticles: "В этой категории нет статей",
     errorTitle: "Ошибка при загрузке статей",
     errorDescription: "Не удалось загрузить статьи блога. Пожалуйста, попробуйте позже.",

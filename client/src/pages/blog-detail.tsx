@@ -8,7 +8,7 @@ import { InteractiveHoverButton } from "@/components/ui/interactive-hover-button
 import { Sheet, PageHero, Rise, H2, ON_NAVY_SOFT, PageShell } from "@/components/page";
 import { cn } from "@/lib/utils";
 import {
-  Calendar,
+  Clock,
   Tag,
   Share2,
   Copy,
@@ -41,17 +41,6 @@ import { useBookingModal } from "@/hooks/bookingModalContext";
 import type { BlogPost } from "@shared/schema";
 import { normalizeBlogHref } from "@shared/blogLinks";
 import { MobileStickyBar } from "@/components/MobileStickyBar";
-
-const LOCALE_MAP: Record<string, string> = {
-  es: "es-ES",
-  en: "en-GB",
-  ca: "ca-ES",
-  fr: "fr-FR",
-  de: "de-DE",
-  nl: "nl-NL",
-  it: "it-IT",
-  ru: "ru-RU",
-};
 
 const CATEGORY_TRANSLATIONS: Record<string, Record<string, string>> = {
   Destinos: {
@@ -849,17 +838,6 @@ export default function BlogDetailPage({ slug: slugProp }: { slug?: string }) {
   const schemas = [articleSchema, breadcrumbSchema, faqSchema, howToSchema].filter(Boolean);
   const combinedJsonLd = schemas.length > 1 ? schemas : schemas[0] || undefined;
 
-  // Format date
-  const formatDate = (date: Date | string | null) => {
-    if (!date) return "";
-    const dateObj = typeof date === "string" ? new Date(date) : date;
-    return dateObj.toLocaleDateString(LOCALE_MAP[language] || "es-ES", {
-      year: "numeric",
-      month: "long",
-      day: "numeric",
-    });
-  };
-
   if (isLoading) {
     return (
       <PageShell progress={false} className="flex flex-col">
@@ -954,73 +932,66 @@ export default function BlogDetailPage({ slug: slugProp }: { slug?: string }) {
       <StickyMobileCTA slug={post.slug} />
 
       <>
-        {/* Header: navy sheet with category, title, excerpt and meta */}
-        <Sheet tone="navy" next="background" as="header" className="pb-14 pt-28 sm:pb-20 sm:pt-36">
-          <div className="container mx-auto max-w-4xl px-4">
-            <p
-              className={cn("flex items-center gap-1.5 text-sm font-medium", ON_NAVY_SOFT)}
-              data-testid={`badge-category-${post.slug}`}
-            >
-              <Tag className="h-3.5 w-3.5" aria-hidden="true" />
-              {localizeCategory(post.category, language)}
-            </p>
-
-            <h1
-              className="mt-4 font-heading text-h1 font-semibold tracking-tight text-balance"
-              data-testid={`text-title-${post.slug}`}
-            >
-              {postTitle}
-            </h1>
-
-            {(post.excerpt || post.excerptByLang) && (
-              <p
-                className={cn("mt-5 max-w-2xl text-base text-pretty sm:text-lg", ON_NAVY_SOFT)}
-                data-testid={`text-excerpt-${post.slug}`}
-              >
-                {localized(
-                  post.excerptByLang as Record<string, string> | null,
-                  post.excerpt,
-                  language
-                )}
-              </p>
-            )}
-
-            <div
-              className={cn(
-                "mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm",
-                ON_NAVY_SOFT
-              )}
-            >
-              <div className="flex items-center gap-2" data-testid={`text-date-${post.slug}`}>
-                <Calendar className="h-4 w-4" aria-hidden="true" />
-                {formatDate(post.publishedAt)}
-              </div>
-              <span>
-                {estimateReadingTime(post.content)} {bd.minRead}
-              </span>
-              {post.tags && post.tags.length > 0 && (
-                // Keyword tags are noise on a phone: they push the article below the fold.
-                <ul className="hidden flex-wrap gap-x-3 sm:flex">
-                  {post.tags.map((tag, index) => (
-                    <li
-                      key={index}
-                      className="after:ml-3 after:content-['·'] last:after:content-none"
-                      data-testid={`badge-tag-${index}`}
-                    >
-                      {tag}
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </div>
-          </div>
-        </Sheet>
-
         {/* Article: comfortable measure (70ch), TOC rail on desktop */}
-        <Sheet tone="background" next={hasMore ? "muted" : "background"} className="py-10 sm:py-16">
+        <Sheet
+          tone="background"
+          next={hasMore ? "muted" : "background"}
+          className="pb-8 pt-28 sm:pb-12 sm:pt-36"
+        >
           <div className="container mx-auto max-w-6xl px-4">
             <div className="lg:flex lg:justify-center lg:gap-12">
               <article ref={articleRef} className="min-w-0 flex-1 space-y-6 lg:max-w-3xl">
+                <header>
+                  <p
+                    className="flex items-center gap-1.5 text-sm font-medium text-muted-foreground"
+                    data-testid={`badge-category-${post.slug}`}
+                  >
+                    <Tag className="h-3.5 w-3.5" aria-hidden="true" />
+                    {localizeCategory(post.category, language)}
+                  </p>
+
+                  <h1
+                    className="mt-3 font-heading text-h1 font-semibold tracking-tight text-balance text-foreground"
+                    data-testid={`text-title-${post.slug}`}
+                  >
+                    {postTitle}
+                  </h1>
+
+                  {(post.excerpt || post.excerptByLang) && (
+                    <p
+                      className="mt-5 text-base leading-relaxed text-pretty text-muted-foreground sm:text-lg"
+                      data-testid={`text-excerpt-${post.slug}`}
+                    >
+                      {localized(
+                        post.excerptByLang as Record<string, string> | null,
+                        post.excerpt,
+                        language
+                      )}
+                    </p>
+                  )}
+
+                  <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-muted-foreground">
+                    <span className="flex items-center gap-1.5">
+                      <Clock className="h-4 w-4" aria-hidden="true" />
+                      {estimateReadingTime(post.content)} {bd.minRead}
+                    </span>
+                    {post.tags && post.tags.length > 0 && (
+                      // Keyword tags are noise on a phone: they push the article below the fold.
+                      <ul className="hidden flex-wrap gap-x-3 sm:flex">
+                        {post.tags.map((tag, index) => (
+                          <li
+                            key={index}
+                            className="after:ml-3 after:content-['·'] last:after:content-none"
+                            data-testid={`badge-tag-${index}`}
+                          >
+                            {tag}
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </div>
+                </header>
+
                 <AuthorByline
                   authorName={post.author}
                   publishedAt={post.publishedAt}
@@ -1028,32 +999,6 @@ export default function BlogDetailPage({ slug: slugProp }: { slug?: string }) {
                   language={language}
                 />
 
-                {/* Featured Image */}
-                {post.featuredImage && (
-                  <div className="my-8">
-                    <img
-                      src={post.featuredImage}
-                      alt={
-                        localized(
-                          post.featuredImageAltByLang as Record<string, string> | null,
-                          null,
-                          language
-                        ) || postTitle
-                      }
-                      className="w-full aspect-video object-cover rounded-2xl"
-                      loading="eager"
-                      {...({
-                        fetchpriority: "high",
-                      } as unknown as React.ImgHTMLAttributes<HTMLImageElement>)}
-                      width={1200}
-                      height={630}
-                      onError={e => {
-                        (e.target as HTMLImageElement).src = "/images/blog/barco-mar.webp";
-                      }}
-                      data-testid={`img-featured-${post.slug}`}
-                    />
-                  </div>
-                )}
 
                 {/* Mobile TOC (collapsible, shown above content) */}
                 <TableOfContents items={tocItems} title={bd.tableOfContents} variant="mobile" />

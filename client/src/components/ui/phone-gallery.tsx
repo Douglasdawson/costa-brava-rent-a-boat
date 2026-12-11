@@ -30,8 +30,11 @@ export const useIsPhone = () =>
  * tab is visible, never with prefers-reduced-motion, and stops for good once the visitor moves the
  * row themselves (a horizontal scroll we did not start). Vertical page scrolling over the row, taps
  * and the mouse wheel do not count. Where the row does not overflow (sm and up) it never plays.
+ * With `timer` the advance comes from a plain interval instead of the dot fill (the dots are hidden
+ * from sm up, so their transition never ends there): used by the one-row scroller layout, where the
+ * row can overflow at any width.
  */
-export function usePhoneGallery(count: number, autoplayMs?: number) {
+export function usePhoneGallery(count: number, autoplayMs?: number, timer = false) {
   const ref = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
   const [playing, setPlaying] = useState(false);
@@ -65,9 +68,16 @@ export function usePhoneGallery(count: number, autoplayMs?: number) {
     ref.current?.scrollTo({ left: i * step(), behavior: smooth() });
   };
   const advance = () => {
+    const el = ref.current;
+    if (!el) return;
     ours.current = performance.now() + 1000;
-    ref.current?.scrollTo({ left: ((active + 1) % count) * step(), behavior: smooth() });
+    // At the end of the row (it may not reach the last tile's snap point) loop back to the start.
+    const max = el.scrollWidth - el.clientWidth;
+    const left = el.scrollLeft >= max - 2 ? 0 : Math.min(((active + 1) % count) * step(), max);
+    el.scrollTo({ left, behavior: smooth() });
   };
+  const advanceRef = useRef(advance);
+  advanceRef.current = advance;
 
   useEffect(() => {
     const el = ref.current;
@@ -92,12 +102,18 @@ export function usePhoneGallery(count: number, autoplayMs?: number) {
     };
   }, [autoplayMs, count]);
 
+  useEffect(() => {
+    if (!timer || !playing || !autoplayMs) return;
+    const id = window.setInterval(() => advanceRef.current(), autoplayMs);
+    return () => window.clearInterval(id);
+  }, [timer, playing, autoplayMs]);
+
   const reset = useCallback(() => {
     ours.current = performance.now() + 1000;
     ref.current?.scrollTo({ left: 0 });
     setActive(0);
   }, []);
-  return { ref, active, onScroll, goTo, reset, advance, progressMs: playing ? autoplayMs : undefined };
+  return { ref, active, onScroll, goTo, reset, advance, progressMs: playing && !timer ? autoplayMs : undefined };
 }
 
 /** The active dot's fill: grows over `ms` and calls `onDone` when full. Remounted per tile. */

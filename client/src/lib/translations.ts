@@ -2065,6 +2065,7 @@ export interface Translations {
     inCategory: string;
     filterPlaceholder: string;
     allCategories: string;
+    searchPlaceholder: string;
     noArticles: string;
     errorTitle: string;
     errorDescription: string;

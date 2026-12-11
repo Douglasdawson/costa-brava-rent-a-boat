@@ -1443,6 +1443,7 @@ export const ca: Translations = {
     inCategory: "a",
     filterPlaceholder: "Filtrar per categoria",
     allCategories: "Totes les categories",
+    searchPlaceholder: "Cerca articles",
     noArticles: "No hi ha articles en aquesta categoria",
     errorTitle: "Error en carregar articles",
     errorDescription:

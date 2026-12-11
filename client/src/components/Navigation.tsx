@@ -440,7 +440,7 @@ export default function Navigation({ cartCount = 0, onCartClick }: NavigationPro
   const hideHighlight = () => setHighlight(prev => ({ ...prev, visible: false }));
 
   const topLinkClass = (active: boolean) =>
-    `relative flex h-9 items-center gap-1 rounded-full px-3.5 text-sm leading-none whitespace-nowrap transition-colors duration-200 motion-reduce:transition-none hover:text-foreground ${FOCUS_RING} ${active ? "text-foreground" : "text-foreground/70"}`;
+    `relative flex h-9 items-center gap-1 rounded-[calc(17px*var(--rs,1)_-_4px)] px-3.5 text-sm leading-none whitespace-nowrap transition-colors duration-200 motion-reduce:transition-none hover:text-foreground ${FOCUS_RING} ${active ? "text-foreground" : "text-foreground/70"}`;
   const panelLinkClass = (active: boolean) =>
     `flex w-full items-center rounded-xl px-3 py-2.5 text-left text-sm whitespace-nowrap transition-colors hover:bg-foreground/[0.07] hover:text-foreground focus-visible:bg-foreground/[0.07] ${FOCUS_RING} ${active ? "text-foreground" : "text-foreground/75"}`;
   const mobileRowClass =
@@ -519,7 +519,7 @@ export default function Navigation({ cartCount = 0, onCartClick }: NavigationPro
               >
                 <li
                   aria-hidden="true"
-                  className={`pointer-events-none absolute inset-y-0 left-0 rounded-full bg-foreground/[0.07] transition-[transform,width,opacity] duration-200 ease-out motion-reduce:transition-none ${highlight.visible ? "opacity-100" : "opacity-0"}`}
+                  className={`pointer-events-none absolute inset-y-0 left-0 rounded-[calc(17px*var(--rs,1)_-_4px)] bg-foreground/[0.07] transition-[transform,width,opacity] duration-200 ease-out motion-reduce:transition-none ${highlight.visible ? "opacity-100" : "opacity-0"}`}
                   style={
                     {
                       width: highlight.width,
@@ -604,7 +604,7 @@ export default function Navigation({ cartCount = 0, onCartClick }: NavigationPro
                     onClick={handleMyAccountClick}
                     data-testid="button-my-account"
                     aria-label={t.a11y.accessMyAccount}
-                    className={`flex h-9 cursor-pointer items-center gap-2 rounded-full px-3.5 text-sm leading-none whitespace-nowrap text-foreground/70 transition-colors duration-200 hover:text-foreground ${FOCUS_RING}`}
+                    className={`flex h-9 cursor-pointer items-center gap-2 rounded-[calc(17px*var(--rs,1)_-_4px)] px-3.5 text-sm leading-none whitespace-nowrap text-foreground/70 transition-colors duration-200 hover:text-foreground ${FOCUS_RING}`}
                   >
                     <UserCircle className="h-4 w-4" aria-hidden="true" />
                     {t.nav.myAccount}

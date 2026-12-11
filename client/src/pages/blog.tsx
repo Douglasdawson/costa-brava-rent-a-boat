@@ -4,7 +4,8 @@ import { Link } from "wouter";
 import { SEO } from "@/components/SEO";
 import { InteractiveHoverButton } from "@/components/ui/interactive-hover-button";
 import { Button } from "@/components/ui/button";
-import { Calendar, User, ChevronLeft, ChevronRight, ArrowRight } from "lucide-react";
+import { motion, useReducedMotion } from "motion/react";
+import { ChevronLeft, ChevronRight, Search } from "lucide-react";
 import { useLanguage } from "@/hooks/use-language";
 import { useBookingModal } from "@/hooks/bookingModalContext";
 import { PageHero, Sheet, PageShell } from "@/components/page";
@@ -179,16 +180,31 @@ const CategoryButton = React.memo(function CategoryButton({
   onSelect: (cat: string) => void;
 }) {
   const handleClick = useCallback(() => onSelect(category), [onSelect, category]);
+  const reduce = useReducedMotion();
   return (
     <button
+      type="button"
       onClick={handleClick}
-      className={`min-h-11 shrink-0 cursor-pointer rounded-full border px-4 text-sm font-medium transition-colors motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cta focus-visible:ring-offset-2 ${
-        isSelected
-          ? "border-foreground bg-foreground text-background"
-          : "border-border bg-transparent text-muted-foreground [@media(hover:hover)]:hover:border-foreground/40 [@media(hover:hover)]:hover:text-foreground"
-      }`}
+      aria-pressed={isSelected}
+      className="relative min-h-11 shrink-0 cursor-pointer whitespace-nowrap rounded-[calc(17px*var(--rs,1)_-_4px)] px-4 text-sm font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cta"
     >
-      {label}
+      {isSelected && (
+        <motion.span
+          layoutId="blog-filter-pill"
+          transition={{ duration: reduce ? 0 : 0.85, ease: [0.22, 1, 0.36, 1] }}
+          className="absolute inset-0 rounded-[calc(17px*var(--rs,1)_-_4px)] bg-foreground"
+        />
+      )}
+      <span
+        style={{ transitionDuration: isSelected && !reduce ? "850ms" : "200ms" }}
+        className={`relative z-10 transition-colors motion-reduce:transition-none ${
+          isSelected
+            ? "text-background"
+            : "text-muted-foreground [@media(hover:hover)]:hover:text-foreground"
+        }`}
+      >
+        {label}
+      </span>
     </button>
   );
 });
@@ -205,11 +221,14 @@ const BlogPostCard = React.memo(function BlogPostCard({
 }) {
   const { localizedPath } = useLanguage();
   return (
-    <Link href={localizedPath("blogDetail", post.slug)}>
-      <article className="group cursor-pointer h-full" data-testid={`link-blog-card-${post.slug}`}>
+    <Link
+      href={localizedPath("blogDetail", post.slug)}
+      className="group block rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cta focus-visible:ring-offset-4"
+    >
+      <article className="h-full" data-testid={`link-blog-card-${post.slug}`}>
         {/* Image */}
         {post.featuredImage && (
-          <div className="relative mb-4 aspect-[16/9] overflow-hidden rounded-2xl">
+          <div className="relative aspect-[16/10] overflow-hidden rounded-2xl bg-muted">
             <img
               src={post.featuredImage}
               alt={
@@ -223,34 +242,19 @@ const BlogPostCard = React.memo(function BlogPostCard({
               className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 motion-reduce:transition-none [@media(hover:hover)]:group-hover:scale-[1.03]"
               loading="lazy"
               width={800}
-              height={450}
+              height={500}
+              decoding="async"
               data-testid={`img-blog-${post.slug}`}
               onError={e => {
                 (e.target as HTMLImageElement).src = "/images/blog/barco-mar.webp";
               }}
             />
-            {/* Subtle bottom gradient for depth */}
-            <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/20 to-transparent" />
           </div>
         )}
 
-        {/* Meta line: plain text, category is real information */}
-        <div className="mb-2.5 flex items-center gap-2 text-xs text-muted-foreground">
-          <span
-            className="font-medium text-foreground/80"
-            data-testid={`badge-category-${post.slug}`}
-          >
-            {localizeCategory(post.category, language)}
-          </span>
-          <span aria-hidden="true">·</span>
-          <span>
-            {estimateReadingTime(post.content)} {bp.minRead}
-          </span>
-        </div>
-
         {/* Title */}
         <h3
-          className="mb-2 font-display text-lg font-semibold leading-snug tracking-tight text-foreground transition-colors duration-200 motion-reduce:transition-none [@media(hover:hover)]:group-hover:text-primary/80"
+          className="mt-5 font-display text-lg font-medium leading-snug tracking-tight text-balance text-foreground transition-colors duration-200 motion-reduce:transition-none sm:text-xl [@media(hover:hover)]:group-hover:text-foreground/70"
           data-testid={`text-title-${post.slug}`}
         >
           {localized(post.titleByLang as Record<string, string> | null, post.title, language)}
@@ -259,30 +263,33 @@ const BlogPostCard = React.memo(function BlogPostCard({
         {/* Excerpt */}
         {(post.excerpt || post.excerptByLang) && (
           <p
-            className="text-muted-foreground text-sm leading-relaxed line-clamp-2 mb-3"
+            className="mt-2 line-clamp-2 text-sm leading-relaxed text-muted-foreground"
             data-testid={`text-excerpt-${post.slug}`}
           >
             {localized(post.excerptByLang as Record<string, string> | null, post.excerpt, language)}
           </p>
         )}
 
-        {/* Footer */}
-        <div className="flex items-center justify-between mt-auto pt-3 border-t border-border/50">
-          <div className="flex items-center gap-3 text-xs text-muted-foreground">
-            <span className="flex items-center gap-1" data-testid={`text-author-${post.slug}`}>
-              <User className="w-3.5 h-3.5" />
-              {post.author}
-            </span>
-            {post.publishedAt && (
-              <span className="flex items-center gap-1" data-testid={`text-date-${post.slug}`}>
-                <Calendar className="w-3.5 h-3.5" />
-                {new Date(post.publishedAt).toLocaleDateString(LOCALE_MAP[language] || "es-ES")}
+        {/* Meta: category, date, reading time (plain text, real information) */}
+        <div className="mt-3 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-sm text-muted-foreground">
+          <span className="font-medium text-foreground" data-testid={`badge-category-${post.slug}`}>
+            {localizeCategory(post.category, language)}
+          </span>
+          {post.publishedAt && (
+            <>
+              <span aria-hidden="true" className="h-1 w-1 rounded-full bg-border" />
+              <span data-testid={`text-date-${post.slug}`}>
+                {new Date(post.publishedAt).toLocaleDateString(LOCALE_MAP[language] || "es-ES", {
+                  year: "numeric",
+                  month: "short",
+                  day: "numeric",
+                })}
               </span>
-            )}
-          </div>
-          <span className="text-xs font-medium text-foreground/60 group-hover:text-[hsl(var(--cta))] transition-colors flex items-center gap-1">
-            {bp.readMore}
-            <ArrowRight className="w-3 h-3 transition-transform duration-200 group-hover:translate-x-0.5" />
+            </>
+          )}
+          <span aria-hidden="true" className="h-1 w-1 rounded-full bg-border" />
+          <span>
+            {estimateReadingTime(post.content)} {bp.minRead}
           </span>
         </div>
       </article>
@@ -327,7 +334,7 @@ function BlogPostGrid({
   const CTA_INTERVAL = 6;
 
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-7">
+    <div className="grid grid-cols-1 gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
       {posts.map((post, index) => (
         <React.Fragment key={post.id}>
           <BlogPostCard post={post} language={language} bp={bp} />
@@ -343,7 +350,8 @@ function BlogPostGrid({
 function BlogPage() {
   const [selectedCategory, setSelectedCategory] = useState<string>("all");
   const [currentPage, setCurrentPage] = useState(1);
-  const { language, localizedPath } = useLanguage();
+  const [query, setQuery] = useState("");
+  const { language } = useLanguage();
   const t = useTranslations();
   const bp = t.blogPage!;
 
@@ -396,24 +404,22 @@ function BlogPage() {
     ? Array.from(new Set(posts.map(p => normalizeCategory(p.category))))
     : [];
 
-  // Filter posts by category (compare normalized values)
-  const filteredPosts =
-    selectedCategory === "all"
-      ? posts || []
-      : posts?.filter(p => normalizeCategory(p.category) === selectedCategory) || [];
+  // Filter by category (normalized values) and by free-text search over title, excerpt and category
+  const q = query.trim().toLowerCase();
+  const filteredPosts = (posts || []).filter(p => {
+    if (selectedCategory !== "all" && normalizeCategory(p.category) !== selectedCategory) return false;
+    if (!q) return true;
+    const title = localized(p.titleByLang as Record<string, string> | null, p.title, language);
+    const excerpt = localized(p.excerptByLang as Record<string, string> | null, p.excerpt, language);
+    return `${title} ${excerpt} ${localizeCategory(p.category, language)}`.toLowerCase().includes(q);
+  });
 
-  // Reset to page 1 when category changes
+  // Reset to page 1 when the filter changes
   useEffect(() => {
     setCurrentPage(1);
-  }, [selectedCategory]);
+  }, [selectedCategory, q]);
 
-  // Separate featured post (most recent) from the rest
-  const featuredPost =
-    selectedCategory === "all" && currentPage === 1 && filteredPosts.length > 0
-      ? filteredPosts[0]
-      : null;
-
-  const gridPosts = featuredPost ? filteredPosts.slice(1) : filteredPosts;
+  const gridPosts = filteredPosts;
 
   // Pagination on grid posts only
   const totalPages = Math.ceil(gridPosts.length / POSTS_PER_PAGE);
@@ -497,7 +503,7 @@ function BlogPage() {
           {/* Skeleton grid */}
           <div className="bg-background py-8">
             <div className="container mx-auto px-4">
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-7">
+              <div className="grid grid-cols-1 gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
                 {Array.from({ length: 6 }).map((_, i) => (
                   <div key={i} className="space-y-3">
                     <div className="aspect-[16/9] animate-pulse rounded-2xl bg-muted motion-reduce:animate-none" />
@@ -596,11 +602,13 @@ function BlogPage() {
         />
 
         <Sheet tone="background" next="footer" className="py-10 sm:py-16">
-          {/* Category pills */}
-          <div>
-            <div className="container mx-auto px-4 pb-6">
+          {/* Filters + search (blog-8 layout) */}
+          <div className="container mx-auto px-4 pb-6">
+            <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
               <div
-                className="flex gap-2 overflow-x-auto pb-2 scrollbar-hide -mx-4 px-4 md:mx-0 md:px-0"
+                role="group"
+                aria-label={bp.filterPlaceholder}
+                className="scrollbar-hide flex w-full max-w-full items-center gap-1 overflow-x-auto rounded-[calc(17px*var(--rs,1))] bg-muted p-1 sm:w-fit"
                 data-testid="select-category-filter"
               >
                 <CategoryButton
@@ -620,140 +628,50 @@ function BlogPage() {
                 ))}
               </div>
 
-              {/* Post count */}
-              <p className="mt-4 text-sm text-muted-foreground" data-testid="text-posts-count">
-                {filteredPosts.length} {filteredPosts.length === 1 ? bp.article : bp.articles}
-                {selectedCategory !== "all" &&
-                  ` ${bp.inCategory} ${localizeCategory(selectedCategory, language)}`}
-              </p>
+              <label className="relative w-full lg:w-80">
+                <Search
+                  className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground"
+                  strokeWidth={1.75}
+                  aria-hidden="true"
+                />
+                <input
+                  type="search"
+                  value={query}
+                  onChange={e => setQuery(e.target.value)}
+                  placeholder={bp.searchPlaceholder}
+                  aria-label={bp.searchPlaceholder}
+                  className="h-11 w-full rounded-[calc(17px*var(--rs,1))] border border-border bg-background pl-11 pr-4 text-base text-foreground outline-none transition-colors placeholder:text-muted-foreground focus:border-foreground focus-visible:ring-2 focus-visible:ring-cta/30 sm:text-sm"
+                  data-testid="input-blog-search"
+                />
+              </label>
             </div>
+
+            {/* Post count */}
+            <p
+              className="mt-8 text-sm text-muted-foreground"
+              aria-live="polite"
+              data-testid="text-posts-count"
+            >
+              {filteredPosts.length} {filteredPosts.length === 1 ? bp.article : bp.articles}
+              {selectedCategory !== "all" &&
+                ` ${bp.inCategory} ${localizeCategory(selectedCategory, language)}`}
+            </p>
           </div>
 
-          {/* Featured Post — large cinematic card, only on first page + "all" category */}
-          {featuredPost && (
-            <section className="pb-8 md:pb-12">
-              <div className="container mx-auto px-4">
-                <Link href={localizedPath("blogDetail", featuredPost.slug)}>
-                  <article
-                    className="group relative bg-foreground dark:bg-[hsl(215_45%_16%)] rounded-2xl overflow-hidden cursor-pointer"
-                    data-testid={`link-blog-card-${featuredPost.slug}`}
-                  >
-                    <div className="grid md:grid-cols-2 min-h-[320px] md:min-h-[420px]">
-                      {/* Image side */}
-                      <div className="relative overflow-hidden">
-                        {featuredPost.featuredImage ? (
-                          <img
-                            src={featuredPost.featuredImage}
-                            alt={
-                              localized(
-                                featuredPost.featuredImageAltByLang as Record<
-                                  string,
-                                  string
-                                > | null,
-                                null,
-                                language
-                              ) ||
-                              localized(
-                                featuredPost.titleByLang as Record<string, string> | null,
-                                featuredPost.title,
-                                language
-                              )
-                            }
-                            className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 motion-reduce:transition-none [@media(hover:hover)]:group-hover:scale-105"
-                            loading="eager"
-                            {...({
-                              fetchpriority: "high",
-                            } as unknown as React.ImgHTMLAttributes<HTMLImageElement>)}
-                            width={1200}
-                            height={630}
-                            data-testid={`img-blog-${featuredPost.slug}`}
-                          />
-                        ) : (
-                          <div className="absolute inset-0 bg-gradient-to-br from-primary/80 to-primary/40" />
-                        )}
-                        {/* Gradient fade into text side on mobile */}
-                        <div className="absolute inset-0 bg-gradient-to-b md:bg-gradient-to-r from-transparent via-transparent to-foreground/90 md:to-foreground dark:to-[hsl(215_45%_16%)]/90 md:dark:to-[hsl(215_45%_16%)]" />
-                      </div>
-
-                      {/* Text side */}
-                      <div className="relative flex flex-col justify-center p-6 md:p-10 lg:p-14 text-primary-foreground">
-                        <p
-                          className="mb-4 text-sm text-primary-foreground/80"
-                          data-testid={`badge-category-${featuredPost.slug}`}
-                        >
-                          {localizeCategory(featuredPost.category, language)}
-                        </p>
-
-                        <h2
-                          className="mb-4 font-display text-h2 font-semibold leading-tight tracking-tight text-balance"
-                          data-testid={`text-title-${featuredPost.slug}`}
-                        >
-                          {localized(
-                            featuredPost.titleByLang as Record<string, string> | null,
-                            featuredPost.title,
-                            language
-                          )}
-                        </h2>
-
-                        {(featuredPost.excerpt || featuredPost.excerptByLang) && (
-                          <p
-                            className="text-primary-foreground/80 text-base md:text-lg leading-relaxed line-clamp-3 mb-6"
-                            data-testid={`text-excerpt-${featuredPost.slug}`}
-                          >
-                            {localized(
-                              featuredPost.excerptByLang as Record<string, string> | null,
-                              featuredPost.excerpt,
-                              language
-                            )}
-                          </p>
-                        )}
-
-                        <div className="flex items-center gap-4 text-sm text-white/50 mt-auto">
-                          <span
-                            className="flex items-center gap-1.5"
-                            data-testid={`text-author-${featuredPost.slug}`}
-                          >
-                            <User className="w-3.5 h-3.5" />
-                            {featuredPost.author}
-                          </span>
-                          {featuredPost.publishedAt && (
-                            <span
-                              className="flex items-center gap-1.5"
-                              data-testid={`text-date-${featuredPost.slug}`}
-                            >
-                              <Calendar className="w-3.5 h-3.5" />
-                              {new Date(featuredPost.publishedAt).toLocaleDateString(
-                                LOCALE_MAP[language] || "es-ES"
-                              )}
-                            </span>
-                          )}
-                          <span>
-                            {estimateReadingTime(featuredPost.content)} {bp.minRead}
-                          </span>
-                        </div>
-
-                        {/* Arrow indicator */}
-                        <div className="absolute bottom-6 right-6 md:bottom-10 md:right-10 w-10 h-10 rounded-full bg-white/10 backdrop-blur-sm flex items-center justify-center transition-transform duration-300 motion-reduce:transition-none [@media(hover:hover)]:group-hover:translate-x-1">
-                          <ArrowRight className="w-5 h-5 text-white" />
-                        </div>
-                      </div>
-                    </div>
-                  </article>
-                </Link>
-              </div>
-            </section>
-          )}
 
           {/* Post Grid — mixed layout */}
           <section className="py-4 md:py-8">
             <div className="container mx-auto px-4">
-              {paginatedPosts.length === 0 && !featuredPost ? (
+              {paginatedPosts.length === 0 ? (
                 <div className="text-center py-16 space-y-4">
                   <p className="text-muted-foreground text-lg">{bp.noArticles}</p>
-                  {selectedCategory !== "all" && (
+                  {(selectedCategory !== "all" || query.trim() !== "") && (
                     <Button
                       variant="outline"
-                      onClick={() => setSelectedCategory("all")}
+                      onClick={() => {
+                        setSelectedCategory("all");
+                        setQuery("");
+                      }}
                       className="rounded-full"
                     >
                       {bp.allCategories}

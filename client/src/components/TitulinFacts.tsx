@@ -1,3 +1,4 @@
+import { useLayoutEffect } from "react";
 import { Check } from "lucide-react";
 import TitulinArt, { type ArtKind } from "@/components/TitulinIllustrations";
 import {
@@ -27,8 +28,18 @@ export interface FactCard {
   art: ArtKind;
 }
 
+/**
+ * "Scroller" layout (the Boat Club plans row): one horizontal snap row at every width, cards at least
+ * 22rem wide, and each edge fades out only while there are cards hidden beyond it (the --fade-* vars
+ * are written by TitulinFacts and read by the mask).
+ */
+const SCROLLER =
+  "scrollbar-hide [mask-image:linear-gradient(to_right,transparent,black_var(--fade-start,0px),black_calc(100%_-_var(--fade-end,0px)),transparent)] -mx-3 grid list-none snap-x snap-mandatory auto-cols-[minmax(22rem,1fr)] grid-flow-col gap-x-3 overflow-x-auto overscroll-x-contain scroll-px-3 p-3";
+const FADE_PX = 32;
+
 export default function TitulinFacts({
   cards,
+  scroller = false,
   cardClassName,
   columns = "sm:grid-cols-2 lg:grid-cols-3",
   autoplayMs,
@@ -39,6 +50,8 @@ export default function TitulinFacts({
   /** Extra classes for every card (the Boat Club tints them and makes them taller). */
   cardClassName?: string;
   columns?: string;
+  /** One horizontal snap row with edge fades at every width instead of the grid (phones keep the dots). */
+  scroller?: boolean;
   /** Phones: the gallery advances by itself every this many ms (usePhoneGallery). */
   autoplayMs?: number;
   /** Overrides the size of the headline on text cards (the Boat Club sets it larger). */
@@ -46,7 +59,24 @@ export default function TitulinFacts({
   /** Extra classes for the pictogram scene (the Boat Club makes it smaller on desktop). */
   artClassName?: string;
 }) {
-  const gallery = usePhoneGallery(cards.length, autoplayMs);
+  const gallery = usePhoneGallery(cards.length, autoplayMs, scroller);
+  const updateFade = () => {
+    const el = gallery.ref.current;
+    if (!el) return;
+    const left = Math.abs(el.scrollLeft);
+    const max = el.scrollWidth - el.clientWidth;
+    el.style.setProperty("--fade-start", `${Math.min(left, FADE_PX)}px`);
+    el.style.setProperty("--fade-end", `${Math.min(Math.max(max - left, 0), FADE_PX)}px`);
+  };
+  useLayoutEffect(() => {
+    const el = gallery.ref.current;
+    if (!scroller || !el) return;
+    updateFade();
+    const ro = new ResizeObserver(updateFade);
+    ro.observe(el);
+    return () => ro.disconnect();
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- updateFade only reads the ref
+  }, [scroller, cards.length]);
   if (cards.length === 0) return null;
 
   return (
@@ -54,8 +84,11 @@ export default function TitulinFacts({
       <div
         role="list"
         ref={gallery.ref}
-        onScroll={gallery.onScroll}
-        className={`grid gap-4 ${columns} ${PHONE_SCROLLER}`}
+        onScroll={() => {
+          gallery.onScroll();
+          if (scroller) updateFade();
+        }}
+        className={scroller ? SCROLLER : `grid gap-4 ${columns} ${PHONE_SCROLLER}`}
       >
         {cards.map((c, i) => (
           <div
@@ -63,7 +96,7 @@ export default function TitulinFacts({
             key={`${c.label}-${c.headline}`}
             className={cn(
               "relative isolate min-h-[27rem] overflow-hidden rounded-2xl bg-white p-6 dark:bg-card sm:min-h-[24rem] sm:p-7",
-              PHONE_ITEM,
+              scroller ? "snap-start" : PHONE_ITEM,
               cardClassName
             )}
           >
